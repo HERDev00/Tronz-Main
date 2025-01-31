@@ -7,4 +7,5 @@ public interface INotificacaoRepository
 {
     Task<IEnumerable<NotificacaoModel>> ListarNotificacoes();
     Task<string> NotificarUsuario(NotificacaoModel notificacao);
+
 }
