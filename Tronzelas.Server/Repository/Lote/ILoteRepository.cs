@@ -1,0 +1,9 @@
+using System;
+using Tronzelas.Server.Model;
+
+namespace Tronzelas.Server.Repository.Lote;
+
+public interface ILoteRepository
+{
+    Task<IEnumerable<LoteModelResponse>> ListarLotes();
+}
