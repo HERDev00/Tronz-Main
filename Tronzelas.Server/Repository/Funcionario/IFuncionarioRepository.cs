@@ -6,7 +6,8 @@ namespace Tronzelas.Server.Repository.Funcionario;
 public interface IFuncionarioRepository
 {
  
-    Task<string> CadastrarFuncionario (FuncionarioModel funcionario);
+   // Task<string> CadastrarFuncionario (FuncionarioModel funcionario);
+   Task<string> CadastrarFuncionario (FuncionairoModelResponse funcionario);
     Task<IEnumerable<FuncionarioModel>> ListarFuncionario();
     Task<string> EliminarFuncionario (int id);
     Task<string> BanirUsuario (int id);

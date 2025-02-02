@@ -39,7 +39,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
        return await _context.Tabelafuncionario.ToListAsync();
     }
     
-    public async Task<string> CadastrarFuncionario(FuncionarioModel funcionario)
+   /* public async Task<string> CadastrarFuncionario(FuncionarioModel funcionario)
     {
         var func = await _context.Tabelafuncionario.FirstOrDefaultAsync(f=> f.Email==funcionario.Email);
         if(func is not null) return "Erro: O funcionario que deseja cadastrar já existe!";
@@ -49,7 +49,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Funcionario cadastrado com sucesso" : 
         "Erro: Não foi possível cadastrar";
 
-    }
+    }*/
 
     public async Task<string> EliminarFuncionario(int id)
     {
@@ -239,5 +239,41 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
          "Erro: Não foi possível eliminar o catálogo!";
     }
 
-    
+    public async Task<string> CadastrarFuncionario(FuncionairoModelResponse funcionario)
+    {
+        var resp = string.Empty;
+       using var transacao = _context.Database.BeginTransaction();
+        try
+        {
+            await _context.Tabelafuncionario.AddAsync(funcionario.Trabalhador);
+            await _context.SaveChangesAsync();
+
+            var trabalhador = await _context.Tabelafuncionario.OrderByDescending(t => t.Id).FirstOrDefaultAsync() ?? throw new Exception();
+
+            if(funcionario.Foto != null)
+            {
+                funcionario.Foto.Id = trabalhador.Id;
+                await _context.Tabelafoto.AddAsync(funcionario.Foto);
+                await _context.SaveChangesAsync();
+            }
+            
+           /* O CODIGO SÉRIA APENAS PARA UMA LISTA DE FOTOS, NO CASO O FOCO É APENAS UMA FOTO
+            foreach(var avatar in funcionario.Foto)
+            {
+                avatar.IdFuncionario = trabalhador.Id;
+                await _context.Tabelafoto.AddAsync(avatar);
+                await _context.SaveChangesAsync();
+            }*/
+
+            await transacao.CommitAsync();
+            resp = "Sucesso: Funcionário cadastrado com sucesso!";
+
+        }
+        catch (System.Exception)
+        {
+            await transacao.RollbackAsync();
+            resp = "Erro: Não foi possível cadastrar o funcionário!";
+        }
+
+    }
 }

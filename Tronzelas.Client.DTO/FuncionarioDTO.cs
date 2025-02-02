@@ -12,7 +12,9 @@ public class FuncionarioDTO
 
     public string FuncionarioTelefone { get; set; } = string.Empty;
 
-    public string FuncionarioAvatar { get; set; } = string.Empty;
+    public FotoDTO FuncionarioAvatar { get; set; } = new FotoDTO();
+
+    // public string FuncionarioAvatar { get; set; } = string.Empty;
 
     public string FuncionarioSenha { get; set; } = string.Empty;
     
