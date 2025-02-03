@@ -7,7 +7,7 @@ public class FotoDTO
     public int FotoId { get; set; }
 
     public string FotoPath { get; set; } = string.Empty;
-    public IFormFile Files { get; set; } 
+    public IFormFile? Files { get; set; }
     public int FotoLoteFk {get; set;}
 
     

@@ -239,7 +239,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
          "Erro: Não foi possível eliminar o catálogo!";
     }
 
-    public async Task<string> CadastrarFuncionario(FuncionairoModelResponse funcionario)
+    /*public async Task<string> CadastrarFuncionario(FuncionairoModelResponse funcionario)
     {
         var resp = string.Empty;
        using var transacao = _context.Database.BeginTransaction();
@@ -258,12 +258,12 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
             }
             
            /* O CODIGO SÉRIA APENAS PARA UMA LISTA DE FOTOS, NO CASO O FOCO É APENAS UMA FOTO
-            foreach(var avatar in funcionario.Foto)
-            {
-                avatar.IdFuncionario = trabalhador.Id;
-                await _context.Tabelafoto.AddAsync(avatar);
-                await _context.SaveChangesAsync();
-            }*/
+           // foreach(var avatar in funcionario.Foto)
+           // {
+               // avatar.IdFuncionario = trabalhador.Id;
+               // await _context.Tabelafoto.AddAsync(avatar);
+               // await _context.SaveChangesAsync();
+           // }
 
             await transacao.CommitAsync();
             resp = "Sucesso: Funcionário cadastrado com sucesso!";
@@ -275,5 +275,5 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
             resp = "Erro: Não foi possível cadastrar o funcionário!";
         }
 
-    }
+    }*/
 }
