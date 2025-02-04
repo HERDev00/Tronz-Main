@@ -239,6 +239,11 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
          "Erro: Não foi possível eliminar o catálogo!";
     }
 
+    public Task<string> CadastrarFuncionario(FuncionairoModelResponse funcionario)
+    {
+        throw new NotImplementedException();
+    }
+
     /*public async Task<string> CadastrarFuncionario(FuncionairoModelResponse funcionario)
     {
         var resp = string.Empty;

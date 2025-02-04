@@ -6,5 +6,5 @@ namespace Tronzelas.Server.Model;
 public class FuncionairoModelResponse
 {
     public TrabalhadorDTO Trabalhador { get; set; } = new();
-    public IFormFile Files { get; set; }  = new[];
+    public IFormFile Files { get; set; }  
 }

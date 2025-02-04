@@ -1,4 +1,5 @@
 using System;
+using Microsoft.AspNetCore.Http;
 
 namespace Tronzelas.Client.DTO;
 
@@ -28,6 +29,7 @@ public class LoteDTO
     
     public int LoteCatalogoFk {get; set;}
 
+    
     public IEnumerable<FotoDTO> Fotos {get; set;} = [];
 
 }

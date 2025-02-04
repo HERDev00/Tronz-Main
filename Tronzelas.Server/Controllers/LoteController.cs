@@ -10,13 +10,7 @@ namespace Tronzelas.Server.Controllers
     public class LoteController(ILoteService service) : ControllerBase
     {
         private readonly ILoteService _service = service;
-
-        [HttpPost, Route("/Cadastrar/lote")]
-        public async Task<IActionResult> CadastrarLote([FromForm] LoteDTO lote)
-        {
-            return Ok();
-        }
-
+       
         [HttpGet, Route("/visualizar/lotes")]
         public async Task<IActionResult> ListarLotes()
         {
