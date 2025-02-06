@@ -2,7 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Tronzelas.Server.Data;
 using Tronzelas.Server.Repository.Funcionario;
+using Tronzelas.Server.Repository.Lote;
 using Tronzelas.Server.Service.Funcionario;
+using Tronzelas.Server.Service.Lote;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +20,8 @@ string conexao = builder.Configuration.GetConnectionString("DefaultConnection")!
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(conexao));
 builder.Services.AddTransient<IFuncionarioRepository, FuncionarioRepository>();
 builder.Services.AddTransient<IFuncionarioService, FuncionarioService>();
+builder.Services.AddTransient<ILoteRepository, LoteRepository>();
+builder.Services.AddTransient<ILoteService, LoteService>();
 
 var app = builder.Build();
 
@@ -28,7 +32,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseStaticFiles{
+app.UseStaticFiles(
     new StaticFileOptions
     {
         FileProvider = new PhysicalFileProvider("C:/Users/Ruben HR/Imagens/StorageTronzelasMain"),
@@ -44,9 +48,13 @@ app.UseStaticFiles{
             }
         }
     }
-};
+);
 
-app.UseHttpsRedirection();
+
+if(!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthorization();
 

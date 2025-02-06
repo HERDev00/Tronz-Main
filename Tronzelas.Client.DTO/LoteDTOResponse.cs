@@ -1,0 +1,30 @@
+using System;
+
+namespace Tronzelas.Client.DTO;
+
+public class LoteDTOResponse
+{
+    public int LoteId { get; set; }
+
+    public string LoteTipodecarro { get; set; } = string.Empty;
+
+    public string LoteModelo { get; set; } = string.Empty;
+
+    public string LoteFabricante { get; set; } = string.Empty;
+
+    public string LoteNumerodocarro { get; set; } = string.Empty;
+
+    public string LoteMudancas { get; set; } = string.Empty;
+
+    public string LoteTipodemotor { get; set; } = string.Empty;
+
+    public string  LoteCor { get; set; } = string.Empty;
+
+    public string LoteNotas {get; set;} = string.Empty;
+
+    public string  LoteEstadodoveiculo { get; set; } = string.Empty;
+
+    public int LoteVendedorFk {get; set;}
+    
+    public int LoteCatalogoFk {get; set;}
+}

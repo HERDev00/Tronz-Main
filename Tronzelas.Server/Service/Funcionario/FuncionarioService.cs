@@ -24,7 +24,7 @@ public class FuncionarioService(IFuncionarioRepository rep) : IFuncionarioServic
         if(funcionario.FuncionarioAvatar is null) return "Erro: indica a imagem do funcionario";
         var f = new FuncionairoModelResponse()
         {
-            Trabalhador = new FuncionarioModel
+            /*Trabalhador = new FuncionarioModel
             {
                 Nome = funcionario.FuncionarioNome,
                 Email = funcionario.FuncionarioEmail,
@@ -33,13 +33,49 @@ public class FuncionarioService(IFuncionarioRepository rep) : IFuncionarioServic
                 Senha = funcionario.FuncionarioSenha,
             },
 
+            /*Foto = funcionario.FuncionarioAvatar.Find(x => new Foto
+            {
+                Path = x.FotoPath
+            })*/
         };
         return await _rep.CadastrarFuncionario(f);
     }
 
-    public Task<string> CadastrarLote(LoteDTO lote)
+    public async Task<string> CadastrarLote(LoteDTO lote)
     {
-        throw new NotImplementedException();
+        if(lote is null) return "Erro: Informe os dados do lote";
+        if(string.IsNullOrEmpty(lote.LoteModelo)) return "Erro: Informe o modelo do veiculo no lote";
+        if(string.IsNullOrEmpty(lote.LoteTipodecarro)) return"Erro: Informe o tipo de carro do lote";
+        if(string.IsNullOrEmpty(lote.LoteFabricante)) return "Erro: Informe o fabricante do carro";
+        if(string.IsNullOrEmpty(lote.LoteNumerodocarro)) return "Erro: Informe o número do carro";
+        if(string.IsNullOrEmpty(lote.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
+        if(string.IsNullOrEmpty(lote.LoteCor)) return "Erro: Informe a cor do veiculo";
+        if(string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veiculo";
+        if(string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) return "Erro: Informe se o veiculo está em leilão ou se já foi leiloado";
+        if(lote.Fotos is null) return "Erro: Selecione as fotos do veiculo";
+        var l = new LoteModelResponse
+        {
+            Lote = new LoteModel
+            {
+                Tipodecarro = lote.LoteTipodecarro,
+                Modelo = lote.LoteModelo,
+                Fabricante = lote.LoteFabricante,
+                Numerodocarro = lote.LoteNumerodocarro,
+                Mudancas = lote.LoteMudancas,
+                Tipodemotor = lote.LoteTipodemotor,
+                Cor = lote.LoteCor,
+                Notas = lote.LoteNotas,
+                Estadodoveiculo = lote.LoteEstadodoveiculo,
+            },
+
+            Fotos = lote.Fotos.Select(x => new FotoModel
+            {
+                Path = x.FotoPath,
+            })
+
+        };
+        return await _rep.CadastrarLote(l);
+
     }
 
     public Task<string> CriarCatalogo(CatalogoDTO catalogo)
