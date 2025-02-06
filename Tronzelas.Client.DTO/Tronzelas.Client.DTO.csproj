@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Tronzelas.Server\Tronzelas.Server.csproj" />
+  </ItemGroup>
+
 </Project>

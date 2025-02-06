@@ -29,14 +29,10 @@ public class FuncionarioService(IFuncionarioRepository rep) : IFuncionarioServic
                 Nome = funcionario.FuncionarioNome,
                 Email = funcionario.FuncionarioEmail,
                 Telefone = funcionario.FuncionarioTelefone,
+                Avatar = funcionario.FuncionarioAvatar,
                 Senha = funcionario.FuncionarioSenha,
-                
             },
 
-            Foto = funcionario.FuncionarioAvatar.Find(x => new Foto
-            {
-                Path = x.FotoPath
-            })
         };
         return await _rep.CadastrarFuncionario(f);
     }
