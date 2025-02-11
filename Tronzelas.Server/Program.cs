@@ -35,7 +35,7 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles(
     new StaticFileOptions
     {
-        FileProvider = new PhysicalFileProvider("C:/Users/Ruben HR/Imagens/StorageTronzelasMain"),
+        FileProvider = new PhysicalFileProvider("C:/Users/THE XABABA/Pictures/StorageTronzelas"),
         RequestPath = "/images",
         ServeUnknownFileTypes = false,
         DefaultContentType = "image/jpeg",

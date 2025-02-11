@@ -1,5 +1,4 @@
 using System;
-using Tronzelas.Client.DTO;
 
 namespace Tronzelas.Server.Model;
 

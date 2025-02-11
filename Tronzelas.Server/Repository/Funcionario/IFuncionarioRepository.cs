@@ -7,22 +7,25 @@ public interface IFuncionarioRepository
 {
  
    // Task<string> CadastrarFuncionario (FuncionarioModel funcionario);
-   Task<string> CadastrarFuncionario (FuncionairoModelResponse funcionario);
+    Task<FuncionarioModel> BuscarFuncionario(int id);
     Task<IEnumerable<FuncionarioModel>> ListarFuncionario();
-    Task<string> EliminarFuncionario (int id);
-    Task<string> BanirUsuario (int id);
-    Task<string> DesbanirUsuario (int id);
+    Task<string> CadastrarFuncionario (FuncionarioModel funcionario);
+    Task <string> EditarFuncionario (FuncionarioModel funcionario);
+    Task<string> EliminarFuncionario (FuncionarioModel funcionario);
+    Task<ClienteModel> BuscarCliente(int id);
+    Task<string> BanirUsuario (ClienteModel cliente);
+    Task<LeilaoModel> BuscarLeilao(int id);
     Task<string> CriarLeilao(LeilaoModel leilao);
     Task <string> EditarLeilao (LeilaoModel leilao);
-    Task<string> ExcluirLeilao (int id);
-    Task<string> IniciarLeilao(int id);
-    Task<string> FecharLeilao(int id);
+    Task<string> ExcluirLeilao (LeilaoModel leilao);
+
     Task<string> CadastrarLote(LoteModelResponse lote);
     Task<LoteModelResponse> VisualizarLote(int id);
     Task <string> EditarLote (LoteModelResponse lote);
-    Task<string> ExcluirLote (int id);
+    Task<string> ExcluirLote (LoteModelResponse lote);
+    Task<CatalogoModel> BuscarCatalogo(int id);
     Task <string> CriarCatalogo (CatalogoModel catalogo);
     Task <string> EditarCatalogo (CatalogoModel catalogo);
-    Task<string> RemoverCatalogo(int id);
+    Task<string> RemoverCatalogo(CatalogoModel catalogo);
 
 }

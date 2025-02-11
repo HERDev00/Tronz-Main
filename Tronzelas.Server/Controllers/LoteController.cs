@@ -14,7 +14,8 @@ namespace Tronzelas.Server.Controllers
         [HttpGet, Route("/visualizar/lotes")]
         public async Task<IActionResult> ListarLotes()
         {
-            return Ok();
+           var response = await _service.ListarLotes();
+            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
     }
 }

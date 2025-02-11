@@ -10,53 +10,50 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     private readonly AppDbContext _context = context;
     
 
-    public async Task<string> BanirUsuario(int id)
+    public async Task<ClienteModel> BuscarCliente(int id)
     {
-        var usu = await _context.Tabelacliente.FirstOrDefaultAsync(u=>u.Id==id);
-        if(usu is null) return "Erro: O usuário que deseja banir não existe no banco!";
-
-        if(usu.Estadoconta is false) return "Este usuário já foi banido";
-        usu.Estadoconta = false;
-
-        return await _context.SaveChangesAsync() > 0 ? "Sucesso: Usuário banido com sucesso!" : 
-        "Erro: Não foi possível banir!";
+        return await _context.Tabelacliente.FirstAsync(C => C.Id == id);
     }
 
-    public async Task<string> DesbanirUsuario(int id)
+    public async Task<string> BanirUsuario(ClienteModel cliente)
     {
-        var usu = await _context.Tabelacliente.FirstOrDefaultAsync(u=>u.Id==id);
-        if(usu is null) return "Erro: O usuário que deseja desbanir não existe no banco!";
 
-        if(usu.Estadoconta is true) return "Este usuário não está banido";
-        usu.Estadoconta = true;
-
+        _context.Tabelacliente.Update(cliente);
+        if(cliente.Estadoconta is false) return await _context.SaveChangesAsync() > 0 ? "Sucesso: Usuário banido com sucesso!" : 
+        "Erro: Não foi possível banir!";
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Usuário desbanido com sucesso!" : 
         "Erro: Não foi possível desbanir!";
     }
+
     
+    public async Task<FuncionarioModel> BuscarFuncionario(int id)
+    {
+        return await _context.Tabelafuncionario.FirstAsync(C => C.Id == id);
+    }
     public async Task<IEnumerable<FuncionarioModel>> ListarFuncionario()
     {
        return await _context.Tabelafuncionario.ToListAsync();
     }
     
-   /* public async Task<string> CadastrarFuncionario(FuncionarioModel funcionario)
+     public async Task<string> CadastrarFuncionario(FuncionarioModel funcionario)
     {
-        var func = await _context.Tabelafuncionario.FirstOrDefaultAsync(f=> f.Email==funcionario.Email);
-        if(func is not null) return "Erro: O funcionario que deseja cadastrar já existe!";
-
         await _context.Tabelafuncionario.AddAsync(funcionario);
-
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Funcionario cadastrado com sucesso" : 
         "Erro: Não foi possível cadastrar";
 
-    }*/
+    }
 
-    public async Task<string> EliminarFuncionario(int id)
+    public async Task <string> EditarFuncionario (FuncionarioModel funcionario)
     {
-        var func = await _context.Tabelafuncionario.FirstOrDefaultAsync(f=> f.Id==id);
-        if(func is null) return "Erro: O funcionário que deseja eliminar não existe";
+        _context.Tabelafuncionario.Update(funcionario);
+        return await _context.SaveChangesAsync() > 0 ? "Sucesso: Leilão editado com sucesso!" : 
+        "Erro: Não foi possível editar o leilão!";
+    }
 
-        _context.Remove(func);
+    public async Task<string> EliminarFuncionario(FuncionarioModel funcionario)
+    {
+       
+        _context.Remove(funcionario);
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Funcionário eliminado com sucesso!" : 
         "Erro: Não foi possível eliminar o funcionário!";
     }
@@ -106,35 +103,17 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
 
     public async Task<string> EditarLote(LoteModelResponse lote)
     {
-        var lot = await _context.Tabelalote.FirstOrDefaultAsync(c=> c.Numerodocarro ==lote.Lote.Numerodocarro);
-        if(lot is null) return "Erro: O lote que deseja editar não existe!";
 
-       var response = string.Empty;
-       
-            lot.Tipodecarro = lote.Lote.Tipodecarro;
-            lot.Modelo = lote.Lote.Modelo;
-            lot.Fabricante = lote.Lote.Fabricante;
-            lot.Numerodocarro = lote.Lote.Numerodocarro;
-            lot.Mudancas = lote.Lote.Mudancas;
-            lot.Tipodemotor = lote.Lote.Tipodemotor;
-            lot.Cor = lote.Lote.Cor;
-            lot.Notas = lote.Lote.Notas;
-            lot.Estadodoveiculo = lote.Lote.Estadodoveiculo;
-            lot.VendedorFk = lote.Lote.VendedorFk;
-            lot.CatalogoFk = lote.Lote.CatalogoFk;
-            await _context.SaveChangesAsync();
-      
-
-       return await _context.SaveChangesAsync()>0 ? "Sucesso: Lote editado com sucesso!" : 
-       "Erro: Não foi possível editar o lote!";
+        _context.Tabelalote.Update(lote.Lote);
+        return await _context.SaveChangesAsync()>0 ? "Sucesso: Lote editado com sucesso!" : 
+        "Erro: Não foi possível editar o lote!";
     }
     
-    public async Task<string> ExcluirLote(int id)
+    public async Task<string> ExcluirLote(LoteModelResponse lote)
     {
-        var lot = await _context.Tabelalote.FirstOrDefaultAsync(l=> l.Id==id);
-        if(lot is null) return "Erro: O catálogo que deseja eliminar não existe!";
-        _context.Remove(lot);
-        var fotos =  await _context.Tabelafoto.Where(l=> l.LoteFk == id).ToListAsync();
+        
+        _context.Remove(lote);
+        var fotos =  await _context.Tabelafoto.Where(l=> l.LoteFk == lote.Lote.Id).ToListAsync();
         foreach (var foto in fotos)
         {
            _context.Tabelafoto.Remove(foto);
@@ -145,6 +124,11 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
 
     }
 
+    public async Task<CatalogoModel> BuscarCatalogo(int id)
+    {
+        return await _context.Tabelacatalogo.FirstAsync(C => C.Id == id);
+    }
+   
     public async Task<string> CriarCatalogo(CatalogoModel catalogo)
     {
         var cat = await _context.Tabelacatalogo.FirstOrDefaultAsync(c=> c.Data==catalogo.Data);
@@ -158,16 +142,14 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
 
     public async Task<string> EditarCatalogo(CatalogoModel catalogo)
     {
-       var cat = await _context.Tabelacatalogo.FirstOrDefaultAsync(c=> c.Id == catalogo.Id);
-       if(cat is null) return "Erro: O catálogo que deseja editar não existe";
-
-       cat.Titulo = catalogo.Titulo;
-       cat.Imagem = catalogo.Imagem;
-       cat.Data = catalogo.Data;
-       cat.Descricao = catalogo.Descricao;
-
+        _context.Tabelacatalogo.Update(catalogo);
        return await _context.SaveChangesAsync()>0 ? "Sucesso: Catálogo editado com sucesso!" : 
        "Erro: Não foi possível editar o catálogo!";
+    }
+
+    public async Task<LeilaoModel> BuscarLeilao(int id)
+    {
+        return await _context.Tabelaleilao.FirstAsync(C => C.Id == id);
     }
 
     public async Task<string> CriarLeilao(LeilaoModel leilao)
@@ -183,102 +165,28 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
 
     public async Task<string> EditarLeilao (LeilaoModel leilao)
     {
-        var lei = await _context.Tabelaleilao.FirstOrDefaultAsync(l=> l.LoteFk==leilao.LoteFk);
-        if(lei is null) return "Erro: O leilão que deseja editar não existe!";
-
-        lei.Lanceinicial = leilao.Lanceinicial;
-        lei.Lanceactual = leilao.Lanceactual;
-        lei.LoteFk = leilao.LoteFk;
-        
+        _context.Tabelaleilao.Update(leilao);
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Leilão editado com sucesso!" : 
         "Erro: Não foi possível editar o leilão!";
     }
 
-    public async Task<string> ExcluirLeilao (int id)
+    public async Task<string> ExcluirLeilao (LeilaoModel leilao)
     {
-        var lei = await _context.Tabelaleilao.FirstOrDefaultAsync(l=> l.Id==id);
-        if(lei is null) return "Erro: O leilão que deseja eliminar não existe!";
 
-        _context.Remove(lei);
+        _context.Remove(leilao);
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Leilão eliminado com sucesso!" :
          "Erro: Não foi possível eliminar o leilão!";
     }
 
-    public async Task<string> FecharLeilao(int id)
+
+
+    public async Task<string> RemoverCatalogo(CatalogoModel catalogo)
     {
-        var lei = await _context.Tabelaleilao.FirstOrDefaultAsync(l=> l.Id==id);
-        if(lei is null) return "Erro: O leilão que deseja encerrar não existe!";
-
-        if(lei.Estado is false) return "Erro: O leilão ainda não foi iniciado ou já foi encerrado!";
-        lei.Estado = false;
-
-        return await _context.SaveChangesAsync() > 0 ? "Sucesso: Leilão encerrado com sucesso!" :
-         "Erro: Não foi possível encerrar";
-
-    }
-
-    public async Task<string> IniciarLeilao(int id)
-    {
-        var lei = await _context.Tabelaleilao.FirstOrDefaultAsync(l=> l.Id==id);
-        if(lei is null) return "Erro: O leilão que deseja iniciar não existe!";
-
-        if(lei.Estado is true) return "Erro: O leilão já foi inicializado!";
-        lei.Estado = true;
-
-        return await _context.SaveChangesAsync() > 0 ? "Sucesso: Leilão inicializado com sucesso!" :
-         "Erro: Não foi possível iniciar!";
-    }
-
-    public async Task<string> RemoverCatalogo(int id)
-    {
-        var cat = await _context.Tabelacatalogo.FirstOrDefaultAsync(c=> c.Id==id);
-        if(cat is null) return "Erro: O catálogo que deseja eliminar não existe!";
-
-        _context.Remove(cat);
+       
+        _context.Remove(catalogo);
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Catálogo eliminado com sucesso!" :
          "Erro: Não foi possível eliminar o catálogo!";
     }
 
-    public Task<string> CadastrarFuncionario(FuncionairoModelResponse funcionario)
-    {
-        throw new NotImplementedException();
-    }
-
-    /*public async Task<string> CadastrarFuncionario(FuncionairoModelResponse funcionario)
-    {
-        var resp = string.Empty;
-       using var transacao = _context.Database.BeginTransaction();
-        try
-        {
-            await _context.Tabelafuncionario.AddAsync(funcionario.Trabalhador);
-            await _context.SaveChangesAsync();
-
-            var trabalhador = await _context.Tabelafuncionario.OrderByDescending(t => t.Id).FirstOrDefaultAsync() ?? throw new Exception();
-
-            if(funcionario.Foto != null)
-            {
-                funcionario.Foto.Id = trabalhador.Id;
-                await _context.Tabelafoto.AddAsync(funcionario.Foto);
-                await _context.SaveChangesAsync();
-            }
-            
-           /* O CODIGO SÉRIA APENAS PARA UMA LISTA DE FOTOS, NO CASO O FOCO É APENAS UMA FOTO
-           // foreach(var avatar in funcionario.Foto)
-           // {
-               // avatar.IdFuncionario = trabalhador.Id;
-               // await _context.Tabelafoto.AddAsync(avatar);
-               // await _context.SaveChangesAsync();
-           // }
-
-            await transacao.CommitAsync();
-            resp = "Sucesso: Funcionário cadastrado com sucesso!";
-
-        }
-        catch (System.Exception)
-        {
-            await transacao.RollbackAsync();
-            resp = "Erro: Não foi possível cadastrar o funcionário!";
-        }
-
-    }*/
+   
 }
