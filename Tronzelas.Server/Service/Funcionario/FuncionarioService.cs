@@ -134,7 +134,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(lote.Fotos is null) return "Erro: Selecione as fotos do veiculo";
         if(lote.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
         if(lote.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
-
+        
        /* var Lote = await _repository.VisualizarLote(lote.LoteId);
         if(Lote is not null) return "Erro: Este lote já foi cadastrado";
         */

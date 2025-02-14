@@ -15,5 +15,5 @@ public class ClienteDTO
     public string ClienteCidade {get; set;} = string.Empty;
     public string ClienteMorada {get; set;} = string.Empty; 
     public bool ClienteEstadoconta {get; set;} = true;
-    public List<LanceDTO> Lances {get; set;} = new(); 
+   // public List<LanceDTO> Lances {get; set;} = new(); 
 }

@@ -83,14 +83,12 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
             var _lote = await _context.Tabelalote.OrderByDescending(l => l.Id).FirstOrDefaultAsync() ?? throw new Exception();
             foreach (var foto in lote.Fotos)
             {
-                foto.LoteFk = lote.Lote.Id;
+                foto.LoteFk = _lote.Id;
                 await _context.Tabelafoto.AddAsync(foto);
                 await _context.SaveChangesAsync();
             }
             await transacao.CommitAsync();
             response = "Lote cadastrado com sucesso";
-
-
         }
         catch(System.Exception)
         {

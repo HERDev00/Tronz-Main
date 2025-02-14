@@ -1,10 +1,22 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Tronzelas.Server.Data;
+using Tronzelas.Server.Repository.Catalogo;
+using Tronzelas.Server.Repository.Cliente;
+using Tronzelas.Server.Repository.Foto;
 using Tronzelas.Server.Repository.Funcionario;
+using Tronzelas.Server.Repository.Lance;
+using Tronzelas.Server.Repository.Leilao;
 using Tronzelas.Server.Repository.Lote;
+using Tronzelas.Server.Repository.Notificacao;
+using Tronzelas.Server.Service.Catalogo;
+using Tronzelas.Server.Service.Cliente;
+using Tronzelas.Server.Service.Foto;
 using Tronzelas.Server.Service.Funcionario;
+using Tronzelas.Server.Service.Lance;
+using Tronzelas.Server.Service.Leilao;
 using Tronzelas.Server.Service.Lote;
+using Tronzelas.Server.Service.Notificacao;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,10 +30,26 @@ builder.Services.AddSwaggerGen();
 
 string conexao = builder.Configuration.GetConnectionString("DefaultConnection")!;
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(conexao));
+
 builder.Services.AddTransient<IFuncionarioRepository, FuncionarioRepository>();
-builder.Services.AddTransient<IFuncionarioService, FuncionarioService>();
+builder.Services.AddTransient<IClienteRepository, ClienteRepository>();
+builder.Services.AddTransient<INotificacaoRepository, NotificacaoRepository>();
+builder.Services.AddTransient<ICatalogoRepository, CatalogoRepository>();
 builder.Services.AddTransient<ILoteRepository, LoteRepository>();
+builder.Services.AddTransient<IFotoRepository, FotoRepository>();
+builder.Services.AddTransient<ILeilaoRepository, LeilaoRepository>();
+builder.Services.AddTransient<ILanceRepository, LanceRepository>();
+builder.Services.AddTransient<IClienteRepository, ClienteRepository>();
+
+builder.Services.AddTransient<IFuncionarioService, FuncionarioService>(); 
+builder.Services.AddTransient<IClienteService, ClienteService>();
+builder.Services.AddTransient<INotificacaoService, NotificacaoService>();
+builder.Services.AddTransient<ICatalogoService, CatalogoService>();
 builder.Services.AddTransient<ILoteService, LoteService>();
+builder.Services.AddTransient<IFotoService, FotoService>();
+builder.Services.AddTransient<ILeilaoService, LeilaoService>();
+builder.Services.AddTransient<ILanceService, LanceService>();
+builder.Services.AddTransient<IClienteService, ClienteService>();
 
 var app = builder.Build();
 
