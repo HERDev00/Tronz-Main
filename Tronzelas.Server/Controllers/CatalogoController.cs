@@ -10,16 +10,16 @@ namespace Tronzelas.Server.Controllers
     {
         private readonly ICatalogoService _catalogo = catalogo;
       
-        [HttpGet]
-        [Route("listar/catalogos")]
+       
+        [HttpGet, Route("listar/catalogos")]
         public async Task<IActionResult> ListarCatalogos()
         {
             var response = await _catalogo.ListarCatalogos();
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
 
         }
-        [HttpGet]
-        [Route("visualizar/catalogo")]
+        
+        [HttpGet ,Route("visualizar/catalogo")]
         public async Task<IActionResult> VisualizarCatalogo(int id)
         {
             var response = await _catalogo.VisualizarCatalogo(id);

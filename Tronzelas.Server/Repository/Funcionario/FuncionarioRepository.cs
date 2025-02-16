@@ -110,9 +110,52 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     public async Task<string> EditarLote(LoteModelResponse lote)
     {
 
-        _context.Tabelalote.Update(lote.Lote);
+        /*_context.Tabelalote.Update(lote.Lote);
         return await _context.SaveChangesAsync()>0 ? "Sucesso: Lote editado com sucesso!" : 
-        "Erro: Não foi possível editar o lote!";
+        "Erro: Não foi possível editar o lote!";*/
+
+        
+        var response = string.Empty;
+        using var transacao = _context.Database.BeginTransaction(); 
+        try
+        {
+             _context.Tabelalote.Update(lote.Lote);
+            await _context.SaveChangesAsync();
+            
+            var _lote = await _context.Tabelalote.OrderByDescending(l => l.Id).FirstOrDefaultAsync() ?? throw new Exception();
+            foreach (var foto in lote.Fotos)
+            {
+                var existingFotos = await _context.Tabelafoto.Where(f => f.LoteFk == _lote.Id).ToListAsync();
+                var newFotos = lote.Fotos.ToList();
+
+                var fotosToRemove = existingFotos.Where(ef => !newFotos.Any(nf => nf.Path == ef.Path)).ToList();
+                _context.Tabelafoto.RemoveRange(fotosToRemove);
+                await _context.SaveChangesAsync();
+
+                foreach (var fot in newFotos)
+                {
+                    var existingFoto = existingFotos.FirstOrDefault(ef => ef.Id == foto.Id);
+                    if (existingFoto != null)
+                    {
+                        _context.Entry(existingFoto).CurrentValues.SetValues(foto);
+                    }
+                    else
+                    {
+                        foto.LoteFk = _lote.Id;
+                        await _context.Tabelafoto.AddAsync(foto);
+                    }
+                }
+                await _context.SaveChangesAsync();
+            }
+            await transacao.CommitAsync();
+            response = "Lote cadastrado com sucesso";
+        }
+        catch(System.Exception)
+        {
+            await transacao.RollbackAsync();
+            response = "Erro: Não conseguimos cadastrar o veículo";
+        }
+        return response;
     }
     
     public async Task<string> ExcluirLote(LoteModelResponse lote)

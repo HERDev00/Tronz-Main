@@ -7,6 +7,7 @@ public interface IClienteRepository
 {
     
     Task <string> CriarConta(ClienteModel cliente);
+    Task <string> LogarConta(ClienteModel cliente);
     Task<IEnumerable<ClienteModel>> ListarClientes();
     Task<ClienteModel?> BuscarCliente(ClienteModel cliente);
     Task <string> EditarPerfil(ClienteModel cliente);

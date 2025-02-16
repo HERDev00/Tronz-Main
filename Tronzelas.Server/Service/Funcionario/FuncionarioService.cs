@@ -102,31 +102,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if (funcionario == null) return "Erro: Funcionario não encontrado";
         return await _repository.EliminarFuncionario(funcionario);
     }
-    public async Task<LoteDTO?> BuscarLote(int id)
-    {
-        if (id < 1) return null;
-        var l = await _repository.BuscarLote(new LoteModel { Id = id });
-        if (l is null) return null;
-        return new LoteDTO()
-        {
-            LoteId = l.Lote.Id,
-            LoteTipodecarro = l.Lote.Tipodecarro,
-            LoteModelo = l.Lote.Modelo,
-            LoteFabricante = l.Lote.Fabricante,
-            LoteNumerodocarro = l.Lote.Numerodocarro,
-            LoteMudancas = l.Lote.Mudancas,
-            LoteTipodemotor = l.Lote.Tipodemotor,
-            LoteCor = l.Lote.Cor,
-            LoteNotas = l.Lote.Notas,
-            LoteEstadodoveiculo = l.Lote.Estadodoveiculo,
-            Fotos = l.Fotos.Select(x=> new FotoDTO 
-            {
-                FotoId = x.Id,
-                FotoPath = x.Path,
-                FotoLoteFk = x.LoteFk
-            })
-        };
-    }
+    
     public async Task<string> CadastrarLote(LoteDTO lote)
     {
         if(lote is null) return "Erro: Informe os dados do lote";
@@ -142,9 +118,8 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(lote.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
         if(lote.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
         
-       /* var Lote = await _repository.BuscarLote(lote.LoteId);
+        var Lote = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId, Numerodocarro = lote.LoteNumerodocarro });
         if(Lote is not null) return "Erro: Este lote já foi cadastrado";
-        */
 
         var l = new LoteModelResponse
         {
@@ -189,16 +164,30 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId });
         if(l is null) return "Erro: Este lote não existe no banco";
 
-        l.Lote.Modelo = lote.LoteModelo;
-        l.Lote.Tipodecarro = lote.LoteTipodecarro;
-        l.Lote.Fabricante = lote.LoteFabricante;
-        l.Lote.Numerodocarro = lote.LoteNumerodocarro;
-        l.Lote.Tipodemotor = lote.LoteTipodemotor;
-        l.Lote.Cor = lote.LoteCor;
-        l.Lote.Notas = lote.LoteNotas;
-        l.Lote.Estadodoveiculo = lote.LoteEstadodoveiculo;
+        var lot = new LoteModelResponse
+        {
+            Lote = new LoteModel
+            {
+                Tipodecarro = lote.LoteTipodecarro,
+                Modelo = lote.LoteModelo,
+                Fabricante = lote.LoteFabricante,
+                Numerodocarro = lote.LoteNumerodocarro,
+                Mudancas = lote.LoteMudancas,
+                Tipodemotor = lote.LoteTipodemotor,
+                Cor = lote.LoteCor,
+                Notas = lote.LoteNotas,
+                Estadodoveiculo = lote.LoteEstadodoveiculo,
+                CatalogoFk = lote.LoteCatalogoFk,
+                VendedorFk = lote.LoteVendedorFk,
+            },
 
-        return await _repository.EditarLote(l);
+            Fotos = lote.Fotos.Select(x => new FotoModel
+            {
+                Path = x.FotoPath,
+            })
+        };
+
+        return await _repository.EditarLote(lot);
     }
 
      public async Task<string> ExcluirLote(int id)

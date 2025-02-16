@@ -6,4 +6,5 @@ namespace Tronzelas.Server.Repository.Lote;
 public interface ILoteRepository
 {
     Task<IEnumerable<LoteModelResponse>> ListarLotes();
+    Task<LoteModelResponse?> BuscarLote(LoteModel lote);
 }

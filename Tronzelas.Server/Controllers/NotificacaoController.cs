@@ -15,16 +15,13 @@ namespace Tronzelas.Server.Controllers
             _notificacao = notificacao;
         }
 
-        [HttpGet]
-        [Route("listar/notificacoes")]
+        [HttpGet, Route("listar/notificacoes")]
         public async Task<IActionResult> ListarNotificacoes()
         {
             return StatusCode(200, await _notificacao.ListarNotificacoes());
-
         }
 
-        [HttpPost]
-        [Route("notificar/usuario")]
+        [HttpPost, Route("notificar/usuario")]
         public async Task<IActionResult> NotificarUsuario(NotificacaoDTO notificacao)
         {
             var response = await _notificacao.NotificarUsuario(notificacao);

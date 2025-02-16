@@ -21,4 +21,17 @@ public class LoteRepository (AppDbContext context) : ILoteRepository
        
     }
 
+    public async Task<LoteModelResponse?> BuscarLote(LoteModel lote)
+    {
+        var query = from lot in _context.Tabelalote
+        where lot.Id == lote.Id || lot.Modelo == lote.Modelo || lot.Numerodocarro == lote.Numerodocarro
+        select new LoteModelResponse
+        {
+            Lote = lot,
+            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).ToList(),
+
+        };
+        return await query.SingleAsync();
+
+    }
 }

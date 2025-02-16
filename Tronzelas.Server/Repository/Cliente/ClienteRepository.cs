@@ -16,12 +16,19 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
             "Erro: Não foi possivel criar conta";
         }
         
+        public async Task<string> LogarConta(ClienteModel cliente)
+        {
+            var query = from client in _context.Tabelacliente
+            where  client.Email == cliente.Email && client.Senha == cliente.Senha
+            select client;
+            return await query.FirstOrDefaultAsync() != null ? "Sucesso: Conta Logada com sucesso" : "Erro: Não conseguimos logar conta";
+        }
 
         public async Task<string> EditarPerfil(ClienteModel cliente)
         {
             _context.Tabelacliente.Update(cliente);
             return await _context.SaveChangesAsync() > 0 ? "Sucesso: Perfil editado com sucesso" : 
-            "Erro: Não conseguimos editar o Perfil";
+             "Erro: Não conseguimos editar o Perfil";
         }
 
         public async Task<string?> EliminarConta(ClienteModel cliente)
@@ -49,4 +56,6 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
         {
             return await _context.Tabelalote.Where(l => l.VendedorFk == vendedorFk).ToListAsync();
         }
+
+    
 }

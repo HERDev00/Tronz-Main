@@ -18,7 +18,7 @@ public class ClienteService: IClienteService
         if (cliente is null) return "Erro: Digite o dados do usuario.";
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
-        if (cliente.ClienteTelefone < 1) return "Telefone é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
@@ -43,12 +43,26 @@ public class ClienteService: IClienteService
         return await _repository.CriarConta(p);
     }
 
+    public async Task<string> LogarConta(ClienteDTO cliente)
+    {
+        if (cliente is null) return "Erro: Digite o dados da conta.";
+        if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
+        if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
+
+        var p = new ClienteModel()
+        {
+            Email = cliente.ClienteEmail,
+            Senha = cliente.ClienteSenha,
+        };
+        return await _repository.LogarConta(p);
+    }
+
     public async Task<string> EditarPerfil(ClienteDTO cliente)
     {
         if (cliente is null) return "Erro: Digite o dados do usuario.";
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
-        if (cliente.ClienteTelefone < 1) return "Telefone é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
@@ -102,7 +116,5 @@ public class ClienteService: IClienteService
 
     }
 
-        
-        
     
 }

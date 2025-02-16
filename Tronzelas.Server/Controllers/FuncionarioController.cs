@@ -119,14 +119,51 @@ namespace Tronzelas.Server.Controllers
             var response = await _service.CadastrarLote(produto);
             return Ok(response);
         }
-        
-        
-        [HttpGet, Route("Buscar/lote/{id}")]
-        public async Task<IActionResult> BuscarLote(int id)
+
+        [HttpPut, Route("editar/lote")]
+        public async Task<IActionResult> EditarLote([FromForm] StoqueResponseDTO lote)
         {
-            if (id == 0) return BadRequest("Erro: Informe o id do lote");
-            var response = await _service.BuscarLote(id);
-            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
+            if (lote == null) return BadRequest("Erro: Informe os dados do lote");
+            if (lote.Files == null) return BadRequest("Erro: Selecione as imagens do lote");
+
+            string fullpath = Path.Combine(storage, "Lotes");
+
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+            var lista = new List<string>();
+
+            foreach (var item in lote.Files)
+            {
+                string caminhoArquivo = Path.Combine(fullpath, item.FileName);
+                lista.Add(item.Name);
+                await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+                await item.CopyToAsync(stream);
+            }
+
+            var produto = new LoteDTO()
+            {
+                LoteModelo = lote.Loteres.LoteModelo,
+                LoteFabricante = lote.Loteres.LoteFabricante,
+                LoteMudancas = lote.Loteres.LoteMudancas,
+                LoteNumerodocarro = lote.Loteres.LoteNumerodocarro,
+                LoteCor = lote.Loteres.LoteCor,
+                LoteNotas = lote.Loteres.LoteNotas,
+                LoteTipodecarro = lote.Loteres.LoteTipodecarro,
+                LoteTipodemotor = lote.Loteres.LoteTipodemotor,
+                LoteEstadodoveiculo = lote.Loteres.LoteEstadodoveiculo,
+                LoteCatalogoFk = lote.Loteres.LoteCatalogoFk,
+                LoteVendedorFk = lote.Loteres.LoteVendedorFk,
+                Fotos = lista.Select(x => new FotoDTO
+                {
+                    FotoPath = x,
+                })
+            };;
+
+            var resp = await _service.EditarLote(produto);
+
+           return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
         [HttpDelete, Route("excluir/lote")]
@@ -220,15 +257,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPut, Route("editar/lote")]
-        public async Task<IActionResult> EditarLote(LoteDTO lote)
-        {
-            if(lote is null) return BadRequest("Erro: Informe os dados do lote");
-
-            var resp = await _service.EditarLote(lote);
-
-           return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
-        }
+        
 
     }
 
