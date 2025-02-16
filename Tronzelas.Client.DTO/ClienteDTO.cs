@@ -7,7 +7,7 @@ public class ClienteDTO
     public  int ClienteId {get; set;}
     public string ClienteNome {get; set;} = string.Empty; 
     public string ClienteEmail {get; set;} = string.Empty;
-    public string ClienteTelefone {get; set;} = string.Empty;
+    public decimal ClienteTelefone {get; set;}
     public string ClienteAvatar {get; set;} = string.Empty;
     public string ClienteSenha {get; set;} = string.Empty;
     public string ClienteBI {get; set;} = string.Empty;
@@ -15,5 +15,5 @@ public class ClienteDTO
     public string ClienteCidade {get; set;} = string.Empty;
     public string ClienteMorada {get; set;} = string.Empty; 
     public bool ClienteEstadoconta {get; set;} = true;
-   // public List<LanceDTO> Lances {get; set;} = new(); 
+   
 }

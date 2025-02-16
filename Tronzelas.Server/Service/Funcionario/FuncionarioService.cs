@@ -13,7 +13,9 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     public async Task<string> BanirUsuario(int id)
     {
         if (id < 1) return "Informe o id do usuário que deseja banir";
-        var cliente = await _repository.BuscarCliente(id);
+        var cliente = await _repository.BuscarCliente(new ClienteModel { Id = id });
+
+
         if (cliente == null) return "Erro: Este Cliente não existe no banco";
         if(cliente.Estadoconta == false) return "Erro: Este usuario já foi banido";
         cliente.Estadoconta = false;
@@ -24,7 +26,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     public async Task<string> DesbanirUsuario(int id)
     {
         if (id < 1) return "Informe o id do usuário que deseja banir";
-        var cliente = await _repository.BuscarCliente(id);
+        var cliente = await _repository.BuscarCliente(new ClienteModel { Id = id });
         if (cliente == null) return "Erro: Este cliente não existe no banco";
         if(cliente.Estadoconta == true) return "Erro: Este usuario não está banido";
         cliente.Estadoconta = true;
@@ -65,6 +67,10 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
             Senha = funcionario.FuncionarioSenha,
 
         };
+
+        var func = await _repository.BuscarFuncionario(f);
+        if (func != null) return "Erro: Este funcionario já foi cadastrado";
+
         return await _repository.CadastrarFuncionario(f);
     }
     public async Task <string> EditarFuncionario (FuncionarioDTO funcionario)
@@ -76,7 +82,8 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return "Erro: Informe senha do funcionario";
         if(funcionario.FuncionarioAvatar is null) return "Erro: indica a imagem do funcionario";
 
-        var func = await _repository.BuscarFuncionario(funcionario.FuncionarioId);
+
+        var func = await _repository.BuscarFuncionario(new FuncionarioModel { Id = funcionario.FuncionarioId});
         if (func == null) return "Erro: Funcionario não encontrado";
 
         func.Nome = funcionario.FuncionarioNome;
@@ -91,14 +98,14 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
      public async Task<string> EliminarFuncionario(int id)
     {
         if (id < 1) return "Informe o id do funcionario";
-        var funcionario = await _repository.BuscarFuncionario(id);
+        var funcionario = await _repository.BuscarFuncionario(new FuncionarioModel { Id = id });
         if (funcionario == null) return "Erro: Funcionario não encontrado";
         return await _repository.EliminarFuncionario(funcionario);
     }
-    public async Task<LoteDTO> BuscarLote(int id)
+    public async Task<LoteDTO?> BuscarLote(int id)
     {
         if (id < 1) return null;
-        var l = await _repository.BuscarLote(id);
+        var l = await _repository.BuscarLote(new LoteModel { Id = id });
         if (l is null) return null;
         return new LoteDTO()
         {
@@ -179,7 +186,9 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veiculo";
         if(string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) return "Erro: Informe se o veiculo está em leilão ou se já foi leiloado";
         
-        var l = await _repository.BuscarLote(lote.LoteId);
+        var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId });
+        if(l is null) return "Erro: Este lote não existe no banco";
+
         l.Lote.Modelo = lote.LoteModelo;
         l.Lote.Tipodecarro = lote.LoteTipodecarro;
         l.Lote.Fabricante = lote.LoteFabricante;
@@ -195,7 +204,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
      public async Task<string> ExcluirLote(int id)
     {
         if (id < 1) return "Informe o id do lote";
-        var lote = await _repository.BuscarLote(id);
+        var lote = await _repository.BuscarLote(new LoteModel { Id = id });
         if (lote is null) return "Erro: Não existe nenhum lote com este id.";
         return await _repository.ExcluirLote(lote);
     }
@@ -208,7 +217,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if (string.IsNullOrEmpty(catalogo.CatalogoImagem)) return "Erro: Selecione a imagem do catálogo";
         if (catalogo.CatalogoData == default) return "Erro: Informe a data do catálogo";
 
-        var Catalogo = await _repository.BuscarCatalogo(catalogo.CatalogoId);
+        var Catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = catalogo.CatalogoId });
         if(Catalogo is not null) return "Erro: Este Catalogo já foi cadastrado";
 
         var c = new CatalogoModel
@@ -230,7 +239,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if (string.IsNullOrEmpty(catalogo.CatalogoImagem)) return "Erro: Selecione a imagem do catálogo";
         if (catalogo.CatalogoData == default) return "Erro: Informe a data do catálogo";
 
-        var Catalogo = await _repository.BuscarCatalogo(catalogo.CatalogoId);
+        var Catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = catalogo.CatalogoId });
         if(Catalogo is null) return "Erro: Este Catalogo não existe no banco";
 
        
@@ -247,7 +256,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     public async Task<string> RemoverCatalogo(int id)
     {
         if (id < 1) return "Informe o id do catálogo";
-        var catalogo = await _repository.BuscarCatalogo(id);
+        var catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = id });
         if (catalogo is null) return "Erro: Não existe nenhum catálogo com este id.";
         return await _repository.RemoverCatalogo(catalogo);
     }
@@ -278,7 +287,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if (leilao.LeilaoLanceinicial < 1) return "Erro: Informe o lance inicial do leilão";
         if (leilao.Lote.LoteId < 1) return "Erro: Informe o lote do leilão";
 
-        var Leilao = await _repository.BuscarLeilao(leilao.LeilaoId);
+        var Leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = leilao.LeilaoId });
         if (Leilao is null) return "Erro: Este leilão não existe no banco";
 
         Leilao.Lanceinicial = leilao.LeilaoLanceinicial;
@@ -292,7 +301,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     public async Task<string> ExcluirLeilao(int id)
     {
         if (id < 1) return "Informe o id do leilão";
-        var leilao = await _repository.BuscarLeilao(id);
+        var leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = id });
         if (leilao is null) return "Erro: Não existe nenhum leilão com este id.";
         return await _repository.ExcluirLeilao(leilao);
     }
@@ -302,7 +311,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     public async Task<string> FecharLeilao(int id)
     {
         if (id < 1) return "Informe o id do leilão";
-        var leilao = await _repository.BuscarLeilao(id);
+        var leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = id }); 
         if (leilao is null) return "Erro: Não existe nenhum leilão com este id.";
         if (!leilao.Estado) return "Erro: Este leilão já está fechado.";
 
@@ -313,7 +322,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     public async Task<string> IniciarLeilao(int id)
     {
         if (id < 1) return "Informe o id do leilão";
-        var leilao = await _repository.BuscarLeilao(id);
+        var leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = id });
         if (leilao is null) return "Erro: Não existe nenhum leilão com este id.";
         if (leilao.Estado) return "Erro: Este leilão já está iniciado.";
 

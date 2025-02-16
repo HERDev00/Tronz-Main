@@ -8,26 +8,6 @@ namespace Tronzelas.Server.Service.Lance;
 public class LanceService (ILanceRepository repository): ILanceService
 {
     private readonly ILanceRepository _repository = repository;
-    public async Task<string> AjustarLance(LanceDTO lance)
-    {
-        if (lance == null) return "Informe os dados do lance";
-        if(lance.LanceValor < 1) return "Informe o valor deste lance";
-        if(lance.LanceData == DateTime.MinValue) return "Informe a data deste lance";
-
-        var l = await _repository.BuscarLance(lance.LanceId);
-        if (l == null) return "Erro: Lance não encontrado";
-
-        l.Valor = lance.LanceValor;
-        l.Data = lance.LanceData;
-        return await _repository.AjustarLance(l);
-    }
-
-    public async Task<string> ExcluirLance(int id)
-    {
-        var lance = await _repository.BuscarLance(id);
-        if (lance == null) return "Erro: Lance não encontrado";
-        return await _repository.ExcluirLance(lance);
-    }
 
     public async Task<string> FazerLance(LanceDTO lance)
     {

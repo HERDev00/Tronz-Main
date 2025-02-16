@@ -1,5 +1,6 @@
 using System;
 using Tronzelas.Client.DTO;
+using Tronzelas.Server.Model;
 using Tronzelas.Server.Repository.Leilao;
 
 namespace Tronzelas.Server.Service.Leilao;
@@ -24,7 +25,7 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
 
     public async Task<LeilaoDTO?> VisualizarLeilao(int id)
     {
-        var l = await _repository.VisualizarLeilao(id);
+        var l = await _repository.VisualizarLeilao(new LeilaoModel { Id = id });
 
         if (l is null) return null;
 

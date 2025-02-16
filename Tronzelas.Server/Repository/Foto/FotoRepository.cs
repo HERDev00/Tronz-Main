@@ -9,9 +9,12 @@ public class FotoRepository (AppDbContext context) : IFotoRepository
 {
     private readonly AppDbContext _context = context;
 
-    public async Task<FotoModel?> BuscarFoto(int id)
+    public async Task<FotoModel?> BuscarFoto(FotoModel foto)
     {
-        return await _context.Tabelafoto.FindAsync(id);
+        var query = from fot in _context.Tabelafoto
+        where fot.Id == foto.Id
+        select fot;
+        return await query.FirstOrDefaultAsync();
     }
 
     public async Task<string> CarregarImagem(FotoModel foto)

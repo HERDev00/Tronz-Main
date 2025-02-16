@@ -30,7 +30,7 @@ public class FotoService (IFotoRepository repository) : IFotoService
     public async Task<string> EliminarImagem(int id)
     {
         if(id > 1)  return "Codigo Inválido";
-        var foto = await _repository.BuscarFoto(id);
+        var foto = await _repository.BuscarFoto(new FotoModel() { Id = id });
         if(foto is null) return "Erro: Imagem não encontrada";
         return await _repository.EliminarImagem(foto);
     }

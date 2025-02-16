@@ -14,9 +14,12 @@ public class LeilaoRepository(AppDbContext context): ILeilaoRepository
         return await _context.Tabelaleilao.ToListAsync();
     }
 
-    public async Task<LeilaoModel?> VisualizarLeilao(int id)
+    public async Task<LeilaoModel?> VisualizarLeilao(LeilaoModel leilao)
     {
-        return await _context.Tabelaleilao.FirstOrDefaultAsync(x => x.Id == id);
-    }    
+        var query = from l in _context.Tabelaleilao
+        where l.Id == leilao.Id || l.LoteFk == leilao.LoteFk
+        select l;
+        return await query.FirstOrDefaultAsync();
+    }
     
 }

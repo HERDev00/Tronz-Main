@@ -37,9 +37,12 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
             return await _context.Tabelacliente.ToListAsync();
         }
 
-        public async Task<ClienteModel> BuscarCliente(int id)
+        public async Task<ClienteModel?> BuscarCliente(ClienteModel cliente)
         {
-            return await _context.Tabelacliente.FirstAsync(C => C.Id == id);
+            var query = from client in _context.Tabelacliente
+            where client.Id == cliente.Id || client.Email == cliente.Email || client.Nome == cliente.Nome || client.BI == cliente.BI
+            select client;
+            return await query.FirstOrDefaultAsync();
         }
 
         public async Task<IEnumerable<LoteModel>> ListarLotePorVendedor(int vendedorFk)

@@ -18,7 +18,7 @@ public class ClienteService: IClienteService
         if (cliente is null) return "Erro: Digite o dados do usuario.";
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
-        if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
+        if (cliente.ClienteTelefone < 1) return "Telefone é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
@@ -48,7 +48,7 @@ public class ClienteService: IClienteService
         if (cliente is null) return "Erro: Digite o dados do usuario.";
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
-        if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
+        if (cliente.ClienteTelefone < 1) return "Telefone é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
@@ -56,7 +56,7 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteCidade))  return "Cidade é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteMorada)) return "Morada é obrigatória.";
 
-        var c = await _repository.BuscarCliente(cliente.ClienteId);
+        var c = await _repository.BuscarCliente(new ClienteModel() { Id = cliente.ClienteId });
         if (c is null) return "Erro: Cliente não encontrado.";
 
         c.Nome = cliente.ClienteNome;
@@ -74,7 +74,7 @@ public class ClienteService: IClienteService
 
     public async Task<string?> EliminarConta(int id)
     {
-        var c = await _repository.BuscarCliente(id);
+        var c = await _repository.BuscarCliente(new ClienteModel() { Id = id });
         if (c is null) return "Erro: Cliente não encontrado.";
         return await _repository.EliminarConta(c);
     }

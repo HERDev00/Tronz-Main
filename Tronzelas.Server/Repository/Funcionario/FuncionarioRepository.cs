@@ -10,10 +10,14 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     private readonly AppDbContext _context = context;
     
 
-    public async Task<ClienteModel> BuscarCliente(int id)
+    public async Task<ClienteModel?> BuscarCliente(ClienteModel cliente)
     {
-        return await _context.Tabelacliente.FirstAsync(C => C.Id == id);
+        var query = from client in _context.Tabelacliente
+        where client.Id == cliente.Id || client.Email == cliente.Email || client.Nome == cliente.Nome || client.BI == cliente.BI
+        select client;
+        return await query.FirstOrDefaultAsync();
     }
+    
 
     public async Task<string> BanirUsuario(ClienteModel cliente)
     {
@@ -26,9 +30,12 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     }
 
     
-    public async Task<FuncionarioModel> BuscarFuncionario(int id)
+    public async Task<FuncionarioModel?> BuscarFuncionario(FuncionarioModel funcionario)
     {
-        return await _context.Tabelafuncionario.FirstAsync(C => C.Id == id);
+        var query = from func in _context.Tabelafuncionario
+        where func.Email == funcionario.Email || func.Nome == funcionario.Nome || func.Telefone == funcionario.Telefone
+        select func;
+        return await query.FirstOrDefaultAsync();
     }
     public async Task<IEnumerable<FuncionarioModel>> ListarFuncionario()
     {
@@ -58,13 +65,14 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         "Erro: Não foi possível eliminar o funcionário!";
     }
     
-    public async Task<LoteModelResponse> BuscarLote(int id)
+    public async Task<LoteModelResponse?> BuscarLote(LoteModel lote)
     {
-         var query = from lote in _context.Tabelalote
+        var query = from lot in _context.Tabelalote
+        where lot.Id == lote.Id || lot.Modelo == lote.Modelo || lot.Numerodocarro == lote.Numerodocarro
         select new LoteModelResponse
         {
-            Lote = lote,
-            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lote.Id).ToList(),
+            Lote = lot,
+            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).ToList(),
 
         };
         return await query.SingleAsync();
@@ -122,9 +130,12 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
 
     }
 
-    public async Task<CatalogoModel> BuscarCatalogo(int id)
+    public async Task<CatalogoModel?> BuscarCatalogo(CatalogoModel catalogo)
     {
-        return await _context.Tabelacatalogo.FirstAsync(C => C.Id == id);
+        var query = from cat in _context.Tabelacatalogo
+        where cat.Id == catalogo.Id || cat.Data == catalogo.Data || cat.Titulo == catalogo.Titulo
+        select cat;
+        return await query.FirstOrDefaultAsync();
     }
    
     public async Task<string> CriarCatalogo(CatalogoModel catalogo)
@@ -145,9 +156,12 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
        "Erro: Não foi possível editar o catálogo!";
     }
 
-    public async Task<LeilaoModel> BuscarLeilao(int id)
+    public async Task<LeilaoModel?> BuscarLeilao(LeilaoModel leilao)
     {
-        return await _context.Tabelaleilao.FirstAsync(C => C.Id == id);
+        var query = from lei in _context.Tabelaleilao
+        where lei.Id == leilao.Id || lei.LoteFk == leilao.LoteFk
+        select lei;
+        return await query.FirstOrDefaultAsync();
     }
 
     public async Task<string> CriarLeilao(LeilaoModel leilao)

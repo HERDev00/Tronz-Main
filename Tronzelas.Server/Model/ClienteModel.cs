@@ -15,7 +15,7 @@ namespace Tronzelas.Server.Model
         public string Email { get; set; } = string.Empty;
 
         [Column("telefone")]
-        public string Telefone { get; set; } = string.Empty;
+        public decimal Telefone { get; set; }
 
         [Column("avatar")]
         public string Avatar { get; set; } = string.Empty;

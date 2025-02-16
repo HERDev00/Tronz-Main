@@ -9,5 +9,4 @@ public class CatalogoDTO
     public string CatalogoImagem { get; set; } = string.Empty;
     public DateTime CatalogoData { get; set; }
     public string CatalogoDescricao { get; set; } = string.Empty;
-    public List<LoteDTO> Lotes {get; set;} = new();
 }

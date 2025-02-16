@@ -19,7 +19,7 @@ namespace Tronzelas.Server.Controllers
         [Route("carregar/imagem/")]
         public async Task<IActionResult> CarregarImagem(FotoDTO foto)
         {
-            if (foto == null) return BadRequest("Erro: Informe os dados deste lance");
+            if (foto == null) return BadRequest("Erro: Informe os dados deste imagem");
             var response = await _service.CarregarImagem(foto);
             if (response.Contains ("Sucesso")) return Ok(response);
             return Ok(null);
@@ -39,7 +39,7 @@ namespace Tronzelas.Server.Controllers
         [Route("excluir/lance/{id}")]
         public async Task<IActionResult> EliminarImagem(int id)
         {
-            if (id == 0) return BadRequest("Erro: Informe o id do lance");
+            if (id == 0) return BadRequest("Erro: Informe o id do imagem");
             var response = await _service.EliminarImagem(id);
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(404, response);
 
