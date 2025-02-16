@@ -15,12 +15,8 @@ public class NotificacaoRepository(AppDbContext context) : INotificacaoRepositor
 
     public async Task<string> NotificarUsuario(NotificacaoModel notificacao)
     {
-        var p = await _context.Tabelanotificacao.FirstOrDefaultAsync(x => x.Id == notificacao.Id);
-        if (p is not null) return "Erro: A mensagem já existe no banco de dados";
-        
         await _context.Tabelanotificacao.AddAsync(notificacao);
         return await _context.SaveChangesAsync() > 0 ? "Notificação criada com sucesso." : "Erro ao salvar a notificação.";
-
     }
 
 }

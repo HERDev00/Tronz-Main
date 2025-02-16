@@ -45,6 +45,13 @@ namespace Tronzelas.Server.Controllers
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(404, response);
 
         }
+
+        [HttpGet]
+        [Route("listar/lances/{idCliente}")]
+        public async Task<IActionResult> ListarLances(int idCliente)
+        {
+            return StatusCode(200, await _service.ListarLances(idCliente));
+        }
     
     }
 }

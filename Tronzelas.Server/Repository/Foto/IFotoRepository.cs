@@ -8,5 +8,6 @@ namespace Tronzelas.Server.Repository.Foto;
         
         Task<string> CarregarImagem(FotoModel foto);
         Task<IEnumerable<FotoModel>> ListarImagens(int LoteFk);
-        Task<string> EliminarImagem(int id);
+        Task<FotoModel?> BuscarFoto(int id);
+        Task<string> EliminarImagem(FotoModel foto);
     }

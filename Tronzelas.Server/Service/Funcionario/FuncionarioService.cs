@@ -35,7 +35,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
      public async Task<IEnumerable<FuncionarioDTO>> ListarFuncionario()
     {
         var lista = await _repository.ListarFuncionario();
-        IEnumerable<FuncionarioDTO> res = lista.Select(c => new FuncionarioDTO()
+        IEnumerable<FuncionarioDTO> Response = lista.Select(c => new FuncionarioDTO()
         {
             FuncionarioId = c.Id,
             FuncionarioNome = c.Nome,
@@ -45,7 +45,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
             FuncionarioSenha = c.Senha,
               
         });
-        return res;
+        return Response;
     }
 
     public async Task<string> CadastrarFuncionario(FuncionarioDTO funcionario)
@@ -95,10 +95,10 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if (funcionario == null) return "Erro: Funcionario não encontrado";
         return await _repository.EliminarFuncionario(funcionario);
     }
-    public async Task<LoteDTO> VisualizarLote(int id)
+    public async Task<LoteDTO> BuscarLote(int id)
     {
         if (id < 1) return null;
-        var l = await _repository.VisualizarLote(id);
+        var l = await _repository.BuscarLote(id);
         if (l is null) return null;
         return new LoteDTO()
         {
@@ -135,7 +135,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(lote.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
         if(lote.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
         
-       /* var Lote = await _repository.VisualizarLote(lote.LoteId);
+       /* var Lote = await _repository.BuscarLote(lote.LoteId);
         if(Lote is not null) return "Erro: Este lote já foi cadastrado";
         */
 
@@ -179,7 +179,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veiculo";
         if(string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) return "Erro: Informe se o veiculo está em leilão ou se já foi leiloado";
         
-        var l = await _repository.VisualizarLote(lote.LoteId);
+        var l = await _repository.BuscarLote(lote.LoteId);
         l.Lote.Modelo = lote.LoteModelo;
         l.Lote.Tipodecarro = lote.LoteTipodecarro;
         l.Lote.Fabricante = lote.LoteFabricante;
@@ -195,7 +195,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
      public async Task<string> ExcluirLote(int id)
     {
         if (id < 1) return "Informe o id do lote";
-        var lote = await _repository.VisualizarLote(id);
+        var lote = await _repository.BuscarLote(id);
         if (lote is null) return "Erro: Não existe nenhum lote com este id.";
         return await _repository.ExcluirLote(lote);
     }

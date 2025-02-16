@@ -11,7 +11,11 @@ public class FotoService (IFotoRepository repository) : IFotoService
     
     public async Task<string> CarregarImagem(FotoDTO foto)
     {
-       var l = new FotoModel()
+        if (foto == null) return "Erro: Informe os dados da Imagem";
+        if (string.IsNullOrEmpty(foto.FotoPath)) return "Erro: Imagem não encontrada";
+        if (foto.FotoLoteFk < 1) return "Erro: Lote não encontrado";
+        
+        var l = new FotoModel()
         {
             Id = foto.FotoId,
             Path = foto.FotoPath,
@@ -26,7 +30,9 @@ public class FotoService (IFotoRepository repository) : IFotoService
     public async Task<string> EliminarImagem(int id)
     {
         if(id > 1)  return "Codigo Inválido";
-        return await _repository.EliminarImagem(id);
+        var foto = await _repository.BuscarFoto(id);
+        if(foto is null) return "Erro: Imagem não encontrada";
+        return await _repository.EliminarImagem(foto);
     }
 
     public async Task<IEnumerable<FotoDTO>> ListarImagens(int LoteFk)

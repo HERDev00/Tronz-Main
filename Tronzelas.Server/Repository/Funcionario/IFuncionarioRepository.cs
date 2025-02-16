@@ -20,7 +20,7 @@ public interface IFuncionarioRepository
     Task<string> ExcluirLeilao (LeilaoModel leilao);
 
     Task<string> CadastrarLote(LoteModelResponse lote);
-    Task<LoteModelResponse> VisualizarLote(int id);
+    Task<LoteModelResponse> BuscarLote(int id);
     Task <string> EditarLote (LoteModelResponse lote);
     Task<string> ExcluirLote (LoteModelResponse lote);
     Task<CatalogoModel> BuscarCatalogo(int id);

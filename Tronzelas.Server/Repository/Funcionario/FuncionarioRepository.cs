@@ -58,7 +58,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         "Erro: Não foi possível eliminar o funcionário!";
     }
     
-    public async Task<LoteModelResponse> VisualizarLote(int id)
+    public async Task<LoteModelResponse> BuscarLote(int id)
     {
          var query = from lote in _context.Tabelalote
         select new LoteModelResponse

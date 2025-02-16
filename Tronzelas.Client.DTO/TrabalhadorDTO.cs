@@ -4,7 +4,7 @@ namespace Tronzelas.Client.DTO;
 
 public class TrabalhadorDTO
 {
-     public int FuncionarioId { get; set; }
+    public int FuncionarioId { get; set; }
 
     public string FuncionarioNome { get; set; } = string.Empty;
 

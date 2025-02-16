@@ -8,10 +8,14 @@ namespace Tronzelas.Server.Repository.Foto;
 public class FotoRepository (AppDbContext context) : IFotoRepository
 {
     private readonly AppDbContext _context = context;
+
+    public async Task<FotoModel?> BuscarFoto(int id)
+    {
+        return await _context.Tabelafoto.FindAsync(id);
+    }
+
     public async Task<string> CarregarImagem(FotoModel foto)
     {
-        var fot = await _context.Tabelafoto.FirstOrDefaultAsync(f => f.Path == foto.Path);
-        if(fot is not null) return "Erro: Esta imagem já foi cadastrada no banco";
         await _context.Tabelafoto.AddAsync(foto);
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Imagem cadastrada com sucesso!":
         "Erro: Não foi possivel cadastrar esta imagem";
@@ -19,16 +23,14 @@ public class FotoRepository (AppDbContext context) : IFotoRepository
 
     
 
-    public async Task<string> EliminarImagem(int id)
+    public async Task<string> EliminarImagem(FotoModel foto)
     {
-        var fot = await _context.Tabelafoto.FirstOrDefaultAsync(f => f.Id == id);
-        if(fot is null) return "Erro: Esta imagem não existe no banco";
-
-        _context.Tabelafoto.Remove(fot);
+        _context.Tabelafoto.Remove(foto);
         return await _context.SaveChangesAsync() > 0 ?  "Sucesso: Imagem removida com sucesso!":
         "Erro: Não foi possivel remover esta imagem";
         
     }
+   
 
     public async Task<IEnumerable<FotoModel>> ListarImagens(int LoteFk)
     {

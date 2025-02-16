@@ -15,6 +15,18 @@ public class ClienteService: IClienteService
 
     public async Task<string> CriarConta(ClienteDTO cliente)
     {
+        if (cliente is null) return "Erro: Digite o dados do usuario.";
+        if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
+        if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
+        if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteCidade))  return "Cidade é obrigatória.";
+        if (string.IsNullOrEmpty(cliente.ClienteMorada)) return "Morada é obrigatória.";
+        
+
         var p = new ClienteModel()
         {
             Id = cliente.ClienteId,
@@ -27,35 +39,44 @@ public class ClienteService: IClienteService
             Pais = cliente.ClientePais,
             Cidade = cliente.ClienteCidade,
             Morada = cliente.ClienteMorada
-
-
         };
         return await _repository.CriarConta(p);
     }
 
     public async Task<string> EditarPerfil(ClienteDTO cliente)
     {
-        var p = new ClienteModel()
-        {
-            Id = cliente.ClienteId,
-            Nome = cliente.ClienteNome,
-            Telefone = cliente.ClienteTelefone,
-            Email = cliente.ClienteEmail,
-            Avatar = cliente.ClienteAvatar,
-            Senha = cliente.ClienteSenha,
-            BI = cliente.ClienteBI,
-            Pais = cliente.ClientePais,
-            Cidade = cliente.ClienteCidade,
-            Morada = cliente.ClienteMorada
+        if (cliente is null) return "Erro: Digite o dados do usuario.";
+        if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
+        if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
+        if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteCidade))  return "Cidade é obrigatória.";
+        if (string.IsNullOrEmpty(cliente.ClienteMorada)) return "Morada é obrigatória.";
 
+        var c = await _repository.BuscarCliente(cliente.ClienteId);
+        if (c is null) return "Erro: Cliente não encontrado.";
 
-        };
-        return await _repository.EditarPerfil(p);
+        c.Nome = cliente.ClienteNome;
+        c.Telefone = cliente.ClienteTelefone;
+        c.Email = cliente.ClienteEmail;
+        c.Avatar = cliente.ClienteAvatar;
+        c.Senha = cliente.ClienteSenha;
+        c.BI = cliente.ClienteBI;
+        c.Pais = cliente.ClientePais;
+        c.Cidade = cliente.ClienteCidade;
+        c.Morada = cliente.ClienteMorada;
+        
+        return await _repository.EditarPerfil(c);
     }
 
     public async Task<string?> EliminarConta(int id)
     {
-        return await _repository.EliminarConta(id);
+        var c = await _repository.BuscarCliente(id);
+        if (c is null) return "Erro: Cliente não encontrado.";
+        return await _repository.EliminarConta(c);
     }
 
     public async Task<IEnumerable<ClienteDTO>> ListarClientes()

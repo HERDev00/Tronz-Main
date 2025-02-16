@@ -28,9 +28,16 @@ public class NotificacaoService (INotificacaoRepository repository): INotificaca
 
     public async Task<string> NotificarUsuario(NotificacaoDTO notificacao)
     {
+        if (notificacao == null) return "Informe os dados da notificação";
+        if (string.IsNullOrEmpty(notificacao.NotificacaoMensagem)) return "Informe a mensagem da notificação";
+        if (notificacao.NotificacaoData == DateTime.MinValue) return "Informe a data da notificação";
+        if (string.IsNullOrEmpty(notificacao.NotificacaoEmissor)) return "Informe o emissor da notificação";
+        if (string.IsNullOrEmpty(notificacao.NotificacaoReceptor)) return "Informe o receptor da notificação";
+        if (notificacao.NotificacaoClienteFk < 1) return "Informe o cliente da notificação";
+        if (notificacao.NotificacaoFuncionarioFk < 1) return "Informe o funcionário da notificação";
 
-            return await _repository.NotificarUsuario(new NotificacaoModel()
-            {
+        return await _repository.NotificarUsuario(new NotificacaoModel()
+        {
             Id = notificacao.NotificacaoId,
             Mensagem = notificacao.NotificacaoMensagem,
             Data = notificacao.NotificacaoData,
@@ -39,8 +46,8 @@ public class NotificacaoService (INotificacaoRepository repository): INotificaca
             FuncionarioFk = notificacao.NotificacaoFuncionarioFk,
             ClienteFk = notificacao.NotificacaoClienteFk
 
-            }); 
-        
+        }); 
+    
         
     }
 
