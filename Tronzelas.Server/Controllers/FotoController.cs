@@ -1,3 +1,4 @@
+using System.Net.Mime;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tronzelas.Client.DTO;
@@ -30,10 +31,10 @@ namespace Tronzelas.Server.Controllers
 
 
         [HttpDelete, Route("excluir/lance/{id}")]
-        public async Task<IActionResult> EliminarImagem(int id)
+        public async Task<IActionResult> EliminarImagem(FotoDTO foto)
         {
-            if (id == 0) return BadRequest("Erro: Informe o id do imagem");
-            var response = await _service.EliminarImagem(id);
+            if(foto == null) return BadRequest("Erro: Informe os dados da imagem");
+            var response = await _service.EliminarImagem(foto);
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(404, response);
 
         }

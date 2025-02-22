@@ -11,5 +11,4 @@ public class FotoDTO
     
     public int FotoLoteFk {get; set;}
 
-    public IFormFile Files { get; set; }
 }

@@ -7,6 +7,6 @@ public interface IFotoService
 {
     Task<string> CarregarImagem(FotoDTO foto);
     Task<IEnumerable<FotoDTO>> ListarImagens(int LoteFk);
-    Task<string> EliminarImagem(int id);
+    Task<string> EliminarImagem(FotoDTO foto);
  
 }

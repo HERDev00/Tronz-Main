@@ -25,6 +25,9 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteCidade))  return "Cidade é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteMorada)) return "Morada é obrigatória.";
+
+        var client = await _repository.BuscarCliente(new ClienteModel() { Email = cliente.ClienteEmail });
+        if (client != null) return "Erro: Email já cadastrado.";
         
 
         var p = new ClienteModel()

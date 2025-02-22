@@ -24,6 +24,7 @@ namespace Tronzelas.Server.Controllers
         [HttpPost, Route("notificar/usuario")]
         public async Task<IActionResult> NotificarUsuario(NotificacaoDTO notificacao)
         {
+            if (notificacao is null) return BadRequest("Erro: Informe os dados da notificação!");
             var response = await _notificacao.NotificarUsuario(notificacao);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }

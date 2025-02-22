@@ -1,5 +1,6 @@
 using System;
 using Tronzelas.Client.DTO;
+using Tronzelas.Server.Model;
 using Tronzelas.Server.Repository.Catalogo;
 
 namespace Tronzelas.Server.Service.Catalogo;
@@ -24,9 +25,9 @@ public class CatalogoService (ICatalogoRepository repository): ICatalogoService
         });
     }
 
-    public async Task<CatalogoDTO?> VisualizarCatalogo(int id)
+    public async Task<CatalogoDTO?> VisualizarCatalogo(CatalogoDTO catalogo)
     {
-        var response = await _repository.VisualizarCatalogo(id);
+        var response = await _repository.VisualizarCatalogo(new CatalogoModel(){ Id = catalogo.CatalogoId});
         if (response is null) return null;
 
         return  new CatalogoDTO()

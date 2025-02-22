@@ -6,5 +6,5 @@ namespace Tronzelas.Server.Service.Leilao;
 public interface ILeilaoService
 {
     Task<IEnumerable<LeilaoDTO>?> ListarLeiloes();
-    Task<LeilaoDTO?> VisualizarLeilao(int id);
+    Task<LeilaoDTO?> VisualizarLeilao(LeilaoDTO leilao);
 }

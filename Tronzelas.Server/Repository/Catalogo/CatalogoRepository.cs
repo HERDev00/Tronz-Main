@@ -14,9 +14,12 @@ public class CatalogoRepository (AppDbContext context) : ICatalogoRepository
         return await _context.Tabelacatalogo.ToListAsync();
     }
 
-    public async Task<CatalogoModel?> VisualizarCatalogo(int id)
+    public async Task<CatalogoModel?> VisualizarCatalogo(CatalogoModel catalogo)
     {
-        return await _context.Tabelacatalogo.FirstOrDefaultAsync(x => x.Id == id);  
+        var query =  from cat in _context.Tabelacatalogo
+        where cat.Id == catalogo.Id
+        select cat;
+        return await query.FirstOrDefaultAsync();  
     }
 
 }

@@ -16,9 +16,12 @@ public class LanceRepository (AppDbContext context) : ILanceRepository
         "Erro: Não foi possível cadastrar este lance";
     }
 
-    public async Task<IEnumerable<LanceModel>> ListarLances(int idCliente)
+    public async Task<IEnumerable<LanceModel>> ListarLances(LanceModel lance)
     {
-        return await _context.Tabelalance.Where(l => l.ClienteFk == idCliente).ToListAsync();
+        var query = from Lance in _context.Tabelalance
+        where Lance.Id == lance.Id || Lance.LeilaoFk == lance.LeilaoFk
+        select Lance;
+        return await query.ToListAsync();
     }
 
     public async Task<LanceModel?> BuscarLance(LanceModel lance)

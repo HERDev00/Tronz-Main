@@ -6,5 +6,5 @@ namespace Tronzelas.Server.Repository.Catalogo;
 public interface ICatalogoRepository
 {
     Task<IEnumerable<CatalogoModel>> ListarCatalogos();
-    Task<CatalogoModel?> VisualizarCatalogo(int id);
+    Task<CatalogoModel?> VisualizarCatalogo(CatalogoModel catalogo);
 }

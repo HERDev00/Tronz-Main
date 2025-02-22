@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Tronzelas.Client.DTO;
 using Tronzelas.Server.Service.Catalogo;
 
 namespace Tronzelas.Server.Controllers
@@ -20,9 +21,9 @@ namespace Tronzelas.Server.Controllers
         }
         
         [HttpGet ,Route("visualizar/catalogo")]
-        public async Task<IActionResult> VisualizarCatalogo(int id)
+        public async Task<IActionResult> VisualizarCatalogo(CatalogoDTO catalogo)
         {
-            var response = await _catalogo.VisualizarCatalogo(id);
+            var response = await _catalogo.VisualizarCatalogo(catalogo);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
 
         }

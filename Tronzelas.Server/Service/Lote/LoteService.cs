@@ -35,11 +35,17 @@ public class LoteService (ILoteRepository repository) : ILoteService
         });
     }
 
-    public async Task<LoteDTO?> BuscarLote(int id)
+    public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
     {
-        if (id < 1) return null;
-        var l = await _repository.BuscarLote(new LoteModel { Id = id });
+        if (lote is null) return null;
+        if (lote.LoteId < 1) return null;
+        if(string.IsNullOrEmpty(lote.LoteModelo)) return null;
+        if(string.IsNullOrEmpty(lote.LoteNumerodocarro)) return null;
+        
+        var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId, Modelo = lote.LoteModelo, 
+        Numerodocarro = lote.LoteNumerodocarro });
         if (l is null) return null;
+        
         return new LoteDTO()
         {
             LoteId = l.Lote.Id,

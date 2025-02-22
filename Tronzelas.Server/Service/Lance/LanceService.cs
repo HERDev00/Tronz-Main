@@ -14,6 +14,11 @@ public class LanceService (ILanceRepository repository): ILanceService
         if (lance == null) return "Informe os dados do lance";
         if(lance.LanceValor < 1) return "Informe o valor deste lance";
         if(lance.LanceData == DateTime.MinValue) return "Informe a data deste lance";
+        if(lance.Leilao.LeilaoId < 1) return "Informe o leilão deste lance";
+        if(lance.Cliente.ClienteId < 1) return "Informe o cliente deste lance";
+        
+        var lan = await _repository.BuscarLance(new LanceModel(){ Id = lance.LanceId});
+        if(lan != null) return "Erro: Lance já cadastrado";
         
         return await _repository.FazerLance(new LanceModel()
         {
@@ -25,9 +30,15 @@ public class LanceService (ILanceRepository repository): ILanceService
         }); 
     }
 
-    public async Task<IEnumerable<LanceDTO>> ListarLances(int idCliente)
+    public async Task<IEnumerable<LanceDTO>?> ListarLances(LanceDTO lance)
     {
-        var p = await _repository.ListarLances(idCliente);
+        if (lance == null) return null;
+        if(lance.LanceId < 1) return null;
+        if(lance.Cliente.ClienteId < 1) return null;
+        
+        var p = await _repository.ListarLances(new LanceModel(){ Id = lance.LanceId, ClienteFk = lance.Cliente.ClienteId});
+        if (p == null) return null;
+        
         IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()
         {
             LanceId = c.Id,

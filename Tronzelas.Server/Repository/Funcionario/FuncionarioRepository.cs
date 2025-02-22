@@ -75,7 +75,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
             Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).ToList(),
 
         };
-        return await query.SingleAsync();
+        return await query.FirstOrDefaultAsync();
 
     }
     
@@ -86,7 +86,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         try
         {
             await _context.Tabelalote.AddAsync(lote.Lote);
-            await _context.SaveChangesAsync();
+            if (await _context.SaveChangesAsync() == 0) throw new Exception("Erro: Não foi possível salvar as alterações do lote");
             
             var _lote = await _context.Tabelalote.OrderByDescending(l => l.Id).FirstOrDefaultAsync() ?? throw new Exception();
             foreach (var foto in lote.Fotos)
@@ -98,10 +98,10 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
             await transacao.CommitAsync();
             response = "Lote cadastrado com sucesso";
         }
-        catch(System.Exception)
+        catch(System.Exception ex)
         {
             await transacao.RollbackAsync();
-            response = "Erro: Não conseguimos cadastrar o veículo";
+            response = "Erro: Não conseguimos cadastrar o veículo " + ex.Message;
         }
         return response;
         
@@ -109,59 +109,14 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
 
     public async Task<string> EditarLote(LoteModelResponse lote)
     {
-
-        /*_context.Tabelalote.Update(lote.Lote);
+        _context.Tabelalote.Update(lote.Lote);
         return await _context.SaveChangesAsync()>0 ? "Sucesso: Lote editado com sucesso!" : 
-        "Erro: Não foi possível editar o lote!";*/
-
-        
-        var response = string.Empty;
-        using var transacao = _context.Database.BeginTransaction(); 
-        try
-        {
-             _context.Tabelalote.Update(lote.Lote);
-            await _context.SaveChangesAsync();
-            
-            var _lote = await _context.Tabelalote.OrderByDescending(l => l.Id).FirstOrDefaultAsync() ?? throw new Exception();
-            foreach (var foto in lote.Fotos)
-            {
-                var existingFotos = await _context.Tabelafoto.Where(f => f.LoteFk == _lote.Id).ToListAsync();
-                var newFotos = lote.Fotos.ToList();
-
-                var fotosToRemove = existingFotos.Where(ef => !newFotos.Any(nf => nf.Path == ef.Path)).ToList();
-                _context.Tabelafoto.RemoveRange(fotosToRemove);
-                await _context.SaveChangesAsync();
-
-                foreach (var fot in newFotos)
-                {
-                    var existingFoto = existingFotos.FirstOrDefault(ef => ef.Id == foto.Id);
-                    if (existingFoto != null)
-                    {
-                        _context.Entry(existingFoto).CurrentValues.SetValues(foto);
-                    }
-                    else
-                    {
-                        foto.LoteFk = _lote.Id;
-                        await _context.Tabelafoto.AddAsync(foto);
-                    }
-                }
-                await _context.SaveChangesAsync();
-            }
-            await transacao.CommitAsync();
-            response = "Lote cadastrado com sucesso";
-        }
-        catch(System.Exception)
-        {
-            await transacao.RollbackAsync();
-            response = "Erro: Não conseguimos cadastrar o veículo";
-        }
-        return response;
+        "Erro: Não foi possível editar o lote!";
     }
     
     public async Task<string> ExcluirLote(LoteModelResponse lote)
     {
-        
-        _context.Remove(lote);
+        _context.Tabelalote.Remove(lote.Lote);
         var fotos =  await _context.Tabelafoto.Where(l=> l.LoteFk == lote.Lote.Id).ToListAsync();
         foreach (var foto in fotos)
         {

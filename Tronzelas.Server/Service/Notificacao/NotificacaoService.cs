@@ -36,6 +36,10 @@ public class NotificacaoService (INotificacaoRepository repository): INotificaca
         if (notificacao.NotificacaoClienteFk < 1) return "Informe o cliente da notificação";
         if (notificacao.NotificacaoFuncionarioFk < 1) return "Informe o funcionário da notificação";
 
+        /*var not = await _repository.BuscarNotificacao(new NotificacaoModel(){ Id = notificacao.NotificacaoId, 
+        Mensagem = notificacao.NotificacaoMensagem});
+        if(not != null) return "Erro: Notificação já cadastrada";*/
+
         return await _repository.NotificarUsuario(new NotificacaoModel()
         {
             Id = notificacao.NotificacaoId,

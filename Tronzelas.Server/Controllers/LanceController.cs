@@ -27,9 +27,11 @@ namespace Tronzelas.Server.Controllers
 
         
         [HttpGet, Route("listar/lances/{idCliente}")]
-        public async Task<IActionResult> ListarLances(int idCliente)
+        public async Task<IActionResult> ListarLances(LanceDTO lance)
         {
-            return StatusCode(200, await _service.ListarLances(idCliente));
+            if(lance == null) return BadRequest("Erro: Informe os dados do lance");
+            var response = await _service.ListarLances(lance);
+            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
     
     }

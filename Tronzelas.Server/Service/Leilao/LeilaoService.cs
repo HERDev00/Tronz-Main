@@ -12,6 +12,7 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
     public async Task<IEnumerable<LeilaoDTO>?> ListarLeiloes()
     {
          var lista = await _repository.ListarLeiloes();
+         if (lista is null) return null;
         
         IEnumerable<LeilaoDTO> response = lista.Select(x=> new LeilaoDTO()
         {
@@ -23,10 +24,14 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
         return response; 
     }
 
-    public async Task<LeilaoDTO?> VisualizarLeilao(int id)
+    public async Task<LeilaoDTO?> VisualizarLeilao(LeilaoDTO leilao)
     {
-        var l = await _repository.VisualizarLeilao(new LeilaoModel { Id = id });
-
+        if(leilao is null) return null;
+        if(leilao.LeilaoId < 1) return null;
+        if(leilao.Lote is null) return null;
+        if(leilao.Lote.LoteId < 1) return null;
+        
+        var l = await _repository.VisualizarLeilao(new LeilaoModel(){ Id = leilao.LeilaoId, LoteFk = leilao.Lote.LoteId});
         if (l is null) return null;
 
         return new LeilaoDTO()

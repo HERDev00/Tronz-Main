@@ -31,7 +31,7 @@ public class LoteRepository (AppDbContext context) : ILoteRepository
             Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).ToList(),
 
         };
-        return await query.SingleAsync();
+        return await query.FirstOrDefaultAsync();
 
     }
 }

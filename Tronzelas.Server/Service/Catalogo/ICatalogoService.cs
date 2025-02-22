@@ -6,5 +6,5 @@ namespace Tronzelas.Server.Service.Catalogo;
 public interface ICatalogoService
 {
     Task<IEnumerable<CatalogoDTO>> ListarCatalogos();
-    Task<CatalogoDTO?> VisualizarCatalogo(int id);
+    Task<CatalogoDTO?> VisualizarCatalogo(CatalogoDTO catalogo);
 }
