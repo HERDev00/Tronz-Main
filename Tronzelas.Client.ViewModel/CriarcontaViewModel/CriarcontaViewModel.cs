@@ -1,6 +1,9 @@
 using System;
 using System.Windows.Input;
-using Microsoft.Maui.Controls;
+using Tronzelas.Client.Main;
+using Tronzelas.Client.View;
+using Microsoft.Maui.Controls.Compatibility;
+
 
 
 namespace Tronzelas.Client.ViewModel.CriarcontaViewModel;
@@ -117,15 +120,15 @@ public class CriarcontaViewModel : BindableObject
            string.IsNullOrEmpty(Nif)||string.IsNullOrEmpty(Telefone)||string.IsNullOrEmpty(Pais)||
            string.IsNullOrEmpty(Morada)||string.IsNullOrEmpty(Cidade) )
         {
-            await App.Current.MainPage.DisplayAlert("Erro: Preencha todos campos", "Ok");
+            await App.Current!.MainPage!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
             return;
         }
 
-        var ususario = await App.DataBase.GetUsuarioAsync(Email, Codigo);
+        var ususario = await App.Current.DataBase.GetUsuarioAsync(Email, Codigo);
 
         if( usuario != null)
         {
-            await App.Current.MainPage.DisplayAlert("Erro: Este usuário já existe!", "Ok");
+            await App.Current!.MainPage!.DisplayAlert("Erro", "Este usuário já existe!", "Ok");
             return;
         }
 
