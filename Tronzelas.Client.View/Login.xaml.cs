@@ -1,5 +1,6 @@
-using Xamarin.Forms;
+
 using Microsoft.Maui.Controls;
+using Tronzelas.Client.Main;
 
 namespace Tronzelas.Client.View;
 
