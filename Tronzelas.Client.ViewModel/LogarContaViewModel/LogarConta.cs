@@ -20,7 +20,7 @@ namespace Tronzelas.Client.ViewModel
  
   
     }
-}
+
     public string Senha
     {
         get => senha;
@@ -42,3 +42,4 @@ namespace Tronzelas.Client.ViewModel
    });
    
     }
+}
