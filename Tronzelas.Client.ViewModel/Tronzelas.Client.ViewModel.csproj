@@ -25,7 +25,6 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\Tronzelas.Client.DTO\Tronzelas.Client.DTO.csproj" />
-	  <ProjectReference Include="..\Tronzelas.Client.Main\Tronzelas.Client.Main.csproj" />
 	</ItemGroup>
 
 </Project>

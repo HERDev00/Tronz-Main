@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Tronzelas.Client.Main.Service;
-using Tronzelas.Client.ViewModel.Service;
+//using Tronzelas.Client.ViewModel.Service;
 
 namespace Tronzelas.Client.Main;
 
@@ -17,7 +17,7 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
-builder.Services.AddSingleton<IMensagem, Mensagem>();			
+//builder.Services.AddSingleton<IMensagem, Mensagem>();			
 
 #if DEBUG
 		builder.Logging.AddDebug();
