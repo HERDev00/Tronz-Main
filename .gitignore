@@ -398,3 +398,7 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+Tronzelas.Server/appsettings.json
+Tronzelas.Server/URL
+Tronzelas.Client.ViewModel/BaseURL
+Tronzelas.Client.Main/Tronzelas.Client.Main.csproj
