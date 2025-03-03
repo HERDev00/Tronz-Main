@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using DotNet.Meteor.HotReload.Plugin;
+using Microsoft.Extensions.Logging;
 using Tronzelas.Client.Main.Service;
 //using Tronzelas.Client.ViewModel.Service;
 
@@ -11,6 +12,9 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
+			#if DEBUG
+			.EnableHotReload()
+			#endif
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

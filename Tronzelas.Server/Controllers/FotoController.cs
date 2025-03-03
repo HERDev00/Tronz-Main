@@ -12,7 +12,7 @@ namespace Tronzelas.Server.Controllers
     {
         private readonly IFotoService _service = service;
 
-        [HttpPost, Route("carregar/imagem/")]
+        [HttpPost, Route("/carregar/imagem/")]
         public async Task<IActionResult> CarregarImagem(FotoDTO foto)
         {
             if (foto == null) return BadRequest("Erro: Informe os dados deste imagem");
@@ -21,7 +21,7 @@ namespace Tronzelas.Server.Controllers
             return Ok(null);
         }
 
-        [HttpGet, Route("listar/imagens/{LoteFk}")]
+        [HttpGet, Route("/listar/imagens/{LoteFk}")]
         public async Task<IActionResult> ListarImagens(int LoteFk)
         {
             if (LoteFk == 0) return BadRequest("Erro: Informe o id do leilão");
@@ -30,7 +30,7 @@ namespace Tronzelas.Server.Controllers
         }
 
 
-        [HttpDelete, Route("excluir/lance/{id}")]
+        [HttpDelete, Route("/excluir/lance/{id}")]
         public async Task<IActionResult> EliminarImagem(FotoDTO foto)
         {
             if(foto == null) return BadRequest("Erro: Informe os dados da imagem");

@@ -36,7 +36,7 @@ namespace Tronzelas.Client.ViewModel.LogarConta
 
     public ICommand GotoLeiloesView => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("//LeiloesView");
+        await Shell.Current.GoToAsync("LeiloesView");
     });
 }
    

@@ -4,7 +4,8 @@
              x:Class="Tronzelas.Client.View.LogarConta.LogarContaView"
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.LogarConta;assembly=Tronzelas.Client.ViewModel"
              BackgroundColor="#0000A9"
-             Title="LoginView">
+             Shell.NavBarIsVisible="False"
+             Title="Login">
 
     <ContentPage.BindingContext>
         <vm:LogarContaViewModel/>
@@ -32,21 +33,35 @@
                 StrokeShape="RoundRectangle 0 70 0 0"
                 StrokeThickness="0"
                 BackgroundColor="#fff">
-            <Grid>
-                <Label Text="Login"
+            <Grid >
+                <Label Grid.Row="0"
+                    Text="Login"
                     FontSize="25"
                     HorizontalOptions="Center"
-                    FontAttributes="Bold"/>
-                <Border StrokeShape="RoundRectangle 0 0 0 0"
+                    FontAttributes="Bold"
+                    TextColor="#000"/>
+                <Border Grid.Row="1"
+                    StrokeShape="RoundRectangle 0 0 0 0"
                        WidthRequest="320"
                        HeightRequest="60">
                     <Button Text="Logar"
                         FontSize="20"
-                        BackgroundColor="#000"
+                        BackgroundColor="blue"
                         WidthRequest="330"
                         HeightRequest="90"
                         Command="{Binding GotoLeiloesView }"/>
                 </Border>
+                <Label Grid.Row="2"
+                    Text="Não tem uma conta?"
+                    TextColor="#000"
+                    BackgroundColor="Pink"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                        FontAttributes="Bold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GotoCriarContaView}" />
+                        </Label.GestureRecognizers>
+                    </Label>
             </Grid>
 
         </Border>

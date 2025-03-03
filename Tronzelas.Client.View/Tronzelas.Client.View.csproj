@@ -27,4 +27,8 @@
 	  <ProjectReference Include="..\Tronzelas.Client.ViewModel\Tronzelas.Client.ViewModel.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Lotes\" />
+	</ItemGroup>
+
 </Project>
