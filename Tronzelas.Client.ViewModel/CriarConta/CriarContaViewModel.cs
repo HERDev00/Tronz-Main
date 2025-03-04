@@ -1,12 +1,19 @@
 using System;
+using System.Text;
+using System.Text.Json;
 using System.Windows.Input;
 using Microsoft.Maui.Controls;
+using Tronzelas.Client.ViewModel.BaseURL;
+
 
 
 namespace Tronzelas.Client.ViewModel.CriarConta;
 
-public class CriarContaViewModel () : BindableObject
+public class CriarContaViewModel (): BindableObject
 {
+    HttpClient client = new HttpClient();
+    JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
+
 
     private string email;
     private string codigo;
@@ -111,31 +118,27 @@ public class CriarContaViewModel () : BindableObject
         }
     }
 
-   /* public ICommand SignCommand => new Command (async () =>
+    public ICommand SignCommand => new Command (async () =>
     {
         if(string.IsNullOrEmpty(Email)||string.IsNullOrEmpty(Codigo)||string.IsNullOrEmpty(Nome)||
            string.IsNullOrEmpty(Nif)||string.IsNullOrEmpty(Telefone)||string.IsNullOrEmpty(Pais)||
            string.IsNullOrEmpty(Morada)||string.IsNullOrEmpty(Cidade) )
         {
-            await App.Current!.MainPage!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
+            await Shell.Current!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
             return;
         }
 
-        var ususario = await App.Current.DataBase.GetUsuarioAsync(Email, Codigo);
+        var usuario = await client.PostAsync($"{UrlPath.BaseUrlPath}/criar/conta",
+         new StringContent(JsonSerializer.Serialize(this), Encoding.UTF8, "application/json"));
 
         if( usuario != null)
         {
-            await App.Current!.MainPage!.DisplayAlert("Erro", "Este usuário já existe!", "Ok");
+            await Shell.Current!.DisplayAlert("Erro", "Este usuário já existe!", "Ok");
             return;
         }
 
-        App.Current.MainPage = new DashboardPage();
+         await Shell.Current.GoToAsync("//LeiloesView");
 
-    });*/
-
-    public ICommand GotoLeiloesView => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("//LeiloesView");
     });
 
     private void Sign()

@@ -2,7 +2,6 @@ using System;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
-
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.BaseURL;
 
@@ -22,8 +21,8 @@ public class LeiloesViewModel: BindableObject
 
    
 
-    private ObservableCollection<CatalogoDTO> _catalogos = [];
-    public ObservableCollection<CatalogoDTO> Catalogos
+    private ObservableCollection<CatalogoDTO>? _catalogos = [];
+    public ObservableCollection<CatalogoDTO>? Catalogos
     {
         get => _catalogos;
         set
@@ -50,4 +49,11 @@ public class LeiloesViewModel: BindableObject
             }
         }
     }
+
+     public ICommand GotoCatalogoView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("CatalogoView");
+    });
+
+    
 }

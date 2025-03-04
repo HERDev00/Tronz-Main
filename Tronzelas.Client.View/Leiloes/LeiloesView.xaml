@@ -13,13 +13,22 @@
         <CollectionView ItemsSource="{Binding Catalogos}" SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <StackLayout>
-                        <Image Source="{Binding CatalogoImagem}" />
-                        <Label Text="{Binding CatalogoTitulo}" />
-                        <Label Text="{Binding CatalogoDescricao}" />
-                        <Label Text="{Binding CatalogoData}" />
-
-                    </StackLayout>
+                    <Grid Padding="10" RowDefinitions="100, Auto, Auto, Auto, Auto">
+                        <Image Source="{Binding CatalogoImagem}" Grid.Row="0"/>
+                        <Label Text="{Binding CatalogoTitulo}" 
+                            Grid.Row="1"
+                            FontAttributes="Bold"/>
+                        <Label Text="{Binding CatalogoDescricao}" 
+                            Grid.Row="2"
+                            TextColor="Gray"/>
+                        <Label Text="{Binding CatalogoData}" 
+                            Grid.Row="3"
+                            TextColor="Gray"/>
+                        <Button Text="Ver catálogo" Command="{Binding GotoCatalogoView}" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>

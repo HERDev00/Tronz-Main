@@ -28,7 +28,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Lotes\" />
+	  <Compile Update="Catalogo\CatalogoView.xaml.cs">
+	    <DependentUpon>CatalogoView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Lotes\LoteView.xaml.cs">
+	    <DependentUpon>LoteView.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 </Project>
