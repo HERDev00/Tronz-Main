@@ -14,11 +14,11 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <StackLayout>
-                        <Image Source="{Binding Imagem}" />
-                        <Label Text="{Binding Nome}" />
-                        <Label Text="{Binding Descricao}" />
-                        <Label Text="{Binding Preco}" />
-                        <Label Text="{Binding DataInicio}" />
+                        <Image Source="{Binding CatalogoImagem}" />
+                        <Label Text="{Binding CatalogoTitulo}" />
+                        <Label Text="{Binding CatalogoDescricao}" />
+                        <Label Text="{Binding CatalogoData}" />
+
                     </StackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

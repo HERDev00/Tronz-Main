@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
+
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.BaseURL;
 
@@ -39,7 +40,7 @@ public class LeiloesViewModel: BindableObject
 
      private async Task Listar()
     {
-        var url = "192.168.31.221:5153/listar/catalogos";
+        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
