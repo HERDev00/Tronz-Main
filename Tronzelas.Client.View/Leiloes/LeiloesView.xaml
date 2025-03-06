@@ -3,28 +3,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Tronzelas.Client.View.Leiloes.LeiloesView"
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Leiloes;assembly=Tronzelas.Client.ViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White"
              Title="Leilões">
 
     <ContentPage.BindingContext>
         <vm:LeiloesViewModel />
     </ContentPage.BindingContext>
 
-    <StackLayout>
+    <StackLayout Padding="15">
         <CollectionView ItemsSource="{Binding Catalogos}" SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid Padding="10" RowDefinitions="100, Auto, Auto, Auto, Auto">
+                    <Grid Padding="10 " RowSpacing="1" RowDefinitions="200, Auto, Auto, Auto, Auto">
                         <Image Source="{Binding CatalogoImagem}" Grid.Row="0"/>
                         <Label Text="{Binding CatalogoTitulo}" 
                             Grid.Row="1"
-                            FontAttributes="Bold"/>
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalOptions="Center"/>
                         <Label Text="{Binding CatalogoDescricao}" 
                             Grid.Row="2"
-                            TextColor="Gray"/>
+                            TextColor="Gray"
+                            HorizontalOptions="Center"/>
                         <Label Text="{Binding CatalogoData}" 
                             Grid.Row="3"
-                            TextColor="Gray"/>
-                        <Button Text="Ver catálogo" Command="{Binding GotoCatalogoView}" />
+                            TextColor="Gray"
+                            HorizontalOptions="Center"/>
+                        <Button Text="Ver catálogo" Command="{Binding GotoCatalogoView}"
+                            Grid.Row="4" 
+                            BackgroundColor="Black"
+                            TextColor="White"/>
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
                         </Grid.GestureRecognizers>
