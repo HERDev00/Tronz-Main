@@ -5,7 +5,7 @@ using Tronzelas.Client.Main;
 
 namespace Tronzelas.Client.ViewModel
 {
-    public class LogarConta : BindableObject
+    public class LogarContaViewModel : BindableObject
     {
         private string Email;
         private string senha;
@@ -31,7 +31,7 @@ namespace Tronzelas.Client.ViewModel
         }
     }
    
-   public ICommand SignCommand => new Command (async () =>
+  /* public ICommand SignCommand => new Command (async () =>
    {
        if (string.IsNullOrEmpty(Email) || string.IsNullOrEmpty(Senha))
        {
@@ -41,5 +41,6 @@ namespace Tronzelas.Client.ViewModel
        await App.Current.MainPage.DisplayAlert("Sucesso", "Logado com sucesso", "OK");
    });
    
+    }/*/
     }
 }

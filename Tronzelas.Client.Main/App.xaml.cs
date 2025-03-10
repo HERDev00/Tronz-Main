@@ -1,14 +1,14 @@
-﻿using Tronzelas.Client.View;
-using Tronzelas.Client.ViewModel.Service;
+﻿using Tronzelas.Client.View.Leiloes;
+using Tronzelas.Client.ViewModel;
 
 namespace Tronzelas.Client.Main;
 
 public partial class App : Application
 {
-	public App(IMensagem mensagem)
+	public App()
 	{
 		InitializeComponent();
 
-		MainPage = new Login(mensagem);
+		MainPage = new AppShell();
 	}
 }

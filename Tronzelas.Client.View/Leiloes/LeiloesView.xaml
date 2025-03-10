@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Client.View.Leiloes.LeiloesView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Leiloes;assembly=Tronzelas.Client.ViewModel"
+             Title="Leilões">
+
+    <ContentPage.BindingContext>
+        <vm:LeiloesViewModel />
+    </ContentPage.BindingContext>
+
+    <StackLayout>
+        <CollectionView ItemsSource="{Binding Catalogos}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout>
+                        <Image Source="{Binding Imagem}" />
+                        <Label Text="{Binding Nome}" />
+                        <Label Text="{Binding Descricao}" />
+                        <Label Text="{Binding Preco}" />
+                        <Label Text="{Binding DataInicio}" />
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+</ContentPage>
