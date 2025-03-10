@@ -42,7 +42,7 @@
                     TextColor="Black"
                     HorizontalOptions="Center">
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GotoLogarContaView}" />
+                        <TapGestureRecognizer Command="{Binding GoBack}" />
                     </Label.GestureRecognizers>
                 </Label>
             </HorizontalStackLayout>
@@ -166,7 +166,7 @@
                             Padding="10"/>
                     </HorizontalStackLayout>
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GotoIdentidadeCommand}" />
+                        <TapGestureRecognizer Command="{Binding GotoIdentidadeView}" />
                     </Border.GestureRecognizers>
                 </Border>
                 </VerticalStackLayout>

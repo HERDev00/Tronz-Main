@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
 using Microsoft.Maui.Controls;
+using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.BaseURL;
 
 
@@ -22,9 +23,9 @@ public class CriarContaViewModel (): BindableObject
     private string nome;
     private string avatar;
     private string bi;
-    private string imgbifront;
-    private string imgbiback;
-    private string imgrosto;
+    private string imgBiFront;
+    private string imgBiBack;
+    private string imgRosto;
     private string check1 = "unchecked.png";
     private string check2 = "unchecked.png";
 
@@ -79,35 +80,35 @@ public class CriarContaViewModel (): BindableObject
         }
     }
 
-    public string Imgbifront
+    public string ImgBiFront
     {
-        get => imgbifront;
+        get => imgBiFront;
         set
         {
-            imgbifront = value;
-            OnPropertyChanged(nameof(Imgbifront));
+            imgBiFront = value;
+            OnPropertyChanged(nameof(ImgBiFront));
         }
     }
    
 
-    public string Imgbiback
+    public string ImgBiBack
     {
-        get => imgbiback;
+        get => imgBiBack;
         set
         {
-            imgbiback = value;
-            OnPropertyChanged(nameof(Imgbiback));
+            imgBiBack = value;
+            OnPropertyChanged(nameof(ImgBiBack));
         }
     }
     
 
-    public string Imgrosto
+    public string ImgRosto
     {
-        get => imgrosto;
+        get => imgRosto;
         set
         {
-            imgrosto = value;
-            OnPropertyChanged(nameof(Imgrosto));
+            imgRosto = value;
+            OnPropertyChanged(nameof(ImgRosto));
         }
     }
 
@@ -155,13 +156,13 @@ public class CriarContaViewModel (): BindableObject
     public ICommand SignCommand => new Command (async () =>
     {
         if(string.IsNullOrEmpty(Email)||string.IsNullOrEmpty(Senha)||string.IsNullOrEmpty(Nome)||
-           string.IsNullOrEmpty(imgbifront)||string.IsNullOrEmpty(imgbiback)||string.IsNullOrEmpty(imgrosto)||
+           string.IsNullOrEmpty(imgBiFront)||string.IsNullOrEmpty(imgBiBack)||string.IsNullOrEmpty(imgRosto)||
            string.IsNullOrEmpty(BI)||string.IsNullOrEmpty(Telefone)||string.IsNullOrEmpty(ConfirmarSenha))
         {
             await Shell.Current!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
             return;
         }
-        if(Senha != ConfirmarSenha)
+        if(Senha != ConfirmarSenha )
         {
             await Shell.Current!.DisplayAlert("Erro", "As senhas não coincidem", "Ok");
             return;
@@ -202,9 +203,14 @@ public class CriarContaViewModel (): BindableObject
         }
     });
 
-    public ICommand GotoLogarContaView => new Command(async () =>
+    public ICommand GoBack => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("//LogarContaView");
+        await Shell.Current.GoToAsync("..");
+    });
+
+    public ICommand GotoIdentidadeView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("IdentidadeView");
     });
 
 }
