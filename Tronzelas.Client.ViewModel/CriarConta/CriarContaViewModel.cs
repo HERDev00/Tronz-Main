@@ -1,33 +1,33 @@
 using System;
+using System.Text;
+using System.Text.Json;
 using System.Windows.Input;
-using Tronzelas.Client.Main;
 using Microsoft.Maui.Controls;
+using Tronzelas.Client.DTO;
+using Tronzelas.Client.ViewModel.BaseURL;
+
 
 
 namespace Tronzelas.Client.ViewModel.CriarConta;
 
-public class CriarContaViewModel () : BindableObject
+public class CriarContaViewModel (): BindableObject
 {
+    HttpClient client = new HttpClient();
+    JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
+
 
     private string email;
-    private string codigo;
+    private string senha;
+    private string confirmarsenha;
     private string telefone;
     private string nome;
     private string avatar;
-    private string nif;
-    private string pais;
-    private string cidade;
-    private string morada;
-
-    public string Telefone
-    {
-        get => telefone;
-        set
-        {
-            telefone = value;
-            OnPropertyChanged(nameof(Telefone));
-        }
-    }
+    private string bi;
+    private string imgBiFront;
+    private string imgBiBack;
+    private string imgRosto;
+    private string check1 = "unchecked.png";
+    private string check2 = "unchecked.png";
 
     public string Nome
     {
@@ -38,58 +38,6 @@ public class CriarContaViewModel () : BindableObject
             OnPropertyChanged(nameof(Nome));
         }
     }
-
-    public string Avatar
-    {
-        get => avatar;
-        set
-        {
-            avatar = value;
-            OnPropertyChanged(nameof(Avatar));
-        }
-    }
-
-    public string Nif
-    {
-        get => nif;
-        set
-        {
-            nif = value;
-            OnPropertyChanged(nameof(Nif));
-        }
-    }
-
-    public string Pais
-    {
-        get => pais;
-        set
-        {
-            pais = value;
-            OnPropertyChanged(nameof(Pais));
-        }
-    }
-
-    public string Cidade
-    {
-        get => cidade;
-        set
-        {
-            cidade = value;
-            OnPropertyChanged(nameof(Cidade));
-        }
-    }
-
-    public string Morada
-    {
-        get => morada;
-        set
-        {
-            morada = value;
-            OnPropertyChanged(nameof(Morada));
-        }
-    }
-
-
     public string Email
     {
 
@@ -101,47 +49,168 @@ public class CriarContaViewModel () : BindableObject
         }
 
     }
-
-    public string Codigo
+    public string Telefone
     {
-        get => codigo;
+        get => telefone;
         set
         {
-            codigo = value;
-            OnPropertyChanged(nameof(Codigo));
+            telefone = value;
+            OnPropertyChanged(nameof(Telefone));
         }
     }
 
-   /* public ICommand SignCommand => new Command (async () =>
+
+    public string Avatar
     {
-        if(string.IsNullOrEmpty(Email)||string.IsNullOrEmpty(Codigo)||string.IsNullOrEmpty(Nome)||
-           string.IsNullOrEmpty(Nif)||string.IsNullOrEmpty(Telefone)||string.IsNullOrEmpty(Pais)||
-           string.IsNullOrEmpty(Morada)||string.IsNullOrEmpty(Cidade) )
+        get => avatar;
+        set
         {
-            await App.Current!.MainPage!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
+            avatar = value;
+            OnPropertyChanged(nameof(Avatar));
+        }
+    }
+
+    public string BI
+    {
+        get => bi;
+        set
+        {
+            bi = value;
+            OnPropertyChanged(nameof(BI));
+        }
+    }
+
+    public string ImgBiFront
+    {
+        get => imgBiFront;
+        set
+        {
+            imgBiFront = value;
+            OnPropertyChanged(nameof(ImgBiFront));
+        }
+    }
+   
+
+    public string ImgBiBack
+    {
+        get => imgBiBack;
+        set
+        {
+            imgBiBack = value;
+            OnPropertyChanged(nameof(ImgBiBack));
+        }
+    }
+    
+
+    public string ImgRosto
+    {
+        get => imgRosto;
+        set
+        {
+            imgRosto = value;
+            OnPropertyChanged(nameof(ImgRosto));
+        }
+    }
+
+
+
+    public string Senha
+    {
+        get => senha;
+        set
+        {
+            senha = value;
+            OnPropertyChanged(nameof(Senha));
+        }
+    }
+
+     public string ConfirmarSenha
+    {
+        get => confirmarsenha;
+        set
+        {
+            confirmarsenha = value;
+            OnPropertyChanged(nameof(ConfirmarSenha));
+        }
+    }
+
+    public string Check1
+    {
+        get => check1;
+        set
+        {
+            check1 = value;
+            OnPropertyChanged(nameof(Check1));
+        }
+    }
+     public string Check2
+    {
+        get => check2;
+        set
+        {
+            check2 = value;
+            OnPropertyChanged(nameof(Check2));
+        }
+    }
+
+    public ICommand SignCommand => new Command (async () =>
+    {
+        if(string.IsNullOrEmpty(Email)||string.IsNullOrEmpty(Senha)||string.IsNullOrEmpty(Nome)||
+           string.IsNullOrEmpty(imgBiFront)||string.IsNullOrEmpty(imgBiBack)||string.IsNullOrEmpty(imgRosto)||
+           string.IsNullOrEmpty(BI)||string.IsNullOrEmpty(Telefone)||string.IsNullOrEmpty(ConfirmarSenha))
+        {
+            await Shell.Current!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
             return;
         }
-
-        var ususario = await App.Current.DataBase.GetUsuarioAsync(Email, Codigo);
+        if(Senha != ConfirmarSenha )
+        {
+            await Shell.Current!.DisplayAlert("Erro", "As senhas não coincidem", "Ok");
+            return;
+        }
+        var usuario = await client.PostAsync($"{UrlPath.BaseUrlPath}/criar/conta",
+         new StringContent(JsonSerializer.Serialize(this), Encoding.UTF8, "application/json"));
 
         if( usuario != null)
         {
-            await App.Current!.MainPage!.DisplayAlert("Erro", "Este usuário já existe!", "Ok");
+            await Shell.Current!.DisplayAlert("Erro", "Este usuário já existe!", "Ok");
             return;
         }
 
-        App.Current.MainPage = new DashboardPage();
+         await Shell.Current.GoToAsync("//LeiloesView");
 
-    });*/
-
-    public ICommand GotoLeiloesView => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("//LeiloesView");
     });
 
-    private void Sign()
+    public ICommand Check1Command => new Command(async () =>
     {
-        
-    }
+        if (Check1 == "unchecked.png")
+        {
+            Check1 = "checked.png";
+        }
+        else
+        {
+            Check1 = "unchecked.png";
+        }
+    });
+      public ICommand Check2Command => new Command(async () =>
+    {
+        if (Check2 == "unchecked.png")
+        {
+            Check2 = "checked.png";
+        }
+        else
+        {
+            Check2 = "unchecked.png";
+        }
+    });
+
+    public ICommand GoBack => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("..");
+    });
+
+    public ICommand GotoIdentidadeView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("IdentidadeView");
+    });
 
 }

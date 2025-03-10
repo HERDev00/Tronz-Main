@@ -15,7 +15,7 @@ namespace Tronzelas.Server.Controllers
         //private readonly StoragePath = "C:/Users/Ruben HR/Imagens/StorageTronzelasMain";
         private readonly string storage = "C:/Users/THE XABABA/Pictures/StorageTronzelas/";
 
-        [HttpPost, Route("cadastrar/funcionario")]
+        [HttpPost, Route("/cadastrar/funcionario")]
         public async Task<IActionResult> CadastrarFuncionario(FuncionarioDTO funcionario)
         {
             if(funcionario is null) return BadRequest("Erro: Informe os dados do funcionario!");
@@ -24,7 +24,7 @@ namespace Tronzelas.Server.Controllers
         }
 
 
-        [HttpGet, Route("listar/funcionario")]
+        [HttpGet, Route("/listar/funcionario")]
         public async Task<IActionResult> ListarFuncionario()
         {
 
@@ -34,7 +34,7 @@ namespace Tronzelas.Server.Controllers
 
         }
 
-        [HttpDelete, Route("eliminar/funcionario")]
+        [HttpDelete, Route("/eliminar/funcionario")]
         public async Task<IActionResult> EliminarFuncionario(int id)
         {
             if(id < 1) return BadRequest("Erro: Digite o id do funcionario que deseja eliminar!");
@@ -46,7 +46,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPut, Route("banir/usuario")]
+        [HttpPut, Route("/banir/usuario")]
         public async Task<IActionResult> BanirUsuario(int id)
         {
             if(id < 1) return BadRequest("Erro: Informe o id do usuário!");
@@ -56,7 +56,7 @@ namespace Tronzelas.Server.Controllers
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
-        [HttpPut, Route("iniciar/leilao")]
+        [HttpPut, Route("/iniciar/leilao")]
         public async Task<IActionResult> IniciarLeilao(int id)
         {
             if(id < 1) return BadRequest("Erro: Informe o id do leilão");
@@ -66,7 +66,7 @@ namespace Tronzelas.Server.Controllers
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
-        [HttpPut, Route("fechar/leilao")]
+        [HttpPut, Route("/fechar/leilao")]
         public async Task<IActionResult> FecharLeilao(int id)
         {
             if(id < 1) return BadRequest("Erro: Informe o id do leilão!");
@@ -76,7 +76,7 @@ namespace Tronzelas.Server.Controllers
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
-        [HttpPost, Route("cadastrar/lote")]
+        [HttpPost, Route("/cadastrar/lote")]
         public async Task<IActionResult> CadastrarLote([FromForm] StoqueResponseDTO lote)
         {
             if (lote == null) return BadRequest("Erro: Informe os dados do lote");
@@ -120,7 +120,7 @@ namespace Tronzelas.Server.Controllers
             return Ok(response);
         }
 
-        [HttpPut, Route("editar/lote")]
+        [HttpPut, Route("/editar/lote")]
         public async Task<IActionResult> EditarLote([FromForm] LoteDTO lote)
         {
             if (lote == null) return BadRequest("Erro: Informe os dados do lote");
@@ -131,7 +131,7 @@ namespace Tronzelas.Server.Controllers
            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
-        [HttpDelete, Route("excluir/lote")]
+        [HttpDelete, Route("/excluir/lote")]
         public async Task<IActionResult> ExcluirLote(int id)
         {
             if(id < 1) return BadRequest("Erro: Informe o id do lote");
@@ -142,7 +142,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPost, Route("criar/catalogo")]
+        [HttpPost, Route("/criar/catalogo")]
         public async Task<IActionResult> CriarCatalogo(CatalogoDTO catalogo)
         {
             if(catalogo is null) return BadRequest("Erro: Informe os dados do catalogo");
@@ -154,7 +154,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPut, Route("editar/catalogo")]
+        [HttpPut, Route("/editar/catalogo")]
         public async Task<IActionResult> EditarCatalogo(CatalogoDTO catalogo)
         {
             if(catalogo is null) return BadRequest("Erro: Informe os dados do catalogo");
@@ -166,7 +166,7 @@ namespace Tronzelas.Server.Controllers
 
 
         
-        [HttpDelete, Route("remover/catalogo")]
+        [HttpDelete, Route("/remover/catalogo")]
         public async Task<IActionResult> RemoverCatalogo(int id)
         {
             if(id < 1) return BadRequest("Erro: Informe o id do catalogo");
@@ -177,7 +177,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPut, Route("desbanir/usuario")]
+        [HttpPut, Route("/desbanir/usuario")]
         public async Task<IActionResult> DesbanirUsuario(int id)
         {
             if(id < 1) return BadRequest("Erro: Informe o id do usuário!");
@@ -188,7 +188,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPost, Route("criar/leilao")]
+        [HttpPost, Route("/criar/leilao")]
         public async Task<IActionResult> CriarLeilao(LeilaoDTO leilao)
         {
             if(leilao is null) return BadRequest("Erro: Informe os dados do leilão");
@@ -200,7 +200,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPut, Route("editar/leilao")]
+        [HttpPut, Route("/editar/leilao")]
         public async Task<IActionResult> EditarLeilao(LeilaoDTO leilao)
         {
             if(leilao is null) return BadRequest("Erro: Informe os dados do leilão");
@@ -211,7 +211,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpDelete, Route("excluir/leilao")]
+        [HttpDelete, Route("/excluir/leilao")]
         public async Task<IActionResult> ExcluirLeilao(int id)
         {
             if(id < 1) return BadRequest("Erro: Informe o id do leilão");

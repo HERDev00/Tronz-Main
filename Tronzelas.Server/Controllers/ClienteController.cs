@@ -11,7 +11,7 @@ namespace Tronzelas.Server.Controllers
     {
         private readonly IClienteService _cliente = cliente;
 
-        [HttpPost, Route("criar/conta")]
+        [HttpPost, Route("/criar/conta")]
         public async Task<IActionResult> CriarConta(ClienteDTO cliente)
         {
             var response = await _cliente.CriarConta(cliente);
@@ -19,7 +19,7 @@ namespace Tronzelas.Server.Controllers
             return StatusCode(500, response);
         }
 
-        [HttpPost, Route("logar/conta")]
+        [HttpPost, Route("/logar/conta")]
         public async Task<IActionResult> LogarConta(ClienteDTO cliente)
         {
             var response = await _cliente.LogarConta(cliente);
@@ -27,14 +27,14 @@ namespace Tronzelas.Server.Controllers
             return StatusCode(500, response);
         }
 
-        [HttpPut, Route("editar/perfil")]
+        [HttpPut, Route("/editar/perfil")]
         public async Task<IActionResult> EditarPerfil(ClienteDTO cliente)
         {
             var response = await _cliente.EditarPerfil(cliente);
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
         }
 
-        [HttpDelete ,Route("eliminar/conta")]
+        [HttpDelete ,Route("/eliminar/conta")]
         public async Task<IActionResult> EliminarConta(int id)
         {
             var response = await _cliente.EliminarConta(id);
@@ -42,7 +42,7 @@ namespace Tronzelas.Server.Controllers
 
         }
 
-        [HttpGet, Route("listar/cliente")]
+        [HttpGet, Route("/listar/cliente")]
         public async Task<IActionResult> ListarClientes()
         {
             return StatusCode(200, await _cliente.ListarClientes());

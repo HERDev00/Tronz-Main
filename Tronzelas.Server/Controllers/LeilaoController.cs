@@ -15,14 +15,14 @@ namespace Tronzelas.Server.Controllers
             _service = service;
         }
 
-        [HttpGet, Route("listar/leiloes")]
+        [HttpGet, Route("/listar/leiloes")]
         public async Task<IActionResult> ListarLeiloes()
         {
             var response = await _service.ListarLeiloes();
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
 
-        [HttpGet, Route("visualizar/leilao/{id}")]
+        [HttpGet, Route("/visualizar/leilao/{id}")]
         public async Task<IActionResult> VisualizarLeilao(LeilaoDTO leilao)
         {
             if(leilao == null) return BadRequest("Erro: Informe os dados do leilao");
