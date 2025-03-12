@@ -2,23 +2,25 @@ using System;
 using System.Windows.Input;
 using Tronzelas.Client.Main;
 using Microsoft.Maui.Controls;
+using Tronzelas.Client.DTO;
 
 
 namespace Tronzelas.Client.ViewModel.CriarConta;
 
-public class CriarContaViewModel () : BindableObject
+public class CriarContaViewModel : BindableObject
 {
 
+    private readonly Service.IMensagem App;
+    public CriarContaViewModel(Service.IMensagem mensagem)
+    {
+        App = mensagem;
+    }
     private string email;
-    private string codigo;
+    private string senha;
     private string telefone;
     private string nome;
-    private string avatar;
-    private string nif;
-    private string pais;
-    private string cidade;
-    private string morada;
-
+    private string confsenha;
+   
     public string Telefone
     {
         get => telefone;
@@ -39,56 +41,15 @@ public class CriarContaViewModel () : BindableObject
         }
     }
 
-    public string Avatar
+    public string ConfSenha
     {
-        get => avatar;
+        get => confsenha;
         set
         {
-            avatar = value;
-            OnPropertyChanged(nameof(Avatar));
+            confsenha = value;
+            OnPropertyChanged(nameof(ConfSenha));
         }
     }
-
-    public string Nif
-    {
-        get => nif;
-        set
-        {
-            nif = value;
-            OnPropertyChanged(nameof(Nif));
-        }
-    }
-
-    public string Pais
-    {
-        get => pais;
-        set
-        {
-            pais = value;
-            OnPropertyChanged(nameof(Pais));
-        }
-    }
-
-    public string Cidade
-    {
-        get => cidade;
-        set
-        {
-            cidade = value;
-            OnPropertyChanged(nameof(Cidade));
-        }
-    }
-
-    public string Morada
-    {
-        get => morada;
-        set
-        {
-            morada = value;
-            OnPropertyChanged(nameof(Morada));
-        }
-    }
-
 
     public string Email
     {
@@ -102,46 +63,52 @@ public class CriarContaViewModel () : BindableObject
 
     }
 
-    public string Codigo
+    public string Senha
     {
-        get => codigo;
+        get => senha;
         set
         {
-            codigo = value;
-            OnPropertyChanged(nameof(Codigo));
+            senha = value;
+            OnPropertyChanged(nameof(Senha));
         }
     }
 
-   /* public ICommand SignCommand => new Command (async () =>
+    public ICommand SignCommand => new Command (async () =>
     {
-        if(string.IsNullOrEmpty(Email)||string.IsNullOrEmpty(Codigo)||string.IsNullOrEmpty(Nome)||
-           string.IsNullOrEmpty(Nif)||string.IsNullOrEmpty(Telefone)||string.IsNullOrEmpty(Pais)||
-           string.IsNullOrEmpty(Morada)||string.IsNullOrEmpty(Cidade) )
+        if(string.IsNullOrEmpty(Email))
         {
-            await App.Current!.MainPage!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
+            await App.ShortAlert("Erro", "O e-mail é obrigatório");
+            return;
+        }
+        else if(string.IsNullOrEmpty(Senha))
+        {
+            await App.ShortAlert("Erro", "Crie uma senha");
+            return;
+        }
+        else if(string.IsNullOrEmpty(Nome))
+        {
+            await App.ShortAlert("Erro", "O nome é obrigatório");
             return;
         }
 
-        var ususario = await App.Current.DataBase.GetUsuarioAsync(Email, Codigo);
-
-        if( usuario != null)
+        else if(string.IsNullOrEmpty(Telefone))
         {
-            await App.Current!.MainPage!.DisplayAlert("Erro", "Este usuário já existe!", "Ok");
+            await App.ShortAlert("Erro", "O telefone é obrigatório");
+            return;
+        }
+        else if(string.IsNullOrEmpty(ConfSenha))
+        {
+            await App.ShortAlert("Erro", "A confirmação da senha é obrigatória");
             return;
         }
 
-        App.Current.MainPage = new DashboardPage();
+        var user = new ClienteDTO
+        {
+            ClienteSenha = Senha,
+            ClienteTelefone = Telefone
+        };
+       
 
-    });*/
-
-    public ICommand GotoLeiloesView => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("//LeiloesView");
     });
-
-    private void Sign()
-    {
-        
-    }
 
 }

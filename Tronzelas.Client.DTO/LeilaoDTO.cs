@@ -5,8 +5,6 @@ namespace Tronzelas.Client.DTO;
 public class LeilaoDTO
 {
     public int LeilaoId { get; set; }
-
-    public double LeilaoLanceinicial { get; set; } = 0;
     
     public double LeilaoLanceactual { get; set; } = 0;
 

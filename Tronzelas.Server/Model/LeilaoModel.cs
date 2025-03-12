@@ -7,9 +7,6 @@ namespace Tronzelas.Server.Model
         [Column("id")]
         public int Id { get; set; }
 
-        [Column("lanceinicial")]
-        public double Lanceinicial { get; set; } = 0;
-
         [Column("lanceatual")]
         public double Lanceactual { get; set; } = 0; 
         

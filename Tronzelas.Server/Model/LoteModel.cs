@@ -36,6 +36,9 @@ namespace Tronzelas.Server.Model
 
         [Column("idvendedor")]
         public int  VendedorFk { get; set; }
+
+        [Column("precobase")]
+        public double PrecoBase { get; set; }
         
         [Column("idcatalogo")]
         public int  CatalogoFk { get; set; }
