@@ -203,9 +203,9 @@ public class CriarContaViewModel (): BindableObject
         }
     });
 
-    public ICommand GoBack => new Command(async () =>
+    public ICommand GoToLogarContaView => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("..");
+        await Shell.Current.GoToAsync("///LogarContaView");
     });
 
     public ICommand GotoIdentidadeView => new Command(async () =>

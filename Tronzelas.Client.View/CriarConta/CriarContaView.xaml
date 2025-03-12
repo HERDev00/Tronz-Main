@@ -5,7 +5,6 @@
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.CriarConta;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
              BackgroundColor="White"
-             
              Title="CriarContaView">
 
     <ContentPage.BindingContext>
@@ -42,7 +41,7 @@
                     TextColor="Black"
                     HorizontalOptions="Center">
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoBack}" />
+                        <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
                     </Label.GestureRecognizers>
                 </Label>
             </HorizontalStackLayout>
