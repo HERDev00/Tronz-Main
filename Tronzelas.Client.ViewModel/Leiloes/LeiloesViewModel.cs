@@ -3,16 +3,26 @@ using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Client.DTO;
-using Tronzelas.Client.Main.BaseURL;
+using Tronzelas.Client.ViewModel.BaseURL;
 
 namespace Tronzelas.Client.ViewModel.Leiloes;
 
-public class LeiloesViewModel (): BindableObject
+public class LeiloesViewModel: BindableObject
 {
-    HttpClient client = new HttpClient();
-    JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
-    private ObservableCollection<CatalogoDTO> _catalogos;
-    public ObservableCollection<CatalogoDTO> Catalogos
+    HttpClient client;
+    JsonSerializerOptions options;
+
+    public LeiloesViewModel()
+    {
+        client = new HttpClient();
+        options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
+        _= Listar();
+    }
+
+   
+
+    private ObservableCollection<CatalogoDTO>? _catalogos = [];
+    public ObservableCollection<CatalogoDTO>? Catalogos
     {
         get => _catalogos;
         set
@@ -24,12 +34,26 @@ public class LeiloesViewModel (): BindableObject
 
     public ICommand ListarCatalogosCommand => new Command(async () =>
     {
-        var url = UrlPath.BaseUrlPath + "api/Catalogo";
+        await Listar();
+    });
+
+     private async Task Listar()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
-            var content = await Response.Content.ReadAsStreamAsync();
-            Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(content, options);
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+            }
         }
+    }
+
+     public ICommand GotoCatalogoView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("CatalogoView");
     });
+
+    
 }

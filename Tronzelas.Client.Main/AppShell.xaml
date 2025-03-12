@@ -3,13 +3,13 @@
     x:Class="Tronzelas.Client.Main.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Tronzelas.Client.Main"
+    xmlns:local="clr-namespace:Tronzelas.Client.View.StartingPage;assembly=Tronzelas.Client.View"
     Shell.FlyoutBehavior="Disabled"
     Title="Tronzelas.Client.Main">
 
     <ShellContent
-        Title="Logar"
-        ContentTemplate="{DataTemplate local:LogarContaView}"
-        Route="LogarContaView"/>
+        Title="Start"
+        ContentTemplate="{DataTemplate local:StartingPageView}"
+        Route="StartingPageView"/>
 
 </Shell>

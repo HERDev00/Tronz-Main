@@ -16,7 +16,7 @@ namespace Tronzelas.Server.Controllers
             _service = service;
         }
 
-        [HttpPost, Route("fazer/lance/")]
+        [HttpPost, Route("/fazer/lance/")]
         public async Task<IActionResult> FazerLance(LanceDTO lance)
         {
             if (lance == null) return BadRequest("Erro: Informe os dados deste lance");
@@ -26,7 +26,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpGet, Route("listar/lances/{idCliente}")]
+        [HttpGet, Route("/listar/lances/{idCliente}")]
         public async Task<IActionResult> ListarLances(LanceDTO lance)
         {
             if(lance == null) return BadRequest("Erro: Informe os dados do lance");

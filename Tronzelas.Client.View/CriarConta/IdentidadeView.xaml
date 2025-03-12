@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Client.View.CriarConta.IdentidadeView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.CriarConta;assembly=Tronzelas.Client.ViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#1F232E"
+             Title="IdentidadeView">
+
+    <ContentPage.BindingContext>
+        <vm:IdentidadeViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, Auto" 
+       Padding="20, 70" RowSpacing="70">
+
+        <!-- Linha de Indice 0 -->
+       <VerticalStackLayout Grid.Row="0" Spacing="5">
+            <Label Text="Complete a tua conta"
+                Grid.Row="0" 
+                Grid.Column="0"
+                Grid.ColumnSpan="1"
+                FontSize="32"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="#FFFFFF"
+                HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+            <Label Text="Este processo só levará"
+                Grid.Row="1" 
+                Grid.Column="0"
+                FontSize="16"
+                FontFamily="Roboto"
+                TextColor="#FFFFFF"
+                HorizontalOptions="Center"/>
+
+            <Label Text="3 minutos.."
+                Grid.Row="1" 
+                Grid.Column="1"
+                FontSize="16"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="#6B7280"
+                HorizontalOptions="Start"/>
+
+            </HorizontalStackLayout>
+       </VerticalStackLayout>
+
+        <!-- Linha de Indice 1 -->
+       <VerticalStackLayout Grid.Row="1" Spacing="25">
+        <Border BackgroundColor="#2E323D"  StrokeShape="RoundRectangle 10" StrokeThickness="0">
+            <HorizontalStackLayout Spacing="5" Padding="10">
+            <Image Source="imgbifront.png" 
+                HorizontalOptions="Start"
+                HeightRequest="48"
+                WidthRequest="48"
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.RowSpan="1"
+                VerticalOptions="Center"/>
+
+            <VerticalStackLayout >
+            <Label Text="Documento de identidade"
+                Grid.Row="0" 
+                FontSize="20"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="{Binding BiFrontColor}"
+                HorizontalOptions="Start"/>
+            
+             <Label Text="Tire a foto na parte frontal do BI"
+                FontSize="16"
+                FontFamily="Roboto"
+                TextColor="#6B7280"
+                HorizontalOptions="Start"/>
+            </VerticalStackLayout>
+            </HorizontalStackLayout>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding AbrirCameraCommand}"
+                    CommandParameter="BiFront"/>
+            </Border.GestureRecognizers>
+        </Border>
+
+        <Border BackgroundColor="#2E323D" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+            <HorizontalStackLayout Spacing="5" Padding="10">
+            <Image Source="imgbiback.png" 
+                HorizontalOptions="Start"
+                HeightRequest="48"
+                WidthRequest="48"
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.RowSpan="1"/>
+
+            <VerticalStackLayout>
+
+            <Label Text="Documento de identidade"
+                Grid.Row="0" 
+                Grid.Column="1"
+                FontSize="20"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="{Binding BiBackColor}"
+                HorizontalOptions="Start"/>
+            
+             <Label Text="Tire a foto na parte de atrás do BI"
+                Grid.Row="1" 
+                Grid.Column="1"
+                FontSize="16"
+                FontFamily="Roboto"
+                TextColor="#6B7280"
+                HorizontalOptions="Start"/>
+            </VerticalStackLayout>
+            </HorizontalStackLayout>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding AbrirCameraCommand}"
+                    CommandParameter="BiBack"/>
+            </Border.GestureRecognizers>
+        </Border>
+
+        <Border BackgroundColor="#2E323D" StrokeShape="RoundRectangle 10" StrokeThickness="0">
+            <HorizontalStackLayout Spacing="5" Padding="10">
+            <Image Source="imgrosto.png" 
+                HorizontalOptions="Start"
+                HeightRequest="48"
+                WidthRequest="48"
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.RowSpan="1"/>
+            <VerticalStackLayout>
+
+            <Label Text="Foto do Rosto"
+                Grid.Row="0" 
+                Grid.Column="1"
+                FontSize="20"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="{Binding RostoColor}"
+                HorizontalOptions="Start"/>
+            
+             <Label Text="Agora é a parte do rosto lindo"
+                Grid.Row="1" 
+                Grid.Column="1"
+                FontSize="16"
+                FontFamily="Roboto"
+                TextColor="#6B7280"
+                HorizontalOptions="Start"/>
+            </VerticalStackLayout>
+            </HorizontalStackLayout>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding AbrirCameraCommand}"
+                    CommandParameter="Rosto"/>
+            </Border.GestureRecognizers>
+        </Border>
+       </VerticalStackLayout>
+
+       <!-- Linha de Indice 2 -->
+       <Grid Grid.Row="2" RowDefinitions="*, Auto" RowSpacing="30" HorizontalOptions="Center">
+            <Label Text="Ao tirar a foto, remova óculos, chapéu ou qualquer acessório que cubra o rosto e escolha um local sem interferência de luz."
+                Grid.Row="0" 
+                FontSize="16"
+                FontFamily="Roboto"
+                TextColor="#6B7280"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center"/>
+            
+            <Button Text="Finalizado"
+                Grid.Row="1"
+                CornerRadius="10"
+                BackgroundColor="#E11D5D" 
+                FontSize="20"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="#FFFFFF"
+                WidthRequest="-1"
+                HeightRequest="50"
+                HorizontalOptions="Fill"
+                Command="{Binding GoToCriarContaView}"/>
+        
+       </Grid>
+    </Grid>
+</ContentPage>
