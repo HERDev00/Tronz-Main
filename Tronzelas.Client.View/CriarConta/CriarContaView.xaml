@@ -38,6 +38,7 @@
                     FontSize="16"
                     FontFamily="Roboto"
                     FontAttributes="Bold"
+                    TextDecorations="Underline"
                     TextColor="Black"
                     HorizontalOptions="Center">
                     <Label.GestureRecognizers>
