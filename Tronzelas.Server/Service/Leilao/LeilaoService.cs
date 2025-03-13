@@ -17,7 +17,7 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
         IEnumerable<LeilaoDTO> response = lista.Select(x=> new LeilaoDTO()
         {
             LeilaoId = x.Id,
-            LeilaoLanceinicial = x.Lanceinicial,
+           // LeilaoLanceinicial = x.Lanceinicial,
             LeilaoLanceactual = x.Lanceactual,
             LeilaoEstado = x.Estado,
         }); 
@@ -37,7 +37,7 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
         return new LeilaoDTO()
         {
             LeilaoId = l.Id,
-            LeilaoLanceinicial = l.Lanceinicial,
+           // LeilaoLanceinicial = l.Lanceinicial,
             LeilaoLanceactual = l.Lanceactual,
             LeilaoEstado = l.Estado,
         };

@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tronzelas.Client.DTO;
 using Tronzelas.Server.Service.Funcionario;
+using Microsoft.AspNetCore.Http;
+
 
 namespace Tronzelas.Server.Controllers
 {
@@ -12,8 +14,8 @@ namespace Tronzelas.Server.Controllers
         private readonly IFuncionarioService _service = service;
 
 
-        //private readonly StoragePath = "C:/Users/Ruben HR/Imagens/StorageTronzelasMain";
-        private readonly string storage = "C:/Users/THE XABABA/Pictures/StorageTronzelas/";
+        private readonly string Storage = "C:/Users/ruben/images7StorageTronzelas";
+        //private readonly string storage = "C:/Users/THE XABABA/Pictures/StorageTronzelas/";
 
         [HttpPost, Route("/cadastrar/funcionario")]
         public async Task<IActionResult> CadastrarFuncionario(FuncionarioDTO funcionario)
@@ -82,7 +84,7 @@ namespace Tronzelas.Server.Controllers
             if (lote == null) return BadRequest("Erro: Informe os dados do lote");
             if (lote.Files == null) return BadRequest("Erro: Selecione as imagens do lote");
 
-            string fullpath = Path.Combine(storage, "Lotes");
+            string fullpath = Path.Combine(Storage, "Lotes");
 
             if (!Directory.Exists(fullpath))
             {

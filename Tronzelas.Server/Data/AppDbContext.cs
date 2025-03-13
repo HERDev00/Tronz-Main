@@ -18,4 +18,5 @@ public class AppDbContext : DbContext
     public required DbSet<FotoModel> Tabelafoto { get; set; }
     public required DbSet<LeilaoModel> Tabelaleilao { get; set; }
     public required DbSet<LanceModel> Tabelalance { get; set; }
+    public required DbSet<PagamentoModel> Tabelapagamento { get; set; }
 }
