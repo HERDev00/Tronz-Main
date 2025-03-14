@@ -1,16 +1,18 @@
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Windows.Input;
+using Tronzelas.Client.DTO;
 
 namespace Tronzelas.Client.ViewModel.CriarConta;
 
 
 public class IdentidadeViewModel : BindableObject
 {
-    private string imgRosto = "";
-    private string imgBiFront = "";
-    private string imgBiBack = "";
+    private string imgRosto = string.Empty;
+    private string imgBiFront = string.Empty;
+    private string imgBiBack = string.Empty;
     private Color _biFrontColor = Color.FromArgb("#FFFFFF"); 
     private Color _biBackColor = Color.FromArgb("#FFFFFF");
     private Color _rostoColor = Color.FromArgb("#FFFFFF");
@@ -111,15 +113,22 @@ public class IdentidadeViewModel : BindableObject
         
     });
 
-    public new event PropertyChangedEventHandler? PropertyChanged;
-    protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
-
     public ICommand GoToCriarContaView => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("CriarContaView");
+        if (string.IsNullOrEmpty(ImgRosto) || string.IsNullOrEmpty(ImgBiFront) || string.IsNullOrEmpty(ImgBiBack))
+        {
+            await Shell.Current.DisplayAlert("Erro", "É necessário enviar todas as imagens", "Ok");
+            return;
+        }
+        var usuario = new ClienteDTO
+        {
+            ClienteImgrosto = ImgRosto,
+            ClienteImgbiback = ImgBiFront,
+            ClienteImgbifront = ImgBiBack,
+        };
+
+        var usuarioJson = JsonSerializer.Serialize(usuario);
+        await Shell.Current.GoToAsync($"CriarContaView?usuarioJson={Uri.EscapeDataString(usuarioJson)}");
     });
 }
 

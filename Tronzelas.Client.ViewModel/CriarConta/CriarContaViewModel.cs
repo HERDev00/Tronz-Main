@@ -1,137 +1,60 @@
 using System;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
+using CountryData.Standard;
 using Microsoft.Maui.Controls;
 using Tronzelas.Client.DTO;
+using MvvmHelpers;
 using Tronzelas.Client.ViewModel.BaseURL;
 
 
 
 namespace Tronzelas.Client.ViewModel.CriarConta;
-
+[QueryProperty(nameof(UsuarioJson), "usuarioJson")]
 public class CriarContaViewModel (): BindableObject
 {
+    public ObservableRangeCollection<Country> Paises { get; set; } 
+    = new ObservableRangeCollection<Country>(new CountryHelper().GetCountryData());
     HttpClient client = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
-    private string email;
-    private string senha;
-    private string confirmarsenha;
-    private string telefone;
-    private string nome;
-    private string avatar;
-    private string bi;
-    private string imgBiFront;
-    private string imgBiBack;
-    private string imgRosto;
+    private ClienteDTO usuario = new ClienteDTO();
+    public ClienteDTO Usuario
+    {
+        get => usuario;
+        set
+        {
+            usuario = value;
+            OnPropertyChanged(nameof(Usuario));
+        }
+    }
+    private string usuarioJson = string.Empty;
+    public string UsuarioJson
+    {   
+        get => UsuarioJson;
+        set
+        {
+            usuarioJson = value;
+            if(!string.IsNullOrEmpty(usuarioJson))
+            {
+            usuario = JsonSerializer.Deserialize<ClienteDTO>(usuarioJson) ?? new ClienteDTO();
+
+            }
+        }
+    }
+
+    private Country paisSelecionado = new Country();
+    public Country PaisSelecionado
+    {
+        get => paisSelecionado;
+        set
+        {
+            paisSelecionado = value;
+            OnPropertyChanged(nameof(PaisSelecionado));
+        }
+    }
     private string check1 = "unchecked.png";
-    private string check2 = "unchecked.png";
-
-    public string Nome
-    {
-        get => nome;
-        set
-        {
-            nome = value;
-            OnPropertyChanged(nameof(Nome));
-        }
-    }
-    public string Email
-    {
-
-        get => email;
-        set
-        {
-            email = value;
-            OnPropertyChanged(nameof(Email));
-        }
-
-    }
-    public string Telefone
-    {
-        get => telefone;
-        set
-        {
-            telefone = value;
-            OnPropertyChanged(nameof(Telefone));
-        }
-    }
-
-
-    public string Avatar
-    {
-        get => avatar;
-        set
-        {
-            avatar = value;
-            OnPropertyChanged(nameof(Avatar));
-        }
-    }
-
-    public string BI
-    {
-        get => bi;
-        set
-        {
-            bi = value;
-            OnPropertyChanged(nameof(BI));
-        }
-    }
-
-    public string ImgBiFront
-    {
-        get => imgBiFront;
-        set
-        {
-            imgBiFront = value;
-            OnPropertyChanged(nameof(ImgBiFront));
-        }
-    }
-   
-
-    public string ImgBiBack
-    {
-        get => imgBiBack;
-        set
-        {
-            imgBiBack = value;
-            OnPropertyChanged(nameof(ImgBiBack));
-        }
-    }
-    
-
-    public string ImgRosto
-    {
-        get => imgRosto;
-        set
-        {
-            imgRosto = value;
-            OnPropertyChanged(nameof(ImgRosto));
-        }
-    }
-
-
-
-    public string Senha
-    {
-        get => senha;
-        set
-        {
-            senha = value;
-            OnPropertyChanged(nameof(Senha));
-        }
-    }
-
-     public string ConfirmarSenha
-    {
-        get => confirmarsenha;
-        set
-        {
-            confirmarsenha = value;
-            OnPropertyChanged(nameof(ConfirmarSenha));
-        }
-    }
-
     public string Check1
     {
         get => check1;
@@ -141,7 +64,9 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(Check1));
         }
     }
-     public string Check2
+    
+    private string check2 = "unchecked.png";
+    public string Check2
     {
         get => check2;
         set
@@ -150,35 +75,91 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(Check2));
         }
     }
-
-    public ICommand SignCommand => new Command (async () =>
+    private string confirmarSenha = string.Empty;
+    public string ConfirmarSenha
     {
-        if(string.IsNullOrEmpty(Email)||string.IsNullOrEmpty(Senha)||string.IsNullOrEmpty(Nome)||
-           string.IsNullOrEmpty(imgBiFront)||string.IsNullOrEmpty(imgBiBack)||string.IsNullOrEmpty(imgRosto)||
-           string.IsNullOrEmpty(BI)||string.IsNullOrEmpty(Telefone)||string.IsNullOrEmpty(ConfirmarSenha))
+        get => confirmarSenha;
+        set
         {
-            await Shell.Current!.DisplayAlert("Erro", "Preencha todos campos", "Ok");
-            return;
+            confirmarSenha = value;
+            OnPropertyChanged(nameof(ConfirmarSenha));
         }
-        if(Senha != ConfirmarSenha )
+    }
+
+    
+
+    public ICommand SalvarDocumentosCommand => new Command(async () =>
+    {
+        try
         {
-            await Shell.Current!.DisplayAlert("Erro", "As senhas não coincidem", "Ok");
-            return;
-        }
-        var usuario = await client.PostAsync($"{UrlPath.BaseUrlPath}/criar/conta",
-         new StringContent(JsonSerializer.Serialize(this), Encoding.UTF8, "application/json"));
+            using var formData = new MultipartFormDataContent();
+            /* --------------------------------------------------------------------------------------------------- */
+            // Adicionando dados pessoais do usuario
+            formData.Add(new StringContent(Usuario.ClienteNome), "Nome");
+            formData.Add(new StringContent(Usuario.ClienteEmail), "Email");
+            formData.Add(new StringContent(Usuario.ClienteTelefone), "Telefone");
+            formData.Add(new StringContent(Usuario.ClienteSenha), "Senha");
+            formData.Add(new StringContent(PaisSelecionado.CountryName), "Pais");
+            /* --------------------------------------------------------------------------------------------------- */
+            // Adicionando as imagens ao formulário de maneira otimizada
+            AdicionarArquivoAoFormData(formData, Usuario.ClienteImgrosto, "Rosto");
+            AdicionarArquivoAoFormData(formData, Usuario.ClienteImgbifront, "BilheteFrente");
+            AdicionarArquivoAoFormData(formData, Usuario.ClienteImgbiback, "BilheteVerso");
+            /* --------------------------------------------------------------------------------------------------- */
+            // Enviando os dados para a API
+            var response = await client.PostAsync("criar/conta", formData);
 
-        if( usuario != null)
+            if (response.IsSuccessStatusCode)
+            {
+
+                await Shell.Current.DisplayAlert("Sucesso", "Usuário cadastrado com sucesso!", "OK");
+                await Shell.Current.GoToAsync("//LeiloesView");
+            }
+            else
+            {
+
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
+
+            }
+        }
+        catch (Exception ex)
         {
-            await Shell.Current!.DisplayAlert("Erro", "Este usuário já existe!", "Ok");
-            return;
+            await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
         }
-
-         await Shell.Current.GoToAsync("//LeiloesView");
-
     });
 
-    public ICommand Check1Command => new Command(async () =>
+    private void AdicionarArquivoAoFormData(MultipartFormDataContent formData, string caminho, string nomeCampo)
+    {
+        if (!string.IsNullOrEmpty(caminho) && File.Exists(caminho))
+        {
+            var mimeType = ObterTipoMime(caminho);
+            var imagemStream = new StreamContent(File.OpenRead(caminho));
+            imagemStream.Headers.ContentType = new MediaTypeHeaderValue(mimeType);
+            formData.Add(imagemStream, nomeCampo, Path.GetFileName(caminho));
+        }
+    }
+
+    // Método auxiliar para determinar o tipo MIME com base na extensão do arquivo
+    private string ObterTipoMime(string fileName)
+    {
+        var extension = Path.GetExtension(fileName).ToLowerInvariant();
+
+        return extension switch
+        {
+            ".jpg" or ".jpeg" => "image/jpeg",
+            ".png" => "image/png",
+            ".gif" => "image/gif",
+            ".bmp" => "image/bmp",
+            ".tiff" => "image/tiff",
+            ".pdf" => "application/pdf",
+            _ => "application/octet-stream", // Padrão para tipos desconhecidos
+        };
+    }
+
+   
+
+    public ICommand Check1Command => new Command( () =>
     {
         if (Check1 == "unchecked.png")
         {
@@ -189,7 +170,7 @@ public class CriarContaViewModel (): BindableObject
             Check1 = "unchecked.png";
         }
     });
-      public ICommand Check2Command => new Command(async () =>
+      public ICommand Check2Command => new Command( () =>
     {
         if (Check2 == "unchecked.png")
         {

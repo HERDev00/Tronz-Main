@@ -12,8 +12,8 @@ public class LogarContaViewModel() : BindableObject
 {
     HttpClient client = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
-    private string? email;
-    private string? senha;
+    private string email = string.Empty;
+    private string senha = string.Empty;
 
     public string Email
     {

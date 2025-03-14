@@ -19,8 +19,10 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="CountryData.Standard" Version="1.5.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
+		<PackageReference Include="Refractored.MvvmHelpers" Version="1.6.2" />
 	</ItemGroup>
 
 	<ItemGroup>

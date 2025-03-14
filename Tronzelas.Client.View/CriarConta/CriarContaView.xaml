@@ -29,27 +29,32 @@
                 FontAttributes="Bold"
                 TextColor="Black"
                 HorizontalOptions="Center"/>
-            <HorizontalStackLayout Spacing="3" HorizontalOptions="Center">
-                <Label Text="Já possui uma conta?" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"/>
-                <Label Text="Faça Login" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    FontAttributes="Bold"
-                    TextDecorations="Underline"
-                    TextColor="Black"
-                    HorizontalOptions="Center">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
-                    </Label.GestureRecognizers>
-                </Label>
-            </HorizontalStackLayout>
+            
+                <Label LineBreakMode="WordWrap" HorizontalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Já possui uma conta? "  
+                            FontSize="16"
+                            FontFamily="Roboto"
+                            TextColor="#6B7280" />
+                        <Span Text="Faça Login, " FontSize="16"
+                            FontFamily="Roboto"
+                            FontAttributes="Bold"
+                            TextDecorations="Underline"
+                            TextColor="Black">
+                            <Span.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
+                            </Span.GestureRecognizers>
+                        </Span>
+                        <Span Text="italic small." FontAttributes="Italic" FontSize="12" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
         </VerticalStackLayout>
 
         <!-- Linha de Indice 2 -->
-        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
             
             <VerticalStackLayout Grid.Row="0" Spacing="-5">
                 <Label Text="Nome" 
@@ -145,31 +150,49 @@
                 </Border>
             </VerticalStackLayout>
 
-             <VerticalStackLayout Grid.Row="5">
-                <Label Text="BI" 
+            <VerticalStackLayout Grid.Row="5">
+                <Label Text="País" 
                     FontSize="20"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50">  
-                    <HorizontalStackLayout >
-                        <Image Source="avatar.png"
-                            HeightRequest="35"
-                            HorizontalOptions="Start"/>
-                        <Label Text="Confirme a sua identidade" 
-                            FontSize="20"
-                            FontFamily="Roboto"
-                            TextColor="Black"
-                            HorizontalOptions="Start"
-                            VerticalOptions="Center"
-                            HeightRequest="50"
-                            Padding="10"/>
-                    </HorizontalStackLayout>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GotoIdentidadeView}" />
-                    </Border.GestureRecognizers>
+                <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50">
+                <Picker Title="Selecione um País"
+                    BackgroundColor="White"
+                    FontSize="20"
+                    FontFamily="Roboto"
+                    TextColor="Black"
+                    ItemsSource="{Binding Paises}"
+                    ItemDisplayBinding="{Binding CountryName}"
+                    SelectedItem="{Binding PaisSelecionado}"/>
                 </Border>
-                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="6">
+            <Label Text="BI" 
+                FontSize="20"
+                FontFamily="Roboto"
+                TextColor="#6B7280"
+                HorizontalOptions="Start"/>
+            <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50">  
+                <HorizontalStackLayout >
+                    <Image Source="avatar.png"
+                        HeightRequest="35"
+                        HorizontalOptions="Start"/>
+                    <Label Text="Confirme a sua identidade" 
+                        FontSize="20"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        HeightRequest="50"
+                        Padding="10"/>
+                </HorizontalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GotoIdentidadeView}" />
+                </Border.GestureRecognizers>
+            </Border>
+            </VerticalStackLayout>
         </Grid>
 
          <!-- Linha de Indice 3 -->
