@@ -403,3 +403,4 @@ Tronzelas.Server/URL
 Tronzelas.Client.ViewModel/BaseURL
 Tronzelas.Client.Main/Tronzelas.Client.Main.csproj
 Tronzelas.Server/Program.cs
+Tronzelas.Client.ViewModel/BaseURL/UrlPath.cs
