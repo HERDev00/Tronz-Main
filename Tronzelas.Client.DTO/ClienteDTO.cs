@@ -17,4 +17,5 @@ public class ClienteDTO
     public string ClienteImgrosto { get; set; } = string.Empty;
     public bool ClienteEstadoconta {get; set;} = true;
    
+   
 }

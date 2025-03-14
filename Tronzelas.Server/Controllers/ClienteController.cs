@@ -11,10 +11,14 @@ namespace Tronzelas.Server.Controllers
     {
         private readonly IClienteService _cliente = cliente;
 
+        private readonly string Storage = "C:/Users/ruben/images/StorageTronzelas";
+
         [HttpPost, Route("/criar/conta")]
-        public async Task<IActionResult> CriarConta(ClienteDTO cliente)
+        public async Task<IActionResult> CriarConta([FromForm] ClienteDTO clientee)
         {
-            var response = await _cliente.CriarConta(cliente);
+            if(clientee == null) return BadRequest("Erro: Informe os dados do cliente!");
+            
+            var response = await _cliente.CriarConta(clientee);
             if (response.Contains("Sucesso")) return StatusCode(201, response);
             return StatusCode(500, response);
         }
