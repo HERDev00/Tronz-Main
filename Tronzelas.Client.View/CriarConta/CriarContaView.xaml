@@ -30,14 +30,14 @@
                 TextColor="Black"
                 HorizontalOptions="Center"/>
             
-                <Label LineBreakMode="WordWrap" HorizontalOptions="Center">
+                <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="Center">
                 <Label.FormattedText>
                     <FormattedString>
                         <Span Text="Já possui uma conta? "  
                             FontSize="16"
                             FontFamily="Roboto"
                             TextColor="#6B7280" />
-                        <Span Text="Faça Login, " FontSize="16"
+                        <Span Text="Faça Login" FontSize="16"
                             FontFamily="Roboto"
                             FontAttributes="Bold"
                             TextDecorations="Underline"
@@ -45,8 +45,7 @@
                             <Span.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
                             </Span.GestureRecognizers>
-                        </Span>
-                        <Span Text="italic small." FontAttributes="Italic" FontSize="12" />
+                        </Span> 
                     </FormattedString>
                 </Label.FormattedText>
             </Label>
@@ -100,7 +99,8 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                    <HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        
                         <Picker Title="+244"
                             BackgroundColor="White"
                             FontSize="20"
@@ -110,16 +110,16 @@
                             ItemDisplayBinding="{Binding PhoneCode}"
                             SelectedItem="{Binding CodigoSelecionado}"/>
 
-                        <Border Padding="24, -15" StrokeShape="RoundRectangle 40"
-                             HorizontalOptions="Fill"> 
+                        <Border Padding="24, -15" StrokeShape="RoundRectangle 40" HeightRequest="40"
+                             WidthRequest="240"> 
                             <Entry Text="{Binding Usuario.ClienteTelefone}" 
                                 FontSize="20"
                                 FontFamily="Roboto"
                                 TextColor="Black"
                                 Keyboard="Telephone"
                                 MaxLength="9"
-                                HorizontalOptions="Start"
-                                Placeholder="Digite seu numero de telefone"
+                                HorizontalOptions="Fill"
+                                Placeholder="Nº de Telefone"
                                 PlaceholderColor="#6B7280"
                                 HeightRequest="70"/>
                         </Border>
@@ -170,13 +170,14 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="0, 10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50">
+                <Border Padding="24, -25" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="40">
                 <Picker Title="Selecione um País"
                     BackgroundColor="White"
                     FontSize="20"
                     FontFamily="Roboto"
                     TextColor="Black"
                     ItemsSource="{Binding Paises}"
+                    HeightRequest="70"
                     ItemDisplayBinding="{Binding CountryName}"
                     SelectedItem="{Binding PaisSelecionado}"/>
                 </Border>
@@ -254,7 +255,7 @@
 
         <!-- Linha de Indice 4 -->
         <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
-            <Button Grid.Row="4" Text="Criar conta" Command="{Binding CriarContaCommand}" 
+            <Button Grid.Row="4" Text="Criar conta" Command="{Binding SalvarDocumentosCommand}" 
                 BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
                 HeightRequest="60" WidthRequest="320"/>
 
