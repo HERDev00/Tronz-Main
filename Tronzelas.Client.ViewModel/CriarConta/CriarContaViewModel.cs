@@ -121,7 +121,8 @@ public class CriarContaViewModel (): BindableObject
                 { new StringContent(Usuario.ClienteEmail), "Email" },
                 { new StringContent(CodigoSelecionado.PhoneCode + Usuario.ClienteTelefone), "Telefone" },
                 { new StringContent(Usuario.ClienteSenha), "Senha" },
-                { new StringContent(PaisSelecionado.CountryName), "Pais" }
+                { new StringContent(PaisSelecionado.CountryName), "Pais" },
+                { new StringContent(Usuario.ClienteBI), "BI" },
             };
             /* --------------------------------------------------------------------------------------------------- */
             // Adicionando as imagens ao formulário de maneira otimizada
