@@ -7,13 +7,14 @@ namespace Tronzelas.Server.Service.Cliente;
 
 public class ClienteService: IClienteService
 {
+    private readonly string Storage = URL.Server.Storage;
     private readonly IClienteRepository _repository;
     public ClienteService(IClienteRepository repository)
     {
         _repository = repository;
     }
 
-    public async Task<string> CriarConta(ClienteDTO cliente)
+    public async Task<string> CriarConta(ClienteCadastrarDTO cliente)
     {
         if (cliente is null) return "Erro: Digite o dados do usuario.";
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
@@ -23,9 +24,9 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
-        if(string.IsNullOrEmpty(cliente.ClienteImgbiback)) return "A imagem traseira do seu Bi é obrigatória!";
-        if(string.IsNullOrEmpty(cliente.ClienteImgbifront)) return "A imagem frontal do seu Bi é obrigatória!";
-        if(string.IsNullOrEmpty(cliente.ClienteImgrosto)) return "A imagem do seu rosto é obrigatória!";
+        if(cliente.Imgbiback is null) return "A imagem traseira do seu Bi é obrigatória!";
+        if(cliente.Imgbifront is null) return "A imagem frontal do seu Bi é obrigatória!";
+        if(cliente.Imgrosto is null) return "A imagem do seu rosto é obrigatória!";
 
         var client = await _repository.BuscarCliente(new ClienteModel() { Email = cliente.ClienteEmail });
         if (client != null) return "Erro: Email já cadastrado.";
@@ -40,12 +41,35 @@ public class ClienteService: IClienteService
             Avatar = cliente.ClienteAvatar,
             Senha = cliente.ClienteSenha,
             BI = cliente.ClienteBI,
-            Imgbiback = cliente.ClienteImgbiback,
-            Imgbifront = cliente.ClienteImgbifront,
-            Imgrosto = cliente.ClienteImgrosto,
+            Imgbiback = cliente.Imgbiback.FileName,
+            Imgbifront = cliente.Imgbifront.FileName,
+            Imgrosto = cliente.Imgrosto.FileName,
             Pais = cliente.ClientePais,      
         };
-        return await _repository.CriarConta(c);
+        var response = await _repository.CriarConta(c);
+
+        if (response.Contains("Sucesso"))
+        {
+            string fullpath = Path.Combine(Storage, "Cliente", c.Nome.ToString());
+
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+
+            foreach (var item in lote.Files)
+            {
+                string caminhoArquivo = Path.Combine(fullpath, item.FileName);
+                await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+                await item.CopyToAsync(stream);
+            }
+            
+        }
+        return response;
+
+        
+
+
     }
 
     public async Task<string> LogarConta(ClienteDTO cliente)
