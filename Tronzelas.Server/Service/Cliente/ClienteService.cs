@@ -23,15 +23,15 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
-       // if(string.IsNullOrEmpty(cliente.ClienteImgbiback)) return "A imagem traseira do seu Bi é obrigatória!";
-       // if(string.IsNullOrEmpty(cliente.ClienteImgbifront)) return "A imagem frontal do seu Bi é obrigatória!";
-       // if(string.IsNullOrEmpty(cliente.ClienteImgrosto)) return "A imagem do seu rosto é obrigatória!";
+        if(string.IsNullOrEmpty(cliente.ClienteImgbiback)) return "A imagem traseira do seu Bi é obrigatória!";
+        if(string.IsNullOrEmpty(cliente.ClienteImgbifront)) return "A imagem frontal do seu Bi é obrigatória!";
+        if(string.IsNullOrEmpty(cliente.ClienteImgrosto)) return "A imagem do seu rosto é obrigatória!";
 
         var client = await _repository.BuscarCliente(new ClienteModel() { Email = cliente.ClienteEmail });
         if (client != null) return "Erro: Email já cadastrado.";
         
 
-        var p = new ClienteModel()
+        var c = new ClienteModel
         {
             Id = cliente.ClienteId,
             Nome = cliente.ClienteNome,
@@ -40,12 +40,12 @@ public class ClienteService: IClienteService
             Avatar = cliente.ClienteAvatar,
             Senha = cliente.ClienteSenha,
             BI = cliente.ClienteBI,
-            Pais = cliente.ClientePais,
-          //  Imgbiback = cliente.ClienteImgbiback,
-          //  Imgbifront = cliente.ClienteImgbifront,
-          // Imgrosto = cliente.ClienteImgrosto
+            Imgbiback = cliente.ClienteImgbiback,
+            Imgbifront = cliente.ClienteImgbifront,
+            Imgrosto = cliente.ClienteImgrosto,
+            Pais = cliente.ClientePais,      
         };
-        return await _repository.CriarConta(p);
+        return await _repository.CriarConta(c);
     }
 
     public async Task<string> LogarConta(ClienteDTO cliente)
@@ -70,9 +70,9 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
-        if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
+        //if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
-        // Tem necessidade de editar as fotos do bi, front back?
+        
 
         var c = await _repository.BuscarCliente(new ClienteModel() { Id = cliente.ClienteId });
         if (c is null) return "Erro: Cliente não encontrado.";
@@ -84,7 +84,7 @@ public class ClienteService: IClienteService
         c.Senha = cliente.ClienteSenha;
         c.BI = cliente.ClienteBI;
         c.Pais = cliente.ClientePais;
-        // Tem necessidade de editar as fotos do bi, front back?
+        //Tem necessidade de editar as fotos do bi, front back?
         
         return await _repository.EditarPerfil(c);
     }
@@ -120,22 +120,4 @@ public class ClienteService: IClienteService
 
     }
 
-    public  Task<string> FotobiFront(ClienteDTO cliente)
-    {
-        throw new NotImplementedException();
-        /*if(string.IsNullOrEmpty(cliente.ClienteImgbifront)) return "A imagem do seu bi é obrigatória";
-
-        return null;*/
-        
-    }
-
-    public Task<string> FotobiBack(ClienteDTO cliente)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<string> FotoRosto(ClienteDTO cliente)
-    {
-        throw new NotImplementedException();
-    }
 }

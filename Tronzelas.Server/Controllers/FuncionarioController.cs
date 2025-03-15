@@ -14,7 +14,7 @@ namespace Tronzelas.Server.Controllers
         private readonly IFuncionarioService _service = service;
 
 
-        private readonly string Storage = "C:/Users/ruben/images7StorageTronzelas";
+        private readonly string Storage = "C:/Users/ruben/images/StorageTronzelas";
         //private readonly string storage = "C:/Users/THE XABABA/Pictures/StorageTronzelas/";
 
         [HttpPost, Route("/cadastrar/funcionario")]
