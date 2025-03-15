@@ -64,7 +64,7 @@
                     HorizontalOptions="Start"
                     Padding="5"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Nome}" 
+                    <Entry Text="{Binding Usuario.ClienteNome}" 
                         FontSize="20"
                         FontFamily="Roboto"
                         TextColor="Black"
@@ -83,7 +83,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Email}" 
+                    <Entry Text="{Binding Usuario.ClienteEmail}" 
                         FontSize="20"
                         FontFamily="Roboto"
                         TextColor="Black"
@@ -100,16 +100,30 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Telefone}" 
-                        FontSize="20"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="Digite seu numero de telefone"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-                </Border>
+                    <HorizontalStackLayout>
+                        <Picker Title="+244"
+                            BackgroundColor="White"
+                            FontSize="20"
+                            FontFamily="Roboto"
+                            TextColor="Black"
+                            ItemsSource="{Binding Paises}"
+                            ItemDisplayBinding="{Binding PhoneCode}"
+                            SelectedItem="{Binding CodigoSelecionado}"/>
+
+                        <Border Padding="24, -15" StrokeShape="RoundRectangle 40"
+                             HorizontalOptions="Fill"> 
+                            <Entry Text="{Binding Usuario.ClienteTelefone}" 
+                                FontSize="20"
+                                FontFamily="Roboto"
+                                TextColor="Black"
+                                Keyboard="Telephone"
+                                MaxLength="9"
+                                HorizontalOptions="Start"
+                                Placeholder="Digite seu numero de telefone"
+                                PlaceholderColor="#6B7280"
+                                HeightRequest="70"/>
+                        </Border>
+                    </HorizontalStackLayout>
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="3">
@@ -119,7 +133,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Senha}"
+                    <Entry Text="{Binding Usuario.ClienteSenha}"
                         IsPassword="True"  
                         FontSize="20"
                         FontFamily="Roboto"
@@ -156,7 +170,7 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50">
+                <Border Padding="0, 10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50">
                 <Picker Title="Selecione um País"
                     BackgroundColor="White"
                     FontSize="20"
@@ -205,7 +219,8 @@
                 HorizontalOptions="Start"
                 VerticalOptions="Center">
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Check1Command}" />
+                    <TapGestureRecognizer Command="{Binding CheckCommand}" 
+                        CommandParameter="Check1"/>
                 </Image.GestureRecognizers>
             </Image>
             <Label Text="Li e aceito as condições descritas na política de privacidade para tratamento dos meus dados pessoais."
@@ -222,7 +237,8 @@
                 HorizontalOptions="Start"
                 VerticalOptions="Center">
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Check2Command}" />
+                    <TapGestureRecognizer Command="{Binding CheckCommand}" 
+                        CommandParameter="Check2"/>
                 </Image.GestureRecognizers>
             </Image>
             <Label Text="Permitir que “Tronzelas, Lda” me enviem convites para novos leilões."

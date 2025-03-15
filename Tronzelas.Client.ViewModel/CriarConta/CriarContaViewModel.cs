@@ -54,6 +54,17 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(PaisSelecionado));
         }
     }
+
+    private Country codigoSelecionado = new Country(){PhoneCode = "+244"};
+    public Country CodigoSelecionado
+    {
+        get => codigoSelecionado;
+        set
+        {
+            codigoSelecionado = value;
+            OnPropertyChanged(nameof(CodigoSelecionado));
+        }
+    }
     private string check1 = "unchecked.png";
     public string Check1
     {
@@ -92,14 +103,26 @@ public class CriarContaViewModel (): BindableObject
     {
         try
         {
-            using var formData = new MultipartFormDataContent();
-            /* --------------------------------------------------------------------------------------------------- */
-            // Adicionando dados pessoais do usuario
-            formData.Add(new StringContent(Usuario.ClienteNome), "Nome");
-            formData.Add(new StringContent(Usuario.ClienteEmail), "Email");
-            formData.Add(new StringContent(Usuario.ClienteTelefone), "Telefone");
-            formData.Add(new StringContent(Usuario.ClienteSenha), "Senha");
-            formData.Add(new StringContent(PaisSelecionado.CountryName), "Pais");
+            if (Check1 == "unchecked.png" )
+            {
+                await Shell.Current.DisplayAlert("Erro", "Você precisa aceitar os termos de uso e política de privacidade", "OK");
+                return;
+            }
+            if (Usuario.ClienteSenha != ConfirmarSenha)
+            {
+                await Shell.Current.DisplayAlert("Erro", "As senhas não coincidem", "OK");
+                return;
+            }
+            using var formData = new MultipartFormDataContent
+            {
+                /* --------------------------------------------------------------------------------------------------- */
+                // Adicionando dados pessoais do usuario
+                { new StringContent(Usuario.ClienteNome), "Nome" },
+                { new StringContent(Usuario.ClienteEmail), "Email" },
+                { new StringContent(CodigoSelecionado.PhoneCode + Usuario.ClienteTelefone), "Telefone" },
+                { new StringContent(Usuario.ClienteSenha), "Senha" },
+                { new StringContent(PaisSelecionado.CountryName), "Pais" }
+            };
             /* --------------------------------------------------------------------------------------------------- */
             // Adicionando as imagens ao formulário de maneira otimizada
             AdicionarArquivoAoFormData(formData, Usuario.ClienteImgrosto, "Rosto");
@@ -159,28 +182,19 @@ public class CriarContaViewModel (): BindableObject
 
    
 
-    public ICommand Check1Command => new Command( () =>
+    public ICommand CheckCommand => new Command<string>( (string check) =>
     {
-        if (Check1 == "unchecked.png")
+        if(check == "Check1")
         {
-            Check1 = "checked.png";
+            Check1 = Check1 == "unchecked.png" ? "checked.png" : "unchecked.png";
         }
         else
         {
-            Check1 = "unchecked.png";
+            Check2 = Check2 == "unchecked.png" ? "checked.png" : "unchecked.png";
         }
+        
     });
-      public ICommand Check2Command => new Command( () =>
-    {
-        if (Check2 == "unchecked.png")
-        {
-            Check2 = "checked.png";
-        }
-        else
-        {
-            Check2 = "unchecked.png";
-        }
-    });
+    
 
     public ICommand GoToLogarContaView => new Command(async () =>
     {
