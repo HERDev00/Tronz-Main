@@ -4,10 +4,9 @@ using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
 using CountryData.Standard;
-using Microsoft.Maui.Controls;
 using Tronzelas.Client.DTO;
 using MvvmHelpers;
-using Tronzelas.Client.ViewModel.BaseURL;
+
 
 
 
@@ -208,3 +207,5 @@ public class CriarContaViewModel (): BindableObject
     });
 
 }
+
+

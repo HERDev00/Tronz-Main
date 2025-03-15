@@ -57,7 +57,8 @@ public class ClienteService: IClienteService
                 Directory.CreateDirectory(fullpath);
             }
 
-            foreach (var item in lote.Files)
+            IEnumerable<IFormFile>? Files = [ cliente.Imgbiback, cliente.Imgbifront, cliente.Imgrosto ];
+            foreach (var item in Files)
             {
                 string caminhoArquivo = Path.Combine(fullpath, item.FileName);
                 await using var stream = new FileStream(caminhoArquivo, FileMode.Create);

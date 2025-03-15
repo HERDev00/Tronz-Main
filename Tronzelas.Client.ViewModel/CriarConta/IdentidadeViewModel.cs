@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Client.DTO;
 
+
 namespace Tronzelas.Client.ViewModel.CriarConta;
 
 
@@ -13,11 +14,11 @@ public class IdentidadeViewModel : BindableObject
     private string imgRosto = string.Empty;
     private string imgBiFront = string.Empty;
     private string imgBiBack = string.Empty;
-    private Color _biFrontColor = Color.FromArgb("#FFFFFF"); 
-    private Color _biBackColor = Color.FromArgb("#FFFFFF");
-    private Color _rostoColor = Color.FromArgb("#FFFFFF");
+    private string _biFrontColor ="#FFFFFF"; 
+    private string _biBackColor = "#FFFFFF";
+    private string _rostoColor = "#FFFFFF";
 
-    public Color BiFrontColor
+    public string BiFrontColor
     {
         get => _biFrontColor;
         set
@@ -27,7 +28,7 @@ public class IdentidadeViewModel : BindableObject
         }
     }
 
-    public Color BiBackColor
+    public string BiBackColor
     {
         get => _biBackColor;
         set
@@ -37,7 +38,7 @@ public class IdentidadeViewModel : BindableObject
         }
     }
 
-    public Color RostoColor
+    public string RostoColor
     {
         get => _rostoColor;
         set
@@ -88,23 +89,24 @@ public class IdentidadeViewModel : BindableObject
             {
                 case "Rosto":
                     ImgRosto = path;
-                    if (RostoColor == Color.FromArgb("#FFFFFF"))
+                    if (RostoColor == "#FFFFFF")
                     {
-                        RostoColor = Color.FromArgb("#FF0000");
+                        RostoColor ="#FF0000";
+
                     }
                     break;
                 case "BiFront":
                     ImgBiFront = path;
-                    if (BiFrontColor == Color.FromArgb("#FFFFFF"))
+                    if (BiFrontColor == "#FFFFFF")
                     {
-                        BiFrontColor = Color.FromArgb("#FF0000");
+                        BiFrontColor = "#FF0000";
                     }
                     break;
                 case "BiBack":
                     ImgBiBack = path;
-                    if (BiBackColor == Color.FromArgb("#FFFFFF"))
+                    if (BiBackColor == "#FFFFFF")
                     {
-                        BiBackColor = Color.FromArgb("#FF0000");
+                        BiBackColor = "#FF0000";
                     }
                     break;
             }
@@ -113,6 +115,7 @@ public class IdentidadeViewModel : BindableObject
         
     });
 
+    
     public ICommand GoToCriarContaView => new Command(async () =>
     {
         if (string.IsNullOrEmpty(ImgRosto) || string.IsNullOrEmpty(ImgBiFront) || string.IsNullOrEmpty(ImgBiBack))
@@ -130,5 +133,8 @@ public class IdentidadeViewModel : BindableObject
         var usuarioJson = JsonSerializer.Serialize(usuario);
         await Shell.Current.GoToAsync($"CriarContaView?usuarioJson={Uri.EscapeDataString(usuarioJson)}");
     });
+
+    
+
 }
 
