@@ -4,6 +4,7 @@ using Microsoft.Maui.Controls;
 
 namespace Tronzelas.Client.ViewModel.LogarConta
 {
+  
     public class LogarContaViewModel : BindableObject
     {
         private string email;
