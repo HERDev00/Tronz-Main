@@ -23,7 +23,7 @@ public class IdentidadeViewModel : BindableObject
         set
         {
             _biFrontColor = value;
-            OnPropertyChanged();
+            OnPropertyChanged(nameof(BiFrontColor));
         }
     }
 
@@ -33,7 +33,7 @@ public class IdentidadeViewModel : BindableObject
         set
         {
             _biBackColor = value;
-            OnPropertyChanged();
+            OnPropertyChanged(nameof(BiBackColor));
         }
     }
 
@@ -43,7 +43,7 @@ public class IdentidadeViewModel : BindableObject
         set
         {
             _rostoColor = value;
-            OnPropertyChanged();
+            OnPropertyChanged(nameof(RostoColor));
         }
     }
     
