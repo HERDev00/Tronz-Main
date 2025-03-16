@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Windows.Input;
 using Microsoft.Maui.Controls;
 using Tronzelas.Client.DTO;
-using Tronzelas.Client.ViewModel.BaseURL;
+using Tronzelas.Client.ViewModel.Base;
 
 namespace Tronzelas.Client.ViewModel.LogarConta;
 
@@ -12,8 +12,8 @@ public class LogarContaViewModel() : BindableObject
 {
     HttpClient client = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
-    private string? email;
-    private string? senha;
+    private string email = string.Empty;
+    private string senha = string.Empty;
 
     public string Email
     {

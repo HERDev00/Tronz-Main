@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tronzelas.Client.DTO;
 using Tronzelas.Server.Service.Funcionario;
+using Tronzelas.Server.URL;
 using Microsoft.AspNetCore.Http;
 
 
@@ -14,8 +15,7 @@ namespace Tronzelas.Server.Controllers
         private readonly IFuncionarioService _service = service;
 
 
-        private readonly string Storage = "C:/Users/ruben/images/StorageTronzelas";
-        //private readonly string storage = "C:/Users/THE XABABA/Pictures/StorageTronzelas/";
+        private readonly string Storage = URL.Server.Storage;
 
         [HttpPost, Route("/cadastrar/funcionario")]
         public async Task<IActionResult> CadastrarFuncionario(FuncionarioDTO funcionario)
