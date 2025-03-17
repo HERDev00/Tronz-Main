@@ -20,6 +20,8 @@ public class LoteDTOResponse
 
     public string  LoteCor { get; set; } = string.Empty;
 
+    public double LotePrecobase  { get; set; } = 0;
+
     public string LoteNotas {get; set;} = string.Empty;
 
     public string  LoteEstadodoveiculo { get; set; } = string.Empty;

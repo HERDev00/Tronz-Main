@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Client.DTO;
-using Tronzelas.Client.ViewModel.BaseURL;
+using Tronzelas.Client.ViewModel.Base;
 
 namespace Tronzelas.Client.ViewModel.Catalogo;
 

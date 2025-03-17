@@ -1,7 +1,6 @@
 using System;
 using System.Windows.Input;
 using Microsoft.Maui.Controls;
-using Tronzelas.Client.Main;
 
 namespace Tronzelas.Client.ViewModel
 {

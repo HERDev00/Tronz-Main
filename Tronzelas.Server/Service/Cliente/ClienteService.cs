@@ -7,13 +7,14 @@ namespace Tronzelas.Server.Service.Cliente;
 
 public class ClienteService: IClienteService
 {
+    private readonly string Storage = URL.Server.Storage;
     private readonly IClienteRepository _repository;
     public ClienteService(IClienteRepository repository)
     {
         _repository = repository;
     }
 
-    public async Task<string> CriarConta(ClienteDTO cliente)
+    public async Task<string> CriarConta(ClienteCadastrarDTO cliente)
     {
         if (cliente is null) return "Erro: Digite o dados do usuario.";
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
@@ -23,14 +24,15 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
-        if (string.IsNullOrEmpty(cliente.ClienteCidade))  return "Cidade é obrigatória.";
-        if (string.IsNullOrEmpty(cliente.ClienteMorada)) return "Morada é obrigatória.";
+        if(cliente.Imgbiback is null) return "A imagem traseira do seu Bi é obrigatória!";
+        if(cliente.Imgbifront is null) return "A imagem frontal do seu Bi é obrigatória!";
+        if(cliente.Imgrosto is null) return "A imagem do seu rosto é obrigatória!";
 
         var client = await _repository.BuscarCliente(new ClienteModel() { Email = cliente.ClienteEmail });
         if (client != null) return "Erro: Email já cadastrado.";
         
 
-        var p = new ClienteModel()
+        var c = new ClienteModel
         {
             Id = cliente.ClienteId,
             Nome = cliente.ClienteNome,
@@ -39,11 +41,36 @@ public class ClienteService: IClienteService
             Avatar = cliente.ClienteAvatar,
             Senha = cliente.ClienteSenha,
             BI = cliente.ClienteBI,
-            Pais = cliente.ClientePais,
-            Cidade = cliente.ClienteCidade,
-            Morada = cliente.ClienteMorada
+            Imgbiback = cliente.Imgbiback.FileName,
+            Imgbifront = cliente.Imgbifront.FileName,
+            Imgrosto = cliente.Imgrosto.FileName,
+            Pais = cliente.ClientePais,      
         };
-        return await _repository.CriarConta(p);
+        var response = await _repository.CriarConta(c);
+
+        if (response.Contains("Sucesso"))
+        {
+            string fullpath = Path.Combine(Storage, "Cliente", c.Nome.ToString());
+
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+
+            IEnumerable<IFormFile>? Files = [ cliente.Imgbiback, cliente.Imgbifront, cliente.Imgrosto ];
+            foreach (var item in Files)
+            {
+                string caminhoArquivo = Path.Combine(fullpath, item.FileName);
+                await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+                await item.CopyToAsync(stream);
+            }
+            
+        }
+        return response;
+
+        
+
+
     }
 
     public async Task<string> LogarConta(ClienteDTO cliente)
@@ -68,10 +95,9 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
-        if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
+        //if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
-        if (string.IsNullOrEmpty(cliente.ClienteCidade))  return "Cidade é obrigatória.";
-        if (string.IsNullOrEmpty(cliente.ClienteMorada)) return "Morada é obrigatória.";
+        
 
         var c = await _repository.BuscarCliente(new ClienteModel() { Id = cliente.ClienteId });
         if (c is null) return "Erro: Cliente não encontrado.";
@@ -83,8 +109,7 @@ public class ClienteService: IClienteService
         c.Senha = cliente.ClienteSenha;
         c.BI = cliente.ClienteBI;
         c.Pais = cliente.ClientePais;
-        c.Cidade = cliente.ClienteCidade;
-        c.Morada = cliente.ClienteMorada;
+        //Tem necessidade de editar as fotos do bi, front back?
         
         return await _repository.EditarPerfil(c);
     }
@@ -109,8 +134,9 @@ public class ClienteService: IClienteService
             ClienteSenha = c.Senha,
             ClienteBI = c.BI,
             ClientePais = c.Pais,
-            ClienteCidade = c.Cidade,
-            ClienteMorada = c.Morada,
+            ClienteImgbiback = c.Imgbiback,
+            ClienteImgbifront = c.Imgbifront,
+            ClienteImgrosto = c.Imgrosto,
             ClienteEstadoconta = c.Estadoconta
 
         });
@@ -119,5 +145,4 @@ public class ClienteService: IClienteService
 
     }
 
-    
 }

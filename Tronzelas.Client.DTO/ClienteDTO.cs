@@ -12,8 +12,10 @@ public class ClienteDTO
     public string ClienteSenha {get; set;} = string.Empty;
     public string ClienteBI {get; set;} = string.Empty;
     public string ClientePais {get; set;}= string.Empty;
-    public string ClienteCidade {get; set;} = string.Empty;
-    public string ClienteMorada {get; set;} = string.Empty; 
+    public string ClienteImgbifront {get; set;} = string.Empty;
+    public string ClienteImgbiback {get; set;} = string.Empty; 
+    public string ClienteImgrosto { get; set; } = string.Empty;
     public bool ClienteEstadoconta {get; set;} = true;
+   
    
 }

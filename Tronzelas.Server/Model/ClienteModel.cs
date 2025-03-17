@@ -26,14 +26,17 @@ namespace Tronzelas.Server.Model
         [Column("bi")]
         public string BI { get; set; } = string.Empty;
 
+        [Column("imgbifront")]
+        public string Imgbifront { get; set; } = string.Empty;
+
+        [Column("imgbiback")]
+        public string Imgbiback { get; set; } = string.Empty;
+
+        [Column("imgrosto")]
+        public string Imgrosto { get; set; } = string.Empty;
+
         [Column("pais")]
         public string Pais { get; set; } = string.Empty;
-
-        [Column("cidade")]
-        public string Cidade { get; set; } = string.Empty;
-
-        [Column("morada")]
-        public string Morada { get; set; } = string.Empty;
 
         [Column("estadoconta")]
         public bool Estadoconta { get; set; } = true;

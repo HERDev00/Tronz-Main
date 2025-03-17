@@ -1,5 +1,10 @@
-﻿using Microsoft.Maui.Controls.PlatformConfiguration;
+using Microsoft.Maui.Controls.PlatformConfiguration;
 using Tronzelas.Client.View.Leiloes;
+
+using Tronzelas.Client.View.CriarConta;
+using Tronzelas.Client.View.Leiloes;
+using Tronzelas.Client.View.LogarConta;
+
 using Tronzelas.Client.ViewModel;
 
 namespace Tronzelas.Client.Main;

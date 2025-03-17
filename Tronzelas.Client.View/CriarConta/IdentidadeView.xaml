@@ -8,7 +8,7 @@
              Title="IdentidadeView">
 
     <ContentPage.BindingContext>
-        <vm:IdentidadeViewModel/>
+        <vm:IdentidadeViewModel />
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, Auto, Auto" 
@@ -66,7 +66,7 @@
                 FontSize="20"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
-                TextColor="#FFFFFF"
+                TextColor="{Binding BiFrontColor}"
                 HorizontalOptions="Start"/>
             
              <Label Text="Tire a foto na parte frontal do BI"
@@ -77,7 +77,8 @@
             </VerticalStackLayout>
             </HorizontalStackLayout>
             <Border.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding AbrirCameraBiFrontCommand}"/>
+                <TapGestureRecognizer Command="{Binding AbrirCameraCommand}"
+                    CommandParameter="BiFront"/>
             </Border.GestureRecognizers>
         </Border>
 
@@ -99,7 +100,7 @@
                 FontSize="20"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
-                TextColor="#FFFFFF"
+                TextColor="{Binding BiBackColor}"
                 HorizontalOptions="Start"/>
             
              <Label Text="Tire a foto na parte de atrás do BI"
@@ -112,7 +113,8 @@
             </VerticalStackLayout>
             </HorizontalStackLayout>
             <Border.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding AbrirCameraBiBackCommand}"/>
+                <TapGestureRecognizer Command="{Binding AbrirCameraCommand}"
+                    CommandParameter="BiBack"/>
             </Border.GestureRecognizers>
         </Border>
 
@@ -133,7 +135,7 @@
                 FontSize="20"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
-                TextColor="#FFFFFF"
+                TextColor="{Binding RostoColor}"
                 HorizontalOptions="Start"/>
             
              <Label Text="Agora é a parte do rosto lindo"
@@ -146,7 +148,8 @@
             </VerticalStackLayout>
             </HorizontalStackLayout>
             <Border.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding AbrirCameraRostoCommand}"/>
+                <TapGestureRecognizer Command="{Binding AbrirCameraCommand}"
+                    CommandParameter="Rosto"/>
             </Border.GestureRecognizers>
         </Border>
        </VerticalStackLayout>
@@ -172,7 +175,7 @@
                 WidthRequest="-1"
                 HeightRequest="50"
                 HorizontalOptions="Fill"
-                />
+                Command="{Binding GoToCriarContaView}"/>
         
        </Grid>
     </Grid>
