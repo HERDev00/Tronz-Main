@@ -16,9 +16,10 @@ public partial class App : Application
 		InitializeComponent();
 
 		MainPage = new AppShell();
+		OnStart();
 	}
 
-	/*protected override async void OnStart()
+	protected override async void OnStart()
 	{
 		string emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
 		if (emailUsuario != null)
@@ -29,5 +30,5 @@ public partial class App : Application
 		{
 			await Shell.Current.GoToAsync($"//{nameof(StartingPageView)}");
 		}
-	}*/
+	}
 }

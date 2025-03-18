@@ -233,37 +233,18 @@
             ColumnSpacing="10" Padding="0">
 
             
-                <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="Center"
-                    Grid.ColumnSpan="1" Grid.Row="0" Grid.Column="0">
-                <Label.FormattedText>
-                    <FormattedString>
-                        <Span Text="Suporte "  
-                            FontSize="16"
-                            FontFamily="Roboto"
-                            TextDecorations="Underline"
-                            TextColor="#6B7280" />
-                        <Span Text="- Termos de Uso " 
-                            FontSize="16"
-                            FontFamily="Roboto"
-                            FontAttributes="Bold"
-                            TextDecorations="Underline"
-                            TextColor="Black">
-                            <Span.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
-                            </Span.GestureRecognizers>
-                        </Span>
-                        <Span Text="- Políticas de Privacidade" 
-                            FontSize="16"
-                            FontFamily="Roboto"
-                            FontAttributes="Bold"
-                            TextDecorations="Underline"
-                            TextColor="Black">
-                            <Span.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
-                            </Span.GestureRecognizers>
-                        </Span>  
-                    </FormattedString>
-                </Label.FormattedText>
+                <Label HorizontalTextAlignment="Center" HorizontalOptions="Center"
+                    Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0"
+                     Text="Termos de Uso - Políticas de Privacidade" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        FontAttributes="Bold"
+                        TextDecorations="Underline"
+                        TextColor="Black">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToTermosDeUsoView}" />
+                    </Label.GestureRecognizers>
+         
             </Label>
 
             <Image Source="{Binding Check1}" 

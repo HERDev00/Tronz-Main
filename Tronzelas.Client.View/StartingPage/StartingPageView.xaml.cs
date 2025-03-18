@@ -8,7 +8,7 @@ public partial class StartingPageView : ContentPage
 	{
 		InitializeComponent();
 	}
-	protected override async void OnAppearing()
+	/*protected override async void OnAppearing()
 	{
 		string emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
 		if (emailUsuario != null)
@@ -19,5 +19,5 @@ public partial class StartingPageView : ContentPage
 		{
 			await Shell.Current.GoToAsync($"//{nameof(StartingPageView)}");
 		}
-	}
+	}*/
 }

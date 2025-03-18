@@ -10,17 +10,12 @@ namespace Tronzelas.Client.ViewModel.LogarConta;
 
 public class LogarContaViewModel() : BindableObject
 {
-<<<<<<< HEAD
-  
-    public class LogarContaViewModel : BindableObject
-=======
     HttpClient client = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
     private string email = string.Empty;
     private string senha = string.Empty;
 
     public string Email
->>>>>>> 9994babcfb72c0007b23b2ee3ee114695505d1fb
     {
     get => email;
     set

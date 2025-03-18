@@ -138,7 +138,7 @@ public class CriarContaViewModel (): BindableObject
 
                 await Shell.Current.DisplayAlert("Sucesso", "Usuário cadastrado com sucesso!", "OK");
                 await SecureStorage.Default.SetAsync("emailUsuario", Usuario.ClienteEmail);
-                await Shell.Current.GoToAsync("//LeiloesView");
+                await Shell.Current.GoToAsync("LeiloesView");
             }
             else
             {
