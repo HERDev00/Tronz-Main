@@ -1,4 +1,7 @@
-﻿using Tronzelas.Client.View.CriarConta;
+using Microsoft.Maui.Controls.PlatformConfiguration;
+using Tronzelas.Client.View.Leiloes;
+
+using Tronzelas.Client.View.CriarConta;
 using Tronzelas.Client.View.Leiloes;
 using Tronzelas.Client.View.LogarConta;
 using Tronzelas.Client.View.StartingPage;
@@ -14,6 +17,7 @@ public partial class App : Application
 
 		MainPage = new AppShell();
 	}
+
 	/*protected override async void OnStart()
 	{
 		string emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
