@@ -67,10 +67,6 @@ public class ClienteService: IClienteService
             
         }
         return response;
-
-        
-
-
     }
 
     public async Task<string> LogarConta(ClienteDTO cliente)

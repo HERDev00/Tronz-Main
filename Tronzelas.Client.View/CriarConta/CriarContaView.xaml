@@ -25,8 +25,7 @@
         <VerticalStackLayout Grid.Row="1">
             <Label Text="Crie sua conta" 
                 FontSize="32"
-                FontFamily="Roboto"
-                FontAttributes="Bold"
+                FontFamily="RobotoBold"
                 TextColor="Black"
                 HorizontalOptions="Center"/>
             
@@ -53,10 +52,10 @@
         </VerticalStackLayout>
 
         <!-- Linha de Indice 2 -->
-        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
             
             <VerticalStackLayout Grid.Row="0" Spacing="-5">
-                <Label Text="Nome" 
+                <Label Text="Nome Completo" 
                     FontSize="20"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
@@ -184,6 +183,24 @@
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="6">
+                <Label Text="BI" 
+                    FontSize="20"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Usuario.ClienteBI}"
+                        FontSize="20"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Digite o código do seu BI"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="7">
             <Label Text="BI" 
                 FontSize="20"
                 FontFamily="Roboto"
@@ -212,11 +229,45 @@
 
          <!-- Linha de Indice 3 -->
 
-        <Grid Grid.Row="3" RowDefinitions="*, *" RowSpacing="10" ColumnDefinitions="22, *" 
+        <Grid Grid.Row="3" RowDefinitions="Auto, *, *" RowSpacing="10" ColumnDefinitions="22, *" 
             ColumnSpacing="10" Padding="0">
 
+            
+                <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="Center"
+                    Grid.ColumnSpan="1" Grid.Row="0" Grid.Column="0">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Suporte "  
+                            FontSize="16"
+                            FontFamily="Roboto"
+                            TextDecorations="Underline"
+                            TextColor="#6B7280" />
+                        <Span Text="- Termos de Uso " 
+                            FontSize="16"
+                            FontFamily="Roboto"
+                            FontAttributes="Bold"
+                            TextDecorations="Underline"
+                            TextColor="Black">
+                            <Span.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
+                            </Span.GestureRecognizers>
+                        </Span>
+                        <Span Text="- Políticas de Privacidade" 
+                            FontSize="16"
+                            FontFamily="Roboto"
+                            FontAttributes="Bold"
+                            TextDecorations="Underline"
+                            TextColor="Black">
+                            <Span.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToLogarContaView}" />
+                            </Span.GestureRecognizers>
+                        </Span>  
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
             <Image Source="{Binding Check1}" 
-                Grid.Row="0"
+                Grid.Row="1"
                 HorizontalOptions="Start"
                 VerticalOptions="Center">
                 <Image.GestureRecognizers>
@@ -225,7 +276,7 @@
                 </Image.GestureRecognizers>
             </Image>
             <Label Text="Li e aceito as condições descritas na política de privacidade para tratamento dos meus dados pessoais."
-                Grid.Row="0"
+                Grid.Row="1"
                 Grid.Column="1"
                 FontSize="16"
                 FontFamily="Roboto"
@@ -234,7 +285,7 @@
                 VerticalOptions="Center"/>
 
             <Image Source="{Binding Check2}"
-                Grid.Row="1"
+                Grid.Row="2"
                 HorizontalOptions="Start"
                 VerticalOptions="Center">
                 <Image.GestureRecognizers>
@@ -243,7 +294,7 @@
                 </Image.GestureRecognizers>
             </Image>
             <Label Text="Permitir que “Tronzelas, Lda” me enviem convites para novos leilões."
-                Grid.Row="1"
+                Grid.Row="2"
                 Grid.Column="1"
                 FontSize="16"
                 FontFamily="Roboto"

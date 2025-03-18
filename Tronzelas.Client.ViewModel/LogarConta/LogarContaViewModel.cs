@@ -61,6 +61,7 @@ public class LogarContaViewModel() : BindableObject
         if(response.IsSuccessStatusCode)
         {
             await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
+            await SecureStorage.Default.SetAsync("emailUsuario", Email);
             await Shell.Current.GoToAsync("LeiloesView");
         }
         else

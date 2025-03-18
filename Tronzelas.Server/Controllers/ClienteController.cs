@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tronzelas.Client.DTO;
 using Tronzelas.Server.Service.Cliente;
+using Tronzelas.Server.URL;
 
 namespace Tronzelas.Server.Controllers
 {
@@ -11,7 +12,7 @@ namespace Tronzelas.Server.Controllers
     {
         private readonly IClienteService _cliente = cliente;
 
-        private readonly string Storage = "C:/Users/ruben/images/StorageTronzelas";
+        
 
         [HttpPost, Route("/criar/conta")]
         public async Task<IActionResult> CadastrarMembro()
@@ -44,28 +45,7 @@ namespace Tronzelas.Server.Controllers
 
                 };
 
-                // Validar os dados recebidos
-                if (string.IsNullOrEmpty(cliente.ClienteNome))
-                {
-                    return BadRequest("O nome do cliente é obrigatório");
-                }
-
-                if (string.IsNullOrEmpty(cliente.ClienteBI))
-                {
-                    return BadRequest("O número do BI é obrigatório");
-                }
-
-                // Verificar documentos obrigatórios
-                if (cliente.Imgrosto == null)
-                {
-                    return BadRequest("A fotografia do membro é obrigatória");
-                }
-
-                if (cliente.Imgbifront == null || cliente.Imgbiback == null)
-                {
-                    return BadRequest("As imagens do bilhete de identidade são obrigatórias (frente e verso)");
-                }
-
+               
                 // Chamar o serviço para processar o cadastro
                 var resultado = await _cliente.CriarConta(cliente);
 

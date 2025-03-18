@@ -9,6 +9,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
 {
 
     private readonly IFuncionarioRepository _repository = repository;
+    private readonly string Storage = URL.Server.Storage;
 
     public async Task<string> BanirUsuario(int id)
     {
@@ -103,48 +104,69 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         return await _repository.EliminarFuncionario(funcionario);
     }
     
-    public async Task<string> CadastrarLote(LoteDTO lote)
+    public async Task<string> CadastrarLote(StoqueResponseDTO lote)
     {
         if(lote is null) return "Erro: Informe os dados do lote";
-        if(string.IsNullOrEmpty(lote.LoteModelo)) return "Erro: Informe o modelo do veiculo no lote";
-        if(string.IsNullOrEmpty(lote.LoteTipodecarro)) return"Erro: Informe o tipo de carro do lote";
-        if(string.IsNullOrEmpty(lote.LoteFabricante)) return "Erro: Informe o fabricante do carro";
-        if(string.IsNullOrEmpty(lote.LoteNumerodocarro)) return "Erro: Informe o número do carro";
-        if(string.IsNullOrEmpty(lote.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
-        if(string.IsNullOrEmpty(lote.LoteCor)) return "Erro: Informe a cor do veiculo";
-        if(string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veiculo";
-        if(string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) return "Erro: Informe se o veiculo está em leilão ou se já foi leiloado";
-        if(lote.Fotos is null) return "Erro: Selecione as fotos do veiculo";
-        if(lote.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
-        if(lote.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteModelo)) return "Erro: Informe o modelo do veiculo no lote";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteTipodecarro)) return"Erro: Informe o tipo de carro do lote";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteFabricante)) return "Erro: Informe o fabricante do carro";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteNumerodocarro)) return "Erro: Informe o número do carro";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteCor)) return "Erro: Informe a cor do veiculo";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteNotas)) return "Erro: Descreva as condições do veiculo";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteEstadodoveiculo)) return "Erro: Informe se o veiculo está em leilão ou se já foi leiloado";
+        if(lote.Files is null) return "Erro: Selecione as fotos do veiculo";
+        if(lote.Loteres.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
+        if(lote.Loteres.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
         
-        var Lote = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId, Numerodocarro = lote.LoteNumerodocarro });
+        var Lote = await _repository.BuscarLote(new LoteModel { Id = lote.Loteres.LoteId, Numerodocarro = lote.Loteres.LoteNumerodocarro });
         if(Lote is not null) return "Erro: Este lote já foi cadastrado";
 
         var l = new LoteModelResponse
         {
             Lote = new LoteModel
             {
-                Tipodecarro = lote.LoteTipodecarro,
-                Modelo = lote.LoteModelo,
-                Fabricante = lote.LoteFabricante,
-                Numerodocarro = lote.LoteNumerodocarro,
-                Mudancas = lote.LoteMudancas,
-                Tipodemotor = lote.LoteTipodemotor,
-                Cor = lote.LoteCor,
-                Notas = lote.LoteNotas,
-                Estadodoveiculo = lote.LoteEstadodoveiculo,
-                CatalogoFk = lote.LoteCatalogoFk,
-                VendedorFk = lote.LoteVendedorFk,
+                Tipodecarro = lote.Loteres.LoteTipodecarro,
+                Modelo = lote.Loteres.LoteModelo,
+                Fabricante = lote.Loteres.LoteFabricante,
+                Numerodocarro = lote.Loteres.LoteNumerodocarro,
+                Mudancas = lote.Loteres.LoteMudancas,
+                Tipodemotor = lote.Loteres.LoteTipodemotor,
+                Cor = lote.Loteres.LoteCor,
+                Notas = lote.Loteres.LoteNotas,
+                Estadodoveiculo = lote.Loteres.LoteEstadodoveiculo,
+                CatalogoFk = lote.Loteres.LoteCatalogoFk,
+                VendedorFk = lote.Loteres.LoteVendedorFk,
             },
 
-            Fotos = lote.Fotos.Select(x => new FotoModel
+            Fotos = lote.Files.Select(x => new FotoModel
             {
-                Path = x.FotoPath,
+                Path = x.FileName,
             })
 
         };
-        return await _repository.CadastrarLote(l);
+        var response = await _repository.CadastrarLote(l);
+
+         if (response.Contains("Sucesso"))
+         {
+         string fullpath = Path.Combine(Storage, "Lotes");
+
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+            var lista = new List<string>();
+
+            foreach (var item in lote.Files)
+            {
+                string caminhoArquivo = Path.Combine(fullpath, item.FileName);
+                lista.Add(item.FileName);
+                await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+                await item.CopyToAsync(stream);
+            }
+
+         }
+        return response;
 
     }
 
