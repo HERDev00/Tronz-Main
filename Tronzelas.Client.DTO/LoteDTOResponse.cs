@@ -29,4 +29,6 @@ public class LoteDTOResponse
     public int LoteVendedorFk {get; set;}
     
     public int LoteCatalogoFk {get; set;}
+
+    
 }

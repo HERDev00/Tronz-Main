@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Windows.Input;
 using CountryData.Standard;
 using Tronzelas.Client.DTO;
+using Tronzelas.Client.ViewModel.Base;
 using MvvmHelpers;
 
 
@@ -37,7 +38,7 @@ public class CriarContaViewModel (): BindableObject
             usuarioJson = value;
             if(!string.IsNullOrEmpty(usuarioJson))
             {
-            usuario = JsonSerializer.Deserialize<ClienteDTO>(usuarioJson) ?? new ClienteDTO();
+            Usuario = JsonSerializer.Deserialize<ClienteDTO>(usuarioJson) ?? new ClienteDTO();
 
             }
         }
@@ -130,13 +131,14 @@ public class CriarContaViewModel (): BindableObject
             AdicionarArquivoAoFormData(formData, Usuario.ClienteImgbiback, "BilheteVerso");
             /* --------------------------------------------------------------------------------------------------- */
             // Enviando os dados para a API
-            var response = await client.PostAsync("criar/conta", formData);
+            var response = await client.PostAsync($"{UrlPath.BaseUrlPath}/criar/conta", formData);
 
             if (response.IsSuccessStatusCode)
             {
 
                 await Shell.Current.DisplayAlert("Sucesso", "Usuário cadastrado com sucesso!", "OK");
-                await Shell.Current.GoToAsync("//LeiloesView");
+                await SecureStorage.Default.SetAsync("emailUsuario", Usuario.ClienteEmail);
+                await Shell.Current.GoToAsync("LeiloesView");
             }
             else
             {
@@ -203,7 +205,14 @@ public class CriarContaViewModel (): BindableObject
 
     public ICommand GotoIdentidadeView => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("IdentidadeView");
+        var usuarioJson = JsonSerializer.Serialize(Usuario);
+        await Shell.Current.GoToAsync($"IdentidadeView?usuarioJson={Uri.EscapeDataString(usuarioJson)}");
+    });
+    
+    public ICommand GoToTermosView => new Command(async () =>
+    {
+        var usuarioJson = JsonSerializer.Serialize(Usuario);
+        await Shell.Current.GoToAsync($"TermosView?usuarioJson={Uri.EscapeDataString(usuarioJson)}");
     });
 
 }

@@ -15,7 +15,10 @@ public partial class AppShell : Shell
 		InitializeComponent();
 		RegistrarRotas();
 	}
-
+	protected override void OnNavigating(ShellNavigatingEventArgs args)
+	{
+		base.OnNavigating(args);
+	}
 	private void RegistrarRotas()
 	{
 		Routing.RegisterRoute(nameof(StartingPageView), typeof(StartingPageView));

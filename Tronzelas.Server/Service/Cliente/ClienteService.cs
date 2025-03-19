@@ -57,7 +57,7 @@ public class ClienteService: IClienteService
                 Directory.CreateDirectory(fullpath);
             }
 
-            IEnumerable<IFormFile>? Files = [ cliente.Imgbiback, cliente.Imgbifront, cliente.Imgrosto ];
+            IEnumerable<IFormFile>? Files = new List<IFormFile> { cliente.Imgbiback, cliente.Imgbifront, cliente.Imgrosto };
             foreach (var item in Files)
             {
                 string caminhoArquivo = Path.Combine(fullpath, item.FileName);
@@ -67,10 +67,6 @@ public class ClienteService: IClienteService
             
         }
         return response;
-
-        
-
-
     }
 
     public async Task<string> LogarConta(ClienteDTO cliente)
