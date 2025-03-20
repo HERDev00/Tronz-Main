@@ -11,12 +11,43 @@
         <vm:LeiloesViewModel />
     </ContentPage.BindingContext>
 
-    <StackLayout Padding="15">
-        <CollectionView ItemsSource="{Binding Catalogos}" SelectionMode="None">
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, *">
+       <VerticalStackLayout Grid.Row="0" Spacing="-10">
+        <Grid HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 0">
+            <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="80" WidthRequest="80" HorizontalOptions="Start"/>
+            <Image Source="lot.png" Grid.Column="1" HeightRequest="35" WidthRequest="35" HorizontalOptions="End"/>
+        </Grid>
+        <Line X1 ="0"
+            X2="500"
+            StrokeThickness="1"
+            Stroke="#6B7280"/>
+        
+        </VerticalStackLayout>
+        
+        <StackLayout Grid.Row="1" Padding="30, 10" >
+        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" Padding="10" HeightRequest="50">
+            <HorizontalStackLayout Spacing="10">
+                <Image Source="search.png" 
+                        HeightRequest="20"
+                        WidthRequest="20"
+                        HorizontalOptions="End"/>
+            <Entry Text="{Binding Usuario.ClienteEmail}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+            </HorizontalStackLayout>
+        </Border>
+        </StackLayout>
+        <CollectionView Grid.Row="2"  ItemsSource="{Binding Catalogos}"  SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid Padding="10 " RowSpacing="1" RowDefinitions="200, Auto, Auto, Auto, Auto">
-                        <Image Source="{Binding CatalogoImagem}" Grid.Row="0"/>
+                    <StackLayout Padding="10 " Spacing="1">
+                        
+                        <Image Source="car.png" Grid.Row="0" Aspect="AspectFit"/>
                         <Label Text="{Binding CatalogoTitulo}" 
                             Grid.Row="1"
                             FontAttributes="Bold"
@@ -30,14 +61,10 @@
                             Grid.Row="3"
                             TextColor="Gray"
                             HorizontalOptions="Center"/>
-                        <Button Text="Ver catálogo" Command="{Binding GotoCatalogoView}"
-                            Grid.Row="4" 
-                            BackgroundColor="Black"
-                            TextColor="White"/>
-                        <Grid.GestureRecognizers>
+                        <StackLayout.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
-                        </Grid.GestureRecognizers>
-                    </Grid>
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>
@@ -48,5 +75,22 @@
                 </Grid>
             </CollectionView.EmptyView>
         </CollectionView>
-    </StackLayout>
+
+     
+        <VerticalStackLayout VerticalOptions="End" Grid.Row="4" 
+            BackgroundColor="#FFFFFF">
+            <Line X1 ="0"
+                X2="500"
+                StrokeThickness="2"
+                Stroke="#6B7280"/>
+        
+        <HorizontalStackLayout Spacing="66" Padding="20, 10">
+            <Image Source="home1.png" HeightRequest="35" WidthRequest="35"/>
+            <Image Source="bell.png" HeightRequest="35" WidthRequest="35"/>
+            <Image Source="gavel.png" HeightRequest="35" WidthRequest="35"/>
+            <Image Source="user.png" HeightRequest="35" WidthRequest="35"/>
+
+        </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
 </ContentPage>
