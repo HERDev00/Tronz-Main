@@ -13,9 +13,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Client.ViewModel"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Client.DTO", "Tronzelas.Client.DTO\Tronzelas.Client.DTO.csproj", "{888EB1F7-1B48-4848-8D74-DA3A33E03255}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Apptronzela.Admin", "Apptronzela.Admin\Apptronzela.Admin.csproj", "{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Apptronzelas.Core", "Apptronzelas.Core\Apptronzelas.Core.csproj", "{88E773E5-CBEA-4ECE-BB15-8529E153A5FA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin", "Apptronzela.Admin\Tronzelas.Admin.csproj", "{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -47,10 +45,6 @@ Global
 		{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}.Release|Any CPU.Build.0 = Release|Any CPU
-		{88E773E5-CBEA-4ECE-BB15-8529E153A5FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{88E773E5-CBEA-4ECE-BB15-8529E153A5FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{88E773E5-CBEA-4ECE-BB15-8529E153A5FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{88E773E5-CBEA-4ECE-BB15-8529E153A5FA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
