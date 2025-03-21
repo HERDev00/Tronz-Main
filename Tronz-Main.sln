@@ -13,7 +13,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Client.ViewModel"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Client.DTO", "Tronzelas.Client.DTO\Tronzelas.Client.DTO.csproj", "{888EB1F7-1B48-4848-8D74-DA3A33E03255}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin", "Apptronzela.Admin\Tronzelas.Admin.csproj", "{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tronzelas.Admin", "Tronzelas.Admin", "{34CDE132-5634-79D0-4FA6-C5C86EE04C12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.Main", "Tronzelas.Admin\Tronzelas.Admin.Main\Tronzelas.Admin.Main.csproj", "{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.View", "Tronzelas.Admin\Tronzelas.Admin.View\Tronzelas.Admin.View.csproj", "{D9E39BA7-B50D-476C-96D5-2164109895A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.ViewModel", "Tronzelas.Admin\Tronzelas.Admin.ViewModel\Tronzelas.Admin.ViewModel.csproj", "{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.DTO", "Tronzelas.Admin\Tronzelas.Admin.DTO\Tronzelas.Admin.DTO.csproj", "{BD562758-EAD3-4288-81B6-C828A10F1ADB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,15 +49,33 @@ Global
 		{888EB1F7-1B48-4848-8D74-DA3A33E03255}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{888EB1F7-1B48-4848-8D74-DA3A33E03255}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{888EB1F7-1B48-4848-8D74-DA3A33E03255}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E6E0C9AB-B42C-4D0D-9673-8A48DF3D2E32}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD562758-EAD3-4288-81B6-C828A10F1ADB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD562758-EAD3-4288-81B6-C828A10F1ADB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD562758-EAD3-4288-81B6-C828A10F1ADB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD562758-EAD3-4288-81B6-C828A10F1ADB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4004A63F-88FC-463C-8CD2-055E32C57152}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF} = {34CDE132-5634-79D0-4FA6-C5C86EE04C12}
+		{D9E39BA7-B50D-476C-96D5-2164109895A3} = {34CDE132-5634-79D0-4FA6-C5C86EE04C12}
+		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1} = {34CDE132-5634-79D0-4FA6-C5C86EE04C12}
+		{BD562758-EAD3-4288-81B6-C828A10F1ADB} = {34CDE132-5634-79D0-4FA6-C5C86EE04C12}
 	EndGlobalSection
 EndGlobal
