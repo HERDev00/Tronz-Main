@@ -65,7 +65,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Tronzelas.Admin.DTO\Tronzelas.Admin.DTO.csproj" />
+	  <ProjectReference Include="..\..\Tronzelas.Client.DTO\Tronzelas.Client.DTO.csproj" />
 	  <ProjectReference Include="..\Tronzelas.Admin.ViewModel\Tronzelas.Admin.ViewModel.csproj" />
 	  <ProjectReference Include="..\Tronzelas.Admin.View\Tronzelas.Admin.View.csproj" />
 	</ItemGroup>
