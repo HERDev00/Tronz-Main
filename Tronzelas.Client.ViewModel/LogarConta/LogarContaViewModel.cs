@@ -37,38 +37,47 @@ public class LogarContaViewModel() : BindableObject
 
     public ICommand LogarCommand => new Command(async () =>
     {
-        if (string.IsNullOrEmpty(Email))
-        {
-            await Shell.Current!.DisplayAlert("Erro", "O e-mail é um campo obrigatório", "Ok");
-            return;
-        }
-        else if(string.IsNullOrEmpty(Senha))
-        {
-            await Shell.Current!.DisplayAlert("Erro", "A senha é um campo obrigatório", "Ok");
-            return;
-        }
-        var usuario = new ClienteDTO
-        {
-            ClienteEmail = Email,
-            ClienteSenha = Senha
-        };
+        try{
+            if (string.IsNullOrEmpty(Email))
+            {
+                await Shell.Current!.DisplayAlert("Erro", "O e-mail é um campo obrigatório", "Ok");
+                return;
+            }
+            else if(string.IsNullOrEmpty(Senha))
+            {
+                await Shell.Current!.DisplayAlert("Erro", "A senha é um campo obrigatório", "Ok");
+                return;
+            }
+            var usuario = new ClienteDTO
+            {
+                ClienteEmail = Email,
+                ClienteSenha = Senha
+            };
 
-        var url = $"{UrlPath.BaseUrlPath}/logar/conta";
-        var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
-        var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var url = $"{UrlPath.BaseUrlPath}/logar/conta";
+            var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-        var response = await client.PostAsync(url, content);
-        if(response.IsSuccessStatusCode)
-        {
-            await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
-            await SecureStorage.Default.SetAsync("emailUsuario", Email);
-            await Shell.Current.GoToAsync("LeiloesView");
-        }
-        else
-        {
-            await Shell.Current!.DisplayAlert("Erro", "Email ou senha incorretos", "Ok");
-        }
+            var response = await client.PostAsync(url, content);
+            if(response.IsSuccessStatusCode)
+            {
+                await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
+                await SecureStorage.Default.SetAsync("emailUsuario", Email);
+                await Shell.Current.GoToAsync("LeiloesView");
+            }
+            else
+            {
+            string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
 
+            }
+
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
+        }
+        
     });
 
 
