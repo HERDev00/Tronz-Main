@@ -1,7 +1,9 @@
 using System;
 using Tronzelas.Client.DTO;
 using Tronzelas.Server.Model;
+using Tronzelas.Server.Model.Sms;
 using Tronzelas.Server.Repository.Funcionario;
+using Tronzelas.Server.Service.Sms;
 
 namespace Tronzelas.Server.Service.Funcionario;
 

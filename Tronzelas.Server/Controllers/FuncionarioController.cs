@@ -4,15 +4,18 @@ using Tronzelas.Client.DTO;
 using Tronzelas.Server.Service.Funcionario;
 using Tronzelas.Server.URL;
 using Microsoft.AspNetCore.Http;
+using Tronzelas.Server.Service.Sms;
+using Tronzelas.Server.Model.Sms;
 
 
 namespace Tronzelas.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class FuncionarioController (IFuncionarioService service): ControllerBase
+    public class FuncionarioController (IFuncionarioService service, ISMS isms): ControllerBase
     {
         private readonly IFuncionarioService _service = service;
+        private readonly ISMS _isms = isms;
 
 
         private readonly string Storage = URL.Server.Storage;
@@ -22,6 +25,23 @@ namespace Tronzelas.Server.Controllers
         {
             if(funcionario is null) return BadRequest("Erro: Informe os dados do funcionario!");
             var resp = await _service.CadastrarFuncionario(funcionario);
+                
+            var mensagem = new Mensagem
+            {
+                Destinatario = funcionario.FuncionarioTelefone,
+                DescricaoSMS = "Bem vindo a Tronzelas, voçê foi escolhido para fazer parte da equipe!",
+            };
+
+            var sms = new EnviarMensagem
+            {
+             Mensagem = mensagem
+            };
+
+                var response = await _isms.EnviarSMS(sms);
+                if(response is null) return BadRequest();
+                if(response.Sucesso) return Ok(response.Mensagem);
+
+                
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 

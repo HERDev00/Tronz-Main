@@ -1,21 +1,23 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tronzelas.Client.DTO;
+using Tronzelas.Server.Model.Sms;
 using Tronzelas.Server.Service.Cliente;
+using Tronzelas.Server.Service.Sms;
 using Tronzelas.Server.URL;
 
 namespace Tronzelas.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ClienteController (IClienteService cliente): ControllerBase
+    public class ClienteController (IClienteService cliente, ISMS isms): ControllerBase
     {
         private readonly IClienteService _cliente = cliente;
-
-        
+        private readonly ISMS _isms = isms;
+        private EnviarMensagem sms;
 
         [HttpPost, Route("/criar/conta")]
-        public async Task<IActionResult> CadastrarMembro()
+        public async Task<IActionResult> CadastrarMembro(ClienteDTO Cliente)
         {
             try
             {
@@ -45,9 +47,25 @@ namespace Tronzelas.Server.Controllers
 
                 };
 
-               
                 // Chamar o serviço para processar o cadastro
                 var resultado = await _cliente.CriarConta(cliente);
+
+             var mensagem = new Mensagem
+             {
+                Destinatario = cliente.ClienteTelefone,
+                DescricaoSMS = "Bem vindo a Tronzelas, a sua conta foi criada com sucesso!",
+             };
+
+            var sms = new EnviarMensagem
+            {
+                Mensagem = mensagem
+            };
+                
+                var response = await _isms.EnviarSMS(sms);
+                if(response is null) return BadRequest();
+                if(response.Sucesso) return Ok(response.Mensagem);
+
+                return StatusCode(500, "Erro interno");
 
                 return resultado.Contains("sucesso", StringComparison.CurrentCultureIgnoreCase) ?
                  StatusCode(201, resultado) :
