@@ -9,21 +9,19 @@ public partial class App : Application
 	public App()
 	{
 		InitializeComponent();
-
-		MainPage = new AppShell();
-		OnStart();
+		
 	}
 
-	protected override async void OnStart()
+	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		string? emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
-		if (emailUsuario != null)
+		string? emailUsuario = SecureStorage.Default.GetAsync("emailUsuario").Result;
+		if (!string.IsNullOrEmpty(emailUsuario))
 		{
-			await Shell.Current.GoToAsync($"{nameof(LeiloesView)}");
+			return new Window(MainPage = new AppShell());
 		}
 		else
 		{
-			await Shell.Current.GoToAsync($"{nameof(StartingPageView)}");
+			return new Window(MainPage = new StartShell());
 		}
 	}
 }

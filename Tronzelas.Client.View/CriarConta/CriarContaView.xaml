@@ -4,12 +4,10 @@
              x:Class="Tronzelas.Client.View.CriarConta.CriarContaView"
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.CriarConta;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
+            Shell.TabBarIsVisible="False"
              BackgroundColor="White"
              Title="CriarContaView">
 
-    <ContentPage.BindingContext>
-        <vm:CriarContaViewModel />
-    </ContentPage.BindingContext>
 
     <ScrollView >
     <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" 

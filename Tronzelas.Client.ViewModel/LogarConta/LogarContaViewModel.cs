@@ -5,11 +5,13 @@ using System.Windows.Input;
 using Microsoft.Maui.Controls;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
+using Tronzelas.Client.ViewModel.INavigationService;
 
 namespace Tronzelas.Client.ViewModel.LogarConta;
 
-public class LogarContaViewModel() : BindableObject
+public class LogarContaViewModel(INavigationServices nav) : BindableObject
 {
+    private readonly INavigationServices nav = nav;
     HttpClient client = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
     private string email = string.Empty;
@@ -63,7 +65,8 @@ public class LogarContaViewModel() : BindableObject
             {
                 await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
-                await Shell.Current.GoToAsync("LeiloesView");
+                nav.NavigateToAsync();
+                
             }
             else
             {

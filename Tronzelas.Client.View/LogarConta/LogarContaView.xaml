@@ -5,12 +5,10 @@
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.LogarConta;assembly=Tronzelas.Client.ViewModel"
              BackgroundColor="#FFFFFF"
              Shell.NavBarIsVisible="False"
+              Shell.TabBarIsVisible="False"
              Title="Login">
 
-    <ContentPage.BindingContext>
-        <vm:LogarContaViewModel/>
-    </ContentPage.BindingContext>
-
+    
 
     <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">
        
