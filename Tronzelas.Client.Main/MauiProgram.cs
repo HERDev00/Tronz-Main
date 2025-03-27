@@ -1,5 +1,7 @@
 ﻿using DotNet.Meteor.HotReload.Plugin;
 using Microsoft.Extensions.Logging;
+using Tronzelas.Client.Main.NavigationService;
+using Tronzelas.Client.ViewModel.INavigationService;
 
 namespace Tronzelas.Client.Main;
 
@@ -24,6 +26,8 @@ public static class MauiProgram
 				fonts.AddFont("Roboto-SemiBold.ttf", "RobotoSemiBold");
 
 			});
+
+			builder.Services.AddTransient<INavigationServices, NavigationServices>();
 			
 
 #if DEBUG

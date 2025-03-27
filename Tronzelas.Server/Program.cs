@@ -17,6 +17,7 @@ using Tronzelas.Server.Service.Lance;
 using Tronzelas.Server.Service.Leilao;
 using Tronzelas.Server.Service.Lote;
 using Tronzelas.Server.Service.Notificacao;
+using Tronzelas.Server.Service.Sms;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -50,6 +51,7 @@ builder.Services.AddTransient<IFotoService, FotoService>();
 builder.Services.AddTransient<ILeilaoService, LeilaoService>();
 builder.Services.AddTransient<ILanceService, LanceService>();
 builder.Services.AddTransient<IClienteService, ClienteService>();
+builder.Services.AddTransient<ISMS, SMSService>();
 
 var app = builder.Build();
 
@@ -77,6 +79,8 @@ app.UseStaticFiles(
         }
     }
 );
+
+
 
 
 if(!app.Environment.IsDevelopment())

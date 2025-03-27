@@ -1,7 +1,9 @@
 using System;
 using Tronzelas.Client.DTO;
 using Tronzelas.Server.Model;
+using Tronzelas.Server.Model.Sms;
 using Tronzelas.Server.Repository.Cliente;
+using Tronzelas.Server.Service.Sms;
 
 namespace Tronzelas.Server.Service.Cliente;
 
@@ -16,6 +18,7 @@ public class ClienteService: IClienteService
 
     public async Task<string> CriarConta(ClienteCadastrarDTO cliente)
     {
+
         if (cliente is null) return "Erro: Digite o dados do usuario.";
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   

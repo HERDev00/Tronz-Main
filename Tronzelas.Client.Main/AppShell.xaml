@@ -3,13 +3,42 @@
     x:Class="Tronzelas.Client.Main.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Tronzelas.Client.View.StartingPage;assembly=Tronzelas.Client.View"
-    Shell.FlyoutBehavior="Disabled"
+
+    xmlns:local.leiloes="clr-namespace:Tronzelas.Client.View.Leiloes;assembly=Tronzelas.Client.View"
+    xmlns:local.notificacoes="clr-namespace:Tronzelas.Client.View.Notificacoes;assembly=Tronzelas.Client.View"
+    xmlns:local.perfil="clr-namespace:Tronzelas.Client.View.Perfil;assembly=Tronzelas.Client.View"
+    xmlns:local.catalogo="clr-namespace:Tronzelas.Client.View.Catalogo;assembly=Tronzelas.Client.View"
+    
     Title="Tronzelas.Client.Main">
 
-    <ShellContent
-        Title="Start"
-        ContentTemplate="{DataTemplate local:StartingPageView}"
-        Route="StartingPageView"/>
+    
+
+    <TabBar FlyoutDisplayOptions="AsMultipleItems">
+
+        <Tab Title="Home"
+            Icon="home.png">
+            <ShellContent ContentTemplate="{DataTemplate local.leiloes:LeiloesView}"
+                Route="LeiloesView"/>
+        </Tab>
+        
+         <Tab Title="Notificações"
+            Icon="bell.png">
+            <ShellContent ContentTemplate="{DataTemplate local.notificacoes:NotificacoesView}"/>
+        </Tab>
+
+         <Tab Title="Leilões"
+            Icon="gavel.png">
+            <ShellContent ContentTemplate="{DataTemplate local.catalogo:CatalogoView}"/>
+        </Tab>
+
+        <Tab Title="Perfil"
+            Icon="user.png">
+            <ShellContent ContentTemplate="{DataTemplate local.perfil:PerfilView}"/> 
+        </Tab>
+
+        
+    </TabBar>
+    
+
 
 </Shell>
