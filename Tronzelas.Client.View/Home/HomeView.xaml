@@ -1,22 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Tronzelas.Client.View.Leiloes.LeiloesView"
-             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Leiloes;assembly=Tronzelas.Client.ViewModel"
+             x:Class="Tronzelas.Client.View.Home.HomeView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
-            Shell.TabBarIsVisible="True"
+             Shell.TabBarIsVisible="True"
              BackgroundColor="White"
              Title="Leilões">
 
     <ContentPage.BindingContext>
-        <vm:LeiloesViewModel />
+        <vm:HomeViewModel />
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, Auto, *, Auto">
        <VerticalStackLayout Grid.Row="0" Spacing="-10">
-            <Grid HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 0">
-                <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="80" WidthRequest="80" HorizontalOptions="Start"/>
-                <Image Source="lot.png" Grid.Column="1" HeightRequest="35" WidthRequest="35" HorizontalOptions="End"/>
+            <Grid HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 5">
+                <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="60" WidthRequest="70" HorizontalOptions="Start"/>
+                <Image Source="lot.png" Grid.Column="1" HeightRequest="30" WidthRequest="30" HorizontalOptions="End">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GotoMyLotesView}" />
+                    </Image.GestureRecognizers>
+                </Image>
             </Grid>
             <Line X1 ="0"
                 X2="500"
@@ -26,7 +30,7 @@
         </VerticalStackLayout>
         
         <StackLayout Grid.Row="1" Padding="30, 10" >
-        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" Padding="10" HeightRequest="50">
+        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" Padding="10" HeightRequest="40">
             <HorizontalStackLayout Spacing="10">
                 <Image Source="search.png" 
                         HeightRequest="20"

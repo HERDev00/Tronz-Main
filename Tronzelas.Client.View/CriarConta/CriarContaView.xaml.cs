@@ -11,8 +11,4 @@ public partial class CriarContaView : ContentPage
 		InitializeComponent();
 	}
 
-	public CriarContaView(INavigationServices nav) : this()
-	{
-		BindingContext = new CriarContaViewModel(nav);
-	}
 }

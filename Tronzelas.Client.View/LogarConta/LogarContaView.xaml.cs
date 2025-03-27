@@ -10,11 +10,5 @@ namespace Tronzelas.Client.View.LogarConta
 			InitializeComponent();
 			
 		}
-
-		public LogarContaView(INavigationServices nav) : this()
-		{
-
-			BindingContext = new LogarContaViewModel(nav);
-		}
 	}
 }

@@ -5,13 +5,11 @@ using System.Windows.Input;
 using Microsoft.Maui.Controls;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
-using Tronzelas.Client.ViewModel.INavigationService;
 
 namespace Tronzelas.Client.ViewModel.LogarConta;
 
-public class LogarContaViewModel(INavigationServices nav) : BindableObject
+public class LogarContaViewModel() : BindableObject
 {
-    private readonly INavigationServices nav = nav;
     HttpClient client = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
     private string email = string.Empty;
@@ -57,15 +55,24 @@ public class LogarContaViewModel(INavigationServices nav) : BindableObject
             };
 
             var url = $"{UrlPath.BaseUrlPath}/logar/conta";
+            var url1 = $"{UrlPath.BaseUrlPath}/buscar/cliente";
             var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await client.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
+                var info = await client.PostAsync(url1, content);
+                var jsonInfo = await info.Content.ReadAsStringAsync();
+                var cliente = JsonSerializer.Deserialize<ClienteDTO>(jsonInfo, options);
+
                 await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
+                await SecureStorage.Default.SetAsync("idUsuario", cliente.ClienteId.ToString());
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
-                nav.NavigateToAsync();
+                await SecureStorage.Default.SetAsync("nomeUsuario", cliente.ClienteNome);
+                await SecureStorage.Default.SetAsync("avatarUsuario", cliente.ClienteAvatar);
+
+                await Shell.Current.GoToAsync("//HomeView");
                 
             }
             else
@@ -93,6 +100,7 @@ public class LogarContaViewModel(INavigationServices nav) : BindableObject
     {
         await Shell.Current.GoToAsync("LeiloesView");
     });
+
 }
     
 

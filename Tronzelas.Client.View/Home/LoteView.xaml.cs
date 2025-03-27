@@ -1,5 +1,4 @@
-
-namespace Tronzelas.Client.View.Lotes;
+namespace Tronzelas.Client.View.Home;
 
 public partial class LoteView : ContentPage
 {

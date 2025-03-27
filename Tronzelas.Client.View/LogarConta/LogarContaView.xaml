@@ -8,6 +8,9 @@
               Shell.TabBarIsVisible="False"
              Title="Login">
 
+    <ContentPage.BindingContext>
+        <vm:LogarContaViewModel/>
+    </ContentPage.BindingContext>
     
 
     <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">

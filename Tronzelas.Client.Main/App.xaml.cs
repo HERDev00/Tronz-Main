@@ -1,6 +1,7 @@
 using Microsoft.Maui.Controls.PlatformConfiguration;
-using Tronzelas.Client.View.Leiloes;
+
 using Tronzelas.Client.View.StartingPage;
+using Tronzelas.Client.View.Home;
 
 namespace Tronzelas.Client.Main;
 
@@ -9,19 +10,20 @@ public partial class App : Application
 	public App()
 	{
 		InitializeComponent();
-		
+		MainPage = new AppShell();
+		OnStart();
 	}
 
-	protected override Window CreateWindow(IActivationState? activationState)
+	protected override async void OnStart()
 	{
-		string? emailUsuario = SecureStorage.Default.GetAsync("emailUsuario").Result;
-		if (!string.IsNullOrEmpty(emailUsuario))
+		string? emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
+		if (emailUsuario != null)
 		{
-			return new Window(MainPage = new AppShell());
+			await Shell.Current.GoToAsync($"//{nameof(HomeView)}");
 		}
 		else
 		{
-			return new Window(MainPage = new StartShell());
+			await Shell.Current.GoToAsync($"///{nameof(StartingPageView)}");
 		}
 	}
 }

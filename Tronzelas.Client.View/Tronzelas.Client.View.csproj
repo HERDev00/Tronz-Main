@@ -27,13 +27,4 @@
 	  <ProjectReference Include="..\Tronzelas.Client.ViewModel\Tronzelas.Client.ViewModel.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <Compile Update="Catalogo\CatalogoView.xaml.cs">
-	    <DependentUpon>CatalogoView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="Lotes\LoteView.xaml.cs">
-	    <DependentUpon>LoteView.xaml</DependentUpon>
-	  </Compile>
-	</ItemGroup>
-
 </Project>

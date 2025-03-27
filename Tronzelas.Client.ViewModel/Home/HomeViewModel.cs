@@ -5,15 +5,14 @@ using System.Windows.Input;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 
-namespace Tronzelas.Client.ViewModel.Catalogo;
+namespace Tronzelas.Client.ViewModel.Home;
 
-public class CatalogoViewModel : BindableObject
+public class HomeViewModel: BindableObject
 {
-
     HttpClient client;
     JsonSerializerOptions options;
 
-    public CatalogoViewModel()
+    public HomeViewModel()
     {
         client = new HttpClient();
         options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
@@ -22,31 +21,31 @@ public class CatalogoViewModel : BindableObject
 
    
 
-    private ObservableCollection<LoteDTO> _lotes = [];
-    public ObservableCollection<LoteDTO> Lotes
+    private ObservableCollection<CatalogoDTO>? _catalogos = [];
+    public ObservableCollection<CatalogoDTO>? Catalogos
     {
-        get => _lotes;
+        get => _catalogos;
         set
         {
-            _lotes = value;
-            OnPropertyChanged(nameof(Lotes));
+            _catalogos = value;
+            OnPropertyChanged(nameof(Catalogos));
         }
     }
 
-    public ICommand ListarLotesCommand => new Command(async () =>
+    public ICommand ListarCatalogosCommand => new Command(async () =>
     {
         await Listar();
     });
 
      private async Task Listar()
     {
-        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
+        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
             }
         }
     }
@@ -55,4 +54,11 @@ public class CatalogoViewModel : BindableObject
     {
         await Shell.Current.GoToAsync("CatalogoView");
     });
+
+     public ICommand GotoMyLotesView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("MyLotesView");
+    });
+
+    
 }

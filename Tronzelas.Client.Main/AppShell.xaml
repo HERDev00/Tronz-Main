@@ -3,22 +3,27 @@
     x:Class="Tronzelas.Client.Main.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-
-    xmlns:local.leiloes="clr-namespace:Tronzelas.Client.View.Leiloes;assembly=Tronzelas.Client.View"
+    xmlns:local.start="clr-namespace:Tronzelas.Client.View.StartingPage;assembly=Tronzelas.Client.View"
+    xmlns:local.home="clr-namespace:Tronzelas.Client.View.Home;assembly=Tronzelas.Client.View"
     xmlns:local.notificacoes="clr-namespace:Tronzelas.Client.View.Notificacoes;assembly=Tronzelas.Client.View"
     xmlns:local.perfil="clr-namespace:Tronzelas.Client.View.Perfil;assembly=Tronzelas.Client.View"
-    xmlns:local.catalogo="clr-namespace:Tronzelas.Client.View.Catalogo;assembly=Tronzelas.Client.View"
+   
     
     Title="Tronzelas.Client.Main">
 
     
+    <ShellContent ContentTemplate="{DataTemplate local.start:StartingPageView}"
+                  Title="Start"
+                  Icon="home.png"
+                  Route="StartingPageView"
+                  FlyoutItemIsVisible="False"/>
 
     <TabBar FlyoutDisplayOptions="AsMultipleItems">
 
         <Tab Title="Home"
             Icon="home.png">
-            <ShellContent ContentTemplate="{DataTemplate local.leiloes:LeiloesView}"
-                Route="LeiloesView"/>
+            <ShellContent ContentTemplate="{DataTemplate local.home:HomeView}"
+                Route="HomeView"/>
         </Tab>
         
          <Tab Title="Notificações"

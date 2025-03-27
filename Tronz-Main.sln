@@ -17,8 +17,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tronzelas.Admin", "Tronzela
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.Main", "Tronzelas.Admin\Tronzelas.Admin.Main\Tronzelas.Admin.Main.csproj", "{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.View", "Tronzelas.Admin\Tronzelas.Admin.View\Tronzelas.Admin.View.csproj", "{D9E39BA7-B50D-476C-96D5-2164109895A3}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.ViewModel", "Tronzelas.Admin\Tronzelas.Admin.ViewModel\Tronzelas.Admin.ViewModel.csproj", "{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}"
 EndProject
 Global
@@ -51,10 +49,6 @@ Global
 		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D9E39BA7-B50D-476C-96D5-2164109895A3}.Release|Any CPU.Build.0 = Release|Any CPU
 		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -65,7 +59,6 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{3BEAA50F-2975-43C0-BA47-EC702AFBE9BF} = {34CDE132-5634-79D0-4FA6-C5C86EE04C12}
-		{D9E39BA7-B50D-476C-96D5-2164109895A3} = {34CDE132-5634-79D0-4FA6-C5C86EE04C12}
 		{02F3C8FB-6BDB-4A5A-B93A-C7B8A35832B1} = {34CDE132-5634-79D0-4FA6-C5C86EE04C12}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution

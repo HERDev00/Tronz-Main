@@ -8,6 +8,10 @@
              BackgroundColor="White"
              Title="CriarContaView">
 
+    <ContentPage.BindingContext>
+        <vm:CriarContaViewModel/>
+    </ContentPage.BindingContext>
+
 
     <ScrollView >
     <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" 

@@ -14,9 +14,8 @@ using Tronzelas.Client.ViewModel.INavigationService;
 
 namespace Tronzelas.Client.ViewModel.CriarConta;
 [QueryProperty(nameof(UsuarioJson), "usuarioJson")]
-public class CriarContaViewModel (INavigationServices nav): BindableObject
+public class CriarContaViewModel (): BindableObject
 {
-    private readonly INavigationServices nav = nav;
     public ObservableRangeCollection<Country> Paises { get; set; } 
     = new ObservableRangeCollection<Country>(new CountryHelper().GetCountryData());
     HttpClient client = new HttpClient();
@@ -140,7 +139,7 @@ public class CriarContaViewModel (INavigationServices nav): BindableObject
 
                 await Shell.Current.DisplayAlert("Sucesso", "Usuário cadastrado com sucesso!", "OK");
                 await SecureStorage.Default.SetAsync("emailUsuario", Usuario.ClienteEmail);
-                nav.NavigateToAsync();
+                await Shell.Current.GoToAsync("//LeiloesView");
             }
             else
             {
