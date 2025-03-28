@@ -15,10 +15,10 @@ namespace Tronzelas.Server.Controllers
     public class FuncionarioController (IFuncionarioService service, ISMS isms): ControllerBase
     {
         private readonly IFuncionarioService _service = service;
-        private readonly ISMS _isms = isms;
-
-
+    
+        
         private readonly string Storage = URL.Server.Storage;
+        private readonly EnviarMensagem sms;
 
         [HttpPost, Route("/cadastrar/funcionario")]
         public async Task<IActionResult> CadastrarFuncionario(FuncionarioDTO funcionario)
@@ -26,20 +26,10 @@ namespace Tronzelas.Server.Controllers
             if(funcionario is null) return BadRequest("Erro: Informe os dados do funcionario!");
             var resp = await _service.CadastrarFuncionario(funcionario);
                 
-            var mensagem = new Mensagem
-            {
-                Destinatario = funcionario.FuncionarioTelefone,
-                DescricaoSMS = "Bem vindo a Tronzelas, voçê foi escolhido para fazer parte da equipe!",
-            };
 
-            var sms = new EnviarMensagem
-            {
-             Mensagem = mensagem
-            };
-
-                var response = await _isms.EnviarSMS(sms);
-                if(response is null) return BadRequest();
-                if(response.Sucesso) return Ok(response.Mensagem);
+            
+            //if(response is null) return BadRequest();
+            //if(response.Sucesso) return Ok(response.Mensagem);
 
                 
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);

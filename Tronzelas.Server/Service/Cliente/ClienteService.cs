@@ -49,6 +49,9 @@ public class ClienteService: IClienteService
             Imgrosto = cliente.Imgrosto.FileName,
             Pais = cliente.ClientePais,      
         };
+
+        
+
         var response = await _repository.CriarConta(c);
 
         if (response.Contains("Sucesso"))
