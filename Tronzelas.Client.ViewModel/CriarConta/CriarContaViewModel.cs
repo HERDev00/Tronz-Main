@@ -7,7 +7,7 @@ using CountryData.Standard;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 using MvvmHelpers;
-using Tronzelas.Client.ViewModel.INavigationService;
+
 
 
 

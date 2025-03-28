@@ -1,4 +1,3 @@
-using Tronzelas.Client.ViewModel.INavigationService;
 using Tronzelas.Client.ViewModel.LogarConta;
 
 namespace Tronzelas.Client.View.LogarConta

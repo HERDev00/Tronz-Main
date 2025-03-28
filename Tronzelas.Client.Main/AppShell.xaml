@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local.start="clr-namespace:Tronzelas.Client.View.StartingPage;assembly=Tronzelas.Client.View"
     xmlns:local.home="clr-namespace:Tronzelas.Client.View.Home;assembly=Tronzelas.Client.View"
+    xmlns:local.leiloes="clr-namespace:Tronzelas.Client.View.Leiloes;assembly=Tronzelas.Client.View"
     xmlns:local.notificacoes="clr-namespace:Tronzelas.Client.View.Notificacoes;assembly=Tronzelas.Client.View"
     xmlns:local.perfil="clr-namespace:Tronzelas.Client.View.Perfil;assembly=Tronzelas.Client.View"
    
@@ -33,7 +34,7 @@
 
          <Tab Title="Leilões"
             Icon="gavel.png">
-            <ShellContent ContentTemplate="{DataTemplate local.catalogo:CatalogoView}"/>
+            <ShellContent ContentTemplate="{DataTemplate local.leiloes:LeiloesView}"/>
         </Tab>
 
         <Tab Title="Perfil"

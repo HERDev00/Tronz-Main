@@ -1,6 +1,5 @@
 
 using Tronzelas.Client.ViewModel.CriarConta;
-using Tronzelas.Client.ViewModel.INavigationService;
 
 namespace Tronzelas.Client.View.CriarConta;
 

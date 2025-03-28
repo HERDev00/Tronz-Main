@@ -41,5 +41,10 @@ public class MyLotesViewModel() : BindableObject
         }
     }
 
+    public ICommand GotoSubmeterLoteView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("SubmeterLoteView");
+    });
+
     
 }
