@@ -21,7 +21,7 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
             var query = from client in _context.Tabelacliente
             where  client.Email == cliente.Email && client.Senha == cliente.Senha
             select client;
-            return await query.FirstOrDefaultAsync() != null ? "Sucesso: Conta Logada com sucesso" : "Erro: Não conseguimos logar conta";
+            return await query.FirstOrDefaultAsync() != null ? "Sucesso: Conta Logada com sucesso" : "Erro: Credenciais erradas";
         }
 
         public async Task<string> EditarPerfil(ClienteModel cliente)
@@ -52,10 +52,7 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
             return await query.FirstOrDefaultAsync();
         }
 
-        public async Task<IEnumerable<LoteModel>> ListarLotePorVendedor(int vendedorFk)
-        {
-            return await _context.Tabelalote.Where(l => l.VendedorFk == vendedorFk).ToListAsync();
-        }
+        
 
     
 }

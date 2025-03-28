@@ -12,9 +12,9 @@ namespace Tronzelas.Client.DTO
     public string ClienteSenha {get; set;} = string.Empty;
     public string ClienteBI {get; set;} = string.Empty;
     public string ClientePais {get; set;}= string.Empty;
-    public IFormFile Imgbifront {get; set;} = null;
-    public IFormFile Imgbiback {get; set;} = null;
-    public IFormFile Imgrosto {get; set;} = null;
+    public IFormFile? Imgbifront {get; set;}
+    public IFormFile? Imgbiback { get; set; }
+    public IFormFile? Imgrosto {get; set;}
     public bool ClienteEstadoconta {get; set;} = true;
     }
 }

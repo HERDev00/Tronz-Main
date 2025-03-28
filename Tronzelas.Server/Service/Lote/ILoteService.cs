@@ -7,4 +7,5 @@ public interface ILoteService
 {
     Task<IEnumerable<LoteDTO>> ListarLotes();
     Task<LoteDTO?> BuscarLote(LoteDTO lote);
+    Task<IEnumerable<LoteDTO>> ListarLotesPorVendedor(int vendedorFk);
 }

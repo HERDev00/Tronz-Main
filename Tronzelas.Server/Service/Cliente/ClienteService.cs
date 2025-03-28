@@ -16,6 +16,29 @@ public class ClienteService: IClienteService
         _repository = repository;
     }
 
+     public async Task<ClienteDTO?> BuscarCliente(ClienteDTO cliente)
+    {
+        var client = await _repository.BuscarCliente(new ClienteModel() { Id = cliente.ClienteId, 
+        Email = cliente.ClienteEmail, Nome = cliente.ClienteNome, BI = cliente.ClienteBI });
+        if (client is null) return null;
+        var response = new ClienteDTO()
+        {
+            ClienteId = client.Id,
+            ClienteNome = client.Nome,
+            ClienteEmail = client.Email,
+            ClienteTelefone = client.Telefone,
+            ClienteAvatar = client.Avatar,
+            ClienteSenha = client.Senha,
+            ClienteBI = client.BI,
+            ClientePais = client.Pais,
+            ClienteImgbiback = client.Imgbiback,
+            ClienteImgbifront = client.Imgbifront,
+            ClienteImgrosto = client.Imgrosto,
+            ClienteEstadoconta = client.Estadoconta
+        };
+        return response;
+        
+    }
     public async Task<string> CriarConta(ClienteCadastrarDTO cliente)
     {
 
@@ -97,7 +120,7 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
-        //if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
+        if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
         
 
@@ -147,4 +170,5 @@ public class ClienteService: IClienteService
 
     }
 
+   
 }

@@ -1,6 +1,7 @@
 ﻿using DotNet.Meteor.HotReload.Plugin;
 using Microsoft.Extensions.Logging;
 
+
 namespace Tronzelas.Client.Main;
 
 public static class MauiProgram

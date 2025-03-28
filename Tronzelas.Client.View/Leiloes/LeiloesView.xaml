@@ -2,95 +2,11 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Tronzelas.Client.View.Leiloes.LeiloesView"
-             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Leiloes;assembly=Tronzelas.Client.ViewModel"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="White"
-             Title="Leilões">
-
-    <ContentPage.BindingContext>
-        <vm:LeiloesViewModel />
-    </ContentPage.BindingContext>
-
-    <Grid RowDefinitions="Auto, Auto, Auto, Auto, *">
-       <VerticalStackLayout Grid.Row="0" Spacing="-10">
-        <Grid HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 0">
-            <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="80" WidthRequest="80" HorizontalOptions="Start"/>
-            <Image Source="lot.png" Grid.Column="1" HeightRequest="35" WidthRequest="35" HorizontalOptions="End"/>
-        </Grid>
-        <Line X1 ="0"
-            X2="500"
-            StrokeThickness="1"
-            Stroke="#6B7280"/>
-        
-        </VerticalStackLayout>
-        
-        <StackLayout Grid.Row="1" Padding="30, 10" >
-        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" Padding="10" HeightRequest="50">
-            <HorizontalStackLayout Spacing="10">
-                <Image Source="search.png" 
-                        HeightRequest="20"
-                        WidthRequest="20"
-                        HorizontalOptions="End"/>
-            <Entry Text="{Binding Usuario.ClienteEmail}" 
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-            </HorizontalStackLayout>
-        </Border>
-        </StackLayout>
-        <CollectionView Grid.Row="2"  ItemsSource="{Binding Catalogos}"  SelectionMode="None">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <StackLayout Padding="10 " Spacing="1">
-                        
-                        <Image Source="car.png" Grid.Row="0" Aspect="AspectFit"/>
-                        <Label Text="{Binding CatalogoTitulo}" 
-                            Grid.Row="1"
-                            FontAttributes="Bold"
-                            TextColor="Black"
-                            HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoDescricao}" 
-                            Grid.Row="2"
-                            TextColor="Gray"
-                            HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoData}" 
-                            Grid.Row="3"
-                            TextColor="Gray"
-                            HorizontalOptions="Center"/>
-                        <StackLayout.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
-                        </StackLayout.GestureRecognizers>
-                    </StackLayout>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-            <CollectionView.EmptyView>
-                <Grid Padding="15">
-                    <Label Text="Nenhum leilão disponível" 
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
-                </Grid>
-            </CollectionView.EmptyView>
-        </CollectionView>
-
-     
-        <VerticalStackLayout VerticalOptions="End" Grid.Row="4" 
-            BackgroundColor="#FFFFFF">
-            <Line X1 ="0"
-                X2="500"
-                StrokeThickness="2"
-                Stroke="#6B7280"/>
-        
-        <HorizontalStackLayout Spacing="66" Padding="20, 10">
-            <Image Source="home1.png" HeightRequest="35" WidthRequest="35"/>
-            <Image Source="bell.png" HeightRequest="35" WidthRequest="35"/>
-            <Image Source="gavel.png" HeightRequest="35" WidthRequest="35"/>
-            <Image Source="user.png" HeightRequest="35" WidthRequest="35"/>
-
-        </HorizontalStackLayout>
-        </VerticalStackLayout>
-    </Grid>
+             Title="LeiloesView">
+    <VerticalStackLayout>
+        <Label 
+            Text="Welcome to .NET MAUI!"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+    </VerticalStackLayout>
 </ContentPage>
