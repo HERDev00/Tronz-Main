@@ -7,8 +7,12 @@ using Tronzelas.Server.Service.Sms;
 
 namespace Tronzelas.Server.Service.Funcionario;
 
-public class FuncionarioService(IFuncionarioRepository repository) : IFuncionarioService
+
+
+public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : IFuncionarioService
 {
+
+     private readonly ISMS _isms = isms;
 
     private readonly IFuncionarioRepository _repository = repository;
     private readonly string Storage = URL.Server.Storage;
@@ -71,10 +75,38 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
 
         };
 
+       
+
         var func = await _repository.BuscarFuncionario(f);
         if (func != null) return "Erro: Este funcionario já foi cadastrado";
 
-        return await _repository.CadastrarFuncionario(f);
+        var respnse = await _repository.CadastrarFuncionario(f);
+
+        if(!respnse.Contains("Sucesso")) return respnse;
+       
+
+        var mensagem = new Mensagem
+        {
+           Destinatario = funcionario.FuncionarioTelefone,
+           DescricaoSMS = "Bem vindo a Tronzelas, voçê foi escolhido para fazer parte da equipe!",
+        };
+
+        var sms = new EnviarMensagem
+        {
+           Mensagem = mensagem
+        };
+
+        
+        var i = await _isms.EnviarSMS(sms);
+
+        var smsresp = new SMSResponse
+        {
+            Sucesso = i.Sucesso,
+            Mensagem = i.Mensagem
+        };
+
+        return smsresp.Mensagem;
+
     }
     public async Task <string> EditarFuncionario (FuncionarioDTO funcionario)
     {
@@ -102,7 +134,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     {
         if (id < 1) return "Informe o id do funcionario";
         var funcionario = await _repository.BuscarFuncionario(new FuncionarioModel { Id = id });
-        if (funcionario == null) return "Erro: Funcionario não encontrado";
+        if (funcionario is null) return "Erro: Funcionario não encontrado";
         return await _repository.EliminarFuncionario(funcionario);
     }
     

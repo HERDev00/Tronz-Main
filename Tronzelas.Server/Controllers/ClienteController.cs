@@ -50,16 +50,6 @@ namespace Tronzelas.Server.Controllers
                 // Chamar o serviço para processar o cadastro
                 var resultado = await _cliente.CriarConta(cliente);
 
-             var mensagem = new Mensagem
-             {
-                Destinatario = cliente.ClienteTelefone,
-                DescricaoSMS = "Bem vindo a Tronzelas, a sua conta foi criada com sucesso!",
-             };
-
-            var sms = new EnviarMensagem
-            {
-                Mensagem = mensagem
-            };
                 
                 var response = await _isms.EnviarSMS(sms);
                 if(response is null) return BadRequest();
