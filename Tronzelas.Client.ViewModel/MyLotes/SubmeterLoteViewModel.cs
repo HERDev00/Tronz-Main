@@ -33,13 +33,21 @@ public class SubmeterLoteViewModel(): BindableObject
         }
     }
 
-     public ICommand SelecionarFotoCommand => new Command<string> (async (string tipo) =>
+     public ICommand SelecionarFotoCommand => new Command (async () =>
     {
         var img = await MediaPicker.PickPhotoAsync();
         if (img is not null)
         {
             var foto = new FotoDTO { FotoPath = img.FullPath };
             Fotos.Add(foto);
+        }
+    });
+
+    public ICommand RemoverFotoCommand => new Command<FotoDTO>(async (FotoDTO foto) =>
+    {
+        if (fotos.Contains(foto))
+        {
+            fotos.Remove(foto);
         }
     });
 

@@ -184,7 +184,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
          if (response.Contains("Sucesso"))
          {
-            string fullpath = Path.Combine(Storage, "Lotes", l.Lote.Matricula);
+            string fullpath = Path.Combine(Storage, "Lotes", l.Lote.Matricula.ToString());
 
             if (!Directory.Exists(fullpath))
             {

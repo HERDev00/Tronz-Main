@@ -101,6 +101,8 @@ namespace Tronzelas.Server.Controllers
 
                 var form = await Request.ReadFormAsync();
 
+                var fotos = form.Files.GetFiles("Fotos[]").ToList();
+
                 // Mapear os dados do formulário para o DTO
                 var produto = new StoqueResponseDTO()
                 {
@@ -120,7 +122,7 @@ namespace Tronzelas.Server.Controllers
                         LoteCatalogoFk = 1,
                         LoteVendedorFk = int.Parse(form["VendedorFk"]!),
                     },
-                    Files = form.Files.GetFiles("Fotos[]").ToList()
+                    Files =  form.Files.ToList()
                 };
                 var response = await _service.CadastrarLote(produto);
                 return response.Contains("sucesso", StringComparison.CurrentCultureIgnoreCase) ?

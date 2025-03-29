@@ -42,7 +42,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Email}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -61,7 +61,7 @@
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Senha}"
                         IsPassword="True"  
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"

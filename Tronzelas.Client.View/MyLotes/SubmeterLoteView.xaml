@@ -14,8 +14,8 @@
 
     <ScrollView>
 
-    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" 
-       Padding="40, 20" RowSpacing="20">
+    <Grid RowDefinitions="Auto, *, Auto, *, Auto" 
+       Padding="40, 20" RowSpacing="50">
 
        <!-- Linha de Indice 0 -->
 
@@ -30,7 +30,7 @@
                 <TapGestureRecognizer Command="{Binding GoToMyLotesView}"/>
             </Image.GestureRecognizers>
         </Image>
-        <Label Text="Meus Lotes" 
+        <Label Text="Submeter Lote" 
                 FontSize="32"
                 FontFamily="RobotoBold"
                 TextColor="Black"
@@ -39,18 +39,10 @@
 
         <!-- Linha de Indice 1 -->
 
-        <Image Source="fotoadd.jpg" Grid.Row="1" 
-            Aspect="AspectFit" 
-            HorizontalOptions="Center"
-            HeightRequest="50">
-            <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
-            </Image.GestureRecognizers>
-        </Image>
+       
 
-        <!-- Linha de Indice 2 -->
 
-         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="1">
             
             <VerticalStackLayout Grid.Row="0" Spacing="-5">
                 <Label Text="Marca" 
@@ -61,7 +53,7 @@
                     Padding="5"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteMarca}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -81,7 +73,7 @@
                     Padding="5"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteModelo}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -100,7 +92,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteMatricula}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -118,7 +110,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteCor}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -136,7 +128,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteMudancas}"
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -154,7 +146,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteTipodemotor}"
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -172,7 +164,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteTipodecarro}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -190,7 +182,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteEstadodoveiculo}"
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -208,7 +200,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LoteFabricante}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -226,7 +218,8 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Lote.LotePrecobase}" 
-                        FontSize="20"
+                        Keyboard="Numeric"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -242,18 +235,56 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" WidthRequest="318"> 
+                <Border Padding="24, -60" StrokeShape="RoundRectangle 5" WidthRequest="318" HeightRequest="120"> 
                     <Entry Text="{Binding Lote.LoteNotas}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
+                        VerticalOptions="Start"
                         Placeholder="Descrição"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="210"/>
+                        HeightRequest="210"
+                        WidthRequest="280"/>
                 </Border>
             </VerticalStackLayout>
         </Grid>
+
+        <!-- Linha de Indice 2 -->
+
+     <VerticalStackLayout Grid.Row="2" >
+        <Image Source="fotoadd.jpg" 
+                    Aspect="AspectFit" 
+                    HorizontalOptions="Center"
+                    HeightRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+        <CollectionView   
+            ItemsSource="{Binding Fotos}"  
+            SelectionMode="None" 
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Horizontal"  
+                           ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="1">
+                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFill"
+                            HeightRequest="50">
+                             <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
+                             </Image.GestureRecognizers>
+                        </Image>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        </VerticalStackLayout>
 
         <!-- Linha de Indice 3 -->
 

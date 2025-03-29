@@ -65,7 +65,7 @@
                     Padding="5"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Usuario.ClienteNome}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -84,7 +84,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Usuario.ClienteEmail}" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -100,31 +100,33 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                    <HorizontalStackLayout Spacing="10">
-                        
-                        <Picker Title="+244"
-                            BackgroundColor="White"
-                            FontSize="20"
+                    <Border Padding="24, -15" StrokeShape="RoundRectangle 40" HeightRequest="40"
+                            WidthRequest="240">
+                            <HorizontalStackLayout Spacing="10">
+
+                            <Picker Title="+244"
+                        BackgroundColor="White"
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        ItemsSource="{Binding Paises}"
+                        ItemDisplayBinding="{Binding PhoneCode}"
+                        SelectedItem="{Binding CodigoSelecionado}"/>
+
+                        <Entry Text="{Binding Usuario.ClienteTelefone}" 
+                            FontSize="16"
                             FontFamily="Roboto"
                             TextColor="Black"
-                            ItemsSource="{Binding Paises}"
-                            ItemDisplayBinding="{Binding PhoneCode}"
-                            SelectedItem="{Binding CodigoSelecionado}"/>
+                            Keyboard="Telephone"
+                            MaxLength="9"
+                            HorizontalOptions="Fill"
+                            Placeholder="Nº de Telefone"
+                            PlaceholderColor="#6B7280"
+                            HeightRequest="70"/>
 
-                        <Border Padding="24, -15" StrokeShape="RoundRectangle 40" HeightRequest="40"
-                             WidthRequest="240"> 
-                            <Entry Text="{Binding Usuario.ClienteTelefone}" 
-                                FontSize="20"
-                                FontFamily="Roboto"
-                                TextColor="Black"
-                                Keyboard="Telephone"
-                                MaxLength="9"
-                                HorizontalOptions="Fill"
-                                Placeholder="Nº de Telefone"
-                                PlaceholderColor="#6B7280"
-                                HeightRequest="70"/>
-                        </Border>
-                    </HorizontalStackLayout>
+                            </HorizontalStackLayout>
+                    </Border>
+                    
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="3">
@@ -136,7 +138,7 @@
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Usuario.ClienteSenha}"
                         IsPassword="True"  
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -155,7 +157,7 @@
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding ConfirmarSenha}"
                         IsPassword="True" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -174,7 +176,7 @@
                 <Border Padding="24, -25" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="40">
                 <Picker Title="Selecione um País"
                     BackgroundColor="White"
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="Black"
                     ItemsSource="{Binding Paises}"
@@ -192,7 +194,7 @@
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Usuario.ClienteBI}"
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
@@ -202,13 +204,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="7">
-            <Label Text="BI" 
-                FontSize="20"
-                FontFamily="Roboto"
-                TextColor="#6B7280"
-                HorizontalOptions="Start"/>
-            <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50">  
+            <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50" Grid.Row="7">  
                 <HorizontalStackLayout >
                     <Image Source="avatar.png"
                         HeightRequest="35"
@@ -226,7 +222,6 @@
                     <TapGestureRecognizer Command="{Binding GotoIdentidadeView}" />
                 </Border.GestureRecognizers>
             </Border>
-            </VerticalStackLayout>
         </Grid>
 
          <!-- Linha de Indice 3 -->
