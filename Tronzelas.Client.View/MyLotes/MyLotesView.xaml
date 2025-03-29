@@ -20,7 +20,12 @@
 
         <Image Source="back.png" 
             Aspect="AspectFit" 
-            HorizontalOptions="Start" />
+            HorizontalOptions="Start">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoToHomeView}"/>
+            </Image.GestureRecognizers>
+        </Image>
+        
         <Label Text="Meus Lotes" 
                 FontSize="32"
                 FontFamily="RobotoBold"
@@ -40,7 +45,7 @@
                     <VerticalStackLayout Spacing="1">
                         
                         <Image Source="car.png" Grid.Row="0" Aspect="AspectFill"/>
-                        <Label Text=" Lot: {Binding LoteId}" 
+                        <Label Text= "Lot: {Binding LoteId}" 
                             Grid.Row="1"
                             FontAttributes="Bold"
                             TextColor="Black"

@@ -8,9 +8,7 @@
     xmlns:local.leiloes="clr-namespace:Tronzelas.Client.View.Leiloes;assembly=Tronzelas.Client.View"
     xmlns:local.notificacoes="clr-namespace:Tronzelas.Client.View.Notificacoes;assembly=Tronzelas.Client.View"
     xmlns:local.perfil="clr-namespace:Tronzelas.Client.View.Perfil;assembly=Tronzelas.Client.View"
-   
-    
-    Title="Tronzelas.Client.Main">
+    Title="Tronzelas">
 
     
     <ShellContent ContentTemplate="{DataTemplate local.start:StartingPageView}"

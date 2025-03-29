@@ -68,7 +68,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     public async Task<LoteModelResponse?> BuscarLote(LoteModel lote)
     {
         var query = from lot in _context.Tabelalote
-        where lot.Id == lote.Id || lot.Modelo == lote.Modelo || lot.Numerodocarro == lote.Numerodocarro
+        where lot.Id == lote.Id || lot.Modelo == lote.Modelo || lot.Matricula == lote.Matricula
         select new LoteModelResponse
         {
             Lote = lot,

@@ -6,6 +6,8 @@ namespace Tronzelas.Client.DTO;
 public class LoteDTO
 {
     public int LoteId { get; set; }
+    
+    public string LoteMarca { get; set; } = string.Empty;
 
     public string LoteTipodecarro { get; set; } = string.Empty;
 
@@ -13,7 +15,7 @@ public class LoteDTO
 
     public string LoteFabricante { get; set; } = string.Empty;
 
-    public string LoteNumerodocarro { get; set; } = string.Empty;
+    public string LoteMatricula { get; set; } = string.Empty;
 
     public string LoteMudancas { get; set; } = string.Empty;
 
@@ -31,7 +33,6 @@ public class LoteDTO
     
     public int LoteCatalogoFk {get; set;}
 
-    
     public IEnumerable<FotoDTO> Fotos {get; set;} = [];
 
 }

@@ -15,13 +15,14 @@ public class LoteService (ILoteRepository repository) : ILoteService
         return requisicao.Select(x => new LoteDTO
         {
            LoteId = x.Lote.Id,
+           LoteMarca = x.Lote.Marca,
            LoteCor = x.Lote.Cor,
            LoteEstadodoveiculo = x.Lote.Estadodoveiculo,
            LoteFabricante = x.Lote.Fabricante,
            LoteModelo = x.Lote.Modelo,
            LoteMudancas = x.Lote.Mudancas,
            LoteNotas = x.Lote.Notas,
-           LoteNumerodocarro = x.Lote.Numerodocarro,
+           LoteMatricula = x.Lote.Matricula,
            LoteTipodecarro = x.Lote.Tipodecarro,
            LoteTipodemotor = x.Lote.Tipodemotor,
            LoteCatalogoFk = x.Lote.CatalogoFk,
@@ -40,19 +41,20 @@ public class LoteService (ILoteRepository repository) : ILoteService
         if (lote is null) return null;
         if (lote.LoteId < 1) return null;
         if(string.IsNullOrEmpty(lote.LoteModelo)) return null;
-        if(string.IsNullOrEmpty(lote.LoteNumerodocarro)) return null;
+        if(string.IsNullOrEmpty(lote.LoteMatricula)) return null;
         
         var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId, Modelo = lote.LoteModelo, 
-        Numerodocarro = lote.LoteNumerodocarro });
+        Matricula = lote.LoteMatricula });
         if (l is null) return null;
         
         return new LoteDTO()
         {
             LoteId = l.Lote.Id,
+            LoteMarca = l.Lote.Marca,
             LoteTipodecarro = l.Lote.Tipodecarro,
             LoteModelo = l.Lote.Modelo,
             LoteFabricante = l.Lote.Fabricante,
-            LoteNumerodocarro = l.Lote.Numerodocarro,
+            LoteMatricula = l.Lote.Matricula,
             LoteMudancas = l.Lote.Mudancas,
             LoteTipodemotor = l.Lote.Tipodemotor,
             LoteCor = l.Lote.Cor,
@@ -73,13 +75,14 @@ public class LoteService (ILoteRepository repository) : ILoteService
         return requisicao.Select(x => new LoteDTO
         {
            LoteId = x.Lote.Id,
+           LoteMarca = x.Lote.Marca,
            LoteCor = x.Lote.Cor,
            LoteEstadodoveiculo = x.Lote.Estadodoveiculo,
            LoteFabricante = x.Lote.Fabricante,
            LoteModelo = x.Lote.Modelo,
            LoteMudancas = x.Lote.Mudancas,
            LoteNotas = x.Lote.Notas,
-           LoteNumerodocarro = x.Lote.Numerodocarro,
+           LoteMatricula = x.Lote.Matricula,
            LoteTipodecarro = x.Lote.Tipodecarro,
            LoteTipodemotor = x.Lote.Tipodemotor,
            LoteCatalogoFk = x.Lote.CatalogoFk,

@@ -106,20 +106,21 @@ namespace Tronzelas.Server.Controllers
                 {
                     Loteres = 
                     {
+                        LoteMarca = form["Marca"]!,
                         LoteModelo = form["Modelo"]!,
                         LoteFabricante = form["Fabricante"]!,
                         LoteMudancas = form["Mudancas"]!,
-                        LoteNumerodocarro = form["Numerodocarro"]!,
+                        LoteMatricula = form["Matricula"]!,
                         LoteCor = form["Cor"]!,
                         LoteNotas = form["Notas"]!,
                         LotePrecobase = double.Parse(form["Precobase"]!),
                         LoteTipodecarro = form["Tipodecarro"]!,
                         LoteTipodemotor = form["Tipodemotor"]!,
                         LoteEstadodoveiculo = form["Estadodoveiculo"]!,
-                        LoteCatalogoFk = int.Parse(form["CatalogoFk"]!),
+                        LoteCatalogoFk = 1,
                         LoteVendedorFk = int.Parse(form["VendedorFk"]!),
                     },
-                    Files = form.Files
+                    Files = form.Files.GetFiles("Fotos[]").ToList()
                 };
                 var response = await _service.CadastrarLote(produto);
                 return response.Contains("sucesso", StringComparison.CurrentCultureIgnoreCase) ?
