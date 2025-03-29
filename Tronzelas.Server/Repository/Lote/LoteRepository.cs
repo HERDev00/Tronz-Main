@@ -24,7 +24,7 @@ public class LoteRepository (AppDbContext context) : ILoteRepository
     public async Task<LoteModelResponse?> BuscarLote(LoteModel lote)
     {
         var query = from lot in _context.Tabelalote
-        where lot.Id == lote.Id || lot.Modelo == lote.Modelo || lot.Numerodocarro == lote.Numerodocarro
+        where lot.Id == lote.Id || lot.Modelo == lote.Modelo || lot.Matricula == lote.Matricula
         select new LoteModelResponse
         {
             Lote = lot,
@@ -33,5 +33,17 @@ public class LoteRepository (AppDbContext context) : ILoteRepository
         };
         return await query.FirstOrDefaultAsync();
 
+    }
+    public async Task<IEnumerable<LoteModelResponse>> ListarLotesPorVendedor(int vendedorFk)
+    {
+        var query = from lote in _context.Tabelalote
+        where lote.VendedorFk == vendedorFk
+        select new LoteModelResponse
+        {
+            Lote = lote,
+            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lote.Id).ToList(),
+
+        };
+        return await query.ToListAsync();
     }
 }

@@ -7,6 +7,9 @@ namespace Tronzelas.Server.Model
         [Column("id")]
         public int Id { get; set; }
 
+        [Column("marca")]
+        public string Marca { get; set; } = string.Empty;
+
         [Column("tipodecarro")]
         public string Tipodecarro { get; set; } = string.Empty;
 
@@ -16,8 +19,8 @@ namespace Tronzelas.Server.Model
         [Column("fabricante")]
         public string Fabricante { get; set; } = string.Empty;
 
-        [Column("numerodocarro")]
-        public string Numerodocarro { get; set; } = string.Empty;
+        [Column("matricula")]
+        public string Matricula { get; set; } = string.Empty;
 
         [Column("mudancas")]
         public string Mudancas { get; set; } = string.Empty;

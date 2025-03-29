@@ -17,7 +17,7 @@ namespace Tronzelas.Server.Controllers
         private EnviarMensagem sms;
 
         [HttpPost, Route("/criar/conta")]
-        public async Task<IActionResult> CadastrarMembro(ClienteDTO Cliente)
+        public async Task<IActionResult> CadastrarConta(ClienteDTO Cliente)
         {
             try
             {
@@ -50,16 +50,6 @@ namespace Tronzelas.Server.Controllers
                 // Chamar o serviço para processar o cadastro
                 var resultado = await _cliente.CriarConta(cliente);
 
-             var mensagem = new Mensagem
-             {
-                Destinatario = cliente.ClienteTelefone,
-                DescricaoSMS = "Bem vindo a Tronzelas, a sua conta foi criada com sucesso!",
-             };
-
-            var sms = new EnviarMensagem
-            {
-                Mensagem = mensagem
-            };
                 
                 var response = await _isms.EnviarSMS(sms);
                 if(response is null) return BadRequest();
@@ -105,6 +95,14 @@ namespace Tronzelas.Server.Controllers
         {
             return StatusCode(200, await _cliente.ListarClientes());
 
+        }
+
+        [HttpPost, Route("/buscar/cliente")]
+        public async Task<IActionResult> BuscarCliente(ClienteDTO cliente)
+        {
+            var response = await _cliente.BuscarCliente(cliente);
+            return response is not null ? StatusCode(200, response) : 
+            StatusCode(400, "Cliente não encontrado");
         }
        
         

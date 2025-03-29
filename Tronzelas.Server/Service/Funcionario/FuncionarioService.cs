@@ -7,8 +7,12 @@ using Tronzelas.Server.Service.Sms;
 
 namespace Tronzelas.Server.Service.Funcionario;
 
-public class FuncionarioService(IFuncionarioRepository repository) : IFuncionarioService
+
+
+public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : IFuncionarioService
 {
+
+     private readonly ISMS _isms = isms;
 
     private readonly IFuncionarioRepository _repository = repository;
     private readonly string Storage = URL.Server.Storage;
@@ -71,10 +75,38 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
 
         };
 
+       
+
         var func = await _repository.BuscarFuncionario(f);
         if (func != null) return "Erro: Este funcionario já foi cadastrado";
 
-        return await _repository.CadastrarFuncionario(f);
+        var respnse = await _repository.CadastrarFuncionario(f);
+
+        if(!respnse.Contains("Sucesso")) return respnse;
+       
+
+        var mensagem = new Mensagem
+        {
+           Destinatario = funcionario.FuncionarioTelefone,
+           DescricaoSMS = "Bem vindo a Tronzelas, voçê foi escolhido para fazer parte da equipe!",
+        };
+
+        var sms = new EnviarMensagem
+        {
+           Mensagem = mensagem
+        };
+
+        
+        var i = await _isms.EnviarSMS(sms);
+
+        var smsresp = new SMSResponse
+        {
+            Sucesso = i.Sucesso,
+            Mensagem = i.Mensagem
+        };
+
+        return smsresp.Mensagem;
+
     }
     public async Task <string> EditarFuncionario (FuncionarioDTO funcionario)
     {
@@ -102,7 +134,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
     {
         if (id < 1) return "Informe o id do funcionario";
         var funcionario = await _repository.BuscarFuncionario(new FuncionarioModel { Id = id });
-        if (funcionario == null) return "Erro: Funcionario não encontrado";
+        if (funcionario is null) return "Erro: Funcionario não encontrado";
         return await _repository.EliminarFuncionario(funcionario);
     }
     
@@ -112,7 +144,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(string.IsNullOrEmpty(lote.Loteres.LoteModelo)) return "Erro: Informe o modelo do veiculo no lote";
         if(string.IsNullOrEmpty(lote.Loteres.LoteTipodecarro)) return"Erro: Informe o tipo de carro do lote";
         if(string.IsNullOrEmpty(lote.Loteres.LoteFabricante)) return "Erro: Informe o fabricante do carro";
-        if(string.IsNullOrEmpty(lote.Loteres.LoteNumerodocarro)) return "Erro: Informe o número do carro";
+        if(string.IsNullOrEmpty(lote.Loteres.LoteMatricula)) return "Erro: Informe o número do carro";
         if(string.IsNullOrEmpty(lote.Loteres.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
         if(string.IsNullOrEmpty(lote.Loteres.LoteCor)) return "Erro: Informe a cor do veiculo";
         if(string.IsNullOrEmpty(lote.Loteres.LoteNotas)) return "Erro: Descreva as condições do veiculo";
@@ -121,17 +153,18 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(lote.Loteres.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
         if(lote.Loteres.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
         
-        var Lote = await _repository.BuscarLote(new LoteModel { Id = lote.Loteres.LoteId, Numerodocarro = lote.Loteres.LoteNumerodocarro });
+        var Lote = await _repository.BuscarLote(new LoteModel { Id = lote.Loteres.LoteId, Matricula = lote.Loteres.LoteMatricula });
         if(Lote is not null) return "Erro: Este lote já foi cadastrado";
 
         var l = new LoteModelResponse
         {
             Lote = new LoteModel
             {
+                Marca = lote.Loteres.LoteMarca,
                 Tipodecarro = lote.Loteres.LoteTipodecarro,
                 Modelo = lote.Loteres.LoteModelo,
                 Fabricante = lote.Loteres.LoteFabricante,
-                Numerodocarro = lote.Loteres.LoteNumerodocarro,
+                Matricula = lote.Loteres.LoteMatricula,
                 Mudancas = lote.Loteres.LoteMudancas,
                 Tipodemotor = lote.Loteres.LoteTipodemotor,
                 Cor = lote.Loteres.LoteCor,
@@ -151,18 +184,16 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
 
          if (response.Contains("Sucesso"))
          {
-         string fullpath = Path.Combine(Storage, "Lotes");
+            string fullpath = Path.Combine(Storage, "Lotes", l.Lote.Matricula);
 
             if (!Directory.Exists(fullpath))
             {
                 Directory.CreateDirectory(fullpath);
             }
-            var lista = new List<string>();
 
             foreach (var item in lote.Files)
             {
                 string caminhoArquivo = Path.Combine(fullpath, item.FileName);
-                lista.Add(item.FileName);
                 await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
                 await item.CopyToAsync(stream);
             }
@@ -179,7 +210,7 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         if(string.IsNullOrEmpty(lote.LoteModelo)) return "Erro: Informe o modelo do veiculo no lote";
         if(string.IsNullOrEmpty(lote.LoteTipodecarro)) return"Erro: Informe o tipo de carro do lote";
         if(string.IsNullOrEmpty(lote.LoteFabricante)) return "Erro: Informe o fabricante do carro";
-        if(string.IsNullOrEmpty(lote.LoteNumerodocarro)) return "Erro: Informe o número do carro";
+        if(string.IsNullOrEmpty(lote.LoteMatricula)) return "Erro: Informe o número do carro";
         if(string.IsNullOrEmpty(lote.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
         if(string.IsNullOrEmpty(lote.LoteCor)) return "Erro: Informe a cor do veiculo";
         if(string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veiculo";
@@ -192,10 +223,11 @@ public class FuncionarioService(IFuncionarioRepository repository) : IFuncionari
         {
             Lote = new LoteModel
             {
+                Marca = lote.LoteMarca,
                 Tipodecarro = lote.LoteTipodecarro,
                 Modelo = lote.LoteModelo,
                 Fabricante = lote.LoteFabricante,
-                Numerodocarro = lote.LoteNumerodocarro,
+                Matricula = lote.LoteMatricula,
                 Mudancas = lote.LoteMudancas,
                 Tipodemotor = lote.LoteTipodemotor,
                 Cor = lote.LoteCor,

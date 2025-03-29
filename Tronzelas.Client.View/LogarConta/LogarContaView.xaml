@@ -8,6 +8,9 @@
               Shell.TabBarIsVisible="False"
              Title="Login">
 
+    <ContentPage.BindingContext>
+        <vm:LogarContaViewModel/>
+    </ContentPage.BindingContext>
     
 
     <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">
@@ -31,7 +34,7 @@
 
         <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
 
-            <VerticalStackLayout Grid.Row="0" >
+            <VerticalStackLayout Grid.Row="0">
                 <Label Text="Email" 
                     FontSize="20"
                     FontFamily="Roboto"

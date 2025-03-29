@@ -25,5 +25,13 @@ namespace Tronzelas.Server.Controllers
             var response = await _service.BuscarLote(lote);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
+
+        [HttpGet, Route("/listar/lotes/{vendedorFk}")]
+        public async Task<IActionResult> ListarLotesPorVendedor(int vendedorFk)
+        {
+            if(vendedorFk < 1) return BadRequest("Erro: Informe o vendedor");
+            var response = await _service.ListarLotesPorVendedor(vendedorFk);
+            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
+        }
     }
 }
