@@ -2,11 +2,175 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Tronzelas.Client.View.Home.LoteView"
-             Title="LoteView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False">
+
+             <ContentPage.BindingContext>
+                <vm:LoteViewModel/>
+             </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header with Back Button -->
+        <Grid Grid.Row="0" Padding="10" ColumnDefinitions="Auto,*,Auto">
+            <Button Text="← Voltar" 
+                    
+                    BackgroundColor="Transparent"
+                    TextColor="#0000A4"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Start"/>
+            
+            <Label Text="Lote 1" 
+                   Grid.Column="1"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="Center"/>
+        </Grid>
+        
+        <!-- Main Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="15">
+                <!-- Car Image Gallery -->
+                <CarouselView HeightRequest="250">
+                    <CarouselView.ItemsSource>
+                        <x:Array Type="{x:Type ImageSource}">
+                           
+                            <FileImageSource File="srtfront.jpg" />
+                            <FileImageSource File="srtside.jpg" />
+                            <FileImageSource File="srtback.jpg" />
+                        </x:Array>
+                    </CarouselView.ItemsSource>
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="250"
+                                   WidthRequest="{Binding Source={RelativeSource AncestorType={x:Type CarouselView}}, Path=Width}"/>
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+                
+                <!-- Vehicle Title -->
+                <Label Text="Dodge challenger" 
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+                
+                <Label Text="srt demon" 
+                       FontSize="18"
+                       TextColor="Black"/>
+                
+                <!-- Year and Color -->
+                <Label Text="2022 - Vermelho" 
+                       FontSize="16"
+                       TextColor="Gray"/>
+                
+                <!-- Initial Value -->
+                <Label Text="Valor inicial: 2.550.000 Kz" 
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+                
+                <!-- Table -->
+                <Grid ColumnDefinitions="*,*,*" 
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      ColumnSpacing="10"
+                      RowSpacing="10"
+                      Padding="0,10,0,10">
+                    
+                    <!-- Header Row -->
+                    <Label Text="Número da matrícula" 
+                           FontAttributes="Bold"
+                           Grid.Row="0" Grid.Column="0"/>
+                    <Label Text="Mudanças" 
+                           FontAttributes="Bold"
+                           Grid.Row="0" Grid.Column="1"/>
+                    <Label Text="Tipo de carro" 
+                           FontAttributes="Bold"
+                           Grid.Row="0" Grid.Column="2"/>
+                    
+                    <!-- Data Row 1 -->
+                    <Label Text="16-02-2021" 
+                           Grid.Row="1" Grid.Column="0"/>
+                    <Label Text="4" 
+                           Grid.Row="1" Grid.Column="1"/>
+                    <Label Text="Veículo Utilitário Crossover (CUV)" 
+                           Grid.Row="1" Grid.Column="2"/>
+                    
+                    <!-- Header Row 2 -->
+                    <Label Text="Fabricante" 
+                           FontAttributes="Bold"
+                           Grid.Row="2" Grid.Column="0"/>
+                    <Label Text="Tipo de Motor" 
+                           FontAttributes="Bold"
+                           Grid.Row="2" Grid.Column="1"/>
+                    <Label Text="Estado do veículo" 
+                           FontAttributes="Bold"
+                           Grid.Row="2" Grid.Column="2"/>
+                    
+                    <!-- Data Row 2 -->
+                    <Label Text="Japão" 
+                           Grid.Row="3" Grid.Column="0"/>
+                    <Label Text="V6" 
+                           Grid.Row="3" Grid.Column="1"/>
+                    <Label Text="Usado" 
+                           Grid.Row="3" Grid.Column="2"/>
+                </Grid>
+                
+                <!-- Description -->
+                <Label Text="O veículo encontra-se em ótimo estado de&#10;conservação, com todas as manutenções&#10;realizadas conforme a cronograma do&#10;fabricante. O motor e a transmissão estão em perfeito funcionamento, garantindo um desempenho suave e potente."
+                       FontSize="14"
+                       TextColor="Black" HorizontalOptions="Center"/>
+                
+                <!-- Vehicle Details -->
+                <Label Text="Descrição do Veículo para Leilão: Lexus IS 500 F" 
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+                
+                <Label Text="◆ Marca/Modelo: Lexus IS 500 F" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Ano: 2022" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Cor: Azul Metálico" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Quilometragem: 15.000 km" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Motorização: V8 5.0L – 472 cv" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Câmbio: Automático de 8 velocidades" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Tração: Traseira (RWD)" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Aceleração: 0 a 100 km/h em 4,4 segundos" 
+                       FontSize="14"
+                       TextColor="Black"/>
+                <Label Text="◆ Condição Geral: Excelente" 
+                       FontSize="14"
+                       TextColor="Black"/>
+            </VerticalStackLayout>
+        </ScrollView>
+        
+        <!-- Footer with Auction Button -->
+        <Grid Grid.Row="2" Padding="20" BackgroundColor="White">
+            <Button Text="Entrar no Leilão" 
+                    BackgroundColor="#0000A4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Fill"
+                    HeightRequest="39"
+                    WidthRequest="200"
+                    CornerRadius="25"
+                   />
+        </Grid>
+    </Grid>
 </ContentPage>
