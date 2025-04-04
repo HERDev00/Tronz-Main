@@ -2,11 +2,101 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Tronzelas.Client.View.Home.CatalogoView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="True"
+             BackgroundColor="White"
              Title="CatalogoView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <ContentPage.BindingContext>
+        <vm:CatalogoViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto">
+        <Grid.Shadow>
+            <Shadow Offset="0,-2" Radius="4" Opacity="0.25" />
+        </Grid.Shadow>
+
+       <HorizontalStackLayout Grid.Row="0"
+            Spacing="60"
+            VerticalOptions="Center">
+            <HorizontalStackLayout.Shadow>
+                <Shadow Offset="0,2" Brush="#000000" Radius="4" Opacity="0.25" />
+            </HorizontalStackLayout.Shadow>
+
+        <Image Source="back.png" 
+            Aspect="AspectFit" 
+            HorizontalOptions="Start">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoToHomeView}"/>
+            </Image.GestureRecognizers>
+        </Image>
+        
+        <Label Text="{Binding Catalogo.CatalogoTitulo}" 
+                FontSize="32"
+                FontFamily="RobotoBold"
+                TextColor="Black"
+                HorizontalOptions="Center"/>
+
+        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" Padding="10" HeightRequest="40">
+            <HorizontalStackLayout Spacing="10">
+                <Image Source="search.png" 
+                        HeightRequest="20"
+                        WidthRequest="20"
+                        HorizontalOptions="End"/>
+            <Entry Text="{Binding CatalogosSearch}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+            </HorizontalStackLayout>
+        </Border>
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="2"  
+            ItemsSource="{Binding Lotes}"  
+            SelectionMode="None" 
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Vertical"  
+                           ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
+                        HeightRequest="100"> 
+                    <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
+                        <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text= "Lot: {Binding LoteId}" 
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalOptions="Center"/>
+                        <Label Text="PREÇO BASE" 
+                            TextColor="Gray"
+                            HorizontalOptions="Center"/>
+                        <Label Text="Kz{Binding LotePrecoBase}" 
+                            TextColor="Gray"
+                            HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Grid Padding="15">
+                    <Label Text="Nenhum leilão disponível" 
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"/>
+                </Grid>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
 </ContentPage>

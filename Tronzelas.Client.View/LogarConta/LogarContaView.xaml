@@ -17,13 +17,13 @@
        
         <!-- Linha de Indice 0 -->
         <Image Source="tronz_logo.png" Grid.Row="0" 
-            WidthRequest="190"
-            HeightRequest="132"/>
+             WidthRequest="150"
+            HeightRequest="120"/>
 
         <!-- Linha de Indice 1 -->
             <Label Text="Bem Vindo de Volta a Tronzelas"
                 Grid.Row="1"
-                FontSize="32"
+                FontSize="28"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
                 TextColor="Black"
@@ -36,7 +36,7 @@
 
             <VerticalStackLayout Grid.Row="0">
                 <Label Text="Email" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -54,7 +54,7 @@
 
             <VerticalStackLayout Grid.Row="1">
                 <Label Text="Senha" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -72,7 +72,7 @@
             </VerticalStackLayout>
 
             <Label Text="Esqueceu a senha?"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalOptions="End"
@@ -90,11 +90,11 @@
             </Border> 
             <HorizontalStackLayout Spacing="3" HorizontalOptions="Center" Grid.Row="3">
                 <Label Text="Novo na Tronzelas?" 
-                    FontSize="16"
+                    FontSize="14"
                     FontFamily="Roboto"
                     TextColor="#6B7280"/>
                 <Label Text="Crie uma Conta" 
-                    FontSize="16"
+                    FontSize="14"
                     FontFamily="Roboto"
                     FontAttributes="Bold"
                     TextDecorations="Underline"

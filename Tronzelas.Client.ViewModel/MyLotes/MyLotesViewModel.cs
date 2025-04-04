@@ -31,7 +31,7 @@ public class MyLotesViewModel() : BindableObject
     {
         var idUsuario = await SecureStorage.Default.GetAsync("idUsuario");
         int vendedorFk = int.Parse(idUsuario);
-        var url = $"{UrlPath.BaseUrlPath}/listar/lotes/{vendedorFk}";
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes/v{vendedorFk}";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
@@ -49,7 +49,7 @@ public class MyLotesViewModel() : BindableObject
 
     public ICommand GoToHomeView => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("HomeView");
+        await Shell.Current.GoToAsync("//HomeView");
     });
     
 }
