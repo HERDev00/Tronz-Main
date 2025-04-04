@@ -23,9 +23,10 @@ namespace Tronzelas.Server.Controllers
         }
 
         [HttpGet, Route("/visualizar/leilao/{id}")]
-        public async Task<IActionResult> VisualizarLeilao(LeilaoDTO leilao)
+        public async Task<IActionResult> VisualizarLeilao(int leilaoid)
         {
-            if(leilao == null) return BadRequest("Erro: Informe os dados do leilao");
+            LeilaoDTO leilao = new LeilaoDTO{LeilaoId = leilaoid};
+            if(leilao == null) return BadRequest("Erro: Informe o Id do leilao");
             var response = await _service.VisualizarLeilao(leilao);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }

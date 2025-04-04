@@ -9,7 +9,7 @@ namespace Tronzelas.Server.Service.Cliente;
 
 public class ClienteService: IClienteService
 {
-    private readonly string Storage = "C:/Users/ruben/images/StorageTronzelas";
+    private readonly string Storage = URL.Server.Storage;
     private readonly IClienteRepository _repository;
     public ClienteService(IClienteRepository repository)
     {

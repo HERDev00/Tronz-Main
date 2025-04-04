@@ -30,13 +30,38 @@ public class LanceService (ILanceRepository repository): ILanceService
         }); 
     }
 
-    public async Task<IEnumerable<LanceDTO>?> ListarLances(LanceDTO lance)
+    public async Task<IEnumerable<LanceDTO>?> ListarLances(int idLeilao)
     {
-        if (lance == null) return null;
-        if(lance.LanceId < 1) return null;
-        if(lance.Cliente.ClienteId < 1) return null;
+        if(idLeilao < 1) return null;
         
-        var p = await _repository.ListarLances(new LanceModel(){ Id = lance.LanceId, ClienteFk = lance.Cliente.ClienteId});
+        var p = await _repository.ListarLances(idLeilao);
+        if (p == null) return null;
+        
+        IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()
+        {
+            LanceId = c.Id,
+            LanceValor = c.Valor,
+            LanceData = c.Data,
+            Leilao = new LeilaoDTO()
+            {
+                LeilaoId = c.LeilaoFk
+            },
+            Cliente = new ClienteDTO()
+            {
+                ClienteId = c.ClienteFk
+            }
+
+        });
+
+        return Response;
+
+    }
+
+    public async Task<IEnumerable<LanceDTO>?> ListarLancesPorCliente(int idCliente)
+    {
+        if(idCliente < 1) return null;
+        
+        var p = await _repository.ListarLances(idCliente);
         if (p == null) return null;
         
         IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()

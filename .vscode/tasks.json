@@ -10,33 +10,14 @@
 			"label": "Build: Tronzelas.Client.Main.csproj",
 			"detail": "Build the Tronzelas.Client.Main.csproj project using dotnet build"
 		},
+		
+		
 		{
-			"type": "maui",
-			"targetFramework": "net8.0-android",
-			"configuration": "Debug",
-			"project": "C:\\Users\\ruben\\OneDrive\\Documentos\\tcc\\Tronz-Main\\Tronzelas.Client.Main\\Tronzelas.Client.Main.csproj",
-			"problemMatcher": [
-				"$msCompile",
-				"maui-problem-matcher-location",
-				"maui-problem-matcher",
-				"maui-problem-matcher-location-multiline",
-				"maui-problem-matcher-multiline"
-			],
-			"label": "maui: Build"
-		},
-		{
-			"type": "maui",
-			"targetFramework": "net8.0-windows10.0.19041.0",
-			"configuration": "Debug",
-			"project": "C:\\Users\\ruben\\OneDrive\\Documentos\\tcc\\Tronz-Main\\Tronzelas.Client.Main\\Tronzelas.Client.Main.csproj",
-			"problemMatcher": [
-				"$msCompile",
-				"maui-problem-matcher-location",
-				"maui-problem-matcher",
-				"maui-problem-matcher-location-multiline",
-				"maui-problem-matcher-multiline"
-			],
-			"label": "maui: Build"
+			"type": "dotnet",
+			"task": "build",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "dotnet: build"
 		}
 	]
 }

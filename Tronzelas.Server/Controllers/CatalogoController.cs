@@ -20,9 +20,10 @@ namespace Tronzelas.Server.Controllers
 
         }
         
-        [HttpGet ,Route("/visualizar/catalogo")]
-        public async Task<IActionResult> VisualizarCatalogo(CatalogoDTO catalogo)
+        [HttpGet ,Route("/visualizar/catalogo/{catalogoId}")]
+        public async Task<IActionResult> VisualizarCatalogo(int catalogoId)
         {
+            CatalogoDTO catalogo = new CatalogoDTO{CatalogoId = catalogoId};
             var response = await _catalogo.VisualizarCatalogo(catalogo);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
 

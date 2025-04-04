@@ -1,3 +1,5 @@
+using Tronzelas.Client.ViewModel.Perfil;
+
 namespace Tronzelas.Client.View.Perfil;
 
 public partial class PerfilView : ContentPage
@@ -6,4 +8,11 @@ public partial class PerfilView : ContentPage
 	{
 		InitializeComponent();
 	}
+	protected override void OnAppearing()
+    {
+        base.OnAppearing();
+		var vm = (PerfilViewModel)BindingContext;
+
+		vm.GetUsuarioCommand.Execute(null);
+    }
 }

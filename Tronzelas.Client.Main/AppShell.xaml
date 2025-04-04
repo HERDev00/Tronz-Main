@@ -8,8 +8,10 @@
     xmlns:local.leiloes="clr-namespace:Tronzelas.Client.View.Leiloes;assembly=Tronzelas.Client.View"
     xmlns:local.notificacoes="clr-namespace:Tronzelas.Client.View.Notificacoes;assembly=Tronzelas.Client.View"
     xmlns:local.perfil="clr-namespace:Tronzelas.Client.View.Perfil;assembly=Tronzelas.Client.View"
+    Shell.TabBarTitleColor="#0000A9"
+    Shell.TabBarForegroundColor="#0000A9"
+    
     Title="Tronzelas">
-
     
     <ShellContent ContentTemplate="{DataTemplate local.start:StartingPageView}"
                   Title="Start"

@@ -29,7 +29,7 @@ public class IdentidadeViewModel : BindableObject
     private string usuarioJson = string.Empty;
     public string UsuarioJson
     {   
-        get => UsuarioJson;
+        get => usuarioJson;
         set
         {
             usuarioJson = value;

@@ -19,14 +19,14 @@
         
         <!-- Linha de Indice 0 -->
         <Image Source="tronz_logo.png" Grid.Row="0" 
-            WidthRequest="190"
-            HeightRequest="132"/>
+             WidthRequest="150"
+            HeightRequest="120"/>
 
         <!-- Linha de Indice 1 -->
 
         <VerticalStackLayout Grid.Row="1">
             <Label Text="Crie sua conta" 
-                FontSize="32"
+                FontSize="30"
                 FontFamily="RobotoBold"
                 TextColor="Black"
                 HorizontalOptions="Center"/>
@@ -35,10 +35,10 @@
                 <Label.FormattedText>
                     <FormattedString>
                         <Span Text="Já possui uma conta? "  
-                            FontSize="16"
+                            FontSize="14"
                             FontFamily="Roboto"
                             TextColor="#6B7280" />
-                        <Span Text="Faça Login" FontSize="16"
+                        <Span Text="Faça Login" FontSize="14"
                             FontFamily="Roboto"
                             FontAttributes="Bold"
                             TextDecorations="Underline"
@@ -58,7 +58,7 @@
             
             <VerticalStackLayout Grid.Row="0" Spacing="-5">
                 <Label Text="Nome Completo" 
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"
@@ -78,7 +78,7 @@
 
             <VerticalStackLayout Grid.Row="1" >
                 <Label Text="Email" 
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -96,23 +96,24 @@
 
             <VerticalStackLayout Grid.Row="2">
                 <Label Text="Telefone" 
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                     <Border Padding="24, -15" StrokeShape="RoundRectangle 40" HeightRequest="40"
-                            WidthRequest="240">
-                            <HorizontalStackLayout Spacing="10">
+                            WidthRequest="318">
+                        <HorizontalStackLayout Spacing="3" HeightRequest="70">
 
-                            <Picker Title="+244"
-                        BackgroundColor="White"
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        ItemsSource="{Binding Paises}"
-                        ItemDisplayBinding="{Binding PhoneCode}"
-                        SelectedItem="{Binding CodigoSelecionado}"/>
-
+                        <Picker Title="{Binding CodigoSelecionado.PhoneCode}"
+                            BackgroundColor="White"
+                            FontSize="16"
+                            FontFamily="Roboto"
+                            TextColor="Black"
+                            ItemsSource="{Binding Paises}"
+                            ItemDisplayBinding=" {Binding CountryFlag}"
+                            SelectedItem="{Binding CodigoSelecionado}"
+                            HeightRequest="70">
+                        </Picker>
                         <Entry Text="{Binding Usuario.ClienteTelefone}" 
                             FontSize="16"
                             FontFamily="Roboto"
@@ -131,7 +132,7 @@
 
             <VerticalStackLayout Grid.Row="3">
                 <Label Text="Senha" 
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -150,7 +151,7 @@
 
             <VerticalStackLayout Grid.Row="4">
                 <Label Text="Confirmar Senha" 
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -169,7 +170,7 @@
 
             <VerticalStackLayout Grid.Row="5">
                 <Label Text="País" 
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -188,7 +189,7 @@
 
             <VerticalStackLayout Grid.Row="6">
                 <Label Text="BI" 
-                    FontSize="20"
+                    FontSize="16"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -207,15 +208,15 @@
             <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50" Grid.Row="7">  
                 <HorizontalStackLayout >
                     <Image Source="avatar.png"
-                        HeightRequest="35"
+                        HeightRequest="28"
                         HorizontalOptions="Start"/>
                     <Label Text="Confirme a sua identidade" 
-                        FontSize="20"
+                        FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
                         VerticalOptions="Center"
-                        HeightRequest="50"
+                        HeightRequest="45"
                         Padding="10"/>
                 </HorizontalStackLayout>
                 <Border.GestureRecognizers>
@@ -233,7 +234,7 @@
                 <Label HorizontalTextAlignment="Center" HorizontalOptions="Center"
                     Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0"
                      Text="Termos de Uso - Políticas de Privacidade" 
-                        FontSize="16"
+                        FontSize="14"
                         FontFamily="Roboto"
                         FontAttributes="Bold"
                         TextDecorations="Underline"
@@ -256,7 +257,7 @@
             <Label Text="Li e aceito as condições descritas na política de privacidade para tratamento dos meus dados pessoais."
                 Grid.Row="1"
                 Grid.Column="1"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="Black"
                 HorizontalOptions="Start"
@@ -274,7 +275,7 @@
             <Label Text="Permitir que “Tronzelas, Lda” me enviem convites para novos leilões."
                 Grid.Row="2"
                 Grid.Column="1"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="Black"
                 HorizontalOptions="Start"
@@ -283,9 +284,9 @@
 
 
         <!-- Linha de Indice 4 -->
-        <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
+        <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 16" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
             <Button Grid.Row="4" Text="Criar conta" Command="{Binding SalvarDocumentosCommand}" 
-                BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
+                BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="16"
                 HeightRequest="60" WidthRequest="320"/>
 
         </Border> 

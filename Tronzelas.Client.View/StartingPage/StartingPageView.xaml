@@ -13,16 +13,16 @@
     </ContentPage.BindingContext>
 
 
-    <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="0, 40" RowSpacing="40">
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="0, 40" RowSpacing="60">
         <!-- Linha de Indice 0 -->
         <Image Source="tronz_logo.png" Grid.Row="0" 
-            WidthRequest="190"
-            HeightRequest="132"/>
+            WidthRequest="150"
+            HeightRequest="120"/>
 
         <!-- Linha de Indice 1 -->
         <VerticalStackLayout Spacing="10" Grid.Row="1" Padding="30, 0">
             <Label Text="Bem Vindo a Tronzelas"
-                FontSize="32"
+                FontSize="24"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
                 TextColor="#172554"
@@ -39,7 +39,7 @@
         <!-- Linha de Indice 2 -->
 
         <Image Source="cars.png" Grid.Row="2" 
-            HorizontalOptions="Fill"/>
+            Aspect="AspectFill" HorizontalOptions="Fill"/>
 
         <!-- Linha de Indice 3 -->
 
