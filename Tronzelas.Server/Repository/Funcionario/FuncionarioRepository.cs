@@ -161,6 +161,14 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         select lei;
         return await query.FirstOrDefaultAsync();
     }
+      public async Task<LanceModel?> BuscarUltimoLance(int idLeilao)
+    {
+        var query = from Lance in _context.Tabelalance
+        where Lance.LeilaoFk == idLeilao
+        orderby Lance.Valor descending
+        select Lance;
+        return await query.FirstOrDefaultAsync();
+    }
 
     public async Task<string> CriarLeilao(LeilaoModel leilao)
     {

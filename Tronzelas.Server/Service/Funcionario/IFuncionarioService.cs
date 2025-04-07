@@ -16,8 +16,8 @@ public interface IFuncionarioService
     Task<string> ExcluirLeilao (int id);
     Task<string> IniciarLeilao(int id);
     Task<string> FecharLeilao(int id);
+    Task<LanceDTO?> BuscarUltimoLance(int idLeilao);
     Task<string> CadastrarLote(StoqueResponseDTO lote);
-   
     Task <string> EditarLote (LoteDTO lote);
     Task<string> ExcluirLote (int id);
     Task <string> CriarCatalogo (CatalogoDTO catalogo);
