@@ -58,7 +58,8 @@
 
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Lotes}"  
-            SelectionMode="None" 
+            SelectionMode="Single" 
+            SelectedItem="{Binding Lote}"
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
@@ -82,9 +83,7 @@
                             TextColor="Gray"
                             HorizontalOptions="Center"/>
                         </VerticalStackLayout>
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
-                        </Grid.GestureRecognizers>
+                        
                     </Grid>
                     </Border>
 

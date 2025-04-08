@@ -9,7 +9,7 @@ public partial class CatalogoView : ContentPage
 		InitializeComponent();
 	}
 
-	 protected override void OnAppearing()
+	protected override void OnAppearing()
     {
         base.OnAppearing();
 		var vm = (CatalogoViewModel)BindingContext;

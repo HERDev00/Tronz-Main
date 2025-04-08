@@ -39,8 +39,8 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
     {
         if (lote is null) return null;
         if (lote.LoteId < 1) return null;
-        if(string.IsNullOrEmpty(lote.LoteModelo)) return null;
-        if(string.IsNullOrEmpty(lote.LoteMatricula)) return null;
+       // if(string.IsNullOrEmpty(lote.LoteModelo)) return null;
+        // if(string.IsNullOrEmpty(lote.LoteMatricula)) return null;
         
         var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId, Modelo = lote.LoteModelo, 
         Matricula = lote.LoteMatricula });

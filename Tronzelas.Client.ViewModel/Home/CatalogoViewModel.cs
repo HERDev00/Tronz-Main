@@ -25,6 +25,17 @@ public class CatalogoViewModel() : BindableObject
         }
     }
 
+    private LoteDTO lote = new();
+    public LoteDTO Lote
+    {
+        get => lote;
+        set
+        {
+            lote = value;
+            GotoLoteView.Execute(Lote.LoteId);
+        }
+    }
+
      private string lotesSearch = String.Empty;
     public string LotesSearch
     {
@@ -83,19 +94,20 @@ public class CatalogoViewModel() : BindableObject
             Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
         }
 
-
-
     }
-
-
-    public static ICommand GotoSubmeterLoteView => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("MyLotesView/SubmeterLoteView");
-    });
 
     public ICommand GoToHomeView => new Command(async () =>
     {
         await Shell.Current.GoToAsync("HomeView");
+    });
+
+    public ICommand GotoLoteView => new Command<int>(async (int id) =>
+    {
+        if(id > 0)
+        {
+            var LoteIdJson = JsonSerializer.Serialize(id);
+            await Shell.Current.GoToAsync($"LoteView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+        }
     });
     
 }
