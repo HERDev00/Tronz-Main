@@ -17,7 +17,7 @@ namespace Tronzelas.Server.Controllers
             try
             {
                 // Verificar se a requisição possui conteúdo multimídia
-                if (!Request.HasFormContentType)
+                /*if (!Request.HasFormContentType)
                 {
                     return BadRequest("O conteúdo deve ser enviado como multipart/form-data");
                 }
@@ -31,7 +31,7 @@ namespace Tronzelas.Server.Controllers
                     PagamentoComprovativo = form["Comprovativo"]!,
                     PagamentoFkcliente = int.Parse(form["Fkcliente"]!),
                     PagamentoFkleilao = int.Parse(form["Fkleilao"]!)
-                };
+                };*/
                 
                 var response = await _service.GuardarComprovativo(pagamentos);
                 if (response.Contains("Sucesso")) return StatusCode(201, response);
