@@ -13,10 +13,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Client.ViewModel"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Client.DTO", "Tronzelas.Client.DTO\Tronzelas.Client.DTO.csproj", "{888EB1F7-1B48-4848-8D74-DA3A33E03255}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tronzelas.Admin", "Tronzelas.Admin", "{34CDE132-5634-79D0-4FA6-C5C86EE04C12}"
-	ProjectSection(SolutionItems) = preProject
-		Directory.Build.targets = Directory.Build.targets
-	EndProjectSection
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.Main", "Tronzelas.Admin.Main\Tronzelas.Admin.Main.csproj", "{D38A405E-EB91-46C1-B7B7-53D673855AA5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.View", "Tronzelas.Admin.View\Tronzelas.Admin.View.csproj", "{831062DF-D6C8-49AE-9A43-30FFDA5E2353}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tronzelas.Admin.ViewModel", "Tronzelas.Admin.ViewModel\Tronzelas.Admin.ViewModel.csproj", "{E61F65F1-4647-48DF-A77D-BA4329487ECD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -44,6 +45,18 @@ Global
 		{888EB1F7-1B48-4848-8D74-DA3A33E03255}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{888EB1F7-1B48-4848-8D74-DA3A33E03255}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{888EB1F7-1B48-4848-8D74-DA3A33E03255}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D38A405E-EB91-46C1-B7B7-53D673855AA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D38A405E-EB91-46C1-B7B7-53D673855AA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D38A405E-EB91-46C1-B7B7-53D673855AA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D38A405E-EB91-46C1-B7B7-53D673855AA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{831062DF-D6C8-49AE-9A43-30FFDA5E2353}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{831062DF-D6C8-49AE-9A43-30FFDA5E2353}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{831062DF-D6C8-49AE-9A43-30FFDA5E2353}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{831062DF-D6C8-49AE-9A43-30FFDA5E2353}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E61F65F1-4647-48DF-A77D-BA4329487ECD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E61F65F1-4647-48DF-A77D-BA4329487ECD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E61F65F1-4647-48DF-A77D-BA4329487ECD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E61F65F1-4647-48DF-A77D-BA4329487ECD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
