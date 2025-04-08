@@ -32,7 +32,7 @@ public class CatalogoViewModel() : BindableObject
         set
         {
             lote = value;
-            GotoLoteView.Execute(Lote.LoteId);
+            GotoLoteViewCommand.Execute(Lote.LoteId);
         }
     }
 
@@ -96,12 +96,12 @@ public class CatalogoViewModel() : BindableObject
 
     }
 
-    public ICommand GoToHomeView => new Command(async () =>
+    public ICommand GoToHomeViewCommand => new Command(async () =>
     {
         await Shell.Current.GoToAsync("HomeView");
     });
 
-    public ICommand GotoLoteView => new Command<int>(async (int id) =>
+    public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
     {
         if(id > 0)
         {

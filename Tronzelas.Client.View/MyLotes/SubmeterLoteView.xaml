@@ -27,7 +27,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Start">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoToMyLotesView}"/>
+                <TapGestureRecognizer Command="{Binding GoToMyLotesViewCommand}"/>
             </Image.GestureRecognizers>
         </Image>
         <Label Text="Submeter Lote" 
@@ -37,14 +37,47 @@
                 HorizontalOptions="Center"/>
         </HorizontalStackLayout>
 
+        
         <!-- Linha de Indice 1 -->
 
-       
+     <VerticalStackLayout Grid.Row="1" >
+        <Image Source="fotoadd.jpg" 
+                    Aspect="AspectFit" 
+                    HorizontalOptions="Center"
+                    HeightRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
+                    </Image.GestureRecognizers>
+                </Image>
 
+        <CarouselView   
+            ItemsSource="{Binding Fotos}"
+            HeightRequest="50" 
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CarouselView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Horizontal"  
+                           ItemSpacing="20"/>
+            </CarouselView.ItemsLayout>
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="1">
+                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFill"
+                            HeightRequest="50">
+                             <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
+                             </Image.GestureRecognizers>
+                        </Image>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
 
-         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="1">
+        </VerticalStackLayout>
+
+        <!-- Linha de Indice 2 -->
+         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
             
-            <VerticalStackLayout Grid.Row="0" Spacing="-5">
+            <VerticalStackLayout Grid.Row="1" Spacing="-5">
                 <Label Text="Marca" 
                     FontSize="20"
                     FontFamily="Roboto"
@@ -250,41 +283,6 @@
             </VerticalStackLayout>
         </Grid>
 
-        <!-- Linha de Indice 2 -->
-
-     <VerticalStackLayout Grid.Row="2" >
-        <Image Source="fotoadd.jpg" 
-                    Aspect="AspectFit" 
-                    HorizontalOptions="Center"
-                    HeightRequest="50">
-                    <Image.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
-                    </Image.GestureRecognizers>
-                </Image>
-
-        <CollectionView   
-            ItemsSource="{Binding Fotos}"  
-            SelectionMode="None" 
-            ItemsUpdatingScrollMode="KeepItemsInView">
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout  Orientation="Horizontal"  
-                           ItemSpacing="20"/>
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <HorizontalStackLayout Spacing="1">
-                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFill"
-                            HeightRequest="50">
-                             <Image.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
-                             </Image.GestureRecognizers>
-                        </Image>
-                    </HorizontalStackLayout>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-
-        </VerticalStackLayout>
 
         <!-- Linha de Indice 3 -->
 
