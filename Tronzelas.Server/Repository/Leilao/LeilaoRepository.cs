@@ -21,5 +21,14 @@ public class LeilaoRepository(AppDbContext context): ILeilaoRepository
         select l;
         return await query.FirstOrDefaultAsync();
     }
+
+     public async Task<IEnumerable<LanceModel>> ListarLancesPorLeilao(int idLeilao)
+    {
+        var query = from Lance in _context.Tabelalance
+        where Lance.LeilaoFk == idLeilao
+        orderby Lance.Valor descending
+        select Lance;
+        return await query.ToListAsync();
+    }
     
 }

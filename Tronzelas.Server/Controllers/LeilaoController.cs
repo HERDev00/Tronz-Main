@@ -1,19 +1,18 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Tronzelas.Client.DTO;
+using Tronzelas.Server.Model.Hubs;
 using Tronzelas.Server.Service.Leilao;
 
 namespace Tronzelas.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class LeilaoController : ControllerBase
+    public class LeilaoController(IHubContext<LeilaoHub> lance, ILeilaoService service) : ControllerBase
     {
-        private readonly ILeilaoService _service;
-        public LeilaoController( ILeilaoService service)
-        {
-            _service = service;
-        }
+        private readonly ILeilaoService _service = service;
+        private readonly IHubContext<LeilaoHub> _lance = lance;
 
         [HttpGet, Route("/listar/leiloes")]
         public async Task<IActionResult> ListarLeiloes()
@@ -29,6 +28,26 @@ namespace Tronzelas.Server.Controllers
             if(leilao == null) return BadRequest("Erro: Informe o Id do leilao");
             var response = await _service.VisualizarLeilao(leilao);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
+        }
+
+        [HttpPost, Route("/entrar/leilao")]
+        public Task<IActionResult> EntrarLeilao(int leilaoId, int clienteId)
+        {
+
+            var mensagem = $"Cliente {clienteId} entrou no leilão {leilaoId}";
+            var response =  _lance.Clients.Group(leilaoId.ToString()).SendAsync("ReceberNotificacao", mensagem);
+            return Task.FromResult<IActionResult>(response is not null ? StatusCode(200, "Sucesso: Entraste no Leilão com sucesso")
+            : StatusCode(404, "Erro: Não foi possível entrar no leilão"));
+        }
+
+        [HttpPost, Route("/sair/leilao")]
+        public Task<IActionResult> SairLeilao(int leilaoId, int clienteId)
+        {
+
+            var mensagem = $"Cliente {clienteId} saiu do leilão {leilaoId}";
+            var response =  _lance.Clients.Group(leilaoId.ToString()).SendAsync("ReceberNotificacao", mensagem);
+            return Task.FromResult<IActionResult>(response is not null ? StatusCode(200, "Sucesso: Saíste do Leilão com sucesso")
+            : StatusCode(404, "Erro: Não foi possível sair do leilão"));
         }
     
     }

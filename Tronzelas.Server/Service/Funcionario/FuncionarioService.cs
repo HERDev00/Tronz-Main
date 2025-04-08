@@ -310,16 +310,15 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
     {
         if (leilao is null) return "Erro: Informe os dados do leilão";
        // if (leilao.LeilaoLanceinicial < 1) return "Erro: Informe o lance inicial do leilão";
-        if (leilao.Lote.LoteId < 1) return "Erro: Informe o lote do leilão";
+        if (leilao.LeilaoLoteFk < 1) return "Erro: Informe o lote do leilão";
 
 
         var lei = new LeilaoModel()
         {
             Id = leilao.LeilaoId,
-           // Lanceinicial = leilao.LeilaoLanceinicial,
             Lanceactual = leilao.LeilaoLanceactual,
             Estado = true,
-            LoteFk = leilao.Lote.LoteId,
+            LoteFk = leilao.LeilaoLoteFk,
         };
 
             return await _repository.CriarLeilao(lei);
@@ -330,7 +329,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
     {
         if (leilao is null) return "Erro: Informe os dados do leilão";
        // if (leilao.LeilaoLanceinicial < 1) return "Erro: Informe o lance inicial do leilão";
-        if (leilao.Lote.LoteId < 1) return "Erro: Informe o lote do leilão";
+        if (leilao.LeilaoLoteFk < 1) return "Erro: Informe o lote do leilão";
 
         var Leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = leilao.LeilaoId });
         if (Leilao is null) return "Erro: Este leilão não existe no banco";
@@ -338,7 +337,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         //Leilao.Lanceinicial = leilao.LeilaoLanceinicial;
         Leilao.Lanceactual = leilao.LeilaoLanceactual;
         Leilao.Estado = leilao.LeilaoEstado;
-        Leilao.LoteFk = leilao.Lote.LoteId;
+        Leilao.LoteFk = leilao.LeilaoLoteFk;
 
         return await _repository.EditarLeilao(Leilao);
     }
@@ -349,6 +348,32 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         var leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = id });
         if (leilao is null) return "Erro: Não existe nenhum leilão com este id.";
         return await _repository.ExcluirLeilao(leilao);
+    }
+      public async Task<LanceDTO?> BuscarUltimoLance(int idLeilao)
+    {
+        if(idLeilao < 1) return null;
+        
+        var c = await _repository.BuscarUltimoLance(idLeilao);
+        if (c == null) return null;
+        
+        LanceDTO Response = new LanceDTO()
+        {
+            LanceId = c.Id,
+            LanceValor = c.Valor,
+            LanceData = c.Data,
+            Leilao = new LeilaoDTO()
+            {
+                LeilaoId = c.LeilaoFk
+            },
+            Cliente = new ClienteDTO()
+            {
+                ClienteId = c.ClienteFk
+            }
+
+        };
+
+        return Response;
+
     }
    
 

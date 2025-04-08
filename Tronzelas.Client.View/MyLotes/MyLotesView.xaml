@@ -38,7 +38,7 @@
 
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Lotes}"  
-            SelectionMode="None" 
+            SelectionMode="Single" 
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  

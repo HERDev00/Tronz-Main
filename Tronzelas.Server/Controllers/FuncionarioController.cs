@@ -6,19 +6,20 @@ using Tronzelas.Server.URL;
 using Microsoft.AspNetCore.Http;
 using Tronzelas.Server.Service.Sms;
 using Tronzelas.Server.Model.Sms;
+using Microsoft.AspNetCore.SignalR;
+using Tronzelas.Server.Model.Hubs;
 
 
 namespace Tronzelas.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class FuncionarioController (IFuncionarioService service, ISMS isms): ControllerBase
+    public class FuncionarioController (IFuncionarioService service, ISMS isms, IHubContext<LeilaoHub> lance): ControllerBase
     {
         private readonly IFuncionarioService _service = service;
-    
-        
-        private readonly string Storage = URL.Server.Storage;
+        private readonly IHubContext<LeilaoHub> _lance = lance;
         private readonly EnviarMensagem sms;
+        private readonly string Storage = URL.Server.Storage;
 
         [HttpPost, Route("/cadastrar/funcionario")]
         public async Task<IActionResult> CadastrarFuncionario(FuncionarioDTO funcionario)
@@ -75,17 +76,34 @@ namespace Tronzelas.Server.Controllers
 
             var resp = await _service.IniciarLeilao(id);
 
-            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
+            if(resp.Contains("Sucesso"))
+            {
+                var mensagem = $"Leilão iniciado com sucesso!";
+                await _lance.Clients.Group(id.ToString()).SendAsync("ReceberNotificacao", mensagem);
+                return StatusCode(200, resp);
+            } 
+            return StatusCode(404, resp);
         }
 
         [HttpPut, Route("/fechar/leilao")]
-        public async Task<IActionResult> FecharLeilao(int id)
+        public async Task<IActionResult> FecharLeilao(int idLeilao)
         {
-            if(id < 1) return BadRequest("Erro: Informe o id do leilão!");
 
-            var resp = await _service.FecharLeilao(id);
+            if(idLeilao < 1) return BadRequest("Erro: Informe o id do leilão!");
 
-            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
+            var resp = await _service.FecharLeilao(idLeilao);
+
+             if(resp.Contains("Sucesso"))
+            {
+                var lance = await _service.BuscarUltimoLance(idLeilao);
+                if(lance is null) return BadRequest("Erro: Não foi possível encontrar o lance!");
+
+                var mensagem = $"Leilão finalizado e {lance.Cliente.ClienteNome} ganhou o leilão com o valor de {lance.LanceValor} Kzs!";
+                await _lance.Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("ReceberNotificacao", mensagem);
+                await _lance.Clients.User(lance.Cliente.ClienteId.ToString()).SendAsync("ReceberNotificacao", mensagem);
+                return StatusCode(200, resp);
+            } 
+            return StatusCode(404, resp);
         }
 
         [HttpPost, Route("/cadastrar/lote")]
