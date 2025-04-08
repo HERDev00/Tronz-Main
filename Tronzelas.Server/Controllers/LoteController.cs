@@ -19,9 +19,13 @@ namespace Tronzelas.Server.Controllers
         }
 
          [HttpGet, Route("/Buscar/lote/{id}")]
-        public async Task<IActionResult> BuscarLote(LoteDTO lote)
+        public async Task<IActionResult> BuscarLote(int id)
         {
-            if(lote == null) return BadRequest("Erro: Informe os dados do lote");
+            if(id == null) return BadRequest("Erro: Informe os dados do lote");
+            LoteDTO lote = new()
+            {
+                LoteId = id
+            };
             var response = await _service.BuscarLote(lote);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }

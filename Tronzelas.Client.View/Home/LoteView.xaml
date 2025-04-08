@@ -5,7 +5,8 @@
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             NavigationPage.HasNavigationBar="False">
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White">
 
              <ContentPage.BindingContext>
                 <vm:LoteViewModel/>
@@ -19,32 +20,37 @@
                     BackgroundColor="Transparent"
                     TextColor="#0000A4"
                     FontAttributes="Bold"
-                    HorizontalOptions="Start"/>
+                    HorizontalOptions="Start"
+                    Command="{Binding GotoCatalogoViewCommand}"
+                    />
             
-            <Label Text="Lote 1" 
-                   Grid.Column="1"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   TextColor="Black"
-                   HorizontalOptions="Center"/>
+            <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ID:"  
+                            FontSize="14"
+                            FontFamily="Roboto"
+                            TextColor="#6B7280"/> 
+                        <Span Text="{Binding Lote.LoteId}" FontSize="14"
+                            FontFamily="Roboto"
+                            FontAttributes="Bold"
+                            TextDecorations="Underline"
+                            TextColor="Black">
+                        </Span> 
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
         </Grid>
         
         <!-- Main Content -->
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="20" Spacing="15">
                 <!-- Car Image Gallery -->
-                <CarouselView HeightRequest="250">
-                    <CarouselView.ItemsSource>
-                        <x:Array Type="{x:Type ImageSource}">
-                           
-                            <FileImageSource File="srtfront.jpg" />
-                            <FileImageSource File="srtside.jpg" />
-                            <FileImageSource File="srtback.jpg" />
-                        </x:Array>
-                    </CarouselView.ItemsSource>
+                <CarouselView HeightRequest="250" ItemsSource="{Binding Lote.Fotos}">
+                    
                     <CarouselView.ItemTemplate>
                         <DataTemplate>
-                            <Image Source="{Binding}"
+                            <Image Source="car.png"
                                    Aspect="AspectFill"
                                    HeightRequest="250"
                                    WidthRequest="{Binding Source={RelativeSource AncestorType={x:Type CarouselView}}, Path=Width}"/>
@@ -53,22 +59,22 @@
                 </CarouselView>
                 
                 <!-- Vehicle Title -->
-                <Label Text="Dodge challenger" 
+                <Label Text="{Binding Lote.LoteMarca}" 
                        FontSize="20"
                        FontAttributes="Bold"
                        TextColor="Black"/>
                 
-                <Label Text="srt demon" 
+                <Label Text="{Binding Lote.LoteModelo}" 
                        FontSize="18"
                        TextColor="Black"/>
                 
                 <!-- Year and Color -->
-                <Label Text="2022 - Vermelho" 
+                <Label Text="{Binding Lote.LoteCor}" 
                        FontSize="16"
                        TextColor="Gray"/>
                 
                 <!-- Initial Value -->
-                <Label Text="Valor inicial: 2.550.000 Kz" 
+                <Label Text="{Binding Lote.LotePrecobase}" 
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="Black"/>
@@ -83,80 +89,43 @@
                     <!-- Header Row -->
                     <Label Text="Número da matrícula" 
                            FontAttributes="Bold"
-                           Grid.Row="0" Grid.Column="0"/>
+                           Grid.Row="0" Grid.Column="0"
+                           TextColor="Black"/>
                     <Label Text="Mudanças" 
                            FontAttributes="Bold"
-                           Grid.Row="0" Grid.Column="1"/>
+                           Grid.Row="0" Grid.Column="1" TextColor="Black"/>
                     <Label Text="Tipo de carro" 
                            FontAttributes="Bold"
-                           Grid.Row="0" Grid.Column="2"/>
+                           Grid.Row="0" Grid.Column="2" TextColor="Black"/>
                     
                     <!-- Data Row 1 -->
-                    <Label Text="16-02-2021" 
-                           Grid.Row="1" Grid.Column="0"/>
-                    <Label Text="4" 
-                           Grid.Row="1" Grid.Column="1"/>
-                    <Label Text="Veículo Utilitário Crossover (CUV)" 
-                           Grid.Row="1" Grid.Column="2"/>
+                    <Label Text="{Binding Lote.LoteMatricula}" 
+                           Grid.Row="1" Grid.Column="0" TextColor="Black"/>
+                    <Label Text="{Binding Lote.LoteMudancas}" 
+                           Grid.Row="1" Grid.Column="1" TextColor="Black"/>
+                    <Label Text="{Binding Lote.LoteTipodecarro}" 
+                           Grid.Row="1" Grid.Column="2" TextColor="Black"/>
                     
                     <!-- Header Row 2 -->
                     <Label Text="Fabricante" 
                            FontAttributes="Bold"
-                           Grid.Row="2" Grid.Column="0"/>
+                           Grid.Row="2" Grid.Column="0" TextColor="Black"/>
                     <Label Text="Tipo de Motor" 
                            FontAttributes="Bold"
-                           Grid.Row="2" Grid.Column="1"/>
+                           Grid.Row="2" Grid.Column="1" TextColor="Black"/>
                     <Label Text="Estado do veículo" 
                            FontAttributes="Bold"
-                           Grid.Row="2" Grid.Column="2"/>
+                           Grid.Row="2" Grid.Column="2" TextColor="Black"/>
                     
                     <!-- Data Row 2 -->
-                    <Label Text="Japão" 
-                           Grid.Row="3" Grid.Column="0"/>
-                    <Label Text="V6" 
-                           Grid.Row="3" Grid.Column="1"/>
-                    <Label Text="Usado" 
-                           Grid.Row="3" Grid.Column="2"/>
+                    <Label Text="{Binding Lote.LoteFabricante}" 
+                           Grid.Row="3" Grid.Column="0" TextColor="Black"/>
+                    <Label Text="{Binding Lote.LoteTipodemotor}" 
+                           Grid.Row="3" Grid.Column="1" TextColor="Black"/>
+                    <Label Text="{Binding Lote.LoteEstadodoveiculo}" 
+                           Grid.Row="3" Grid.Column="2" TextColor="Black"/>
                 </Grid>
                 
-                <!-- Description -->
-                <Label Text="O veículo encontra-se em ótimo estado de&#10;conservação, com todas as manutenções&#10;realizadas conforme a cronograma do&#10;fabricante. O motor e a transmissão estão em perfeito funcionamento, garantindo um desempenho suave e potente."
-                       FontSize="14"
-                       TextColor="Black" HorizontalOptions="Center"/>
-                
-                <!-- Vehicle Details -->
-                <Label Text="Descrição do Veículo para Leilão: Lexus IS 500 F" 
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       TextColor="Black"/>
-                
-                <Label Text="◆ Marca/Modelo: Lexus IS 500 F" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Ano: 2022" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Cor: Azul Metálico" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Quilometragem: 15.000 km" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Motorização: V8 5.0L – 472 cv" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Câmbio: Automático de 8 velocidades" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Tração: Traseira (RWD)" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Aceleração: 0 a 100 km/h em 4,4 segundos" 
-                       FontSize="14"
-                       TextColor="Black"/>
-                <Label Text="◆ Condição Geral: Excelente" 
-                       FontSize="14"
-                       TextColor="Black"/>
             </VerticalStackLayout>
         </ScrollView>
         

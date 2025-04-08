@@ -86,7 +86,7 @@
                 <Grid Padding="15">
                     <Label Text="Nenhum leilão disponível" 
                         HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
+                        VerticalOptions="Center" />
                 </Grid>
             </CollectionView.EmptyView>
         </CollectionView>
