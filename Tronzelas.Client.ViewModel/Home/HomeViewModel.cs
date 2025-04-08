@@ -19,7 +19,16 @@ public class HomeViewModel: BindableObject
         _= Listar();
     }
 
-   
+    private CatalogoDTO catalogo = new();
+    public CatalogoDTO Catalogo
+    {
+        get => catalogo;
+        set
+        {
+            catalogo = value;
+            GotoCatalogoView.Execute(Catalogo.CatalogoId);
+        }
+    }
 
     private ObservableCollection<CatalogoDTO>? _catalogos = [];
     public ObservableCollection<CatalogoDTO>? Catalogos
@@ -29,6 +38,17 @@ public class HomeViewModel: BindableObject
         {
             _catalogos = value;
             OnPropertyChanged(nameof(Catalogos));
+        }
+    }
+
+    private string catalogosSearch = String.Empty;
+    public string CatalogosSearch
+    {
+        get => catalogosSearch;
+        set
+        {
+            catalogosSearch = value;
+            OnPropertyChanged(nameof(CatalogosSearch));
         }
     }
 
@@ -50,9 +70,13 @@ public class HomeViewModel: BindableObject
         }
     }
 
-     public ICommand GotoCatalogoView => new Command(async () =>
+     public ICommand GotoCatalogoView => new Command<int>(async (int id) =>
     {
-        await Shell.Current.GoToAsync("CatalogoView");
+        if(id > 0)
+        {
+            var catalogoIdJson = JsonSerializer.Serialize(id);
+            await Shell.Current.GoToAsync($"CatalogoView?catalogoIdJson={Uri.EscapeDataString(catalogoIdJson)}");
+        }
     });
 
      public ICommand GotoMyLotesView => new Command(async () =>

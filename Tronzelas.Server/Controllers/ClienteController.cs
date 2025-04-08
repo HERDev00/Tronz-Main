@@ -17,7 +17,7 @@ namespace Tronzelas.Server.Controllers
         private EnviarMensagem sms;
 
         [HttpPost, Route("/criar/conta")]
-        public async Task<IActionResult> CadastrarConta(ClienteDTO Cliente)
+        public async Task<IActionResult> CadastrarConta()
         {
             try
             {
@@ -48,9 +48,11 @@ namespace Tronzelas.Server.Controllers
                 };
 
                 // Chamar o serviço para processar o cadastro
-                var resultado = await _cliente.CriarConta(cliente);
+                var response = await _cliente.CriarConta(cliente);
+                if (response.Contains("Sucesso")) return StatusCode(201, response);
+            return StatusCode(500, response);
 
-                
+               /* 
                 var response = await _isms.EnviarSMS(sms);
                 if(response is null) return BadRequest();
                 if(response.Sucesso) return Ok(response.Mensagem);
@@ -59,7 +61,7 @@ namespace Tronzelas.Server.Controllers
 
                 return resultado.Contains("sucesso", StringComparison.CurrentCultureIgnoreCase) ?
                  StatusCode(201, resultado) :
-                 BadRequest(resultado);
+                 BadRequest(resultado);*/
             }
             catch(System.Exception ex)
             {

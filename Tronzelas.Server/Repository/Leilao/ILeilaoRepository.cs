@@ -7,4 +7,5 @@ public interface ILeilaoRepository
 {
     Task<IEnumerable<LeilaoModel>> ListarLeiloes();
     Task<LeilaoModel?> VisualizarLeilao(LeilaoModel leilao);
+    Task<IEnumerable<LanceModel>> ListarLancesPorLeilao(int idLeilao);
 }

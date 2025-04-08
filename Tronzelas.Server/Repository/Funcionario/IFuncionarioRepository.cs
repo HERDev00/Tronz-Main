@@ -13,6 +13,7 @@ public interface IFuncionarioRepository
     Task<string> EliminarFuncionario (FuncionarioModel funcionario);
     Task<ClienteModel?> BuscarCliente(ClienteModel cliente);
     Task<string> BanirUsuario (ClienteModel cliente);
+    Task<LanceModel?> BuscarUltimoLance(int idLeilao);
     Task<LeilaoModel?> BuscarLeilao(LeilaoModel leilao);
     Task<string> CriarLeilao(LeilaoModel leilao);
     Task <string> EditarLeilao (LeilaoModel leilao);

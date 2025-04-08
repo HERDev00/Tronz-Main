@@ -28,10 +28,9 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
     {
         if(leilao is null) return null;
         if(leilao.LeilaoId < 1) return null;
-        if(leilao.Lote is null) return null;
-        if(leilao.Lote.LoteId < 1) return null;
+        if(leilao.LeilaoLoteFk < 1) return null;
         
-        var l = await _repository.VisualizarLeilao(new LeilaoModel(){ Id = leilao.LeilaoId, LoteFk = leilao.Lote.LoteId});
+        var l = await _repository.VisualizarLeilao(new LeilaoModel(){ Id = leilao.LeilaoId, LoteFk = leilao.LeilaoLoteFk});
         if (l is null) return null;
 
         return new LeilaoDTO()
@@ -41,5 +40,32 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
             LeilaoLanceactual = l.Lanceactual,
             LeilaoEstado = l.Estado,
         };
+    }
+
+    public async Task<IEnumerable<LanceDTO>?> ListarLancesPorLeilao(int idLeilao)
+    {
+        if(idLeilao < 1) return null;
+        
+        var p = await _repository.ListarLancesPorLeilao(idLeilao);
+        if (p == null) return null;
+        
+        IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()
+        {
+            LanceId = c.Id,
+            LanceValor = c.Valor,
+            LanceData = c.Data,
+            Leilao = new LeilaoDTO()
+            {
+                LeilaoId = c.LeilaoFk
+            },
+            Cliente = new ClienteDTO()
+            {
+                ClienteId = c.ClienteFk
+            }
+
+        });
+
+        return Response;
+
     }
 }

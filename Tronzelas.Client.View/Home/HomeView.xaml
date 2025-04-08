@@ -5,7 +5,7 @@
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="True"
-             BackgroundColor="White"
+             BackgroundColor="#FAFAFA"
              Title="Leilões">
 
     <ContentPage.BindingContext>
@@ -13,8 +13,9 @@
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, Auto, *, Auto">
-       <VerticalStackLayout Grid.Row="0" Spacing="-10">
-            <Grid HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 5">
+       <VerticalStackLayout Grid.Row="0" Spacing="-5">
+        
+            <Grid BackgroundColor="White" HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 5">
                 <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="60" WidthRequest="70" HorizontalOptions="Start"/>
                 <Image Source="lot.png" Grid.Column="1" HeightRequest="30" WidthRequest="30" HorizontalOptions="End">
                     <Image.GestureRecognizers>
@@ -22,11 +23,12 @@
                     </Image.GestureRecognizers>
                 </Image>
             </Grid>
-            <Line X1 ="0"
-                X2="500"
-                StrokeThickness="1"
-                Stroke="#6B7280"/>
-            
+
+            <Line X1="0" X2="600" Stroke="#000000" Opacity="0.5" StrokeThickness="1">
+                <Line.Shadow>
+                <Shadow  Offset="0,2" Brush="#000000" Radius="4" Opacity="1" />
+            </Line.Shadow>
+            </Line>
         </VerticalStackLayout>
         
         <StackLayout Grid.Row="1" Padding="30, 10" >
@@ -36,7 +38,7 @@
                         HeightRequest="20"
                         WidthRequest="20"
                         HorizontalOptions="End"/>
-            <Entry Text="{Binding Usuario.ClienteEmail}" 
+            <Entry Text="{Binding CatalogosSearch}" 
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
@@ -49,7 +51,8 @@
         </StackLayout>
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Catalogos}"  
-            SelectionMode="None" 
+            SelectionMode="Single"
+            SelectedItem="{Binding Catalogo}"
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
@@ -57,7 +60,8 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <VerticalStackLayout Spacing="1">
+                    <Grid Padding="20" BackgroundColor="#FAFAFA">
+                    <VerticalStackLayout Spacing="1" BackgroundColor="#FFFFFF">
                         
                         <Image Source="car.png" Grid.Row="0" Aspect="AspectFit"/>
                         <Label Text="{Binding CatalogoTitulo}" 
@@ -65,18 +69,16 @@
                             FontAttributes="Bold"
                             TextColor="Black"
                             HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoDescricao}" 
-                            Grid.Row="2"
-                            TextColor="Gray"
-                            HorizontalOptions="Center"/>
                         <Label Text="{Binding CatalogoData}" 
                             Grid.Row="3"
                             TextColor="Gray"
                             HorizontalOptions="Center"/>
-                        <VerticalStackLayout.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
-                        </VerticalStackLayout.GestureRecognizers>
+                        <Label Text="{Binding CatalogoDescricao}" 
+                            Grid.Row="2"
+                            TextColor="Gray"
+                            HorizontalOptions="Center"/>
                     </VerticalStackLayout>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             
@@ -84,7 +86,7 @@
                 <Grid Padding="15">
                     <Label Text="Nenhum leilão disponível" 
                         HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
+                        VerticalOptions="Center" />
                 </Grid>
             </CollectionView.EmptyView>
         </CollectionView>

@@ -17,12 +17,15 @@
         <HorizontalStackLayout Grid.Row="1"
             Spacing="60"
             VerticalOptions="Center">
+            <HorizontalStackLayout.Shadow>
+                <Shadow Offset="0,2" Radius="4" Opacity="0.25" />
+            </HorizontalStackLayout.Shadow>
 
         <Image Source="back.png" 
             Aspect="AspectFit" 
             HorizontalOptions="Start">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoToHomeView}"/>
+                <TapGestureRecognizer Command="{Binding GoToHomeViewCommand}"/>
             </Image.GestureRecognizers>
         </Image>
         
@@ -32,9 +35,11 @@
                 TextColor="Black"
                 HorizontalOptions="Center"/>
         </HorizontalStackLayout>
-         <CollectionView Grid.Row="2"  
+
+        <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Lotes}"  
-            SelectionMode="None" 
+            SelectionMode="Single"
+            SelectedItem="{Binding Lote}"
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
@@ -42,26 +47,53 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <VerticalStackLayout Spacing="1">
-                        
-                        <Image Source="car.png" Grid.Row="0" Aspect="AspectFill"/>
-                        <Label Text= "Lot: {Binding LoteId}" 
-                            Grid.Row="1"
-                            FontAttributes="Bold"
-                            TextColor="Black"
-                            HorizontalOptions="Center"/>
-                        <Label Text="PREÇO BASE" 
-                            Grid.Row="2"
-                            TextColor="Gray"
-                            HorizontalOptions="Center"/>
-                        <Label Text="Kz{Binding LotePrecoBase}" 
-                            Grid.Row="3"
-                            TextColor="Gray"
-                            HorizontalOptions="Center"/>
-                        <VerticalStackLayout.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GotoCatalogoView}" />
-                        </VerticalStackLayout.GestureRecognizers>
-                    </VerticalStackLayout>
+                    <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
+                        HeightRequest="100"> 
+                    <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
+                        <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Lot:"  
+                                        FontSize="14"
+                                        FontFamily="Roboto"
+                                        TextColor="Gray"/> 
+                                    <Span Text="{Binding LoteId}" FontSize="14"
+                                        FontFamily="Roboto"
+                                        FontAttributes="Bold"
+                                        TextColor="Gray">
+                                    </Span> 
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="PREÇO BASE: "  
+                                        FontSize="14"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"/> 
+                                    <Span Text="{Binding LotePrecoBase}" 
+                                        FontSize="14"
+                                        FontFamily="Roboto"
+                                        FontAttributes="Bold"
+                                        TextColor="Black">
+                                    </Span> 
+                                    <Span Text=" Kz" 
+                                        FontSize="14"
+                                        FontFamily="Roboto"
+                                        FontAttributes="Bold"
+                                        TextColor="Black">
+                                    </Span>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        </VerticalStackLayout>
+                    </Grid>
+                    </Border>
+
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>
@@ -77,7 +109,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Center">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GotoSubmeterLoteView}" />
+                <TapGestureRecognizer Command="{Binding GotoSubmeterLoteViewCommand}" />
             </Image.GestureRecognizers>
 
             </Image>

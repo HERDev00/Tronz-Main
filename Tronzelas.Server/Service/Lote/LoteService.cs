@@ -35,13 +35,12 @@ public class LoteService (ILoteRepository repository) : ILoteService
            })
         });
     }
-
-    public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
+public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
     {
         if (lote is null) return null;
         if (lote.LoteId < 1) return null;
-        if(string.IsNullOrEmpty(lote.LoteModelo)) return null;
-        if(string.IsNullOrEmpty(lote.LoteMatricula)) return null;
+       // if(string.IsNullOrEmpty(lote.LoteModelo)) return null;
+        // if(string.IsNullOrEmpty(lote.LoteMatricula)) return null;
         
         var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId, Modelo = lote.LoteModelo, 
         Matricula = lote.LoteMatricula });
@@ -69,9 +68,65 @@ public class LoteService (ILoteRepository repository) : ILoteService
         };
     }
 
+    public async Task<IEnumerable<LoteDTO>> BuscarLotes(string lote)
+    {
+        if (lote is null) return null;
+        
+        var l = await _repository.BuscarLotes(lote);
+        if (l is null) return null;
+        
+        return l.Select(x => new LoteDTO
+        {
+            LoteId = x.Lote.Id,
+            LoteMarca = x.Lote.Marca,
+            LoteTipodecarro = x.Lote.Tipodecarro,
+            LoteModelo = x.Lote.Modelo,
+            LoteFabricante = x.Lote.Fabricante,
+            LoteMatricula = x.Lote.Matricula,
+            LoteMudancas = x.Lote.Mudancas,
+            LoteTipodemotor = x.Lote.Tipodemotor,
+            LoteCor = x.Lote.Cor,
+            LoteNotas = x.Lote.Notas,
+            LoteEstadodoveiculo = x.Lote.Estadodoveiculo,
+            Fotos = x.Fotos.Select(x=> new FotoDTO 
+            {
+                FotoId = x.Id,
+                FotoPath = x.Path,
+                FotoLoteFk = x.LoteFk
+            })
+        });
+    }
+
     public async Task<IEnumerable<LoteDTO>> ListarLotesPorVendedor(int vendedorFk)
     {
         var requisicao = await _repository.ListarLotesPorVendedor(vendedorFk);
+        return requisicao.Select(x => new LoteDTO
+        {
+           LoteId = x.Lote.Id,
+           LoteMarca = x.Lote.Marca,
+           LoteCor = x.Lote.Cor,
+           LoteEstadodoveiculo = x.Lote.Estadodoveiculo,
+           LoteFabricante = x.Lote.Fabricante,
+           LoteModelo = x.Lote.Modelo,
+           LoteMudancas = x.Lote.Mudancas,
+           LoteNotas = x.Lote.Notas,
+           LoteMatricula = x.Lote.Matricula,
+           LoteTipodecarro = x.Lote.Tipodecarro,
+           LoteTipodemotor = x.Lote.Tipodemotor,
+           LoteCatalogoFk = x.Lote.CatalogoFk,
+           LoteVendedorFk = x.Lote.VendedorFk,
+           Fotos = x.Fotos.Select(x => new FotoDTO
+           {
+                FotoId = x.Id,
+                FotoPath = x.Path,
+                FotoLoteFk = x.LoteFk,
+           })
+        });
+    }
+
+     public async Task<IEnumerable<LoteDTO>> ListarLotesPorCatalogo(int catalogoFk)
+    {
+        var requisicao = await _repository.ListarLotesPorCatalogo(catalogoFk);
         return requisicao.Select(x => new LoteDTO
         {
            LoteId = x.Lote.Id,

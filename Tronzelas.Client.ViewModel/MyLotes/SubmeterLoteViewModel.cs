@@ -43,12 +43,9 @@ public class SubmeterLoteViewModel(): BindableObject
         }
     });
 
-    public ICommand RemoverFotoCommand => new Command<FotoDTO>(async (FotoDTO foto) =>
+    public ICommand RemoverFotoCommand => new Command<FotoDTO>( foto =>
     {
-        if (fotos.Contains(foto))
-        {
-            fotos.Remove(foto);
-        }
+        fotos.Remove(foto);
     });
 
     public ICommand SubmeterLoteCommand => new Command(async () =>
@@ -142,7 +139,7 @@ public class SubmeterLoteViewModel(): BindableObject
         };
     }
 
-    public ICommand GoToMyLotesView => new Command(async () =>
+    public ICommand GoToMyLotesViewCommand => new Command(async () =>
     {
         await Shell.Current.GoToAsync("MyLotesView");
     });

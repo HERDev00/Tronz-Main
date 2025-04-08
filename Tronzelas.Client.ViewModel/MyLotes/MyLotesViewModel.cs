@@ -21,7 +21,16 @@ public class MyLotesViewModel() : BindableObject
             OnPropertyChanged(nameof(Lotes));
         }
     }
-
+     private LoteDTO lote = new();
+    public LoteDTO Lote
+    {
+        get => lote;
+        set
+        {
+            lote = value;
+            GotoLoteViewCommand.Execute(Lote.LoteId);
+        }
+    }
      public ICommand ListarLotesCommand => new Command(async () =>
     {
         await Listar();
@@ -31,7 +40,7 @@ public class MyLotesViewModel() : BindableObject
     {
         var idUsuario = await SecureStorage.Default.GetAsync("idUsuario");
         int vendedorFk = int.Parse(idUsuario);
-        var url = $"{UrlPath.BaseUrlPath}/listar/lotes/{vendedorFk}";
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes/v{vendedorFk}";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
@@ -42,14 +51,22 @@ public class MyLotesViewModel() : BindableObject
         }
     }
 
-    public ICommand GotoSubmeterLoteView => new Command(async () =>
+    public ICommand GotoSubmeterLoteViewCommand => new Command(async () =>
     {
         await Shell.Current.GoToAsync("MyLotesView/SubmeterLoteView");
     });
 
-    public ICommand GoToHomeView => new Command(async () =>
+    public ICommand GoToHomeViewCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("HomeView");
+        await Shell.Current.GoToAsync("//HomeView");
     });
     
+    public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
+    {
+        if(id > 0)
+        {
+            var LoteIdJson = JsonSerializer.Serialize(id);
+            await Shell.Current.GoToAsync($"LoteView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+        }
+    });
 }

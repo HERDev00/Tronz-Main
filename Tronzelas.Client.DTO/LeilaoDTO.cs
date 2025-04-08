@@ -10,6 +10,5 @@ public class LeilaoDTO
 
     public bool LeilaoEstado { get; set; } = false;
     
-    public LoteDTO Lote { get; set; } =new();
-    public List<ClienteDTO> Clientes {get; set;} = new();  
+    public int LeilaoLoteFk { get; set; } =new();
 }

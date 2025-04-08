@@ -404,3 +404,10 @@ Tronzelas.Client.Main/Tronzelas.Client.Main.csproj
 Tronzelas.Server/Program.cs
 Tronzelas.Client.ViewModel/BaseURL/UrlPath.cs
 Tronzelas.Server/URL
+.vscode/launch.json
+.vscode/tasks.json
+Tronzelas.Client.ViewModel/Base/UrlPath.cs
+Tronzelas.Server/appsettings.json
+Tronzelas.Server/Program.cs
+Tronzelas.Server/URL/Server.cs
+Tronzelas.Server/appsettings.json

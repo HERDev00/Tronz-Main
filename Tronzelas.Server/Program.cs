@@ -18,6 +18,10 @@ using Tronzelas.Server.Service.Leilao;
 using Tronzelas.Server.Service.Lote;
 using Tronzelas.Server.Service.Notificacao;
 using Tronzelas.Server.Service.Sms;
+using Microsoft.AspNetCore.SignalR;
+using Tronzelas.Server.Model.Hubs;
+using Tronzelas.Server.Repository.Pagamento;
+using Tronzelas.Server.Service.Pagamento;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,6 +45,7 @@ builder.Services.AddTransient<IFotoRepository, FotoRepository>();
 builder.Services.AddTransient<ILeilaoRepository, LeilaoRepository>();
 builder.Services.AddTransient<ILanceRepository, LanceRepository>();
 builder.Services.AddTransient<IClienteRepository, ClienteRepository>();
+builder.Services.AddTransient<IPagamentoRepository, PagamentoRepository>();
 
 builder.Services.AddTransient<IFuncionarioService, FuncionarioService>(); 
 builder.Services.AddTransient<IClienteService, ClienteService>();
@@ -51,6 +56,7 @@ builder.Services.AddTransient<IFotoService, FotoService>();
 builder.Services.AddTransient<ILeilaoService, LeilaoService>();
 builder.Services.AddTransient<ILanceService, LanceService>();
 builder.Services.AddTransient<IClienteService, ClienteService>();
+builder.Services.AddTransient<IPagamentoService, PagamentoService>();
 builder.Services.AddTransient<ISMS, SMSService>();
 
 var app = builder.Build();
@@ -65,7 +71,11 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles(
     new StaticFileOptions
     {
+<<<<<<< HEAD
         FileProvider = new PhysicalFileProvider("C:/StorageTronzelas"),
+=======
+        FileProvider = new PhysicalFileProvider("C:/Users/Outras pessoas/OneDrive/Pictures/StorageTronzelas"),
+>>>>>>> e0cac7a0f5b8a72bf90af4fcf64dca9b52b02979
         RequestPath = "/images",
         ServeUnknownFileTypes = false,
         DefaultContentType = "image/jpeg",
@@ -90,6 +100,7 @@ if(!app.Environment.IsDevelopment())
 
 app.UseAuthorization();
 
+app.MapHub<LeilaoHub>("/leilaoHub");
 app.MapControllers();
 
 app.Run();
