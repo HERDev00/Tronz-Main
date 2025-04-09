@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Client.View.Home.LeilaoView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#FAFAFA"
+             Title="Leilão">
+
+    <ContentPage.BindingContext>
+        <vm:LeilaoViewModel />
+    </ContentPage.BindingContext>
+    
+    <Grid RowDefinitions="Auto, *, Auto">
+       <HorizontalStackLayout Grid.Row="0" 
+            Spacing="30"
+            VerticalOptions="Center">
+
+       <Image Source="back.png" 
+            Aspect="AspectFit" 
+            HorizontalOptions="Start">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoToMyLotesViewCommand}"/>
+            </Image.GestureRecognizers>
+        </Image>
+         <HorizontalStackLayout>
+        <Label Text="Lot:"  
+            FontSize="14"
+            FontFamily="RobotoBold"
+            TextColor="Gray"/> 
+        <Label Text="{Binding LoteId}" FontSize="14"
+            FontFamily="RobotoBold"
+            TextColor="Gray"/> 
+
+         </HorizontalStackLayout>
+              
+       </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="2"  
+            ItemsSource="{Binding Lances}"  
+            SelectionMode="None"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

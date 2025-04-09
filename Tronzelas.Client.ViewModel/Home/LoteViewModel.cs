@@ -8,9 +8,6 @@ using Tronzelas.Client.ViewModel.Base;
 namespace Tronzelas.Client.ViewModel.Home;
 
 [QueryProperty(nameof(LoteIdJson), "LoteIdJson")]
-
-
-
 public class LoteViewModel() : BindableObject
 {
      readonly HttpClient client = new();
@@ -74,14 +71,19 @@ public class LoteViewModel() : BindableObject
 
     }
 
-    public ICommand GotoCatalogoViewCommand => new Command(async () =>
+    public ICommand GoBackCommand => new Command(async () =>
+    {
+        var CatalogoIdJson = JsonSerializer.Serialize(Lote.LoteCatalogoFk);
+        await Shell.Current.GoToAsync("..");
+    
+    });
+     public ICommand GotoLeilaoViewCommand => new Command(async () =>
     {
         if(Lote.LoteId > 0)
         {
-            var catalogoIdJson = JsonSerializer.Serialize(Lote.LoteId);
-            await Shell.Current.GoToAsync($"CatalogoView?catalogoIdJson={Uri.EscapeDataString(catalogoIdJson)}");
+            var LoteIdJson = JsonSerializer.Serialize(Lote.LoteId);
+            await Shell.Current.GoToAsync($"LoteView/LeilaoView?loteIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
     });
-
 
 }

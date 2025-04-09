@@ -28,7 +28,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Start">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoToHomeViewCommand}"/>
+                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
             </Image.GestureRecognizers>
         </Image>
         
@@ -72,43 +72,34 @@
                     <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
                         <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                        <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="Lot:"  
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        TextColor="Gray"/> 
-                                    <Span Text="{Binding LoteId}" FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Gray">
-                                    </Span> 
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                        <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="PREÇO BASE: "  
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        TextColor="Black"/> 
-                                    <Span Text="{Binding LotePrecoBase}" 
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Black">
-                                    </Span> 
-                                    <Span Text=" Kz" 
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Black">
-                                    </Span>
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
+                            <HorizontalStackLayout>
+                            <Label Text="Lot: "  
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="#0000AF"/> 
+                            <Label Text="{Binding LoteId}"
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                FontAttributes="Bold"
+                                TextColor="#0000AF"/>
+                            </HorizontalStackLayout>
+                                    
+                            <HorizontalStackLayout>
+                                <Label Text="PREÇO BASE: "  
+                                    FontSize="14"
+                                    FontFamily="Roboto"
+                                    TextColor="Gray"/> 
+                                <Label Text="{Binding LotePrecoBase}" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    FontAttributes="Bold"
+                                    TextColor="Black"/>
+                        </HorizontalStackLayout>
+                                <Label Text=" Kz" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    FontAttributes="Bold"
+                                    TextColor="Black"/>    
                         </VerticalStackLayout>
                     </Grid>
                     </Border>

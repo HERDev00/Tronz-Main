@@ -35,6 +35,7 @@ builder.Services.AddSwaggerGen();
 
 string conexao = builder.Configuration.GetConnectionString("DefaultConnection")!;
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(conexao));
+builder.Services.AddSignalR();
 
 builder.Services.AddTransient<IFuncionarioRepository, FuncionarioRepository>();
 builder.Services.AddTransient<IClienteRepository, ClienteRepository>();
@@ -71,7 +72,7 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles(
     new StaticFileOptions
     {
-        FileProvider = new PhysicalFileProvider("C:/Users/Outras pessoas/OneDrive/Pictures/StorageTronzelas"),
+        FileProvider = new PhysicalFileProvider("C:/Users/herhg.DESKTOP-PJCMOM9/Pictures/StorageTronzelas"),
         RequestPath = "/images",
         ServeUnknownFileTypes = false,
         DefaultContentType = "image/jpeg",
