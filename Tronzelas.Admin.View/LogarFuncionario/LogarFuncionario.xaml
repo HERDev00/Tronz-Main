@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.LogarFuncionario.LogarFuncionario"
+             Title="LogarFuncionario">
+  
+
+ <VerticalStackLayout>
+        <Image Source="tronz_logo.png" Grid.Row="0" 
+            WidthRequest="190"
+            HeightRequest="132"/>
+    </VerticalStackLayout>
+
+</ContentPage>

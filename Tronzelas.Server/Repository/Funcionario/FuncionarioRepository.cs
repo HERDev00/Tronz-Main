@@ -206,5 +206,13 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
          "Erro: Não foi possível eliminar o catálogo!";
     }
 
-   
+      public async Task<string> LogarContaFuncionario(FuncionarioModel funcionario)
+        {
+            var query = from funcionar in _context.Tabelafuncionario
+            where  funcionar.Email == funcionario.Email && funcionario.Senha == funcionar.Senha
+            select funcionar;
+            return await query.FirstOrDefaultAsync() != null ? "Sucesso: Conta Logada com sucesso" : "Erro: Credenciais erradas";
+        }
+
+         
 }

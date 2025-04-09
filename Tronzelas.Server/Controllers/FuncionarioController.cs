@@ -36,6 +36,14 @@ namespace Tronzelas.Server.Controllers
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
+        [HttpPost, Route("/logar/conta/funcionario")]
+        public async Task<IActionResult> LogarContaFuncionario(FuncionarioDTO funcionario)
+        {
+            var response = await _service.LogarContaFuncionario(funcionario);
+            if (response.Contains("Sucesso")) return StatusCode(201, response);
+            return StatusCode(500, response);
+        }
+
 
         [HttpGet, Route("/listar/funcionario")]
         public async Task<IActionResult> ListarFuncionario()
@@ -254,8 +262,14 @@ namespace Tronzelas.Server.Controllers
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
-        
-        
+
+        [HttpPost, Route("/buscar/funcionario")]
+        public async Task<IActionResult> BuscarFuncionario(FuncionarioDTO funcionario)
+        {
+            var response = await _service.BuscarFuncionario(funcionario);
+            return response is not null ? StatusCode(200, response) : 
+            StatusCode(400, "Funcionario não encontrado");
+        }       
 
     }
 

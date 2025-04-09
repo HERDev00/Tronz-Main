@@ -7,7 +7,6 @@ public interface IFuncionarioRepository
 {
  
    // Task<string> CadastrarFuncionario (FuncionarioModel funcionario);
-    Task<FuncionarioModel?> BuscarFuncionario(FuncionarioModel funcionario);
     Task<IEnumerable<FuncionarioModel>> ListarFuncionario();
     Task<string> CadastrarFuncionario (FuncionarioModel funcionario);
     Task <string> EditarFuncionario (FuncionarioModel funcionario);
@@ -27,5 +26,7 @@ public interface IFuncionarioRepository
     Task <string> CriarCatalogo (CatalogoModel catalogo);
     Task <string> EditarCatalogo (CatalogoModel catalogo);
     Task<string> RemoverCatalogo(CatalogoModel catalogo);
+    Task <string> LogarContaFuncionario(FuncionarioModel funcionario);
+    Task<FuncionarioModel?> BuscarFuncionario(FuncionarioModel funcionario);
 
 }

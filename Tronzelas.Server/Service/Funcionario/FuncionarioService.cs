@@ -400,7 +400,37 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         return await _repository.EditarLeilao(leilao);
     }
 
-    
+     public async Task<string> LogarContaFuncionario(FuncionarioDTO funcionario)
+    {
+        if (funcionario is null) return "Erro: Digite o dados da conta.";
+        if (string.IsNullOrEmpty(funcionario.FuncionarioEmail)) return "Email é obrigatório.";   
+        if (string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return "Senha é obrigatória.";
+
+        var p = new FuncionarioModel()
+        {
+            Email = funcionario.FuncionarioEmail,
+            Senha = funcionario.FuncionarioSenha,
+        };
+        return await _repository.LogarContaFuncionario(p);
+    }
+     public async Task<FuncionarioDTO?> BuscarFuncionario(FuncionarioDTO funcionario)
+    {
+        var func = await _repository.BuscarFuncionario(new FuncionarioModel() { Id = funcionario.FuncionarioId, 
+        Email = funcionario.FuncionarioEmail, Nome = funcionario.FuncionarioNome, Telefone = funcionario.FuncionarioTelefone});
+        if (func is null) return null;
+        var response = new FuncionarioDTO()
+        {
+            FuncionarioId = func.Id,
+            FuncionarioNome = func.Nome,
+            FuncionarioEmail = func.Email,
+            FuncionarioTelefone = func.Telefone,
+            FuncionarioAvatar = func.Avatar,
+            FuncionarioSenha = func.Senha
+            
+        };
+        return response;
+
+    }
 
     
 }

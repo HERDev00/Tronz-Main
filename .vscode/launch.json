@@ -4,6 +4,18 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+<<<<<<< HEAD
+        
+
+     
+    {
+        "name": ".NET MAUI",
+        "type": "maui",
+        "request": "launch",
+        "preLaunchTask":  "maui: Build"
+    },
+=======
+>>>>>>> e0cac7a0f5b8a72bf90af4fcf64dca9b52b02979
         {
             "name": ".NET Meteor Debugger",
             "type": "dotnet-meteor.debugger",
