@@ -27,7 +27,7 @@ public class ClienteService: IClienteService
             ClienteNome = client.Nome,
             ClienteEmail = client.Email,
             ClienteTelefone = client.Telefone,
-            ClienteAvatar = client.Avatar,
+            ClienteAvatar = $"{URL.Server.URL}/cliente/{client.Avatar}",
             ClienteSenha = client.Senha,
             ClienteBI = client.BI,
             ClientePais = client.Pais,
@@ -79,7 +79,7 @@ public class ClienteService: IClienteService
 
         if (response.Contains("Sucesso"))
         {
-            string fullpath = Path.Combine(Storage, "Cliente", c.Nome.ToString());
+            string fullpath = Path.Combine(Storage, "cliente", c.Nome);
 
             if (!Directory.Exists(fullpath))
             {

@@ -10,6 +10,12 @@ public class LeilaoHub : Hub
         await Clients.All.SendAsync("ReceberNotificacao", mensagem);
     }
 
+    public async Task EnviarMensagem(string mensagem)
+    {
+        Console.WriteLine(mensagem);
+        await Clients.All.SendAsync("MensagemRecebida", mensagem);
+    }
+
     public async Task EnviarNotificacaoParaCliente(string clienteId, string mensagem)
     {
         await Clients.User(clienteId).SendAsync("ReceberNotificacao", mensagem);

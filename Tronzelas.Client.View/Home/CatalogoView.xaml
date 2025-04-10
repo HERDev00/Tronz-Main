@@ -12,18 +12,11 @@
         <vm:CatalogoViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto">
-        <Grid.Shadow>
-            <Shadow Offset="0,-2" Radius="4" Opacity="0.25" />
-        </Grid.Shadow>
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20, 5">
 
        <HorizontalStackLayout Grid.Row="0"
             Spacing="60"
-            VerticalOptions="Center">
-            <HorizontalStackLayout.Shadow>
-                <Shadow Offset="0,2" Brush="#000000" Radius="4" Opacity="0.25" />
-            </HorizontalStackLayout.Shadow>
-
+            VerticalOptions="Center" >
         <Image Source="back.png" 
             Aspect="AspectFit" 
             HorizontalOptions="Start">
@@ -38,23 +31,13 @@
                 TextColor="Black"
                 HorizontalOptions="Center"/>
 
-        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" Padding="10" HeightRequest="40">
-            <HorizontalStackLayout Spacing="10">
-                <Image Source="search.png" 
-                        HeightRequest="20"
-                        WidthRequest="20"
-                        HorizontalOptions="End"/>
-            <Entry Text="{Binding CatalogosSearch}" 
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-            </HorizontalStackLayout>
-        </Border>
         </HorizontalStackLayout>
+        
+        <Border  Grid.Row="1" Padding="30, 10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+            HeightRequest="40">
+            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"/>
+        </Border>
 
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Lotes}"  

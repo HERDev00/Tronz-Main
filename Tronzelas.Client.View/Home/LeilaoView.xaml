@@ -12,21 +12,22 @@
         <vm:LeilaoViewModel />
     </ContentPage.BindingContext>
     
-    <Grid RowDefinitions="Auto, *, Auto">
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
        <HorizontalStackLayout Grid.Row="0" 
             Spacing="30"
             VerticalOptions="Center">
 
        <Image Source="back.png" 
             Aspect="AspectFit" 
-            HorizontalOptions="Start">
+            HorizontalOptions="Start" 
+            HeightRequest="30">
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding GoToMyLotesViewCommand}"/>
             </Image.GestureRecognizers>
         </Image>
          <HorizontalStackLayout>
         <Label Text="Lot:"  
-            FontSize="14"
+            FontSize="20"
             FontFamily="RobotoBold"
             TextColor="Gray"/> 
         <Label Text="{Binding LoteId}" FontSize="14"
@@ -36,12 +37,30 @@
          </HorizontalStackLayout>
               
        </HorizontalStackLayout>
+        
+        <VerticalStackLayout Grid.Row="1">
 
-        <CollectionView Grid.Row="2"  
-            ItemsSource="{Binding Lances}"  
-            SelectionMode="None"
-            ItemsUpdatingScrollMode="KeepItemsInView">
-        </CollectionView>
+        <Label Text="{Binding Mensagens}"
+            FontFamily="Roboto"
+            TextColor="Black"
+            FontSize="16"
+            HorizontalOptions="Center"/>
+
+        <Entry Text="{Binding Mensagem}"
+            Placeholder="Type your message here..."
+            FontFamily="Roboto"
+            FontSize="16"
+            TextColor="Black"
+            HorizontalOptions="FillAndExpand"/>
+
+        <Button Text="Send"
+            Command="{Binding EnviarMensagemCommand}"
+            FontFamily="Roboto"
+            FontSize="16"
+            HorizontalOptions="Fill"
+            />
+        </VerticalStackLayout>
+
 
     </Grid>
 </ContentPage>
