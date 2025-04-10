@@ -2,13 +2,14 @@ using System;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
+using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
 namespace Tronzelas.Admin.ViewModel.LgarFuncionario;
 
 public class LogarContaViewModel() : BindableObject
 {
-    HttpClient funcionario = new HttpClient();
+    HttpClient func = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
     private string email = string.Empty;
     private string senha = string.Empty;
@@ -53,22 +54,22 @@ public class LogarContaViewModel() : BindableObject
             };
 
             var url = $"{UrlPath.BaseUrlPath}/logar/conta/funcionario";
-            var url1 = $"{UrlPath.BaseUrlPath}/buscar/cliente";
+            var url1 = $"{UrlPath.BaseUrlPath}/buscar/funcionario";
             var json = JsonSerializer.Serialize<FuncionarioDTO>(usuario, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await client.PostAsync(url, content);
+            var response = await func.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
-                var info = await client.PostAsync(url1, content);
+                var info = await func.PostAsync(url1, content);
                 var jsonInfo = await info.Content.ReadAsStringAsync();
-                var cliente = JsonSerializer.Deserialize<ClienteDTO>(jsonInfo, options);
+                var cliente = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
 
                 await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
-                await SecureStorage.Default.SetAsync("idUsuario", cliente.ClienteId.ToString());
+                await SecureStorage.Default.SetAsync("idUsuario", cliente.FuncionarioId.ToString());
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
-                await SecureStorage.Default.SetAsync("nomeUsuario", cliente.ClienteNome);
-                await SecureStorage.Default.SetAsync("avatarUsuario", cliente.ClienteAvatar);
+                await SecureStorage.Default.SetAsync("nomeUsuario", cliente.FuncionarioNome);
+                await SecureStorage.Default.SetAsync("avatarUsuario", cliente.FuncionarioAvatar);
 
                 await Shell.Current.GoToAsync("//HomeView");
                 
@@ -86,17 +87,6 @@ public class LogarContaViewModel() : BindableObject
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
         }
         
-    });
-
-
-    public ICommand GotoCriarContaView => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("CriarContaView");
-    });
-
-    public ICommand GotoLeiloesView => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("LeiloesView");
     });
 
 }

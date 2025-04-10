@@ -35,6 +35,7 @@ builder.Services.AddSwaggerGen();
 
 string conexao = builder.Configuration.GetConnectionString("DefaultConnection")!;
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(conexao));
+builder.Services.AddSignalR();
 
 builder.Services.AddTransient<IFuncionarioRepository, FuncionarioRepository>();
 builder.Services.AddTransient<IClienteRepository, ClienteRepository>();
@@ -71,11 +72,7 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles(
     new StaticFileOptions
     {
-<<<<<<< HEAD
         FileProvider = new PhysicalFileProvider("C:/StorageTronzelas"),
-=======
-        FileProvider = new PhysicalFileProvider("C:/Users/Outras pessoas/OneDrive/Pictures/StorageTronzelas"),
->>>>>>> e0cac7a0f5b8a72bf90af4fcf64dca9b52b02979
         RequestPath = "/images",
         ServeUnknownFileTypes = false,
         DefaultContentType = "image/jpeg",
@@ -92,14 +89,12 @@ app.UseStaticFiles(
 
 
 
-
 if(!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
 
 app.UseAuthorization();
-
 app.MapHub<LeilaoHub>("/leilaoHub");
 app.MapControllers();
 

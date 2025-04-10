@@ -9,7 +9,7 @@
 
     <ShellContent
         Title="Login"
-        ContentTemplate="{DataTemplate local:LogarFuncionario}"
+        ContentTemplate="{DataTemplate local:LogarFuncionarioView}"
         Route="LogarFuncionario" />
 
 </Shell>
