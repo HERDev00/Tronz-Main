@@ -1,3 +1,4 @@
+using System.Net;
 using System;
 
 namespace Tronzelas.Server.URL;

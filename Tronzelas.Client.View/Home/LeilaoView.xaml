@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Client.View.Home.LeilaoView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#FAFAFA"
+             Title="Leilão">
+
+    <ContentPage.BindingContext>
+        <vm:LeilaoViewModel />
+    </ContentPage.BindingContext>
+    
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+       <HorizontalStackLayout Grid.Row="0" 
+            Spacing="30"
+            VerticalOptions="Center">
+
+       <Image Source="back.png" 
+            Aspect="AspectFit" 
+            HorizontalOptions="Start" 
+            HeightRequest="30">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoToMyLotesViewCommand}"/>
+            </Image.GestureRecognizers>
+        </Image>
+         <HorizontalStackLayout>
+        <Label Text="Lot:"  
+            FontSize="20"
+            FontFamily="RobotoBold"
+            TextColor="Gray"/> 
+        <Label Text="{Binding LoteId}" FontSize="14"
+            FontFamily="RobotoBold"
+            TextColor="Gray"/> 
+
+         </HorizontalStackLayout>
+              
+       </HorizontalStackLayout>
+        
+        <VerticalStackLayout Grid.Row="1">
+
+        <Label Text="{Binding Mensagens}"
+            FontFamily="Roboto"
+            TextColor="Black"
+            FontSize="16"
+            HorizontalOptions="Center"/>
+
+        <Entry Text="{Binding Mensagem}"
+            Placeholder="Type your message here..."
+            FontFamily="Roboto"
+            FontSize="16"
+            TextColor="Black"
+            HorizontalOptions="FillAndExpand"/>
+
+        <Button Text="Send"
+            Command="{Binding EnviarMensagemCommand}"
+            FontFamily="Roboto"
+            FontSize="16"
+            HorizontalOptions="Fill"
+            />
+        </VerticalStackLayout>
+
+
+    </Grid>
+</ContentPage>

@@ -15,7 +15,7 @@
     <ScrollView>
 
     <Grid RowDefinitions="Auto, *, Auto, *, Auto" 
-       Padding="40, 20" RowSpacing="50">
+       Padding="40, 20" RowSpacing="20">
 
        <!-- Linha de Indice 0 -->
 
@@ -27,7 +27,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Start">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoToMyLotesViewCommand}"/>
+                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
             </Image.GestureRecognizers>
         </Image>
         <Label Text="Submeter Lote" 
@@ -41,6 +41,39 @@
         <!-- Linha de Indice 1 -->
 
      <VerticalStackLayout Grid.Row="1" >
+        <CollectionView   
+            ItemsSource="{Binding Fotos}"
+            HeightRequest="160" 
+            SelectionMode="Single"
+            SelectedItem="{Binding Foto}"
+            ItemsUpdatingScrollMode="KeepItemsInView"
+            Margin="20">
+            <CollectionView.ItemsLayout VerticalOptions="Center" 
+                HorizontalOptions="Center" 
+                WidthRequest="350">
+                <LinearItemsLayout  Orientation="Horizontal"  
+                           ItemSpacing="3"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFit">
+                             <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
+                             </Image.GestureRecognizers>
+                        </Image>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <StackLayout>
+                    <Label Text="Nenhuma foto selecionada" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="#6B7280"
+                        HorizontalOptions="Center"/>
+                </StackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
         <Image Source="fotoadd.jpg" 
                     Aspect="AspectFit" 
                     HorizontalOptions="Center"
@@ -50,36 +83,14 @@
                     </Image.GestureRecognizers>
                 </Image>
 
-        <CarouselView   
-            ItemsSource="{Binding Fotos}"
-            HeightRequest="50" 
-            ItemsUpdatingScrollMode="KeepItemsInView">
-            <CarouselView.ItemsLayout>
-                <LinearItemsLayout  Orientation="Horizontal"  
-                           ItemSpacing="20"/>
-            </CarouselView.ItemsLayout>
-            <CarouselView.ItemTemplate>
-                <DataTemplate>
-                    <HorizontalStackLayout Spacing="1">
-                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFill"
-                            HeightRequest="50">
-                             <Image.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
-                             </Image.GestureRecognizers>
-                        </Image>
-                    </HorizontalStackLayout>
-                </DataTemplate>
-            </CarouselView.ItemTemplate>
-        </CarouselView>
-
         </VerticalStackLayout>
 
         <!-- Linha de Indice 2 -->
          <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
             
-            <VerticalStackLayout Grid.Row="1" Spacing="-5">
+            <VerticalStackLayout Grid.Row="0" Spacing="-5">
                 <Label Text="Marca" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"
@@ -92,14 +103,13 @@
                         HorizontalOptions="Start"
                         Placeholder="Marca"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"
-                        />
+                        HeightRequest="70"/>
                 </Border>
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="1" Spacing="-5">
                 <Label Text="Modelo" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"
@@ -119,7 +129,7 @@
 
             <VerticalStackLayout Grid.Row="2" >
                 <Label Text="Matricula" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -137,7 +147,7 @@
 
             <VerticalStackLayout Grid.Row="3">
                 <Label Text="Cor" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -155,7 +165,7 @@
 
             <VerticalStackLayout Grid.Row="4">
                 <Label Text="Mudanças" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -173,7 +183,7 @@
 
             <VerticalStackLayout Grid.Row="5">
                 <Label Text="Tipo de Motor" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -191,7 +201,7 @@
 
             <VerticalStackLayout Grid.Row="6">
                 <Label Text="Tipo de Carro" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -209,7 +219,7 @@
 
             <VerticalStackLayout Grid.Row="7">
                 <Label Text="Estado do Veículo" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -227,7 +237,7 @@
 
             <VerticalStackLayout Grid.Row="8">
             <Label Text="Fabricante" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -245,7 +255,7 @@
 
             <VerticalStackLayout Grid.Row="9">
             <Label Text="Preço" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
@@ -264,7 +274,7 @@
 
             <VerticalStackLayout Grid.Row="10">
             <Label Text="Descrição" 
-                    FontSize="20"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>

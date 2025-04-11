@@ -56,9 +56,9 @@ public class MyLotesViewModel() : BindableObject
         await Shell.Current.GoToAsync("MyLotesView/SubmeterLoteView");
     });
 
-    public ICommand GoToHomeViewCommand => new Command(async () =>
+    public ICommand GoBackCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("//HomeView");
+        await Shell.Current.GoToAsync("..");
     });
     
     public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
@@ -66,7 +66,7 @@ public class MyLotesViewModel() : BindableObject
         if(id > 0)
         {
             var LoteIdJson = JsonSerializer.Serialize(id);
-            await Shell.Current.GoToAsync($"LoteView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+            await Shell.Current.GoToAsync($"MyLotesView/LoteView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
     });
 }

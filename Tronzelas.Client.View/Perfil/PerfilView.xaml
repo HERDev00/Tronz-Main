@@ -28,8 +28,8 @@
         </Grid>
 
         <VerticalStackLayout Grid.Row="1" Spacing="10" Padding="20" HorizontalOptions="Start">
-            <Image Source="{Binding Avatar}" HeightRequest="80" WidthRequest="60" HorizontalOptions="Start"/>
-             <Label Text="{Binding Nome}" 
+            <Image Source="http://192.168.31.173:5153/images/cliente/avatar.jpg" HeightRequest="80" WidthRequest="60" HorizontalOptions="Start"/>
+             <Label Text="{Binding Usuario.ClienteNome}" 
                             FontAttributes="Bold"
                             FontSize="20"
                             TextColor="Black"

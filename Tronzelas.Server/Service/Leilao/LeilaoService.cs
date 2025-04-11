@@ -27,8 +27,7 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
     public async Task<LeilaoDTO?> VisualizarLeilao(LeilaoDTO leilao)
     {
         if(leilao is null) return null;
-        if(leilao.LeilaoId < 1) return null;
-        if(leilao.LeilaoLoteFk < 1) return null;
+        if(leilao.LeilaoId < 1 || leilao.LeilaoLoteFk < 1) return null;
         
         var l = await _repository.VisualizarLeilao(new LeilaoModel(){ Id = leilao.LeilaoId, LoteFk = leilao.LeilaoLoteFk});
         if (l is null) return null;

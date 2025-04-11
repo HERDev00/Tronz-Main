@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Windows.Input;
@@ -11,8 +12,8 @@ public class SubmeterLoteViewModel(): BindableObject
 {
     HttpClient client = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
-    private List<FotoDTO> fotos = new List<FotoDTO>();
-    public List<FotoDTO> Fotos 
+    private ObservableCollection<FotoDTO> fotos = [];
+    public ObservableCollection<FotoDTO> Fotos 
     {
         get => fotos;
         set
@@ -21,6 +22,18 @@ public class SubmeterLoteViewModel(): BindableObject
             OnPropertyChanged(nameof(Fotos));
         }
     }
+
+    private FotoDTO foto = new();
+    public FotoDTO Foto
+    {
+        get => foto;
+        set
+        {
+            foto = value;
+            RemoverFotoCommand.Execute(Foto);
+        }
+    }
+
    
     private LoteDTO lote = new LoteDTO();
     public LoteDTO Lote
@@ -45,7 +58,7 @@ public class SubmeterLoteViewModel(): BindableObject
 
     public ICommand RemoverFotoCommand => new Command<FotoDTO>( foto =>
     {
-        fotos.Remove(foto);
+        Fotos.Remove(foto);
     });
 
     public ICommand SubmeterLoteCommand => new Command(async () =>
@@ -139,8 +152,8 @@ public class SubmeterLoteViewModel(): BindableObject
         };
     }
 
-    public ICommand GoToMyLotesViewCommand => new Command(async () =>
+    public ICommand GoBackCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("MyLotesView");
+        await Shell.Current.GoToAsync("..");
     });
 }

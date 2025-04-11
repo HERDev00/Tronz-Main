@@ -10,6 +10,12 @@ public class LeilaoHub : Hub
         await Clients.All.SendAsync("ReceberNotificacao", mensagem);
     }
 
+    public async Task EnviarMensagem(string mensagem)
+    {
+        Console.WriteLine(mensagem);
+        await Clients.All.SendAsync("MensagemRecebida", mensagem);
+    }
+
     public async Task EnviarNotificacaoParaCliente(string clienteId, string mensagem)
     {
         await Clients.User(clienteId).SendAsync("ReceberNotificacao", mensagem);
@@ -17,7 +23,7 @@ public class LeilaoHub : Hub
 
     public async Task EnviarNotificacaoParaLeilao(string leilaoId, string mensagem)
     {
-        await Clients.Group(leilaoId).SendAsync("ReceberNotificacao", mensagem);
+        await Clients.Group(leilaoId).SendAsync("DarLance", mensagem);
     }
 
     public async Task AdicionarAoLeilao(string leilaoId)

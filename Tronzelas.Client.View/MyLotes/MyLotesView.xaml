@@ -12,7 +12,7 @@
         <vm:MyLotesViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="30, Auto, *, Auto" Padding="20" RowSpacing="10">
+    <Grid RowDefinitions="30, Auto, *, Auto"  Padding="20, 5" RowSpacing="10">
 
         <HorizontalStackLayout Grid.Row="1"
             Spacing="60"
@@ -25,7 +25,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Start">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoToHomeViewCommand}"/>
+                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
             </Image.GestureRecognizers>
         </Image>
         

@@ -1,36 +1,27 @@
 using System;
+using System.Text;
+using System.Text.Json;
 using System.Windows.Input;
+using Tronzelas.Client.DTO;
+using Tronzelas.Client.ViewModel.Base;
 
 namespace Tronzelas.Client.ViewModel.Perfil;
 
 public class PerfilViewModel : BindableObject
 {
-    
-    private string nome = string.Empty;
-    public string Nome
+
+    HttpClient client = new HttpClient();
+    JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
+
+    private ClienteDTO usuario = new();
+    public ClienteDTO Usuario
     {
-        get => nome;
+        get => usuario;
         set
         {
-            nome = value;
-            if(!string.IsNullOrEmpty(nome))
-            {
-            OnPropertyChanged(nameof(Nome));
+            usuario = value;
+            OnPropertyChanged(nameof(Usuario));
         }
-    }
-    }
-    private string avatar = string.Empty;
-    public string Avatar
-    {
-        get => avatar;
-        set
-        {
-            avatar = value;
-            if(!string.IsNullOrEmpty(avatar))
-            {
-            OnPropertyChanged(nameof(Avatar));
-        }
-    }
     }
 
      public ICommand GetUsuarioCommand => new Command(async () =>
@@ -40,8 +31,22 @@ public class PerfilViewModel : BindableObject
 
     private async Task Get()
     {
-        Nome = await SecureStorage.Default.GetAsync("nomeUsuario");
-        Avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
+       var idUsuario = await SecureStorage.Default.GetAsync("idUsuario");
+        int IdUsuario = int.Parse(idUsuario);
+        ClienteDTO usuario = new ClienteDTO()  {ClienteId = IdUsuario};
+
+        var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
+        var url = $"{UrlPath.BaseUrlPath}/buscar/cliente";
+        var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+        var response = await client.PostAsync(url, content);
+        if (response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await response.Content.ReadAsStreamAsync())
+            {
+                Usuario = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options);
+            }
+        }
     }
     public ICommand TerminarSessao => new Command(async () =>
     {

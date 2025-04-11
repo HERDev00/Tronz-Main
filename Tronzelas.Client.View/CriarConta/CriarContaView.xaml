@@ -284,10 +284,11 @@
 
 
         <!-- Linha de Indice 4 -->
-        <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 16" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
+        <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 16" 
+            HeightRequest="49" WidthRequest="274" Grid.Row="4">   
             <Button Grid.Row="4" Text="Criar conta" Command="{Binding SalvarDocumentosCommand}" 
                 BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="16"
-                HeightRequest="60" WidthRequest="320"/>
+                HeightRequest="50" WidthRequest="276"/>
 
         </Border> 
 

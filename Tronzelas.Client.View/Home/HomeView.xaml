@@ -14,7 +14,6 @@
 
     <Grid RowDefinitions="Auto, Auto, *, Auto">
        <VerticalStackLayout Grid.Row="0" Spacing="-5">
-        
             <Grid BackgroundColor="White" HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 5">
                 <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="60" WidthRequest="70" HorizontalOptions="Start"/>
                 <Image Source="lot.png" Grid.Column="1" HeightRequest="30" WidthRequest="30" HorizontalOptions="End">
@@ -31,24 +30,13 @@
             </Line>
         </VerticalStackLayout>
         
-        <StackLayout Grid.Row="1" Padding="30, 10" >
-        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" Padding="10" HeightRequest="40">
-            <HorizontalStackLayout Spacing="10">
-                <Image Source="search.png" 
-                        HeightRequest="20"
-                        WidthRequest="20"
-                        HorizontalOptions="End"/>
-            <Entry Text="{Binding CatalogosSearch}" 
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-            </HorizontalStackLayout>
+       
+        <Border  Grid.Row="1" Padding="30, 10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+            HeightRequest="40">
+            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"/>
         </Border>
-        </StackLayout>
+
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Catalogos}"  
             SelectionMode="Single"
