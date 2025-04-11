@@ -69,48 +69,37 @@
                 <DataTemplate>
                     <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
                         HeightRequest="100"> 
-                    <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
-                        <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                        <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="Lot:"  
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        TextColor="Gray"/> 
-                                    <Span Text="{Binding LoteId}" FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Gray">
-                                    </Span> 
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                        <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="PREÇO BASE: "  
+                        <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
+                            <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <HorizontalStackLayout>
+                                    <Label Text="Lot:"  
                                         FontSize="14"
                                         FontFamily="Roboto"
                                         TextColor="Black"/> 
-                                    <Span Text="{Binding LotePrecoBase}" 
+                                    <Label Text="{Binding LoteId}" FontSize="14"
+                                        FontFamily="Roboto"
+                                        FontAttributes="Bold"
+                                        TextColor="Gray"/>
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout>
+                                    <Label Text="PREÇO BASE: "  
+                                        FontSize="14"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"/> 
+                                    <Label Text="{Binding LotePrecoBase}" 
                                         FontSize="14"
                                         FontFamily="Roboto"
                                         FontAttributes="Bold"
-                                        TextColor="Black">
-                                    </Span> 
-                                    <Span Text=" Kz" 
+                                        TextColor="Black"/>                                   
+                                    <Label Text=" Kz" 
                                         FontSize="14"
                                         FontFamily="Roboto"
                                         FontAttributes="Bold"
-                                        TextColor="Black">
-                                    </Span>
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                        </VerticalStackLayout>
-                    </Grid>
+                                        TextColor="Black"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

@@ -98,7 +98,7 @@ public class CatalogoViewModel() : BindableObject
 
     public ICommand GoToHomeViewCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("HomeView");
+        await Shell.Current.GoToAsync("///HomeView");
     });
 
     public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
