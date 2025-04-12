@@ -75,7 +75,7 @@ public class HomeViewModel: BindableObject
         if(id > 0)
         {
             var catalogoIdJson = JsonSerializer.Serialize(id);
-            await Shell.Current.GoToAsync($"CatalogoView?catalogoIdJson={Uri.EscapeDataString(catalogoIdJson)}");
+            await Shell.Current.GoToAsync($"///HomeView/CatalogoView?catalogoIdJson={Uri.EscapeDataString(catalogoIdJson)}");
         }
     });
 

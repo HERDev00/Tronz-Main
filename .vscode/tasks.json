@@ -1,18 +1,25 @@
-<<<<<<< HEAD
 {
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"type": "msbuild",
-			"problemMatcher": [
-				"$msCompile"
-			],
-			"group": "build",
-			"label": "Build: Tronzelas.Client.Main.csproj",
-			"detail": "Build the Tronzelas.Client.Main.csproj project using dotnet build"
-		},
-	
-	]
+    "tasks": [
+        {
+            "type": "dotnet",
+            "task": "build",
+            "group": "build",
+            "problemMatcher": [],
+            "label": "dotnet: build"
+        },
+        {
+            "type": "maui",
+            "targetFramework": "net8.0-android",
+            "configuration": "Debug",
+            "project": "C:\\Users\\herhg.DESKTOP-PJCMOM9\\Documents\\Tronz-Main\\Tronzelas.Client.Main\\Tronzelas.Client.Main.csproj",
+            "problemMatcher": [
+                "$msCompile",
+                "maui-problem-matcher-location",
+                "maui-problem-matcher",
+                "maui-problem-matcher-location-multiline",
+                "maui-problem-matcher-multiline"
+            ],
+            "label": "maui: Build"
+        }
+    ]
 }
-=======
->>>>>>> e0cac7a0f5b8a72bf90af4fcf64dca9b52b02979

@@ -17,7 +17,7 @@ public class LeilaoHub : Hub
 
     public async Task EnviarNotificacaoParaLeilao(string leilaoId, string mensagem)
     {
-        await Clients.Group(leilaoId).SendAsync("ReceberNotificacao", mensagem);
+        await Clients.Group(leilaoId).SendAsync("DarLance", mensagem);
     }
 
     public async Task AdicionarAoLeilao(string leilaoId)

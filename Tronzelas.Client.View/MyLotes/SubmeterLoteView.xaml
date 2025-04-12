@@ -27,7 +27,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Start">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoToMyLotesViewCommand}"/>
+                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
             </Image.GestureRecognizers>
         </Image>
         <Label Text="Submeter Lote" 
@@ -41,15 +41,6 @@
         <!-- Linha de Indice 1 -->
 
      <VerticalStackLayout Grid.Row="1" >
-        <Image Source="fotoadd.jpg" 
-                    Aspect="AspectFit" 
-                    HorizontalOptions="Center"
-                    HeightRequest="50">
-                    <Image.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
-                    </Image.GestureRecognizers>
-                </Image>
-
         <CarouselView   
             ItemsSource="{Binding Fotos}"
             HeightRequest="50" 
@@ -60,17 +51,33 @@
             </CarouselView.ItemsLayout>
             <CarouselView.ItemTemplate>
                 <DataTemplate>
-                    <HorizontalStackLayout Spacing="1">
                         <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFill"
                             HeightRequest="50">
                              <Image.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
                              </Image.GestureRecognizers>
                         </Image>
-                    </HorizontalStackLayout>
                 </DataTemplate>
             </CarouselView.ItemTemplate>
+            <CarouselView.EmptyView>
+                <StackLayout>
+                    <Label Text="Nenhuma foto selecionada" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="#6B7280"
+                        HorizontalOptions="Center"/>
+                </StackLayout>
+            </CarouselView.EmptyView>
         </CarouselView>
+
+        <Image Source="fotoadd.jpg" 
+                    Aspect="AspectFit" 
+                    HorizontalOptions="Center"
+                    HeightRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
+                    </Image.GestureRecognizers>
+                </Image>
 
         </VerticalStackLayout>
 

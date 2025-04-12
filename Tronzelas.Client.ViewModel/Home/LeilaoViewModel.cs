@@ -1,0 +1,151 @@
+using System;
+using System.Text;
+using System.Text.Json;
+using System.Windows.Input;
+using Microsoft.AspNetCore.SignalR.Client;
+using Tronzelas.Client.DTO;
+using Tronzelas.Client.ViewModel.Base;
+
+namespace Tronzelas.Client.ViewModel.Home;
+[QueryProperty(nameof(LoteIdJson), "loteIdJson")]
+public class LeilaoViewModel() : BindableObject
+{
+    private HubConnection connection;
+     readonly HttpClient client = new();
+    readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
+
+    private string loteIdJson = string.Empty;
+
+    public string LoteIdJson 
+    {
+        get => loteIdJson;
+        set
+        {
+            loteIdJson = value;
+            if(!string.IsNullOrEmpty(loteIdJson))
+            {
+                Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);
+                GetLeilao();       
+            }
+        }
+    }
+
+    private LeilaoDTO leilao = new LeilaoDTO();
+    public LeilaoDTO Leilao
+    {
+        get => leilao;
+        set
+        {
+            leilao = value;
+            OnPropertyChanged(nameof(Leilao));
+        }
+    }
+
+    private LanceDTO lance = new LanceDTO();
+    public LanceDTO Lance
+    {
+        get => lance;
+        set
+        {
+            lance = value;
+            OnPropertyChanged(nameof(Lance));
+        }
+    }
+ 
+    public ICommand ConectarCommand => new Command(async () =>
+    {
+        await Conectar();
+    });
+    private async Task Conectar()
+    {
+        connection = new HubConnectionBuilder()
+            .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
+            .Build();
+        connection.On<string>("ReceiveMessage", (message) =>
+        {
+            // Handle the message received from the server
+            Console.WriteLine($"Message from server: {message}");
+        });
+
+        connection.Closed += async (error) =>
+           {
+               await Task.Delay(new Random().Next(0, 5) * 1000);
+               await connection.StartAsync();
+           };
+        try
+        {
+            await connection.StartAsync();
+            await Shell.Current.DisplayAlert("Sucesso", "conexão iniciada", "Ok");
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlert("Erro", $"Erro iniciando conexão: {ex.Message}", "Ok");
+
+        }
+    }
+
+    public ICommand DarLanceCommand => new Command(async () =>
+    {
+        await DarLance();
+    });
+
+     private async Task DarLance()
+    {
+
+        try
+        {
+
+             string? id = await SecureStorage.Default.GetAsync("idUsuario");
+            if (string.IsNullOrEmpty(id))
+            {
+                await Shell.Current.DisplayAlert("Erro", "Os seus dados não foram encontrados", "OK");
+                return;
+            }
+            Lance.Cliente = new ClienteDTO
+            {
+                ClienteId = int.Parse(id)
+            };
+            Lance.Leilao = Leilao;
+            var url = $"{UrlPath.BaseUrlPath}/fazer/lance";
+            var json = JsonSerializer.Serialize<LanceDTO>(Lance, options);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await client.PostAsync(url, content);
+            if(response.IsSuccessStatusCode)
+            {
+                await connection.InvokeAsync("DarLance", lance);
+                await Shell.Current.DisplayAlert("Sucesso", "Lance enviado com sucesso", "Ok");
+
+            }
+            else
+            {
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
+
+            }
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlert("Erro", $"Erro enviando lance: {ex.Message}", "Ok");
+        }
+    }
+
+    public ICommand GetLoteCommand => new Command(async () =>
+    {
+        await GetLeilao();
+    });
+
+    private async Task GetLeilao()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/visualizar/leilao/lote/{Leilao.LeilaoLoteFk}";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                Leilao = await JsonSerializer.DeserializeAsync<LeilaoDTO>(responseStream, options);
+            }
+        }
+
+    }
+}

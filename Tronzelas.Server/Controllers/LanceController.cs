@@ -15,7 +15,7 @@ namespace Tronzelas.Server.Controllers
         private readonly ILanceService service = service;
         private readonly IHubContext<LeilaoHub> _lance = lance;
 
-        [HttpPost, Route("/fazer/lance/")]
+        [HttpPost, Route("/fazer/lance")]
         public async Task<IActionResult> FazerLance(LanceDTO lance)
         {
             if (lance == null) return BadRequest("Erro: Informe os dados deste lance");
@@ -23,7 +23,7 @@ namespace Tronzelas.Server.Controllers
             if (response.Contains ("Sucesso"))
             {
                 var mensagem = $"{lance.Cliente.ClienteNome}: {lance.LanceValor} Kzs";
-                await _lance.Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("ReceberNotificacao", mensagem);
+                await _lance.Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("DarLance", mensagem);
                 return Ok(response);   
             }
             return Ok(null);

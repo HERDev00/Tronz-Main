@@ -21,7 +21,7 @@
                     TextColor="#0000A4"
                     FontAttributes="Bold"
                     HorizontalOptions="Start"
-                    Command="{Binding GotoCatalogoViewCommand}"
+                    Command="{Binding GoBackCommand}"
                     />
             
             <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
@@ -138,8 +138,11 @@
                     HorizontalOptions="Fill"
                     HeightRequest="39"
                     WidthRequest="200"
-                    CornerRadius="25"
-                   />
+                    CornerRadius="25">
+                    <Button.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GotoLeilaoViewCommand}"/>
+                    </Button.GestureRecognizers>
+              </Button>
         </Grid>
     </Grid>
 </ContentPage>

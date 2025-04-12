@@ -96,10 +96,10 @@ public class CatalogoViewModel() : BindableObject
 
     }
 
-    public ICommand GoToHomeViewCommand => new Command(async () =>
+    public ICommand GoBackCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("HomeView");
-    });
+        await Shell.Current.GoToAsync("..");
+    });/// 
 
     public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
     {
@@ -109,5 +109,7 @@ public class CatalogoViewModel() : BindableObject
             await Shell.Current.GoToAsync($"LoteView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
     });
+
+
     
 }
