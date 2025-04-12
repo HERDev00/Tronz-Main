@@ -5,24 +5,35 @@
               xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.LgarFuncionario;assembly=Tronzelas.Admin.ViewModel"
               BackgroundColor="White"
               Shell.NavBarIsVisible="False"
-              Shell.TabBarIsVisible="False">
+              Shell.TabBarIsVisible="False"
+              Shell.FlyoutBehavior="Disabled">
   
     <ContentPage.BindingContext>
         <vm:LogarContaViewModel/>
     </ContentPage.BindingContext>
     
-     <Grid ColumnDefinitions="*,*" RowDefinitions="*">
+     <Grid ColumnDefinitions="*,*" RowDefinitions="*" >
 
         <!-- LADO ESQUERDO: IMAGEM -->
         <Image 
             Source="reuniao.png" 
             Aspect="AspectFill" 
             Grid.Column="0" />
-            <Label Text="Bem - Vindo de Volta  funcionário"/>
+            <Label Text="Bem - Vindo de Volta  funcionário"
+       FontSize="30"
+       FontFamily="Roboto"
+       HorizontalOptions="Center"
+       VerticalOptions="Center"
+       TextColor="White" 
+       HorizontalTextAlignment="Center"
+       VerticalTextAlignment="Center"
+       FontAttributes="Bold"
+       Margin="0, 300, 0, 0" /> 
+
 
         <!-- LADO DIREITO: O RESTO DO TEU CONTEÚDO -->
         <StackLayout Grid.Column="1">
-            <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">
+            <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40" >
        
         <!-- Linha de Indice 0 -->
         <Image Source="tronz.png" Grid.Row="0" 
@@ -44,14 +55,15 @@
 
         <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
 
-            <VerticalStackLayout Grid.Row="0">
-        
-                <Label Text="Email" 
+            <VerticalStackLayout Grid.Row="0" >
+                
+                
+                <Label Text="" 
                     FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
-                     HorizontalTextAlignment="Start"
                     HorizontalOptions="Start"/>
+               
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Entry Text="{Binding Email}" 
                         FontSize="16"
@@ -62,11 +74,11 @@
                         PlaceholderColor="#6B7280"
                         HeightRequest="70"/>
                 </Border>
-    
+               
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="1">
-                <Label Text="Senha" 
+                <Label Text="" 
                     FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.HomeFuncionario.HomeFuncionarioView"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.HomeFuncionario;assembly=Tronzelas.Admin.ViewModel"
+            Shell.NavBarIsVisible="False"
+            Shell.TabBarIsVisible="False"
+            BackgroundColor="#fafafafa">
+  
+    <ContentPage.BindingContext>
+        <vm:HomeFuncionarioViewModel/>
+    </ContentPage.BindingContext>
+
+     <Grid RowDefinitions="Auto, Auto, *, Auto">
+       <VerticalStackLayout Grid.Row="0" Spacing="-5">
+            <Grid BackgroundColor="White" HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 5">
+                <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="60" WidthRequest="70" HorizontalOptions="Start"/>
+                <Image Source="lot.png" Grid.Column="1" HeightRequest="30" WidthRequest="30" HorizontalOptions="End">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GotoMyLotesView}" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Grid>
+
+            <Line X1="0" X2="600" Stroke="#000000" Opacity="0.5" StrokeThickness="1">
+                <Line.Shadow>
+                <Shadow  Offset="0,2" Brush="#000000" Radius="4" Opacity="1" />
+            </Line.Shadow>
+            </Line>
+        </VerticalStackLayout>
+        
+        <StackLayout Grid.Row="1" Padding="30, 10" >
+        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" HeightRequest="40">
+            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"/>
+        </Border>
+        </StackLayout>
+        <CollectionView Grid.Row="2"  
+            ItemsSource="{Binding Catalogos}"  
+            SelectionMode="Single"
+            SelectedItem="{Binding Catalogo}"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Vertical"  
+                           ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="20" BackgroundColor="#FAFAFA">
+                    <VerticalStackLayout Spacing="1" BackgroundColor="#FFFFFF">
+                        
+                        <Image Source="car.png" Grid.Row="0" Aspect="AspectFit"/>
+                        <Label Text="{Binding CatalogoTitulo}" 
+                            Grid.Row="1"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalOptions="Center"/>
+                        <Label Text="{Binding CatalogoData}" 
+                            Grid.Row="3"
+                            TextColor="Gray"
+                            HorizontalOptions="Center"/>
+                        <Label Text="{Binding CatalogoDescricao}" 
+                            Grid.Row="2"
+                            TextColor="Gray"
+                            HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+            <CollectionView.EmptyView>
+                <Grid Padding="15">
+                    <Label Text="Nenhum leilão disponível" 
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Grid>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+    
+</ContentPage>

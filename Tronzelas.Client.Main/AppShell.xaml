@@ -10,7 +10,6 @@
     xmlns:local.perfil="clr-namespace:Tronzelas.Client.View.Perfil;assembly=Tronzelas.Client.View"
     Shell.TabBarTitleColor="#0000A9"
     Shell.TabBarForegroundColor="#0000A9"
-    
     Title="Tronzelas">
     
     <ShellContent ContentTemplate="{DataTemplate local.start:StartingPageView}"
