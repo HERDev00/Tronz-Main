@@ -49,7 +49,6 @@
                 <DataTemplate>
                    <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
                         HeightRequest="100"> 
-<<<<<<< HEAD
                     <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
                         <Image Source="{Binding Fotos[0]}" Grid.Column="0" Aspect="AspectFill"/>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
@@ -80,39 +79,6 @@
                         </HorizontalStackLayout>
                         </VerticalStackLayout>
                     </Grid>
-=======
-                        <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
-                            <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
-                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                                <HorizontalStackLayout>
-                                    <Label Text="Lot:"  
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        TextColor="Black"/> 
-                                    <Label Text="{Binding LoteId}" FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Gray"/>
-                                </HorizontalStackLayout>
-                                <HorizontalStackLayout>
-                                    <Label Text="PREÇO BASE: "  
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        TextColor="Black"/> 
-                                    <Label Text="{Binding LotePrecoBase}" 
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Black"/>                                   
-                                    <Label Text=" Kz" 
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Black"/>
-                                </HorizontalStackLayout>
-                            </VerticalStackLayout>
-                        </Grid>
->>>>>>> 37c875b27b88db21460f33522352d14c99b17232
                     </Border>
 
                 </DataTemplate>
