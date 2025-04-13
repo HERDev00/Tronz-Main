@@ -98,8 +98,8 @@ public class CatalogoViewModel() : BindableObject
 
     public ICommand GoBackCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("..");
-    });/// 
+        await Shell.Current.GoToAsync("///HomeView");
+    });
 
     public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
     {

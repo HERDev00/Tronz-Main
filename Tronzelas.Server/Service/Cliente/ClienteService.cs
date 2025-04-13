@@ -23,7 +23,7 @@ public class ClienteService: IClienteService
         if (client is null) return null;
         var response = new ClienteDTO()
         {
-            ClienteId = client.Id,
+            ClienteId = client.Id, 
             ClienteNome = client.Nome,
             ClienteEmail = client.Email,
             ClienteTelefone = client.Telefone,
