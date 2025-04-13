@@ -50,18 +50,17 @@
                     <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
                         HeightRequest="100"> 
                     <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
-                        <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
+                        <Image Source="{Binding Fotos[0]}" Grid.Column="0" Aspect="AspectFill"/>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                             <HorizontalStackLayout>
                             <Label Text="Lot: "  
                                 FontSize="16"
                                 FontFamily="Roboto"
-                                TextColor="#0000AF"/> 
+                                TextColor="Gray"/> 
                             <Label Text="{Binding LoteId}"
                                 FontSize="16"
                                 FontFamily="Roboto"
-                                FontAttributes="Bold"
-                                TextColor="#0000AF"/>
+                                TextColor="Black"/>
                             </HorizontalStackLayout>
                                     
                                 <Label Text="PREÇO BASE: "  
@@ -72,12 +71,10 @@
                                 <Label Text="{Binding LotePrecoBase}" 
                                     FontSize="16"
                                     FontFamily="Roboto"
-                                    FontAttributes="Bold"
                                     TextColor="Black"/>
                                 <Label Text=" Kz" 
                                     FontSize="16"
                                     FontFamily="Roboto"
-                                    FontAttributes="Bold"
                                     TextColor="Black"/>    
                         </HorizontalStackLayout>
                         </VerticalStackLayout>

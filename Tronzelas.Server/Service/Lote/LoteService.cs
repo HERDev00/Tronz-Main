@@ -21,17 +21,18 @@ public class LoteService (ILoteRepository repository) : ILoteService
            LoteFabricante = x.Lote.Fabricante,
            LoteModelo = x.Lote.Modelo,
            LoteMudancas = x.Lote.Mudancas,
+           LotePrecobase = x.Lote.PrecoBase,
            LoteNotas = x.Lote.Notas,
            LoteMatricula = x.Lote.Matricula,
            LoteTipodecarro = x.Lote.Tipodecarro,
            LoteTipodemotor = x.Lote.Tipodemotor,
            LoteCatalogoFk = x.Lote.CatalogoFk,
            LoteVendedorFk = x.Lote.VendedorFk,
-           Fotos = x.Fotos.Select(x => new FotoDTO
+           Fotos = x.Fotos.Select(f => new FotoDTO
            {
-                FotoId = x.Id,
-                FotoPath = x.Path,
-                FotoLoteFk = x.LoteFk,
+                FotoId = f.Id,
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoLoteFk = f.LoteFk,
            })
         });
     }
@@ -55,6 +56,7 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
             LoteFabricante = l.Lote.Fabricante,
             LoteMatricula = l.Lote.Matricula,
             LoteMudancas = l.Lote.Mudancas,
+            LotePrecobase = l.Lote.PrecoBase,
             LoteTipodemotor = l.Lote.Tipodemotor,
             LoteCor = l.Lote.Cor,
             LoteNotas = l.Lote.Notas,
@@ -62,7 +64,7 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
             Fotos = l.Fotos.Select(x=> new FotoDTO 
             {
                 FotoId = x.Id,
-                FotoPath = x.Path,
+                FotoPath = $"{URL.Server.URL}/Lotes/{l.Lote.Matricula}/{x.Path}",
                 FotoLoteFk = x.LoteFk
             })
         };
@@ -84,15 +86,16 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
             LoteFabricante = x.Lote.Fabricante,
             LoteMatricula = x.Lote.Matricula,
             LoteMudancas = x.Lote.Mudancas,
+            LotePrecobase = x.Lote.PrecoBase,
             LoteTipodemotor = x.Lote.Tipodemotor,
             LoteCor = x.Lote.Cor,
             LoteNotas = x.Lote.Notas,
             LoteEstadodoveiculo = x.Lote.Estadodoveiculo,
-            Fotos = x.Fotos.Select(x=> new FotoDTO 
+            Fotos = x.Fotos.Select(f=> new FotoDTO 
             {
-                FotoId = x.Id,
-                FotoPath = x.Path,
-                FotoLoteFk = x.LoteFk
+                FotoId = f.Id,
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoLoteFk = f.LoteFk
             })
         });
     }
@@ -109,17 +112,18 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
            LoteFabricante = x.Lote.Fabricante,
            LoteModelo = x.Lote.Modelo,
            LoteMudancas = x.Lote.Mudancas,
+           LotePrecobase = x.Lote.PrecoBase,
            LoteNotas = x.Lote.Notas,
            LoteMatricula = x.Lote.Matricula,
            LoteTipodecarro = x.Lote.Tipodecarro,
            LoteTipodemotor = x.Lote.Tipodemotor,
            LoteCatalogoFk = x.Lote.CatalogoFk,
            LoteVendedorFk = x.Lote.VendedorFk,
-           Fotos = x.Fotos.Select(x => new FotoDTO
+           Fotos = x.Fotos.Select(f => new FotoDTO
            {
-                FotoId = x.Id,
-                FotoPath = x.Path,
-                FotoLoteFk = x.LoteFk,
+                FotoId = f.Id,
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoLoteFk = f.LoteFk,
            })
         });
     }
@@ -136,17 +140,18 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
            LoteFabricante = x.Lote.Fabricante,
            LoteModelo = x.Lote.Modelo,
            LoteMudancas = x.Lote.Mudancas,
+           LotePrecobase = x.Lote.PrecoBase,
            LoteNotas = x.Lote.Notas,
            LoteMatricula = x.Lote.Matricula,
            LoteTipodecarro = x.Lote.Tipodecarro,
            LoteTipodemotor = x.Lote.Tipodemotor,
            LoteCatalogoFk = x.Lote.CatalogoFk,
            LoteVendedorFk = x.Lote.VendedorFk,
-           Fotos = x.Fotos.Select(x => new FotoDTO
+           Fotos = x.Fotos.Select(f => new FotoDTO
            {
-                FotoId = x.Id,
-                FotoPath = x.Path,
-                FotoLoteFk = x.LoteFk,
+                FotoId = f.Id,
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoLoteFk = f.LoteFk,
            })
         });
     }

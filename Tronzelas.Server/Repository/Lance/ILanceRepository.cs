@@ -5,8 +5,8 @@ namespace Tronzelas.Server.Repository.Lance;
 
 public interface ILanceRepository
 {
-    Task<IEnumerable<LanceModel>> ListarLances(int idLeilao);
-    Task<IEnumerable<LanceModel>> ListarLancesPorCliente(int idCliente);
-    Task<LanceModel?> BuscarLance(LanceModel lance);
+    Task<IEnumerable<LanceModelResponse>> ListarLances(int idLeilao);
+    Task<IEnumerable<LanceModelResponse>> ListarLancesPorCliente(int idCliente);
+    Task<LanceModelResponse?> BuscarLance(LanceModel lance);
     Task<string> FazerLance(LanceModel lance);
 }

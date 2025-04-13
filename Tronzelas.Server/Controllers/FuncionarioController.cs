@@ -127,7 +127,6 @@ namespace Tronzelas.Server.Controllers
 
                 var form = await Request.ReadFormAsync();
 
-                var fotos = form.Files.GetFiles("Fotos[]").ToList();
 
                 // Mapear os dados do formulário para o DTO
                 var produto = new StoqueResponseDTO()

@@ -10,10 +10,10 @@ public class LeilaoHub : Hub
         await Clients.All.SendAsync("ReceberNotificacao", mensagem);
     }
 
-    public async Task EnviarMensagem(string mensagem)
+    public async Task DarLance(string mensagem)
     {
         Console.WriteLine(mensagem);
-        await Clients.All.SendAsync("MensagemRecebida", mensagem);
+        await Clients.All.SendAsync("LanceRecebido", mensagem);
     }
 
     public async Task EnviarNotificacaoParaCliente(string clienteId, string mensagem)

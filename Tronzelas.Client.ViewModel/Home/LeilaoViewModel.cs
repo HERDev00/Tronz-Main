@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
@@ -11,43 +12,17 @@ namespace Tronzelas.Client.ViewModel.Home;
 public class LeilaoViewModel() : BindableObject
 {
     private HubConnection connection;
-     readonly HttpClient client = new();
+    readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
 
-    private string mensagem = string.Empty;
-    public string Mensagem
+    private ObservableCollection<LanceDTO> lances { get; set; } = [];
+    public ObservableCollection<LanceDTO> Lances
     {
-        get => mensagem;
+        get => lances;
         set
         {
-            mensagem = value;
-            OnPropertyChanged(nameof(Mensagem));
-        }
-    }
-
-    private string mensagens = string.Empty;
-    public string Mensagens
-    {
-        get => mensagens;
-        set
-        {
-            mensagens = value;
-            OnPropertyChanged(nameof(Mensagens));
-        }
-    }
-    private string loteIdJson = string.Empty;
-
-    public string LoteIdJson 
-    {
-        get => loteIdJson;
-        set
-        {
-            loteIdJson = value;
-            if(!string.IsNullOrEmpty(loteIdJson))
-            {
-                Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);
-                //GetLeilao();       
-            }
+            lances = value;
+            OnPropertyChanged(nameof(Lances));
         }
     }
 
@@ -63,7 +38,7 @@ public class LeilaoViewModel() : BindableObject
     }
 
     private LanceDTO lance = new LanceDTO();
-    public LanceDTO Lance
+    public LanceDTO? Lance
     {
         get => lance;
         set
@@ -72,10 +47,52 @@ public class LeilaoViewModel() : BindableObject
             OnPropertyChanged(nameof(Lance));
         }
     }
+
+    private int novoLance = 0;
+    public int NovoLance
+    {
+        get => novoLance;
+        set
+        {
+            novoLance = value;
+            OnPropertyChanged(nameof(NovoLance));
+        }
+    }
  
+ 
+    
+
+    private string mensagem = string.Empty;
+    public string Mensagem
+    {
+        get => mensagem;
+        set
+        {
+            mensagem = value;
+            OnPropertyChanged(nameof(Mensagem));
+        }
+    }
+
+    private string loteIdJson = string.Empty;
+
+    public string LoteIdJson 
+    {
+        get => loteIdJson;
+        set
+        {
+            loteIdJson = value;
+            if(!string.IsNullOrEmpty(loteIdJson))
+            {
+                Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);     
+            }
+        }
+    }
+
+    
     public ICommand ConectarCommand => new Command(async () =>
     {
         await Conectar();
+        await GetLeilao();
     });
     private async Task Conectar()
     {
@@ -85,7 +102,7 @@ public class LeilaoViewModel() : BindableObject
         connection.On<string>("ReceiveMessage", (message) =>
         {
             // Handle the message received from the server
-           Mensagens += $"{Environment.NewLine}{message}\n";
+           
         });
 
         connection.Closed += async (error) =>
@@ -105,15 +122,11 @@ public class LeilaoViewModel() : BindableObject
         }
     }
 
-    public ICommand EnviarMensagemCommand => new Command(async () =>
-    {
-        await connection.InvokeCoreAsync("EnviarMensagem", args: new[] { Mensagem });
-        Mensagem = string.Empty;
-    });
 
-    /*public ICommand DarLanceCommand => new Command(async () =>
+    public ICommand DarLanceCommand => new Command(async () =>
     {
         await DarLance();
+
     });
 
      private async Task DarLance()
@@ -122,7 +135,7 @@ public class LeilaoViewModel() : BindableObject
         try
         {
 
-             string? id = await SecureStorage.Default.GetAsync("idUsuario");
+            string? id = await SecureStorage.Default.GetAsync("idUsuario");
             if (string.IsNullOrEmpty(id))
             {
                 await Shell.Current.DisplayAlert("Erro", "Os seus dados não foram encontrados", "OK");
@@ -133,6 +146,9 @@ public class LeilaoViewModel() : BindableObject
                 ClienteId = int.Parse(id)
             };
             Lance.Leilao = Leilao;
+            Lance.LanceValor= NovoLance;
+            Lance.LanceData = DateTime.Now;
+
             var url = $"{UrlPath.BaseUrlPath}/fazer/lance";
             var json = JsonSerializer.Serialize<LanceDTO>(Lance, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -140,15 +156,16 @@ public class LeilaoViewModel() : BindableObject
             var response = await client.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
-                await connection.InvokeAsync("DarLance", lance);
+                await connection.InvokeAsync("DarLance", NovoLance.ToString());
                 await Shell.Current.DisplayAlert("Sucesso", "Lance enviado com sucesso", "Ok");
+                Lances.Add(Lance);
+                NovoLance = 0;
 
             }
             else
             {
                 string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
                 await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
-
             }
         }
         catch (Exception ex)
@@ -156,11 +173,6 @@ public class LeilaoViewModel() : BindableObject
             await Shell.Current.DisplayAlert("Erro", $"Erro enviando lance: {ex.Message}", "Ok");
         }
     }
-
-    public ICommand GetLoteCommand => new Command(async () =>
-    {
-        await GetLeilao();
-    });
 
     private async Task GetLeilao()
     {
@@ -175,5 +187,4 @@ public class LeilaoViewModel() : BindableObject
         }
 
     }
-    */
 }
