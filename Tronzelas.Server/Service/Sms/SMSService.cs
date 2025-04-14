@@ -15,8 +15,8 @@ public class SMSService : ISMS
     public SMSService()
     {
         
-        client = new HttpClient{BaseAddress = new Uri("https://netsms.co.ao/")};
-        options = new JsonSerializerOptions{PropertyNameCaseInsensitive = true};
+        client = new HttpClient {BaseAddress = new Uri("https://www.telcosms.co.ao/") };
+        options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
 
     }
 
@@ -25,7 +25,7 @@ public class SMSService : ISMS
 
         string json = JsonSerializer.Serialize<EnviarMensagem>(mensagem, options);
         StringContent content = new(json, Encoding.UTF8, "application/json");
-        var response = await client.PostAsync("app/appi/", content);
+        var response = await client.PostAsync("api/v2/send_message", content);
 
         if(response.IsSuccessStatusCode)
         {

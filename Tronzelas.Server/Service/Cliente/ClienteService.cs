@@ -9,7 +9,11 @@ namespace Tronzelas.Server.Service.Cliente;
 
 public class ClienteService: IClienteService
 {
+<<<<<<< HEAD
     private readonly string Storage = "C:/StorageTronzelas";
+=======
+    private readonly string Storage = URL.Server.Storage;
+>>>>>>> 37c875b27b88db21460f33522352d14c99b17232
     private readonly IClienteRepository _repository;
     public ClienteService(IClienteRepository repository)
     {
@@ -23,11 +27,11 @@ public class ClienteService: IClienteService
         if (client is null) return null;
         var response = new ClienteDTO()
         {
-            ClienteId = client.Id,
+            ClienteId = client.Id, 
             ClienteNome = client.Nome,
             ClienteEmail = client.Email,
             ClienteTelefone = client.Telefone,
-            ClienteAvatar = client.Avatar,
+            ClienteAvatar = $"{URL.Server.URL}/cliente/{client.Avatar}",
             ClienteSenha = client.Senha,
             ClienteBI = client.BI,
             ClientePais = client.Pais,
@@ -79,7 +83,7 @@ public class ClienteService: IClienteService
 
         if (response.Contains("Sucesso"))
         {
-            string fullpath = Path.Combine(Storage, "Cliente", c.Nome.ToString());
+            string fullpath = Path.Combine(Storage, "cliente", c.Nome);
 
             if (!Directory.Exists(fullpath))
             {

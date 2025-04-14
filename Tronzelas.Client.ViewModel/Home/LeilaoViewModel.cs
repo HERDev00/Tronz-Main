@@ -14,6 +14,27 @@ public class LeilaoViewModel() : BindableObject
      readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
 
+    private string mensagem = string.Empty;
+    public string Mensagem
+    {
+        get => mensagem;
+        set
+        {
+            mensagem = value;
+            OnPropertyChanged(nameof(Mensagem));
+        }
+    }
+
+    private string mensagens = string.Empty;
+    public string Mensagens
+    {
+        get => mensagens;
+        set
+        {
+            mensagens = value;
+            OnPropertyChanged(nameof(Mensagens));
+        }
+    }
     private string loteIdJson = string.Empty;
 
     public string LoteIdJson 
@@ -25,7 +46,7 @@ public class LeilaoViewModel() : BindableObject
             if(!string.IsNullOrEmpty(loteIdJson))
             {
                 Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);
-                GetLeilao();       
+                //GetLeilao();       
             }
         }
     }
@@ -64,7 +85,7 @@ public class LeilaoViewModel() : BindableObject
         connection.On<string>("ReceiveMessage", (message) =>
         {
             // Handle the message received from the server
-            Console.WriteLine($"Message from server: {message}");
+           Mensagens += $"{Environment.NewLine}{message}\n";
         });
 
         connection.Closed += async (error) =>
@@ -84,7 +105,13 @@ public class LeilaoViewModel() : BindableObject
         }
     }
 
-    public ICommand DarLanceCommand => new Command(async () =>
+    public ICommand EnviarMensagemCommand => new Command(async () =>
+    {
+        await connection.InvokeCoreAsync("EnviarMensagem", args: new[] { Mensagem });
+        Mensagem = string.Empty;
+    });
+
+    /*public ICommand DarLanceCommand => new Command(async () =>
     {
         await DarLance();
     });
@@ -148,4 +175,5 @@ public class LeilaoViewModel() : BindableObject
         }
 
     }
+    */
 }

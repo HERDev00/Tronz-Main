@@ -5,16 +5,13 @@ namespace Tronzelas.Server.Model.Sms;
 
 public class Mensagem
 {
-    [JsonPropertyName("accao")]
-    public string Accao { get; set; } = "enviar_sms";
+    [JsonPropertyName("api_key_app")]
+    public string ApiKeyApp { get; set; } = "prdab1a40e0dcf3676a278ea87d5e";
 
-    [JsonPropertyName("chave entidade")]
-    public string ChaveEntidade { get; set; } = "f6gsT5YHsdd6656ec2FSJeE5K52";
+    [JsonPropertyName("phone_number")]
+    public string PhoneNumber { get; set; } = string.Empty;
 
-    [JsonPropertyName("destinatario")]
-    public string Destinatario { get; set; } = string.Empty;
-
-    [JsonPropertyName("descricao_sms")]
-    public string DescricaoSMS { get; set; } = string.Empty;
+    [JsonPropertyName("message_body")]
+    public string MessageBody { get; set; } = string.Empty;
 
 }
