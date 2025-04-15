@@ -1,8 +1,9 @@
 using System;
 
+
 namespace Tronzelas.Admin.ViewModel.HomeFuncionario;
 
-public class LoteFuncionarioView
-{
 
+public class LoteFuncionarioViewModel() : BindableObject
+{
 }

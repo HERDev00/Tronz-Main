@@ -50,7 +50,7 @@
                     
                     <CarouselView.ItemTemplate>
                         <DataTemplate>
-                            <Image Source="car.png"
+                            <Image Source="{Binding FotoPath}"
                                    Aspect="AspectFill"
                                    HeightRequest="250"
                                    WidthRequest="{Binding Source={RelativeSource AncestorType={x:Type CarouselView}}, Path=Width}"/>

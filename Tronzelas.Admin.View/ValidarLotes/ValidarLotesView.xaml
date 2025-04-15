@@ -2,11 +2,92 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Tronzelas.Admin.View.ValidarLotes.ValidarLotesView"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.ValidarLotes;assembly=Tronzelas.Admin.ViewModel"
              Title="ValidarLotesView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+   
+    <ContentPage.BindingContext>
+        <vm:ValidarLotesViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="30, Auto, *, Auto" Padding="20, 5" RowSpacing="10">
+
+        <!-- Cabeçalho com título e botão voltar -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="60" VerticalOptions="Center">
+            <HorizontalStackLayout.Shadow>
+                <Shadow Offset="0,2" Radius="4" Opacity="0.25" />
+            </HorizontalStackLayout.Shadow>
+
+            <Image Source="back.png"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Start">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Label Text="Validar Lotes"
+                   FontSize="32"
+                   FontFamily="RobotoBold"
+                   TextColor="Black"
+                   HorizontalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <!-- Lista de Lotes -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Lotes}"
+                        SelectionMode="Single"
+                        ItemsUpdatingScrollMode="KeepItemsInView"
+                        SelectionChanged="OnLoteSelecionado">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="20" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
+                            HeightRequest="100" Padding="5">
+                        <Grid ColumnDefinitions="170, *" ColumnSpacing="10">
+                            <Image Source="{Binding Fotos[0]}" Grid.Column="0" Aspect="AspectFill" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                                <HorizontalStackLayout>
+                                    <Label Text="Lote: "
+                                           FontSize="16"
+                                           FontFamily="Roboto"
+                                           TextColor="Gray" />
+                                    <Label Text="{Binding LoteId}"
+                                           FontSize="16"
+                                           FontFamily="Roboto"
+                                           TextColor="Black" />
+                                </HorizontalStackLayout>
+
+                                <Label Text="PREÇO BASE:"
+                                       FontSize="14"
+                                       FontFamily="Roboto"
+                                       TextColor="Gray" />
+                                <HorizontalStackLayout>
+                                    <Label Text="{Binding LotePrecoBase}"
+                                           FontSize="16"
+                                           FontFamily="Roboto"
+                                           TextColor="Black" />
+                                    <Label Text="Kz"
+                                           FontSize="16"
+                                           FontFamily="Roboto"
+                                           TextColor="Black" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Grid Padding="15">
+                    <Label Text="Nenhum lote disponível"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Grid>
+            </CollectionView.EmptyView>
+        </CollectionView>
+       
+    </Grid>
 </ContentPage>
+

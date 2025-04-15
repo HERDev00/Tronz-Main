@@ -9,12 +9,13 @@ public partial class LeilaoView : ContentPage
 		InitializeComponent();
 		var vm = (LeilaoViewModel)BindingContext;
 		vm.ConectarCommand.Execute(null);
+
 	}
 
 	protected override void OnAppearing()
 	{
 		/*base.OnAppearing();
 		var vm = (LeilaoViewModel)BindingContext;
-		vm.ConectarCommand.Execute(null);*/
+		vm.GetLoteCommand.Execute(null);*/
 	}
 }

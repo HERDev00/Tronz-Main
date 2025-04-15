@@ -16,27 +16,42 @@ public class LanceRepository (AppDbContext context) : ILanceRepository
         "Erro: Não foi possível cadastrar este lance";
     }
 
-    public async Task<IEnumerable<LanceModel>> ListarLances(int idLeilao)
+    public async Task<IEnumerable<LanceModelResponse>> ListarLances(int idLeilao)
     {
-        var query = from Lance in _context.Tabelalance
-        where Lance.LeilaoFk == idLeilao
-        select Lance;
+        var query = from lance in _context.Tabelalance
+        where lance.LeilaoFk == idLeilao
+        select new LanceModelResponse
+        {
+            Lance = lance,
+            Cliente = _context.Tabelacliente.FirstOrDefault(c => c.Id == lance.ClienteFk) ?? new ClienteModel(),
+            Leilao = _context.Tabelaleilao.FirstOrDefault(l => l.Id == lance.LeilaoFk) ?? new LeilaoModel()
+        };
         return await query.ToListAsync();
     }
 
-     public async Task<IEnumerable<LanceModel>> ListarLancesPorCliente(int idCliente)
+     public async Task<IEnumerable<LanceModelResponse>> ListarLancesPorCliente(int idCliente)
     {
-        var query = from Lance in _context.Tabelalance
-        where Lance.ClienteFk == idCliente
-        select Lance;
+        var query = from lance in _context.Tabelalance
+        where lance.ClienteFk == idCliente
+        select new LanceModelResponse
+        {
+            Lance = lance,
+            Cliente = _context.Tabelacliente.FirstOrDefault(c => c.Id == lance.ClienteFk) ?? new ClienteModel(),
+            Leilao = _context.Tabelaleilao.FirstOrDefault(l => l.Id == lance.LeilaoFk) ?? new LeilaoModel()
+        };
         return await query.ToListAsync();
     }
 
-    public async Task<LanceModel?> BuscarLance(LanceModel lance)
+    public async Task<LanceModelResponse?> BuscarLance(LanceModel lance)
     {
         var query = from l in _context.Tabelalance
         where l.Id == lance.Id
-        select l;
+       select new LanceModelResponse
+        {
+            Lance = l,
+            Cliente = _context.Tabelacliente.FirstOrDefault(c => c.Id == l.ClienteFk) ?? new ClienteModel(),
+            Leilao = _context.Tabelaleilao.FirstOrDefault(x => x.Id == l.LeilaoFk) ?? new LeilaoModel()
+        };
         return await query.FirstOrDefaultAsync();
     }
 }

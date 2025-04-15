@@ -57,7 +57,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         return Response;
     }
 
-    public async Task<string> CadastrarFuncionario(FuncionarioDTO funcionario)
+     public async Task<string> CadastrarFuncionario(FuncionarioDTO funcionario)
     {
         if(funcionario is null) return "Erro: Informe os dados do funcionario";
         if(string.IsNullOrEmpty(funcionario.FuncionarioNome)) return "Erro: Informe  nome do funcionario";
@@ -85,7 +85,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if(!respnse.Contains("Sucesso")) return respnse;
        
 
-        var mensagem = new Mensagem
+       var mensagem = new Mensagem
         {
            Destinatario = funcionario.FuncionarioTelefone,
            DescricaoSMS = "Bem vindo a Tronzelas, voçê foi escolhido para fazer parte da equipe!",
@@ -166,6 +166,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
                 Fabricante = lote.Loteres.LoteFabricante,
                 Matricula = lote.Loteres.LoteMatricula,
                 Mudancas = lote.Loteres.LoteMudancas,
+                PrecoBase = lote.Loteres.LotePrecobase,
                 Tipodemotor = lote.Loteres.LoteTipodemotor,
                 Cor = lote.Loteres.LoteCor,
                 Notas = lote.Loteres.LoteNotas,
@@ -182,9 +183,9 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         };
         var response = await _repository.CadastrarLote(l);
 
-         if (response.Contains("Sucesso"))
+         if (response.Contains("sucesso"))
          {
-            string fullpath = Path.Combine(Storage, "Lotes", l.Lote.Matricula.ToString());
+            string fullpath = Path.Combine(Storage, "Lotes", l.Lote.Id.ToString());
 
             if (!Directory.Exists(fullpath))
             {
