@@ -2,6 +2,7 @@ using System;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
+using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
 namespace Tronzelas.Admin.ViewModel.LgarFuncionario;
@@ -57,10 +58,10 @@ public class LogarContaViewModel() : BindableObject
             var json = JsonSerializer.Serialize<FuncionarioDTO>(usuario, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await client.PostAsync(url, content);
+            var response = await funcionario.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
-                var info = await client.PostAsync(url1, content);
+                var info = await funcionario.PostAsync(url1, content);
                 var jsonInfo = await info.Content.ReadAsStringAsync();
                 var cliente = JsonSerializer.Deserialize<ClienteDTO>(jsonInfo, options);
 

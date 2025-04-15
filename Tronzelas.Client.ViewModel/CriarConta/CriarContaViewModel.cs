@@ -212,9 +212,11 @@ public class CriarContaViewModel (): BindableObject
     
     public ICommand GoToTermosView => new Command(async () =>
     {
-        var usuarioJson = JsonSerializer.Serialize(Usuario);
-        await Shell.Current.GoToAsync($"TermosView?usuarioJson={Uri.EscapeDataString(usuarioJson)}");
+       
+        await Shell.Current.GoToAsync($"TermosView");
     });
+
+  
 
 }
 

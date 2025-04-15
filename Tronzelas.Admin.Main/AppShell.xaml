@@ -7,9 +7,13 @@
     Shell.FlyoutBehavior="Disabled"
     Title="Tronzelas.Admin.Main">
 
+
     <ShellContent
         Title="Login"
         ContentTemplate="{DataTemplate local:LogarFuncionario}"
         Route="LogarFuncionario" />
+
+        
+        
 
 </Shell>

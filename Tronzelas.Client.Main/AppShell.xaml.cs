@@ -1,10 +1,11 @@
 
 using Tronzelas.Client.View.Home;
-using Tronzelas.Client.View.StartingPage;
 using Tronzelas.Client.View.LogarConta;
-using Tronzelas.Client.View.CriarConta;
-using Tronzelas.Client.View.TermosPoliticas;
 using Tronzelas.Client.View.MyLotes;
+using Tronzelas.Client.View.Paymant;
+using Tronzelas.Client.View.PoliticasPrivac;
+using Tronzelas.Client.View.CriarConta;
+using Tronzelas.Client.View.Termos;
 
 
 namespace Tronzelas.Client.Main;
@@ -31,7 +32,10 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(nameof(LogarContaView), typeof(LogarContaView));
 		Routing.RegisterRoute(nameof(CriarContaView), typeof(CriarContaView));
 		Routing.RegisterRoute(nameof(IdentidadeView), typeof(IdentidadeView));
+		Routing.RegisterRoute(nameof(PoliticasView), typeof(PoliticasView));
+		Routing.RegisterRoute(nameof(PaymantPage), typeof(PaymantPage));
 		Routing.RegisterRoute(nameof(TermosView), typeof(TermosView));
+		
 
 	}
 }

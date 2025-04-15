@@ -240,7 +240,7 @@
                         TextDecorations="Underline"
                         TextColor="Black">
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToTermosDeUsoView}" />
+                        <TapGestureRecognizer Command="{Binding GoToTermosView}" />
                     </Label.GestureRecognizers>
          
             </Label>
