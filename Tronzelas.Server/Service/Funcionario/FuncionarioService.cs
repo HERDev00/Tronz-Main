@@ -167,6 +167,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
                 Fabricante = lote.Loteres.LoteFabricante,
                 Matricula = lote.Loteres.LoteMatricula,
                 Mudancas = lote.Loteres.LoteMudancas,
+                PrecoBase = lote.Loteres.LotePrecobase,
                 Tipodemotor = lote.Loteres.LoteTipodemotor,
                 Cor = lote.Loteres.LoteCor,
                 Notas = lote.Loteres.LoteNotas,
@@ -183,9 +184,9 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         };
         var response = await _repository.CadastrarLote(l);
 
-         if (response.Contains("Sucesso"))
+         if (response.Contains("sucesso"))
          {
-            string fullpath = Path.Combine(Storage, "Lotes", l.Lote.Matricula.ToString());
+            string fullpath = Path.Combine(Storage, "Lotes", l.Lote.Id.ToString());
 
             if (!Directory.Exists(fullpath))
             {

@@ -27,13 +27,13 @@ public class ClienteService: IClienteService
             ClienteNome = client.Nome,
             ClienteEmail = client.Email,
             ClienteTelefone = client.Telefone,
-            ClienteAvatar = $"{URL.Server.URL}/cliente/{client.Avatar}",
+            ClienteAvatar = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Avatar}",
             ClienteSenha = client.Senha,
             ClienteBI = client.BI,
             ClientePais = client.Pais,
-            ClienteImgbiback = client.Imgbiback,
-            ClienteImgbifront = client.Imgbifront,
-            ClienteImgrosto = client.Imgrosto,
+            ClienteImgbiback = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Imgbiback}",
+            ClienteImgbifront = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Imgbifront}",
+            ClienteImgrosto = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Imgrosto}",
             ClienteEstadoconta = client.Estadoconta
         };
         return response;
@@ -79,7 +79,7 @@ public class ClienteService: IClienteService
 
         if (response.Contains("Sucesso"))
         {
-            string fullpath = Path.Combine(Storage, "cliente", c.Nome);
+            string fullpath = Path.Combine(Storage, "Usuario", c.Nome);
 
             if (!Directory.Exists(fullpath))
             {
@@ -155,13 +155,13 @@ public class ClienteService: IClienteService
             ClienteNome = c.Nome,
             ClienteEmail = c.Email,
             ClienteTelefone = c.Telefone,
-            ClienteAvatar = c.Avatar,
+            ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Avatar}",
             ClienteSenha = c.Senha,
             ClienteBI = c.BI,
             ClientePais = c.Pais,
-            ClienteImgbiback = c.Imgbiback,
-            ClienteImgbifront = c.Imgbifront,
-            ClienteImgrosto = c.Imgrosto,
+            ClienteImgbiback =  $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbiback}",
+            ClienteImgbifront =  $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbifront}",
+            ClienteImgrosto =  $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgrosto}",
             ClienteEstadoconta = c.Estadoconta
 
         });

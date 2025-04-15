@@ -39,16 +39,21 @@ public class LanceService (ILanceRepository repository): ILanceService
         
         IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()
         {
-            LanceId = c.Id,
-            LanceValor = c.Valor,
-            LanceData = c.Data,
+            LanceId = c.Lance.Id,
+            LanceValor = c.Lance.Valor,
+            LanceData = c.Lance.Data,
             Leilao = new LeilaoDTO()
             {
-                LeilaoId = c.LeilaoFk
+                LeilaoId = c.Leilao.Id,
+                LeilaoLanceactual = c.Leilao.Lanceactual,
+                LeilaoLoteFk = c.Leilao.LoteFk,
             },
             Cliente = new ClienteDTO()
             {
-                ClienteId = c.ClienteFk
+                ClienteId = c.Cliente.Id,
+                ClienteNome = c.Cliente.Nome,
+                ClienteAvatar = $"{URL.Server.URL}/cliente/{c.Cliente.Nome}/{c.Cliente.Avatar}",
+                ClienteEmail = c.Cliente.Email,
             }
 
         });
@@ -66,16 +71,21 @@ public class LanceService (ILanceRepository repository): ILanceService
         
         IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()
         {
-            LanceId = c.Id,
-            LanceValor = c.Valor,
-            LanceData = c.Data,
+           LanceId = c.Lance.Id,
+            LanceValor = c.Lance.Valor,
+            LanceData = c.Lance.Data,
             Leilao = new LeilaoDTO()
             {
-                LeilaoId = c.LeilaoFk
+                LeilaoId = c.Leilao.Id,
+                LeilaoLanceactual = c.Leilao.Lanceactual,
+                LeilaoLoteFk = c.Leilao.LoteFk,
             },
             Cliente = new ClienteDTO()
             {
-                ClienteId = c.ClienteFk
+                ClienteId = c.Cliente.Id,
+                ClienteNome = c.Cliente.Nome,
+                ClienteAvatar = $"{URL.Server.URL}/cliente/{c.Cliente.Nome}/{c.Cliente.Avatar}",
+                ClienteEmail = c.Cliente.Email,
             }
 
         });

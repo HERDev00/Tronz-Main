@@ -30,7 +30,7 @@
             FontSize="20"
             FontFamily="RobotoBold"
             TextColor="Gray"/> 
-        <Label Text="{Binding LoteId}" FontSize="14"
+        <Label Text="{Binding Leilao.LeilaoLoteFk}" FontSize="14"
             FontFamily="RobotoBold"
             TextColor="Gray"/> 
 
@@ -40,21 +40,76 @@
         
         <VerticalStackLayout Grid.Row="1">
 
-        <Label Text="{Binding Mensagens}"
-            FontFamily="Roboto"
-            TextColor="Black"
-            FontSize="16"
-            HorizontalOptions="Center"/>
+       
+            <CollectionView   
+            ItemsSource="{Binding Lances}"  
+            SelectionMode="None"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Vertical"  
+                           ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 3"
+                        HeightRequest="60"> 
+                    <Grid ColumnDefinitions="50, Auto" ColumnSpacing="1"> 
+                        <Image Source="{Binding Cliente.ClienteAvatar}" Grid.Column="0" Aspect="AspectFill"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <HorizontalStackLayout>
+                            <Label Text="Lance: "  
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="#0000AF"/> 
+                            <Label Text="{Binding LanceValor}"
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                FontAttributes="Bold"
+                                TextColor="#0000AF"
+                                />
+                            </HorizontalStackLayout>
+                                    
+                            <HorizontalStackLayout>
+                                <Label Text="PREÇO BASE: "  
+                                    FontSize="14"
+                                    FontFamily="Roboto"
+                                    TextColor="Gray"/> 
+                                <Label Text="{Binding LotePrecoBase}" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    FontAttributes="Bold"
+                                    TextColor="Black"/>
+                        </HorizontalStackLayout>
+                                <Label Text=" Kz" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    FontAttributes="Bold"
+                                    TextColor="Black"/>    
+                        </VerticalStackLayout>
+                    </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+            <CollectionView.EmptyView>
+                <Grid Padding="15">
+                    <Label Text="Nenhum leilão disponível" 
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Grid>
+            </CollectionView.EmptyView>
+        </CollectionView>
 
-        <Entry Text="{Binding Mensagem}"
+        <Entry Text="{Binding NovoLance}"
             Placeholder="Type your message here..."
             FontFamily="Roboto"
             FontSize="16"
             TextColor="Black"
-            HorizontalOptions="FillAndExpand"/>
+            HorizontalOptions="FillAndExpand"
+            Keyboard="Numeric"/>
 
         <Button Text="Send"
-            Command="{Binding EnviarMensagemCommand}"
+            Command="{Binding DarLanceCommand}"
             FontFamily="Roboto"
             FontSize="16"
             HorizontalOptions="Fill"
