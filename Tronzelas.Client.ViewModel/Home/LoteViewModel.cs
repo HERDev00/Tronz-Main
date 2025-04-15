@@ -38,20 +38,7 @@ public class LoteViewModel() : BindableObject
         }
     }
 
-   /* private string loteDTOIdJson = string.Empty;
-    public string LoteDTOIdJson
-    {   
-        get => loteDTOIdJson;
-        set
-        {
-            loteDTOIdJson = value;
-             if(!string.IsNullOrEmpty(loteDTOIdJson))
-            {
-            Lote.LoteId = JsonSerializer.Deserialize<int>(loteDTOIdJson);
-            }
-        }
-    }*/
-
+   
     public ICommand GetLoteCommand => new Command(async () =>
     {
         await Get();
