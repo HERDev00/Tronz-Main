@@ -236,6 +236,8 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
                 Notas = lote.LoteNotas,
                 Estadodoveiculo = lote.LoteEstadodoveiculo,
                 CatalogoFk = lote.LoteCatalogoFk,
+                PrecoBase = lote.LotePrecobase,
+                Status = lote.LoteStatus,
                 VendedorFk = lote.LoteVendedorFk,
             },
 

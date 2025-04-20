@@ -1,5 +1,7 @@
 ﻿using Tronzelas.Admin.View.HomeFuncionario;
 using Tronzelas.Admin.View.Configuracoes;
+using Tronzelas.Admin.View.ValidarLotes; 
+using Tronzelas.Admin.View.Lotes;  
 
 namespace Tronzelas.Admin.Main;
 
@@ -16,12 +18,14 @@ public partial class AppShell : Shell
 	}
 	private void RegistrarRotas()
 	{
-		Routing.RegisterRoute(nameof(ConfiguracoesView), typeof(ConfiguracoesView));
+
+		Routing.RegisterRoute(nameof(ValidarLotesView), typeof(ValidarLotesView));
+		Routing.RegisterRoute(nameof(LoteView), typeof(LoteView));
+
+
 		
 		
-		
-		
-		
+
 	}
 
 }

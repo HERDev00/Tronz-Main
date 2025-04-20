@@ -268,7 +268,8 @@ namespace Tronzelas.Server.Controllers
             var response = await _service.BuscarFuncionario(funcionario);
             return response is not null ? StatusCode(200, response) : 
             StatusCode(400, "Funcionario não encontrado");
-        }       
+        } 
+
 
     }
 

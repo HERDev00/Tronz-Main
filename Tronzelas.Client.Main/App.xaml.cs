@@ -3,7 +3,6 @@ using Microsoft.Maui.Controls.PlatformConfiguration;
 using Tronzelas.Client.View.StartingPage;
 using Tronzelas.Client.View.Home;
 using Tronzelas.Client.View.Paymant;
-using Tronzelas.Client.View.AnaliseLote;
 using Tronzelas.Client.View.PoliticasPrivac;
 using Tronzelas.Client.ViewModel.Politicas;
 using Tronzelas.Client.View.Termos;
@@ -17,7 +16,6 @@ public partial class App : Application
 		InitializeComponent();
 		OnStart();
 		MainPage = new AppShell();
-		
 		
 	}
 	protected async override  void OnStart()
