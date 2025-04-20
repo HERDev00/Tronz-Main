@@ -53,39 +53,28 @@
                 <DataTemplate>
                     <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 3"
                         HeightRequest="60"> 
-                    <Grid ColumnDefinitions="50, Auto" ColumnSpacing="1"> 
+                    <Grid ColumnDefinitions="50, Auto, 10" ColumnSpacing="1"> 
                         <Image Source="{Binding Cliente.ClienteAvatar}" Grid.Column="0" Aspect="AspectFill"/>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <HorizontalStackLayout>
-                            <Label Text="Lance: "  
+                            <Label Text="{Binding Cliente.ClienteNome}"  
                                 FontSize="16"
                                 FontFamily="Roboto"
-                                TextColor="#0000AF"/> 
+                                TextColor="#0000AF"/>
+                            <HorizontalStackLayout>
                             <Label Text="{Binding LanceValor}"
-                                FontSize="16"
+                                FontSize="20"
                                 FontFamily="Roboto"
                                 FontAttributes="Bold"
-                                TextColor="#0000AF"
+                                TextColor="#000000"
                                 />
-                            </HorizontalStackLayout>
-                                    
-                            <HorizontalStackLayout>
-                                <Label Text="PREÇO BASE: "  
-                                    FontSize="14"
-                                    FontFamily="Roboto"
-                                    TextColor="Gray"/> 
-                                <Label Text="{Binding LotePrecoBase}" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    FontAttributes="Bold"
-                                    TextColor="Black"/>
-                        </HorizontalStackLayout>
-                                <Label Text=" Kz" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    FontAttributes="Bold"
-                                    TextColor="Black"/>    
+                            </HorizontalStackLayout>  
                         </VerticalStackLayout>
+                        <Label Text="{Binding LanceData, StringFormat='{}{0:dd/MM/yyyy}'}"
+                            FontSize="12"
+                            FontFamily="Roboto"
+                            TextColor="#000000"
+                            HorizontalOptions="End" 
+                            VerticalOptions="End" Grid.Column="2"/>
                     </Grid>
                     </Border>
                 </DataTemplate>

@@ -16,10 +16,9 @@
     xmlns:local.configuracoes="clr-namespace:Tronzelas.Admin.View.Configuracoes;assembly=Tronzelas.Admin.View"
     Shell.FlyoutBehavior="Locked"
     FlyoutBackgroundColor="#252F3F"
-    Title="">
+    >
 
     
-
     <ShellContent
         Title="Login"
         ContentTemplate="{DataTemplate local.login:LogarFuncionarioView}"

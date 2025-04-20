@@ -29,8 +29,8 @@ namespace Tronzelas.Server.Controllers
                 
 
             
-            //if(response is null) return BadRequest();
-            //if(response.Sucesso) return Ok(response.Mensagem);
+           // if(resp is null) return BadRequest();
+          // if(resp.Sucesso) return Ok(resp.Mensagem);
 
                 
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);

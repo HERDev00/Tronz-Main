@@ -14,7 +14,7 @@ public class LeilaoViewModel() : BindableObject
     private HubConnection connection;
     readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
-
+    
     private ObservableCollection<LanceDTO> lances { get; set; } = [];
     public ObservableCollection<LanceDTO> Lances
     {
@@ -48,8 +48,8 @@ public class LeilaoViewModel() : BindableObject
         }
     }
 
-    private int novoLance = 0;
-    public int NovoLance
+    private double novoLance = 0;
+    public double NovoLance
     {
         get => novoLance;
         set
@@ -59,19 +59,6 @@ public class LeilaoViewModel() : BindableObject
         }
     }
  
- 
-    
-
-    private string mensagem = string.Empty;
-    public string Mensagem
-    {
-        get => mensagem;
-        set
-        {
-            mensagem = value;
-            OnPropertyChanged(nameof(Mensagem));
-        }
-    }
 
     private string loteIdJson = string.Empty;
 
@@ -96,14 +83,18 @@ public class LeilaoViewModel() : BindableObject
     });
     private async Task Conectar()
     {
+        string? id = await SecureStorage.Default.GetAsync("idUsuario");
+        string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
+        string? nome = await SecureStorage.Default.GetAsync("nomeUsuario");
         connection = new HubConnectionBuilder()
             .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
             .Build();
-        connection.On<string>("ReceiveMessage", (message) =>
-        {
-            // Handle the message received from the server
-           
-        });
+         connection.On<LanceDTO>("LanceRecebido", (lance) =>
+            {
+                Lances.Add(lance);
+                Leilao.LeilaoLanceactual = lance.LanceValor;
+               
+            });
 
         connection.Closed += async (error) =>
            {
@@ -114,6 +105,9 @@ public class LeilaoViewModel() : BindableObject
         {
             await connection.StartAsync();
             await Shell.Current.DisplayAlert("Sucesso", "conexão iniciada", "Ok");
+            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+            {ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id)});
+
         }
         catch (Exception ex)
         {
@@ -136,17 +130,32 @@ public class LeilaoViewModel() : BindableObject
         {
 
             string? id = await SecureStorage.Default.GetAsync("idUsuario");
-            if (string.IsNullOrEmpty(id))
+            string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
+            string? nome = await SecureStorage.Default.GetAsync("nomeUsuario");
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(avatar) || string.IsNullOrEmpty(nome))
             {
                 await Shell.Current.DisplayAlert("Erro", "Os seus dados não foram encontrados", "OK");
                 return;
             }
+            if (NovoLance <= 0)
+            {
+                await Shell.Current.DisplayAlert("Erro", "O valor do lance deve ser maior que zero", "OK");
+                return;
+            }
+            if (NovoLance < Leilao.LeilaoLanceactual)
+            {
+                await Shell.Current.DisplayAlert("Erro", "O valor do lance deve ser maior que o valor inicial do leilão", "OK");
+                return;
+            }
             Lance.Cliente = new ClienteDTO
             {
-                ClienteId = int.Parse(id)
+                ClienteId = int.Parse(id),
+                ClienteAvatar = avatar,
+                ClienteNome = nome
+
             };
             Lance.Leilao = Leilao;
-            Lance.LanceValor= NovoLance;
+            Lance.LanceValor = NovoLance;
             Lance.LanceData = DateTime.Now;
 
             var url = $"{UrlPath.BaseUrlPath}/fazer/lance";
@@ -156,7 +165,7 @@ public class LeilaoViewModel() : BindableObject
             var response = await client.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
-                await connection.InvokeAsync("DarLance", NovoLance.ToString());
+                await connection.InvokeAsync("DarLance", Lance);
                 await Shell.Current.DisplayAlert("Sucesso", "Lance enviado com sucesso", "Ok");
                 Lances.Add(Lance);
                 NovoLance = 0;

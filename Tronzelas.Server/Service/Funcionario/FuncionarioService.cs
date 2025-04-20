@@ -80,15 +80,15 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         var func = await _repository.BuscarFuncionario(f);
         if (func != null) return "Erro: Este funcionario já foi cadastrado";
 
-        var respnse = await _repository.CadastrarFuncionario(f);
+        var response = await _repository.CadastrarFuncionario(f);
 
-        if(!respnse.Contains("Sucesso")) return respnse;
+        if(!response.Contains("Sucesso")) return response;
        
 
        var mensagem = new Mensagem
         {
-           Destinatario = funcionario.FuncionarioTelefone,
-           DescricaoSMS = "Bem vindo a Tronzelas, voçê foi escolhido para fazer parte da equipe!",
+           PhoneNumber = funcionario.FuncionarioTelefone,
+           MessageBody = "Bem vindo a Tronzelas, você foi escolhido para fazer parte da equipe!",
         };
 
         var sms = new EnviarMensagem
@@ -134,7 +134,8 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
     {
         if (id < 1) return "Informe o id do funcionario";
         var funcionario = await _repository.BuscarFuncionario(new FuncionarioModel { Id = id });
-        if (funcionario is null) return "Erro: Funcionario não encontrado";
+        if (funcionario is null) return "Erro: Não existe nenhum funcionário com este id";
+
         return await _repository.EliminarFuncionario(funcionario);
     }
     

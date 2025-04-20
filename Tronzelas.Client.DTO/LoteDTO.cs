@@ -23,7 +23,7 @@ public class LoteDTO
 
     public string  LoteCor { get; set; } = string.Empty;
 
-    public double LotePrecobase { get; set; } = 0;
+    public double LotePrecobase { get; set; }
 
     public string LoteNotas {get; set;} = string.Empty;
 

@@ -119,7 +119,7 @@ public class IdentidadeViewModel : BindableObject
         }
 
         var usuarioJson = JsonSerializer.Serialize(usuario);
-        await Shell.Current.GoToAsync($"CriarContaView?usuarioJson={Uri.EscapeDataString(usuarioJson)}");
+        await Shell.Current.GoToAsync($"..?usuarioJson={Uri.EscapeDataString(usuarioJson)}");
     });
 
     

@@ -7,19 +7,18 @@
      <Grid RowDefinitions="Auto, Auto, 150,*,*" Padding="10">
         <Image Source="back.png" Aspect="AspectFit" HorizontalOptions="Start" Grid.Row="0"/>
         <Label Text="Pagamento para" FontSize="23" Grid.Row="1"
-             TextColor="Black" 
              FontFamily="Roboto"
              HorizontalOptions="Center"
              FontAttributes="Bold" 
              VerticalOptions="Center"/>
-        <Label Text="participação do lote:" TextColor="Black"
+        <Label Text="participação do lote:"
              Grid.Row="1"
              FontFamily="Roboto"
              FontSize="23" FontAttributes="Bold"
             HorizontalOptions="Center"
             VerticalOptions="End"
             TranslationY="30"/>
-        <Label Text="{Binding Lote.LoteId}" TextColor="Black"
+        <Label Text="{Binding Lote.LoteId}"
              Grid.Row="1"
              FontFamily="Roboto"
              FontSize="23" FontAttributes="Bold"
@@ -29,13 +28,14 @@
 
         <Image Source="aviso.png"
             Grid.Row="2"
+            TranslationX="20"
             Aspect="AspectFit"
             HorizontalOptions="Start"
             VerticalOptions="Center"
             WidthRequest="50"
             HeightRequest="50"/>
 
-        <Label Text="Atenção" TextColor="Black" FontSize="24" FontAttributes="Bold"
+        <Label Text="Atenção" FontSize="24" FontAttributes="Bold"
             Grid.Row="2"
             FontFamily="Roboto"
             HorizontalOptions="Center"
@@ -43,7 +43,7 @@
 
         <Label Grid.Row="3" VerticalOptions="Start"
             FontFamily="Roboto"
-            Text="Este tipo de pagamento so é feito no Multicaixa Espress."
+            Text="Este tipo de pagamento so é feito no Multicaixa Express."
             FontSize="15" FontAttributes="Bold"/>
 
         <Label Grid.Row="3" VerticalOptions="Center" TranslationY="-50"
@@ -81,7 +81,7 @@
             FontSize="15" FontAttributes="Bold"/>  
 
         <Label Grid.Row="4"
-            Text="Por favor click no PDF abaixo, para enviares o PDF"
+            Text="Por favor clique no PDF abaixo, para enviares o PDF"
             FontAttributes="Bold"
             FontFamily="Roboto"
             HorizontalTextAlignment="Center"
