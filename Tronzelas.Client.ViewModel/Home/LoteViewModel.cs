@@ -60,16 +60,14 @@ public class LoteViewModel() : BindableObject
 
     public ICommand GoBackCommand => new Command(async () =>
     {
-        var CatalogoIdJson = JsonSerializer.Serialize(Lote.LoteCatalogoFk);
         await Shell.Current.GoToAsync("..");
-    
     });
      public ICommand GotoLeilaoViewCommand => new Command(async () =>
     {
         if(Lote.LoteId > 0)
         {
             var LoteIdJson = JsonSerializer.Serialize(Lote.LoteId);
-            await Shell.Current.GoToAsync($"LoteView/LeilaoView?loteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+            await Shell.Current.GoToAsync($"LoteView/LeilaoView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
     });
 

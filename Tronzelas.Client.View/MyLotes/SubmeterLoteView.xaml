@@ -23,13 +23,13 @@
             Spacing="30"
             VerticalOptions="Center">
 
-        <Image Source="back.png" 
-            Aspect="AspectFit" 
-            HorizontalOptions="Start">
-            <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
-            </Image.GestureRecognizers>
-        </Image>
+        <Button Text="← Voltar"       
+            BackgroundColor="Transparent"
+            TextColor="#0000A4"
+            FontAttributes="Bold"
+            HorizontalOptions="Start"
+            Command="{Binding GoBackCommand}"/>
+            
         <Label Text="Submeter Lote" 
                 FontSize="32"
                 FontFamily="RobotoBold"

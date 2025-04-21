@@ -8,12 +8,25 @@ using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 
 namespace Tronzelas.Client.ViewModel.Home;
-[QueryProperty(nameof(LoteIdJson), "loteIdJson")]
+[QueryProperty(nameof(LoteIdJson), "LoteIdJson")]
 public class LeilaoViewModel() : BindableObject
 {
     private HubConnection connection;
     readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
+    private string loteIdJson = string.Empty;
+    public string LoteIdJson 
+    {
+        get => LoteIdJson;
+        set
+        {
+            loteIdJson = value;
+            if(!string.IsNullOrEmpty(loteIdJson))
+            {
+                Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);       
+            }
+        }
+    }
     
     private ObservableCollection<LanceDTO> lances { get; set; } = [];
     public ObservableCollection<LanceDTO> Lances
@@ -58,28 +71,28 @@ public class LeilaoViewModel() : BindableObject
             OnPropertyChanged(nameof(NovoLance));
         }
     }
- 
-
-    private string loteIdJson = string.Empty;
-
-    public string LoteIdJson 
-    {
-        get => loteIdJson;
-        set
-        {
-            loteIdJson = value;
-            if(!string.IsNullOrEmpty(loteIdJson))
-            {
-                Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);     
-            }
-        }
-    }
-
     
     public ICommand ConectarCommand => new Command(async () =>
     {
-        await Conectar();
         await GetLeilao();
+        await GetLances();
+        await Conectar();
+        if (connection.State == HubConnectionState.Connected)
+        {
+            await Shell.Current.DisplayAlert("Sucesso", "Conexão iniciada", "Ok");   
+           
+            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+            {
+                ClienteNome = "Cliente",
+                ClienteAvatar = "Avatar",
+                ClienteId = 1
+            });
+        }
+        else
+        {
+            await Shell.Current.DisplayAlert("Erro", "Erro ao iniciar conexão", "Ok");
+        }
+      
     });
     private async Task Conectar()
     {
@@ -156,11 +169,11 @@ public class LeilaoViewModel() : BindableObject
             };
             Lance.Leilao = Leilao;
             Lance.LanceValor = NovoLance;
-            Lance.LanceData = DateTime.Now;
+            Lance.LanceData = DateTime.Now.ToUniversalTime();
 
-            var url = $"{UrlPath.BaseUrlPath}/fazer/lance";
-            var json = JsonSerializer.Serialize<LanceDTO>(Lance, options);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var url =  $"{UrlPath.BaseUrlPath}/fazer/lance";
+            var json =  JsonSerializer.Serialize<LanceDTO>(Lance, options);
+            var content =  new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await client.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
@@ -196,4 +209,22 @@ public class LeilaoViewModel() : BindableObject
         }
 
     }
+    private async Task GetLances()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/lances/leilao/{Leilao.LeilaoId}";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                Lances = await JsonSerializer.DeserializeAsync<ObservableCollection<LanceDTO>>(responseStream, options);
+            }
+        }
+
+    }
+
+     public ICommand GoBackCommand => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("..");
+    });
 }

@@ -20,13 +20,13 @@ namespace Tronzelas.Server.Controllers
         {
             if (lance == null) return BadRequest("Erro: Informe os dados deste lance");
             var response = await service.FazerLance(lance);
-            if (response.Contains ("Sucesso"))
+            if (response.Contains("sucesso"))
             {
                 var mensagem = $"{lance.Cliente.ClienteNome}: {lance.LanceValor} Kzs";
                 await _lance.Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("DarLance", mensagem);
                 return Ok(response);   
             }
-            return Ok(null);
+            return BadRequest(response);
         }
 
         
