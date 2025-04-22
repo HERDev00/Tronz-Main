@@ -52,7 +52,7 @@ public class LanceService (ILanceRepository repository): ILanceService
             {
                 ClienteId = c.Cliente.Id,
                 ClienteNome = c.Cliente.Nome,
-                ClienteAvatar = $"{URL.Server.URL}/cliente/{c.Cliente.Nome}/{c.Cliente.Avatar}",
+                ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Cliente.Nome}/{c.Cliente.Avatar}",
                 ClienteEmail = c.Cliente.Email,
             }
 
@@ -84,7 +84,7 @@ public class LanceService (ILanceRepository repository): ILanceService
             {
                 ClienteId = c.Cliente.Id,
                 ClienteNome = c.Cliente.Nome,
-                ClienteAvatar = $"{URL.Server.URL}/cliente/{c.Cliente.Nome}/{c.Cliente.Avatar}",
+                ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Cliente.Nome}/{c.Cliente.Avatar}",
                 ClienteEmail = c.Cliente.Email,
             }
 

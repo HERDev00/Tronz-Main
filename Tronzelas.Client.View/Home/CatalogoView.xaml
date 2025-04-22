@@ -15,15 +15,15 @@
     <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20, 5">
 
        <HorizontalStackLayout Grid.Row="0"
-            Spacing="60"
+            Spacing="30"
             VerticalOptions="Center" >
-        <Image Source="back.png" 
-            Aspect="AspectFit" 
-            HorizontalOptions="Start">
-            <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
-            </Image.GestureRecognizers>
-        </Image>
+        <Button Text="←"           
+            BackgroundColor="Transparent"
+            FontSize="20"
+            TextColor="#0000A4"
+            FontAttributes="Bold"
+            HorizontalOptions="Start"
+            Command="{Binding GoBackCommand}"/>
         
         <Label Text="{Binding Catalogo.CatalogoTitulo}" 
                 FontSize="32"
@@ -33,10 +33,10 @@
 
         </HorizontalStackLayout>
         
-        <Border  Grid.Row="1" Padding="30, 10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
-            HeightRequest="40">
+        <Border  Grid.Row="1" Padding="10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+            HeightRequest="40" Margin="20">
             <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"/>
+                 PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40" />
         </Border>
 
         <CollectionView Grid.Row="2"  
@@ -53,7 +53,7 @@
                     <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
                         HeightRequest="100"> 
                     <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
-                        <Image Source="{Binding Fotos[0]}" Grid.Column="0" Aspect="AspectFill"/>
+                        <Image  Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                            <HorizontalStackLayout>
                             <Label Text="Lot: "  

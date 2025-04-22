@@ -21,13 +21,12 @@
                 <Shadow Offset="0,2" Radius="4" Opacity="0.25" />
             </HorizontalStackLayout.Shadow>
 
-        <Image Source="back.png" 
-            Aspect="AspectFit" 
-            HorizontalOptions="Start">
-            <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
-            </Image.GestureRecognizers>
-        </Image>
+        <Button Text="← Voltar"       
+            BackgroundColor="Transparent"
+            TextColor="#0000A4"
+            FontAttributes="Bold"
+            HorizontalOptions="Start"
+            Command="{Binding GoBackCommand}"/>
         
         <Label Text="Meus Lotes" 
                 FontSize="32"

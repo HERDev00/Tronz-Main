@@ -31,7 +31,7 @@ public class LoteService (ILoteRepository repository) : ILoteService
            Fotos = x.Fotos.Select(f => new FotoDTO
            {
                 FotoId = f.Id,
-                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Id}/{f.Path}",
                 FotoLoteFk = f.LoteFk,
            })
         });
@@ -64,7 +64,7 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
             Fotos = l.Fotos.Select(x=> new FotoDTO 
             {
                 FotoId = x.Id,
-                FotoPath = $"{URL.Server.URL}/Lotes/{l.Lote.Matricula}/{x.Path}",
+                FotoPath = $"{URL.Server.URL}/Lotes/{l.Lote.Id}/{x.Path}",
                 FotoLoteFk = x.LoteFk
             })
         };
@@ -94,7 +94,7 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
             Fotos = x.Fotos.Select(f=> new FotoDTO 
             {
                 FotoId = f.Id,
-                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Id}/{f.Path}",
                 FotoLoteFk = f.LoteFk
             })
         });
@@ -122,7 +122,7 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
            Fotos = x.Fotos.Select(f => new FotoDTO
            {
                 FotoId = f.Id,
-                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Id}/{f.Path}",
                 FotoLoteFk = f.LoteFk,
            })
         });
@@ -150,7 +150,7 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
            Fotos = x.Fotos.Select(f => new FotoDTO
            {
                 FotoId = f.Id,
-                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Matricula}/{f.Path}",
+                FotoPath = $"{URL.Server.URL}/Lotes/{x.Lote.Id}/{f.Path}",
                 FotoLoteFk = f.LoteFk,
            })
         });

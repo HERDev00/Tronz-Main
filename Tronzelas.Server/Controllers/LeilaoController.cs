@@ -30,7 +30,7 @@ namespace Tronzelas.Server.Controllers
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
 
-        [HttpGet, Route("/visualizar/leilao/lote/{leilaoid}")]
+        [HttpGet, Route("/visualizar/leilao/lote/{loteid}")]
         public async Task<IActionResult> VisualizarLeilaoPorLote(int loteid)
         {
             LeilaoDTO leilao = new LeilaoDTO{LeilaoLoteFk = loteid};

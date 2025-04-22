@@ -110,9 +110,15 @@
                             FontFamily="Roboto"
                             TextColor="Black"
                             ItemsSource="{Binding Paises}"
-                            ItemDisplayBinding=" {Binding CountryFlag}"
                             SelectedItem="{Binding CodigoSelecionado}"
                             HeightRequest="70">
+                            <Picker.ItemDisplayBinding>
+                                <MultiBinding StringFormat="{} {0} {1} ({2})">  
+                                    <Binding Path="CountryFlag"/>
+                                    <Binding Path="CountryShortCode"/>
+                                    <Binding Path="PhoneCode" />
+                                </MultiBinding>
+                            </Picker.ItemDisplayBinding>
                         </Picker>
                         <Entry Text="{Binding Usuario.ClienteTelefone}" 
                             FontSize="16"
