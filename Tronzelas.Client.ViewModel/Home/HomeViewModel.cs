@@ -70,6 +70,29 @@ public class HomeViewModel: BindableObject
         }
     }
 
+    
+     public ICommand PesquisarCatalogosCommand => new Command(async () =>
+    {
+        await Pesquisar();
+        if(string.IsNullOrEmpty(CatalogosSearch))
+        {
+            await Listar();
+        }
+    });
+
+     private async Task Pesquisar()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/pesquisar/catalogos/{CatalogosSearch}";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+            }
+        }
+    }
+
      public ICommand GotoCatalogoView => new Command<int>(async (int id) =>
     {
         if(id > 0)

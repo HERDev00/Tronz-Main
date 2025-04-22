@@ -11,8 +11,11 @@ public static class MauiProgram
 			.UseMauiApp<App>()
 			.ConfigureFonts(fonts =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				fonts.AddFont("Roboto-Regular.ttf", "Roboto");
+				fonts.AddFont("Roboto-Bold.ttf", "RobotoBold");
+				fonts.AddFont("Roboto-Medium.ttf", "RobotoMedium");
+				fonts.AddFont("Roboto-Italic.ttf", "RobotoItalic");
+				fonts.AddFont("Roboto-SemiBold.ttf", "RobotoSemiBold");
 			});
 
 #if DEBUG

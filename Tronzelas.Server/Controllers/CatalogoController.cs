@@ -19,6 +19,13 @@ namespace Tronzelas.Server.Controllers
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
 
         }
+        [HttpGet, Route("/pesquisar/catalogos/{busca}")]
+        public async Task<IActionResult> PesquisarCatalogos(string busca)
+        {
+            var response = await _catalogo.PesquisarCatalogos(busca);
+            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
+
+        }
         
         [HttpGet ,Route("/visualizar/catalogo/{catalogoId}")]
         public async Task<IActionResult> VisualizarCatalogo(int catalogoId)

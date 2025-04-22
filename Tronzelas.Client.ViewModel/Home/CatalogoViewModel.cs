@@ -96,6 +96,8 @@ public class CatalogoViewModel() : BindableObject
 
     }
 
+    
+
     public ICommand GoBackCommand => new Command(async () =>
     {
         await Shell.Current.GoToAsync("..");
