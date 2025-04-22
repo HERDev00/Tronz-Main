@@ -2,11 +2,103 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Tronzelas.Admin.View.ValidarLotes.LoteView"
-             Title="LoteView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+                xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.ValidarLotes;assembly=Tronzelas.Admin.ViewModel"
+              Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#FFFFFF"
+             Title="Detalhes do Lote">
+
+              <ContentPage.BindingContext>
+        <vm:LoteViewModel />
+    </ContentPage.BindingContext>
+
+   <ScrollView>
+
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- Carrossel de Fotos -->
+            <CarouselView ItemsSource="{Binding Lote.Fotos}" HeightRequest="250" Loop="True">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Image Source="{Binding Url}" Aspect="AspectFill"/>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+
+            <!-- Informações do Lote -->
+            <Grid ColumnSpacing="20" RowSpacing="15"
+                  ColumnDefinitions="*,*,*">
+
+                <!-- Coluna Esquerda -->
+                <VerticalStackLayout Grid.Column="0" Spacing="10">
+                    <Label Text="Marca:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteMarca}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Modelo:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteModelo}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Mudanças:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteMudancas}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Cor:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteCor}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- Coluna Meio -->
+                <VerticalStackLayout Grid.Column="1" Spacing="10">
+                    <Label Text="Tipo de Carro:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteTipodecarro}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Fabricante:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteFabricante}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Tipo de Motor:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteTipodemotor}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Estado do Veículo:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteEstadodoveiculo}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- Coluna Direita -->
+                <VerticalStackLayout Grid.Column="2" Spacing="10">
+                    <Label Text="Matrícula:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Lote.LoteMatricula}" IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Preço Base:" FontAttributes="Bold" />
+                    <HorizontalStackLayout>
+                        <Entry Text="{Binding Lote.LotePrecobase}" 
+                               Keyboard="Numeric"
+                               IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" 
+                               WidthRequest="120" />
+                        <Label Text=" Kz" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Notas:" FontAttributes="Bold" />
+                    <Editor Text="{Binding Lote.LoteNotas}" 
+                            HeightRequest="100"
+                            IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <Label Text="Status:" FontAttributes="Bold" />
+                    <Label Text="{Binding Lote.LoteStatus, StringFormat='{0:Ativo;Inativo}'}" TextColor="Gray" />
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- Botões -->
+            <VerticalStackLayout Spacing="10">
+                <Button Text="Editar" Command="{Binding EditarLoteCommand}" IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}" />
+                <Button Text="Salvar Alterações" Command="{Binding SalvarLoteCommand}" IsVisible="{Binding IsEditing}" BackgroundColor="Green" TextColor="White"/>
+
+                <Button Text="Aceitar Lote" Command="{Binding AceitarLoteCommand}" BackgroundColor="Blue" TextColor="White"/>
+
+                <Button Text="Excluir Lote" Command="{Binding ExcluirLoteCommand}" BackgroundColor="Red" TextColor="White"/>
+
+                <Button Text="Voltar" Command="{Binding GoBackCommand}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+   
 </ContentPage>
