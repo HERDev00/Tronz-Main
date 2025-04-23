@@ -21,7 +21,7 @@ public class MyLotesViewModel() : BindableObject
             OnPropertyChanged(nameof(Lotes));
         }
     }
-     private LoteDTO lote = new();
+    private LoteDTO lote = new();
     public LoteDTO Lote
     {
         get => lote;
@@ -31,10 +31,10 @@ public class MyLotesViewModel() : BindableObject
             GotoLoteViewCommand.Execute(Lote.LoteId);
         }
     }
-     public ICommand ListarLotesCommand => new Command(async () =>
-    {
-        await Listar();
-    });
+    public ICommand ListarLotesCommand => new Command(async () =>
+   {
+       await Listar();
+   });
 
     private async Task Listar()
     {
@@ -46,7 +46,9 @@ public class MyLotesViewModel() : BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options); ^
+
+
             }
         }
     }
@@ -60,10 +62,10 @@ public class MyLotesViewModel() : BindableObject
     {
         await Shell.Current.GoToAsync("..");
     });
-    
+
     public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
     {
-        if(id > 0)
+        if (id > 0)
         {
             var LoteIdJson = JsonSerializer.Serialize(id);
             await Shell.Current.GoToAsync($"MyLotesView/LoteView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");

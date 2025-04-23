@@ -25,4 +25,5 @@ public interface IFuncionarioService
     Task <string> CriarCatalogo (CatalogoDTO catalogo);
     Task <string> EditarCatalogo (CatalogoDTO catalogo);
     Task<string> RemoverCatalogo(int id);
+
 }

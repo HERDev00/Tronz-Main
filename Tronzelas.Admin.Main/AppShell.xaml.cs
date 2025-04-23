@@ -1,9 +1,31 @@
-﻿namespace Tronzelas.Admin.Main;
+﻿using Tronzelas.Admin.View.Home;
+using Tronzelas.Admin.View.Configuracoes;
+using Tronzelas.Admin.View.ValidarLotes; 
+using Tronzelas.Admin.View.Lotes;  
+
+namespace Tronzelas.Admin.Main;
 
 public partial class AppShell : Shell
 {
 	public AppShell()
 	{
 		InitializeComponent();
+		RegistrarRotas();
 	}
+	protected override void OnNavigating(ShellNavigatingEventArgs args)
+	{
+		base.OnNavigating(args);
+	}
+	private void RegistrarRotas()
+	{
+
+		Routing.RegisterRoute(nameof(ValidarLotesView), typeof(ValidarLotesView));
+		Routing.RegisterRoute(nameof(LoteView), typeof(LoteView));
+
+
+		
+		
+
+	}
+
 }

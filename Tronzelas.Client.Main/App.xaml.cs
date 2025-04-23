@@ -17,7 +17,6 @@ public partial class App : Application
 		OnStart();
 		MainPage = new AppShell();
 		
-		
 	}
 	protected async override  void OnStart()
 	{

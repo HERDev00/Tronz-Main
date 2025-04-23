@@ -28,5 +28,7 @@ public interface IFuncionarioRepository
     Task<string> RemoverCatalogo(CatalogoModel catalogo);
     Task <string> LogarContaFuncionario(FuncionarioModel funcionario);
     Task<FuncionarioModel?> BuscarFuncionario(FuncionarioModel funcionario);
+    
+   
 
 }

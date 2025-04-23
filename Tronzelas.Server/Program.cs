@@ -72,7 +72,9 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles(
     new StaticFileOptions
     {
-        FileProvider = new PhysicalFileProvider("C:/Users/herhg.DESKTOP-PJCMOM9/Pictures/StorageTronzelas"),
+
+        FileProvider = new PhysicalFileProvider("C:/StorageTronzelas"),
+
         RequestPath = "/images",
         ServeUnknownFileTypes = false,
         DefaultContentType = "image/jpeg",
@@ -89,14 +91,12 @@ app.UseStaticFiles(
 
 
 
-
 if(!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
 
 app.UseAuthorization();
-
 app.MapHub<LeilaoHub>("/leilaoHub");
 app.MapControllers();
 

@@ -1,10 +1,13 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
+
 namespace Tronzelas.Server.Model
 {
     [Table("tabelalote")]
     public class LoteModel
     {
         [Column("id")]
+        [Key]
         public int Id { get; set; }
 
         [Column("marca")]
@@ -29,24 +32,24 @@ namespace Tronzelas.Server.Model
         public string Tipodemotor { get; set; } = string.Empty;
 
         [Column("cor")]
-        public string  Cor { get; set; } = string.Empty;
+        public string Cor { get; set; } = string.Empty;
 
         [Column("notas")]
-        public string Notas {get; set;} = string.Empty;
+        public string Notas { get; set; } = string.Empty;
 
         [Column("estadodoveiculo")]
-        public string  Estadodoveiculo { get; set; } = string.Empty;
+        public string Estadodoveiculo { get; set; } = string.Empty;
 
         [Column("idvendedor")]
-        public int  VendedorFk { get; set; }
+        public int VendedorFk { get; set; }
 
         [Column("precobase")]
         public double PrecoBase { get; set; }
         
         [Column("idcatalogo")]
-        public int  CatalogoFk { get; set; }
+        public int CatalogoFk { get; set; }
 
-
+        [Column("status")]
+        public bool Status { get; set; } = false; 
     }
-
 }
