@@ -417,3 +417,7 @@ Tronzelas.Client.Main/Platforms/Android/Resources/values/colors.xml
 Tronzelas.Admin.ViewModel/Base/UrlPath.cs
 .vscode/tasks.json
 Tronzelas.Server/URL/Server.cs
+Tronzelas.Server/URL/Server.cs
+Tronzelas.Server/Program.cs
+Tronzelas.Server/appsettings.json
+Tronzelas.Client.ViewModel/Base/UrlPath.cs

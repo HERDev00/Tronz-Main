@@ -6,6 +6,7 @@ using Tronzelas.Client.View.Paymant;
 using Tronzelas.Client.View.PoliticasPrivac;
 using Tronzelas.Client.View.CriarConta;
 using Tronzelas.Client.View.Termos;
+using Tronzelas.Client.View.EditarPerfil;
 
 
 namespace Tronzelas.Client.Main;
@@ -35,6 +36,7 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(nameof(PoliticasView), typeof(PoliticasView));
 		Routing.RegisterRoute(nameof(PaymantPage), typeof(PaymantPage));
 		Routing.RegisterRoute(nameof(TermosView), typeof(TermosView));
+		Routing.RegisterRoute(nameof(EditarPerfilView), typeof(EditarPerfilView));
 		
 
 	}

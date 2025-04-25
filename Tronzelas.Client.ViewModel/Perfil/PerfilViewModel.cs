@@ -29,6 +29,12 @@ public class PerfilViewModel : BindableObject
         await Get();
     });
 
+    public ICommand GoToEditarPerfil => new Command<ClienteDTO>(async (ClienteDTO cliente) =>
+    {
+        await Shell.Current.GoToAsync($"EditarPerfilView");
+    });
+
+
     private async Task Get()
     {
        var idUsuario = await SecureStorage.Default.GetAsync("idUsuario");

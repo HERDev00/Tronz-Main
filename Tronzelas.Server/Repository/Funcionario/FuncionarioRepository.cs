@@ -61,6 +61,8 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     {
        
         _context.Remove(funcionario);
+
+        
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Funcionário eliminado com sucesso!" : 
         "Erro: Não foi possível eliminar o funcionário!";
     }
