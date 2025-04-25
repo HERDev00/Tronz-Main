@@ -13,34 +13,34 @@
     </ContentPage.BindingContext>
     
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
-       <HorizontalStackLayout Grid.Row="0" 
-            Spacing="30"
-            VerticalOptions="Center">
-
-       <Image Source="back.png" 
-            Aspect="AspectFit" 
-            HorizontalOptions="Start" 
-            HeightRequest="30">
-            <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoToMyLotesViewCommand}"/>
-            </Image.GestureRecognizers>
-        </Image>
-         <HorizontalStackLayout>
-        <Label Text="Lot:"  
-            FontSize="20"
-            FontFamily="RobotoBold"
-            TextColor="Gray"/> 
-        <Label Text="{Binding Leilao.LeilaoLoteFk}" FontSize="14"
-            FontFamily="RobotoBold"
-            TextColor="Gray"/> 
-
-         </HorizontalStackLayout>
-              
-       </HorizontalStackLayout>
+       <Grid Grid.Row="0" Padding="10" ColumnDefinitions="Auto,*,Auto">
+            <Button Text="← Voltar" 
+                BackgroundColor="Transparent"
+                TextColor="#0000A4"
+                FontAttributes="Bold"
+                HorizontalOptions="Start"
+                Command="{Binding GoBackCommand}"6
+                />
+            
+            <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" Grid.Column="2">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ID:"  
+                            FontSize="14"
+                            FontFamily="Roboto"
+                            TextColor="#6B7280"/> 
+                        <Span Text="{Binding Leilao.LeilaoLoteFk}" FontSize="14"
+                            FontFamily="Roboto"
+                            FontAttributes="Bold"
+                            TextDecorations="Underline"
+                            TextColor="Black">
+                        </Span> 
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </Grid>
         
         <VerticalStackLayout Grid.Row="1">
-
-       
             <CollectionView   
             ItemsSource="{Binding Lances}"  
             SelectionMode="None"
@@ -53,39 +53,28 @@
                 <DataTemplate>
                     <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 3"
                         HeightRequest="60"> 
-                    <Grid ColumnDefinitions="50, Auto" ColumnSpacing="1"> 
+                    <Grid ColumnDefinitions="50, Auto,*, Auto" ColumnSpacing="1"> 
                         <Image Source="{Binding Cliente.ClienteAvatar}" Grid.Column="0" Aspect="AspectFill"/>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <HorizontalStackLayout>
-                            <Label Text="Lance: "  
+                            <Label Text="{Binding Cliente.ClienteNome}"  
                                 FontSize="16"
                                 FontFamily="Roboto"
-                                TextColor="#0000AF"/> 
+                                TextColor="#0000AF"/>
+                            <HorizontalStackLayout>
                             <Label Text="{Binding LanceValor}"
-                                FontSize="16"
+                                FontSize="20"
                                 FontFamily="Roboto"
                                 FontAttributes="Bold"
-                                TextColor="#0000AF"
+                                TextColor="#000000"
                                 />
-                            </HorizontalStackLayout>
-                                    
-                            <HorizontalStackLayout>
-                                <Label Text="PREÇO BASE: "  
-                                    FontSize="14"
-                                    FontFamily="Roboto"
-                                    TextColor="Gray"/> 
-                                <Label Text="{Binding LotePrecoBase}" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    FontAttributes="Bold"
-                                    TextColor="Black"/>
-                        </HorizontalStackLayout>
-                                <Label Text=" Kz" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    FontAttributes="Bold"
-                                    TextColor="Black"/>    
+                            </HorizontalStackLayout>  
                         </VerticalStackLayout>
+                        <Label Text="{Binding LanceData, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}"
+                            FontSize="12"
+                            FontFamily="Roboto"
+                            TextColor="#000000"
+                            HorizontalOptions="End" 
+                            VerticalOptions="End" Grid.Column="2"/>
                     </Grid>
                     </Border>
                 </DataTemplate>
@@ -105,15 +94,17 @@
             FontFamily="Roboto"
             FontSize="16"
             TextColor="Black"
-            HorizontalOptions="FillAndExpand"
+            HorizontalOptions="Fill"
             Keyboard="Numeric"/>
 
         <Button Text="Send"
             Command="{Binding DarLanceCommand}"
+            BackgroundColor="#0000A4"
+            TextColor="White"
+            FontAttributes="Bold" 
             FontFamily="Roboto"
             FontSize="16"
-            HorizontalOptions="Fill"
-            />
+            HorizontalOptions="Fill"/>
         </VerticalStackLayout>
 
 

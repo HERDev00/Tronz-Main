@@ -57,7 +57,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         return Response;
     }
 
-    public async Task<string> CadastrarFuncionario(FuncionarioDTO funcionario)
+     public async Task<string> CadastrarFuncionario(FuncionarioDTO funcionario)
     {
         if(funcionario is null) return "Erro: Informe os dados do funcionario";
         if(string.IsNullOrEmpty(funcionario.FuncionarioNome)) return "Erro: Informe  nome do funcionario";
@@ -85,7 +85,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if(!response.Contains("Sucesso")) return response;
        
 
-        var mensagem = new Mensagem
+       var mensagem = new Mensagem
         {
            PhoneNumber = funcionario.FuncionarioTelefone,
            MessageBody = "Bem vindo a Tronzelas, você foi escolhido para fazer parte da equipe!",
@@ -236,6 +236,8 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
                 Notas = lote.LoteNotas,
                 Estadodoveiculo = lote.LoteEstadodoveiculo,
                 CatalogoFk = lote.LoteCatalogoFk,
+                PrecoBase = lote.LotePrecobase,
+                Status = lote.LoteStatus,
                 VendedorFk = lote.LoteVendedorFk,
             },
 

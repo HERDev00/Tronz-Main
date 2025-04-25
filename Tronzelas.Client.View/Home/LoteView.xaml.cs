@@ -13,7 +13,6 @@ public partial class LoteView : ContentPage
     {
         base.OnAppearing();
 		var vm = (LoteViewModel)BindingContext;
-
 		vm.GetLoteCommand.Execute(null);
     }
 

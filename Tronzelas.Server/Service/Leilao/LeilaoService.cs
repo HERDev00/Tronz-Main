@@ -27,19 +27,33 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
     public async Task<LeilaoDTO?> VisualizarLeilao(LeilaoDTO leilao)
     {
         if(leilao is null) return null;
-        if(leilao.LeilaoId < 1 || leilao.LeilaoLoteFk < 1) return null;
-        
-        var l = await _repository.VisualizarLeilao(new LeilaoModel(){ Id = leilao.LeilaoId, LoteFk = leilao.LeilaoLoteFk});
-        if (l is null) return null;
+        if(leilao.LeilaoId > 0) 
+        { 
+            var l = await _repository.VisualizarLeilao(new LeilaoModel(){ Id = leilao.LeilaoId});
+            if (l is null) return null;
 
-        return new LeilaoDTO()
-        {
-            LeilaoId = l.Id,
-           // LeilaoLanceinicial = l.Lanceinicial,
-            LeilaoLanceactual = l.Lanceactual,
-            LeilaoEstado = l.Estado,
+            return new LeilaoDTO()
+            {
+                LeilaoId = l.Id,
+                LeilaoLanceactual = l.Lanceactual,
+                LeilaoEstado = l.Estado,
+            };
         };
+        if(leilao. LeilaoLoteFk> 0) 
+        { 
+            var l = await _repository.VisualizarLeilao(new LeilaoModel(){ LoteFk = leilao.LeilaoLoteFk});
+            if (l is null) return null;
+
+            return new LeilaoDTO()
+            {
+                LeilaoId = l.Id,
+                LeilaoLanceactual = l.Lanceactual,
+                LeilaoEstado = l.Estado,
+            };
+        };
+        return null;
     }
+    
 
     public async Task<IEnumerable<LanceDTO>?> ListarLancesPorLeilao(int idLeilao)
     {

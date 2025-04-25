@@ -14,6 +14,14 @@ public class CatalogoRepository (AppDbContext context) : ICatalogoRepository
         return await _context.Tabelacatalogo.ToListAsync();
     }
 
+    public async Task<IEnumerable<CatalogoModel>> PesquisarCatalogos(string busca)
+    {
+        var query =  from cat in _context.Tabelacatalogo
+        where cat.Titulo.Contains(busca) || cat.Descricao.Contains(busca)
+        select cat;
+        return await query.ToListAsync();  
+    }
+
     public async Task<CatalogoModel?> VisualizarCatalogo(CatalogoModel catalogo)
     {
         var query =  from cat in _context.Tabelacatalogo

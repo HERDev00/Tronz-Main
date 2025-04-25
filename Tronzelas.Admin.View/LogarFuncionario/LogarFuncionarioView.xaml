@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.LogarFuncionario.LogarFuncionarioView"
+              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.LgarFuncionario;assembly=Tronzelas.Admin.ViewModel"
+              BackgroundColor="White"
+              Shell.NavBarIsVisible="False"
+              Shell.TabBarIsVisible="False"
+              Shell.FlyoutBehavior="Disabled">
+  
+    <ContentPage.BindingContext>
+        <vm:LogarContaViewModel/>
+    </ContentPage.BindingContext>
+    
+     <Grid ColumnDefinitions="*,*" RowDefinitions="*" >
+
+        <!-- LADO ESQUERDO: IMAGEM -->
+        <Image 
+            Source="reuniao.png" 
+            Aspect="AspectFill" 
+            Grid.Column="0" />
+            <Label Text="Bem - Vindo de Volta  funcionário"
+       FontSize="30"
+       FontFamily="Roboto"
+       HorizontalOptions="Center"
+       VerticalOptions="Center"
+       TextColor="White" 
+       HorizontalTextAlignment="Center"
+       VerticalTextAlignment="Center"
+       FontAttributes="Bold"
+       Margin="0, 300, 0, 0" /> 
+
+
+        <!-- LADO DIREITO: O RESTO DO TEU CONTEÚDO -->
+        <StackLayout Grid.Column="1">
+            <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40" >
+       
+        <!-- Linha de Indice 0 -->
+        <Image Source="tronz.png" Grid.Row="0" 
+             WidthRequest="150"
+            HeightRequest="120"
+            />
+
+        <!-- Linha de Indice 1 -->
+            <Label Text="Login"
+                Grid.Row="1"
+                FontSize="28"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center"/>
+
+        <!-- Linha de Indice 2 -->
+
+        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+
+            <VerticalStackLayout Grid.Row="0" >
+                
+                
+                <Label Text="" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+               
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Email}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Digite seu email"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+               
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1">
+                <Label Text="" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Senha}"
+                        IsPassword="True"  
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Digite sua senha"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <!-- Linha de Indice 3 -->
+        <VerticalStackLayout Grid.Row="3" Spacing="20">
+
+           <Border 
+    Padding="0" 
+    StrokeThickness="0"
+    Margin="0, 20, 0, 50" 
+    StrokeShape="RoundRectangle 30 30 30 30" 
+    HeightRequest="60" 
+    WidthRequest="320"
+    BackgroundColor="#0000AF"    
+    HorizontalOptions="Center"
+    VerticalOptions="Center">
+    
+    <Button 
+        Text="Logar" 
+        Command="{Binding LogarCommand}" 
+        BackgroundColor="Transparent" 
+        FontFamily="Roboto" 
+        TextColor="White" 
+        FontAttributes="Bold" 
+        FontSize="20"
+        HeightRequest="60" 
+        WidthRequest="320"
+        CornerRadius="30" 
+        />
+</Border>
+
+        </VerticalStackLayout>
+            
+       
+    </Grid>
+        </StackLayout>
+    </Grid>
+   
+</ContentPage>

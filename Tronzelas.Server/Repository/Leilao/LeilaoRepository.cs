@@ -17,7 +17,7 @@ public class LeilaoRepository(AppDbContext context): ILeilaoRepository
     public async Task<LeilaoModel?> VisualizarLeilao(LeilaoModel leilao)
     {
         var query = from l in _context.Tabelaleilao
-        where l.Id == leilao.Id || l.LoteFk == leilao.LoteFk
+        where l.Id == leilao.Id  || l.LoteFk == leilao.LoteFk
         select l;
         return await query.FirstOrDefaultAsync();
     }

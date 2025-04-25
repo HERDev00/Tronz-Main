@@ -1,0 +1,110 @@
+using System;
+using System.Collections.ObjectModel;
+using System.Text.Json;
+using System.Windows.Input;
+using Tronzelas.Admin.ViewModel.Base;
+using Tronzelas.Client.DTO;
+
+namespace Tronzelas.Admin.ViewModel.Home;
+
+public class HomeViewModel : BindableObject
+{
+    HttpClient client;
+    JsonSerializerOptions options;
+
+    public HomeViewModel()
+    {
+        client = new HttpClient();
+        options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
+        _= Listar();
+    }
+
+    private CatalogoDTO catalogo = new();
+    public CatalogoDTO Catalogo
+    {
+        get => catalogo;
+        set
+        {
+            catalogo = value;
+            GotoCatalogoView.Execute(Catalogo.CatalogoId);
+        }
+    }
+
+    private ObservableCollection<CatalogoDTO>? _catalogos = [];
+    public ObservableCollection<CatalogoDTO>? Catalogos
+    {
+        get => _catalogos;
+        set
+        {
+            _catalogos = value;
+            OnPropertyChanged(nameof(Catalogos));
+        }
+    }
+
+    private string catalogosSearch = String.Empty;
+    public string CatalogosSearch
+    {
+        get => catalogosSearch;
+        set
+        {
+            catalogosSearch = value;
+            OnPropertyChanged(nameof(CatalogosSearch));
+        }
+    }
+
+    public ICommand ListarCatalogosCommand => new Command(async () =>
+    {
+        await Listar();
+    });
+
+     private async Task Listar()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+            }
+        }
+    }
+
+     public ICommand PesquisarCatalogosCommand => new Command(async () =>
+    {
+        await Pesquisar();
+        if(string.IsNullOrEmpty(CatalogosSearch))
+        {
+            await Listar();
+        }
+    });
+
+     private async Task Pesquisar()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/pesquisar/catalogos/{CatalogosSearch}";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+            }
+        }
+    }
+
+     public ICommand GotoCatalogoView => new Command<int>(async (int id) =>
+    {
+        if(id > 0)
+        {
+            var catalogoIdJson = JsonSerializer.Serialize(id);
+            await Shell.Current.GoToAsync($"///HomeView/CatalogoView?catalogoIdJson={Uri.EscapeDataString(catalogoIdJson)}");
+        }
+    });
+
+     public ICommand GotoMyLotesView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("MyLotesView");
+    });
+
+    
+}

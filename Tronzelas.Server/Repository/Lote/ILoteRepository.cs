@@ -10,4 +10,5 @@ public interface ILoteRepository
     Task<LoteModelResponse?> BuscarLote(LoteModel lote);
     Task<IEnumerable<LoteModelResponse>> ListarLotesPorVendedor(int vendedorFk);
     Task<IEnumerable<LoteModelResponse>> ListarLotesPorCatalogo(int catalogoFk);
+
 }

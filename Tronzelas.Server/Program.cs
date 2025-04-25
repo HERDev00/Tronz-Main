@@ -89,14 +89,12 @@ app.UseStaticFiles(
 
 
 
-
 if(!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
 
 app.UseAuthorization();
-
 app.MapHub<LeilaoHub>("/leilaoHub");
 app.MapControllers();
 

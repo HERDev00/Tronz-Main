@@ -215,6 +215,9 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
             select funcionar;
             return await query.FirstOrDefaultAsync() != null ? "Sucesso: Conta Logada com sucesso" : "Erro: Credenciais erradas";
         }
+        
+    
+   
+}
 
          
-}

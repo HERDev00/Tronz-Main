@@ -11,6 +11,12 @@ public class LanceRepository (AppDbContext context) : ILanceRepository
     
     public async Task<string> FazerLance(LanceModel lance)
     {
+        var leilao = await _context.Tabelaleilao.FirstOrDefaultAsync(l => l.Id == lance.LeilaoFk);
+        if (leilao != null)
+        {
+            leilao.Lanceactual = lance.Valor;
+        }
+        _context.Tabelaleilao.Update(leilao);
         await _context.Tabelalance.AddAsync(lance);
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Lance cadastrado com sucesso" : 
         "Erro: Não foi possível cadastrar este lance";

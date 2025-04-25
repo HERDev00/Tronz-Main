@@ -72,7 +72,7 @@ public class CatalogoViewModel() : BindableObject
         }
     }
 
-     public ICommand ListarLotesCommand => new Command(async () =>
+    public ICommand ListarLotesCommand => new Command(async () =>
     {
         await Listar();
     });
@@ -96,9 +96,11 @@ public class CatalogoViewModel() : BindableObject
 
     }
 
+    
+
     public ICommand GoBackCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("///HomeView");
+        await Shell.Current.GoToAsync("..");
     });
 
     public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>

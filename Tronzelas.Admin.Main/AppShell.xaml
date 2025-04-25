@@ -3,17 +3,87 @@
     x:Class="Tronzelas.Admin.Main.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Tronzelas.Admin.View.LogarFuncionario;assembly=Tronzelas.Admin.View"
-    Shell.FlyoutBehavior="Disabled"
-    Title="Tronzelas.Admin.Main">
+    xmlns:local.login="clr-namespace:Tronzelas.Admin.View.LogarFuncionario;assembly=Tronzelas.Admin.View"
+    xmlns:local.home="clr-namespace:Tronzelas.Admin.View.Home;assembly=Tronzelas.Admin.View"
+    xmlns:local.leiloes="clr-namespace:Tronzelas.Admin.View.Leiloes;assembly=Tronzelas.Admin.View"
+    xmlns:local.perfil="clr-namespace:Tronzelas.Admin.View.Perfil;assembly=Tronzelas.Admin.View"
+    xmlns:local.catalogos="clr-namespace:Tronzelas.Admin.View.Catalogos;assembly=Tronzelas.Admin.View"
+    xmlns:local.lotes="clr-namespace:Tronzelas.Admin.View.Lotes;assembly=Tronzelas.Admin.View"
+    xmlns:local.validarcliente="clr-namespace:Tronzelas.Admin.View.ValidarCliente;assembly=Tronzelas.Admin.View"
+    xmlns:local.validarlotes="clr-namespace:Tronzelas.Admin.View.ValidarLotes;assembly=Tronzelas.Admin.View"
+    xmlns:local.validarpdf="clr-namespace:Tronzelas.Admin.View.ValidarPDF;assembly=Tronzelas.Admin.View"
+    xmlns:local.criarfuncionario="clr-namespace:Tronzelas.Admin.View.CriarFuncionario;assembly=Tronzelas.Admin.View"
+    xmlns:local.configuracoes="clr-namespace:Tronzelas.Admin.View.Configuracoes;assembly=Tronzelas.Admin.View"
+    Shell.FlyoutBehavior="Locked"
+    FlyoutBackgroundColor="#252F3F"
+    >
 
-
+    
     <ShellContent
         Title="Login"
-        ContentTemplate="{DataTemplate local:LogarFuncionario}"
-        Route="LogarFuncionario" />
+        ContentTemplate="{DataTemplate local.login:LogarFuncionarioView}"
+        Route="LogarFuncionarioView"
+         FlyoutItemIsVisible="False" />
+          
+   <FlyoutItem Title="Home" Icon="house.png">
+     <ShellContent
+        ContentTemplate="{DataTemplate local.home:HomeView}"
+        Route="HomeView" />
+</FlyoutItem>
+    
+    <FlyoutItem Title="Validar cliente/vendedor" Icon="validarcliente.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.validarcliente:ValidarClienteView}"
+        Route="ValidarClienteView" />
+    </FlyoutItem>
 
-        
-        
+    <FlyoutItem Title="Validar lotes" Icon="validaloto.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.validarlotes:ValidarLotesView}"
+        Route="ValidarLotesView" />
+    </FlyoutItem>
 
+    <FlyoutItem Title="Validar PDF" Icon="pdfvalidar.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.validarpdf:ValidarPDFView}"
+        Route="ValidarPDFView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Catálogos" Icon="catalogos.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.catalogos:CatalogosView}"
+        Route="CatalogosView" />
+    </FlyoutItem>
+
+
+    <FlyoutItem Title="Lotes" Icon="lotes.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.lotes:LotesView}"
+        Route="LotesView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Leilões" Icon="leiloes.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.leiloes:LeiloesView}"
+        Route="LeiloesView" />
+</FlyoutItem>
+
+    <FlyoutItem Title="Funcionário" Icon="funcionario.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.criarfuncionario:CriarFuncionarioView}"
+        Route="CriarFuncionarioView" />
+    </FlyoutItem>
+
+   
+
+
+    <FlyoutItem Title="Configurações" Icon="confi.png">
+    <ShellContent
+        ContentTemplate="{DataTemplate local.configuracoes:ConfiguracoesView}"
+        Route="ConfiguracoesView" />
+    </FlyoutItem>
+
+
+
+    
 </Shell>
