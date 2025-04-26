@@ -18,14 +18,9 @@ public partial class AppShell : Shell
 	}
 	private void RegistrarRotas()
 	{
-
 		Routing.RegisterRoute(nameof(ValidarLotesView), typeof(ValidarLotesView));
+		Routing.RegisterRoute(nameof(CriarCatalogoView), typeof(CriarCatalogoView));
 		Routing.RegisterRoute(nameof(LoteView), typeof(LoteView));
-
-
-		
-		
-
 	}
 
 }

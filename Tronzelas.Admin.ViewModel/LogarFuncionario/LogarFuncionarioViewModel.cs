@@ -71,7 +71,7 @@ public class LogarContaViewModel() : BindableObject
                 await SecureStorage.Default.SetAsync("nomeUsuario", cliente.FuncionarioNome);
                 await SecureStorage.Default.SetAsync("avatarUsuario", cliente.FuncionarioAvatar);
 
-                await Shell.Current.GoToAsync("//HomeFuncionarioView");
+                await Shell.Current.GoToAsync("///HomeView");
                 
             }
             else

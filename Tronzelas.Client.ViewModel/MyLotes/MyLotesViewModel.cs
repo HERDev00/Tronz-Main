@@ -46,7 +46,7 @@ public class MyLotesViewModel() : BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options); ^
+                Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
 
 
             }

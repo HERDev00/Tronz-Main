@@ -19,7 +19,7 @@
                 TextColor="#0000A4"
                 FontAttributes="Bold"
                 HorizontalOptions="Start"
-                Command="{Binding GoBackCommand}"6
+                Command="{Binding GoBackCommand}"
                 />
             
             <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" Grid.Column="2">

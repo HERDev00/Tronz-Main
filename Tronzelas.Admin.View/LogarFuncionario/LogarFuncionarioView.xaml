@@ -20,15 +20,14 @@
             Aspect="AspectFill" 
             Grid.Column="0" />
             <Label Text="Bem - Vindo de Volta  funcionário"
-       FontSize="30"
-       FontFamily="Roboto"
-       HorizontalOptions="Center"
-       VerticalOptions="Center"
-       TextColor="White" 
-       HorizontalTextAlignment="Center"
-       VerticalTextAlignment="Center"
-       FontAttributes="Bold"
-       Margin="0, 300, 0, 0" /> 
+                FontSize="30"
+                FontFamily="RobotoBold"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="White" 
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center"
+                Margin="0, 300, 0, 0" /> 
 
 
         <!-- LADO DIREITO: O RESTO DO TEU CONTEÚDO -->
@@ -45,7 +44,7 @@
             <Label Text="Login"
                 Grid.Row="1"
                 FontSize="28"
-                FontFamily="Roboto"
+                FontFamily="RobotoBold"
                 FontAttributes="Bold"
                 TextColor="Black"
                 HorizontalTextAlignment="Center"
@@ -102,29 +101,28 @@
         <VerticalStackLayout Grid.Row="3" Spacing="20">
 
            <Border 
-    Padding="0" 
-    StrokeThickness="0"
-    Margin="0, 20, 0, 50" 
-    StrokeShape="RoundRectangle 30 30 30 30" 
-    HeightRequest="60" 
-    WidthRequest="320"
-    BackgroundColor="#0000AF"    
-    HorizontalOptions="Center"
-    VerticalOptions="Center">
+                Padding="0" 
+                StrokeThickness="0"
+                Margin="0, 20, 0, 50" 
+                StrokeShape="RoundRectangle 30 30 30 30" 
+                HeightRequest="60" 
+                WidthRequest="320"
+                BackgroundColor="#0000AF"    
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
     
-    <Button 
-        Text="Logar" 
-        Command="{Binding LogarCommand}" 
-        BackgroundColor="Transparent" 
-        FontFamily="Roboto" 
-        TextColor="White" 
-        FontAttributes="Bold" 
-        FontSize="20"
-        HeightRequest="60" 
-        WidthRequest="320"
-        CornerRadius="30" 
-        />
-</Border>
+                <Button 
+                    Text="Logar" 
+                    Command="{Binding LogarCommand}" 
+                    BackgroundColor="Transparent" 
+                    FontFamily="RobotoBold" 
+                    TextColor="White" 
+                    FontSize="20"
+                    HeightRequest="60" 
+                    WidthRequest="320"
+                    CornerRadius="30" 
+                    />
+        </Border>
 
         </VerticalStackLayout>
             
