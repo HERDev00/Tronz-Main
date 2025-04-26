@@ -73,7 +73,7 @@ app.UseStaticFiles(
     new StaticFileOptions
     {
 
-        FileProvider = new PhysicalFileProvider("C:/StorageTronzelas"),
+        FileProvider = new PhysicalFileProvider("C:/Users/herhg.DESKTOP-PJCMOM9/Pictures/StorageTronzelas"),
 
         RequestPath = "/images",
         ServeUnknownFileTypes = false,
