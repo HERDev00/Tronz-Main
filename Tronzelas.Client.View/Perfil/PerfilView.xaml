@@ -12,7 +12,7 @@
     <ContentPage.BindingContext>
         <vm:PerfilViewModel/>
     </ContentPage.BindingContext>
-    <Grid RowDefinitions="Auto, Auto">
+    <Grid RowDefinitions="Auto, Auto, Auto">
         
         <Grid BackgroundColor="White" Grid.Row="0" HorizontalOptions="Fill" 
             RowDefinitions="Auto, Auto" ColumnDefinitions="*, Auto"  Padding="20">
@@ -43,6 +43,16 @@
                             <TapGestureRecognizer Command="{Binding TerminarSessao}"/>
                         </Label.GestureRecognizers>
                             </Label>
+
+                            <Button Text="Editar"
+                                BackgroundColor="#D9D9D9" 
+                                CornerRadius="10"
+                                WidthRequest="175"
+                                HeightRequest="45"
+                                FontFamily="Roboto"
+                                FontAttributes="Bold"
+                                FontSize="24"
+                                Command="{Binding GoToEditarPerfil}"/>
 
         </VerticalStackLayout>
     </Grid>

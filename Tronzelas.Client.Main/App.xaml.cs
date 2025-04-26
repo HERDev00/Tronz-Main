@@ -6,6 +6,8 @@ using Tronzelas.Client.View.Paymant;
 using Tronzelas.Client.View.PoliticasPrivac;
 using Tronzelas.Client.ViewModel.Politicas;
 using Tronzelas.Client.View.Termos;
+using Tronzelas.Client.View.EditarPerfil;
+using Tronzelas.Client.View.Perfil;
 
 namespace Tronzelas.Client.Main;
 
@@ -18,7 +20,7 @@ public partial class App : Application
 		MainPage = new AppShell();
 		
 	}
-	protected async override  void OnStart()
+	/*protected async override  void OnStart()
 	{
 		string? emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
 		
@@ -30,6 +32,5 @@ public partial class App : Application
 	private void Load()
 	{
 		Shell.Current.GoToAsync($"//{nameof(HomeView)}");
-		
-	}
+	}*/
 }
