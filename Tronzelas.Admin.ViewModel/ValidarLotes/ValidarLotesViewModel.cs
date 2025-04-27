@@ -58,12 +58,12 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             }
         }
 
-        public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
+        public ICommand GotoValidarLoteViewCommand => new Command<int>(async (int id) =>
         {
             if (id > 0)
             {
                 var loteIdJson = JsonSerializer.Serialize(id);
-                await Shell.Current.GoToAsync($"LoteView?LoteIdJson={Uri.EscapeDataString(loteIdJson)}");
+                await Shell.Current.GoToAsync($"ValidarValidarLoteView?LoteIdJson={Uri.EscapeDataString(loteIdJson)}");
             }
         });
 
@@ -71,7 +71,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
         {
             if (LoteSelecionado != null && LoteSelecionado.LoteId > 0)
             {
-                GotoLoteViewCommand.Execute(LoteSelecionado.LoteId);
+                GotoValidarLoteViewCommand.Execute(LoteSelecionado.LoteId);
             }
 
             // Deselecionar após clicar
