@@ -53,7 +53,7 @@
                         <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
                             
                             <!-- Imagem do Lote -->
-                            <Image Source="{Binding Fotos[0]}" Grid.Column="0" Aspect="AspectFill"/>
+                            <Image Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
 
                             <!-- Informações do Lote -->
                             <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
