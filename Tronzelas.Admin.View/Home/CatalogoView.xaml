@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.Home.CatalogoView"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#FAFAFA"
+             Title="CatalogoView">
+
+   <ContentPage.BindingContext>
+        <vm:CatalogoViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" ColumnDefinitions="Auto,Auto" Padding="20, 5">
+
+       <HorizontalStackLayout Grid.Row="0" Grid.ColumnSpan="2"
+            Spacing="30"
+            VerticalOptions="Center" >
+        <Button Text="←"           
+            BackgroundColor="Transparent"
+            FontSize="20"
+            TextColor="#0000A4"
+            FontAttributes="Bold"
+            HorizontalOptions="Start"
+            Command="{Binding GoBackCommand}"/>
+        
+        <Label Text="{Binding Catalogo.CatalogoTitulo}" 
+                FontSize="32"
+                FontFamily="RobotoBold"
+                TextColor="Black"
+                HorizontalOptions="Center"/>
+
+        </HorizontalStackLayout>
+        
+        <Border  Grid.Row="1" Padding="10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+            HeightRequest="40" Margin="20" Grid.ColumnSpan="2">
+            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
+                 PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40" />
+        </Border>
+
+        <CollectionView Grid.Row="2"  
+            ItemsSource="{Binding Lotes}"  
+            SelectionMode="Single" 
+            SelectedItem="{Binding Lote}"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Vertical"  
+                           ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
+                        HeightRequest="100"> 
+                    <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
+                        <Image  Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                           <HorizontalStackLayout>
+                            <Label Text="Lot: "  
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="Gray"/> 
+                            <Label Text="{Binding LoteId}"
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="Black"/>
+                            </HorizontalStackLayout>
+                                    
+                                <Label Text="PREÇO BASE: "  
+                                    FontSize="14"
+                                    FontFamily="Roboto"
+                                    TextColor="Gray"/> 
+                            <HorizontalStackLayout>
+                                <Label Text="{Binding LotePrecoBase}" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"/>
+                                <Label Text=" Kz" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"/>    
+                        </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Grid Padding="15">
+                    <Label Text="Nenhum leilão disponível" 
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"/>
+                </Grid>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+         <CollectionView Grid.Row="2" Grid.Column="1"  
+            ItemsSource="{Binding Lotes}"  
+            SelectionMode="Single" 
+            SelectedItem="{Binding Lote}"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Vertical"  
+                           ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
+                        HeightRequest="100"> 
+                    <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
+                        <Image  Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                           <HorizontalStackLayout>
+                            <Label Text="Lot: "  
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="Gray"/> 
+                            <Label Text="{Binding LoteId}"
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="Black"/>
+                            </HorizontalStackLayout>
+                                    
+                                <Label Text="PREÇO BASE: "  
+                                    FontSize="14"
+                                    FontFamily="Roboto"
+                                    TextColor="Gray"/> 
+                            <HorizontalStackLayout>
+                                <Label Text="{Binding LotePrecoBase}" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"/>
+                                <Label Text=" Kz" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"/>    
+                        </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Grid Padding="15">
+                    <Label Text="Nenhum leilão disponível" 
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"/>
+                </Grid>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

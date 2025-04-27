@@ -1,8 +1,8 @@
 namespace Tronzelas.Admin.View.ValidarLotes;
 
-public partial class LoteView : ContentPage
+public partial class ValidarLoteView : ContentPage
 {
-	public LoteView()
+	public ValidarLoteView()
 	{
 		InitializeComponent();
 	}

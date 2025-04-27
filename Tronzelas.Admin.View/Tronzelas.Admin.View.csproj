@@ -27,4 +27,10 @@
 	  <ProjectReference Include="..\Tronzelas.Admin.ViewModel\Tronzelas.Admin.ViewModel.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Compile Update="ValidarLotes\ValidarLoteView.xaml.cs">
+	    <DependentUpon>ValidarLoteView.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
 </Project>

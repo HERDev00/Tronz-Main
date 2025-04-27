@@ -7,7 +7,7 @@ using Tronzelas.Admin.ViewModel.Base;
 
 namespace Tronzelas.Admin.ViewModel.ValidarLotes
 {
-    public class LoteViewModel : BindableObject
+    public class ValidarLoteViewModel : BindableObject
     {
         private readonly HttpClient client = new HttpClient();
         private readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };

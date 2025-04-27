@@ -10,7 +10,7 @@
 
     <ContentPage.BindingContext>
         <vm:LogarContaViewModel/>
-    </ContentPage.BindingContext>
+    </ContentPage.BindingContext> 
     
 
     <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">
@@ -24,8 +24,7 @@
             <Label Text="Bem Vindo de Volta a Tronzelas"
                 Grid.Row="1"
                 FontSize="28"
-                FontFamily="Roboto"
-                FontAttributes="Bold"
+                FontFamily="RobotoBold"
                 TextColor="Black"
                 HorizontalTextAlignment="Center"
                 HorizontalOptions="Center"/>

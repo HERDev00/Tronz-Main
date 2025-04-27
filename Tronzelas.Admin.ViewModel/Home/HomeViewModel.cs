@@ -106,10 +106,5 @@ public class HomeViewModel : BindableObject
         await Shell.Current.GoToAsync("CriarCatalogoView");
     });
 
-     public ICommand GotoMyLotesView => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("MyLotesView");
-    });
-
     
 }
