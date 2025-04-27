@@ -2,7 +2,7 @@ using System;
 using System.Windows.Input;
 
 
-namespace Tronzelas.Client.ViewModel.StartingPage;
+namespace Tronzelas.Client.ViewModel.Start;
 
 public class StartingPageViewModel : BindableObject
 {

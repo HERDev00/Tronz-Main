@@ -7,7 +7,7 @@ using MvvmHelpers;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 
-namespace Tronzelas.Client.ViewModel.EditarPerfil;
+namespace Tronzelas.Client.ViewModel.Perfil;
 
 public class EditarPerfilViewModel : BindableObject
 {

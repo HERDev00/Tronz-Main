@@ -12,7 +12,7 @@ using MvvmHelpers;
 
 
 
-namespace Tronzelas.Client.ViewModel.CriarConta;
+namespace Tronzelas.Client.ViewModel.Start.CriarConta;
 [QueryProperty(nameof(UsuarioJson), "usuarioJson")]
 public class CriarContaViewModel (): BindableObject
 {

@@ -1,6 +1,6 @@
-using Tronzelas.Client.ViewModel.EditarPerfil;
+using Tronzelas.Client.ViewModel.Perfil;
 
-namespace Tronzelas.Client.View.EditarPerfil;
+namespace Tronzelas.Client.View.Perfil;
 
 public partial class EditarPerfilView : ContentPage
 {

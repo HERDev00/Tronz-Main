@@ -1,7 +1,7 @@
 
-using Tronzelas.Client.ViewModel.StartingPage;
 
-namespace Tronzelas.Client.View.StartingPage;
+
+namespace Tronzelas.Client.View.Start;
 
 public partial class StartingPageView : ContentPage
 {

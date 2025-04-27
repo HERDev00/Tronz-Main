@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Tronzelas.Client.View.LogarConta.LogarContaView"
-             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.LogarConta;assembly=Tronzelas.Client.ViewModel"
+             x:Class="Tronzelas.Client.View.Start.LogarConta.LogarContaView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Start.LogarConta;assembly=Tronzelas.Client.ViewModel"
              BackgroundColor="#FFFFFF"
              Shell.NavBarIsVisible="False"
               Shell.TabBarIsVisible="False"

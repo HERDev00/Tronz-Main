@@ -6,7 +6,7 @@ using Microsoft.Maui.Controls;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 
-namespace Tronzelas.Client.ViewModel.LogarConta;
+namespace Tronzelas.Client.ViewModel.Start.LogarConta;
 
 public class LogarContaViewModel() : BindableObject
 {

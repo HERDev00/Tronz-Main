@@ -6,7 +6,7 @@ using System.Windows.Input;
 using Tronzelas.Client.DTO;
 
 
-namespace Tronzelas.Client.ViewModel.CriarConta;
+namespace Tronzelas.Client.ViewModel.Start.CriarConta;
 
 [QueryProperty(nameof(UsuarioJson), "usuarioJson")]
 public class IdentidadeViewModel : BindableObject

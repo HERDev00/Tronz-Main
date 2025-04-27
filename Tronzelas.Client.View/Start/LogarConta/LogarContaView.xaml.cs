@@ -1,6 +1,6 @@
-using Tronzelas.Client.ViewModel.LogarConta;
 
-namespace Tronzelas.Client.View.LogarConta
+
+namespace Tronzelas.Client.View.Start.LogarConta
 {
 	public partial class LogarContaView : ContentPage
 	{

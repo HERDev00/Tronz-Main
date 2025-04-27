@@ -1,7 +1,7 @@
 
-using Tronzelas.Client.ViewModel.CriarConta;
 
-namespace Tronzelas.Client.View.CriarConta;
+
+namespace Tronzelas.Client.View.Start.CriarConta;
 
 public partial class CriarContaView : ContentPage
 {

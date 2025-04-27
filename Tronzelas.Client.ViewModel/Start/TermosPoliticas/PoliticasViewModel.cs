@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Client.DTO;
 
-namespace Tronzelas.Client.ViewModel.Politicas;
+namespace Tronzelas.Client.ViewModel.Start.TermosPoliticas;
 
 public class PoliticasViewModel : BindableObject
 {

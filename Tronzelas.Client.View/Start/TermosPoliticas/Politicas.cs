@@ -1,4 +1,4 @@
-namespace Tronzelas.Client.View.PoliticasPrivac;
+namespace Tronzelas.Client.View.Start.TermosPoliticas;
 
 public partial class PoliticasView : ContentPage
 {
