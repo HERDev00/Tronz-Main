@@ -205,50 +205,45 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
     }
 
-    public async Task<string> EditarLote(LoteDTO lote)
+   public async Task<string> EditarLote(LoteDTO lote)
+{
+    if (lote is null) return "Erro: Informe os dados do lote";
+    if (lote.LoteId < 1) return "Erro: Informe o id do lote";
+    if (string.IsNullOrEmpty(lote.LoteModelo)) return "Erro: Informe o modelo do veículo no lote";
+    if (string.IsNullOrEmpty(lote.LoteTipodecarro)) return "Erro: Informe o tipo de carro do lote";
+    if (string.IsNullOrEmpty(lote.LoteFabricante)) return "Erro: Informe o fabricante do carro";
+    if (string.IsNullOrEmpty(lote.LoteMatricula)) return "Erro: Informe a matrícula (placa) do carro";
+    if (string.IsNullOrEmpty(lote.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
+    if (string.IsNullOrEmpty(lote.LoteCor)) return "Erro: Informe a cor do veículo";
+    if (string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veículo";
+    if (string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) return "Erro: Informe o estado do veículo (em leilão ou leiloado)";
+
+    var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId });
+    if (l is null) return "Erro: Este lote não existe no banco";
+
+    var loteModel = new LoteModel
     {
-        if(lote is null) return "Erro: Informe os dados do lote";
-        if(lote.LoteId < 1) return "Erro: Informe o id do lote";
-        if(string.IsNullOrEmpty(lote.LoteModelo)) return "Erro: Informe o modelo do veiculo no lote";
-        if(string.IsNullOrEmpty(lote.LoteTipodecarro)) return"Erro: Informe o tipo de carro do lote";
-        if(string.IsNullOrEmpty(lote.LoteFabricante)) return "Erro: Informe o fabricante do carro";
-        if(string.IsNullOrEmpty(lote.LoteMatricula)) return "Erro: Informe o número do carro";
-        if(string.IsNullOrEmpty(lote.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
-        if(string.IsNullOrEmpty(lote.LoteCor)) return "Erro: Informe a cor do veiculo";
-        if(string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veiculo";
-        if(string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) return "Erro: Informe se o veiculo está em leilão ou se já foi leiloado";
-        
-        var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId });
-        if(l is null) return "Erro: Este lote não existe no banco";
+        Id = lote.LoteId,
+        Marca = lote.LoteMarca,
+        Tipodecarro = lote.LoteTipodecarro,
+        Modelo = lote.LoteModelo,
+        Fabricante = lote.LoteFabricante,
+        Matricula = lote.LoteMatricula,
+        Mudancas = lote.LoteMudancas,
+        Tipodemotor = lote.LoteTipodemotor,
+        Cor = lote.LoteCor,
+        Notas = lote.LoteNotas,
+        Estadodoveiculo = lote.LoteEstadodoveiculo,
+        CatalogoFk = lote.LoteCatalogoFk,
+        PrecoBase = lote.LotePrecobase,
+        Status = lote.LoteStatus,
+        VendedorFk = lote.LoteVendedorFk,
+    };
 
-        var lot = new LoteModelResponse
-        {
-            Lote = new LoteModel
-            {
-                Marca = lote.LoteMarca,
-                Tipodecarro = lote.LoteTipodecarro,
-                Modelo = lote.LoteModelo,
-                Fabricante = lote.LoteFabricante,
-                Matricula = lote.LoteMatricula,
-                Mudancas = lote.LoteMudancas,
-                Tipodemotor = lote.LoteTipodemotor,
-                Cor = lote.LoteCor,
-                Notas = lote.LoteNotas,
-                Estadodoveiculo = lote.LoteEstadodoveiculo,
-                CatalogoFk = lote.LoteCatalogoFk,
-                PrecoBase = lote.LotePrecobase,
-                Status = lote.LoteStatus,
-                VendedorFk = lote.LoteVendedorFk,
-            },
+    return await _repository.EditarLote(loteModel);
 
-            Fotos = lote.Fotos.Select(x => new FotoModel
-            {
-                Path = x.FotoPath,
-            })
-        };
+}
 
-        return await _repository.EditarLote(lot);
-    }
 
      public async Task<string> ExcluirLote(int id)
     {
@@ -438,3 +433,21 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
     
 }
+
+
+ /*"loteId": 1,
+    "loteMarca": "Toyota",
+    "loteTipodecarro": "SUV",
+    "loteModelo": "RAV4",
+    "loteFabricante": "Toyota Motor Corporation",
+    "loteMatricula": "ABC1234",
+    "loteMudancas": "Automático",
+    "loteTipodemotor": "Gasolina",
+    "loteCor": "Preto",
+    "lotePrecobase": 25000,
+    "loteNotas": "Carro em ótimo estado, sem sinistros.",
+    "loteEstadodoveiculo": "Usado",
+    "loteVendedorFk": 1,
+    "loteCatalogoFk": 1,
+    "loteStatus": false,
+    "fotos": []*/

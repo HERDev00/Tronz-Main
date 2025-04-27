@@ -109,9 +109,9 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         
     }
 
-    public async Task<string> EditarLote(LoteModelResponse lote)
+    public async Task<string> EditarLote(LoteModel lote)
     {
-        _context.Tabelalote.Update(lote.Lote);
+        _context.Tabelalote.Update(lote);
         return await _context.SaveChangesAsync()>0 ? "Sucesso: Lote editado com sucesso!" : 
         "Erro: Não foi possível editar o lote!";
     }

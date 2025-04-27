@@ -161,7 +161,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         [HttpPut, Route("/editar/lote")]
-        public async Task<IActionResult> EditarLote([FromForm] LoteDTO lote)
+        public async Task<IActionResult> EditarLote(LoteDTO lote)
         {
             if (lote == null) return BadRequest("Erro: Informe os dados do lote");
             if (lote.LoteId < 1) return BadRequest("Erro: Selecione as imagens do lote");
