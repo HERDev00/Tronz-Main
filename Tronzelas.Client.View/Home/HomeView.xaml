@@ -54,7 +54,7 @@
                     <Grid Padding="20" BackgroundColor="#FAFAFA">
                     <VerticalStackLayout Spacing="1" BackgroundColor="#FFFFFF">
                         
-                        <Image Source="car.png" Grid.Row="0" Aspect="AspectFit"/>
+                        <Image Source="cat.jpg" Grid.Row="0" Aspect="AspectFit"/>
                         <Label Text="{Binding CatalogoTitulo}" 
                             Grid.Row="1"
                             FontAttributes="Bold"

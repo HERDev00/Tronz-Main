@@ -7,7 +7,6 @@
     xmlns:local.home="clr-namespace:Tronzelas.Admin.View.Home;assembly=Tronzelas.Admin.View"
     xmlns:local.leiloes="clr-namespace:Tronzelas.Admin.View.Leiloes;assembly=Tronzelas.Admin.View"
     xmlns:local.perfil="clr-namespace:Tronzelas.Admin.View.Perfil;assembly=Tronzelas.Admin.View"
-    xmlns:local.catalogos="clr-namespace:Tronzelas.Admin.View.Catalogos;assembly=Tronzelas.Admin.View"
     xmlns:local.lotes="clr-namespace:Tronzelas.Admin.View.Lotes;assembly=Tronzelas.Admin.View"
     xmlns:local.validarcliente="clr-namespace:Tronzelas.Admin.View.ValidarCliente;assembly=Tronzelas.Admin.View"
     xmlns:local.validarlotes="clr-namespace:Tronzelas.Admin.View.ValidarLotes;assembly=Tronzelas.Admin.View"
@@ -15,9 +14,11 @@
     xmlns:local.criarfuncionario="clr-namespace:Tronzelas.Admin.View.CriarFuncionario;assembly=Tronzelas.Admin.View"
     xmlns:local.configuracoes="clr-namespace:Tronzelas.Admin.View.Configuracoes;assembly=Tronzelas.Admin.View"
     Shell.FlyoutBehavior="Locked"
+    Shell.FlyoutWidth="70"
     FlyoutBackgroundColor="#252F3F"
     >
-
+    
+   
     
     <ShellContent
         Title="Login"
@@ -25,7 +26,7 @@
         Route="LogarFuncionarioView"
          FlyoutItemIsVisible="False" />
           
-   <FlyoutItem Title="Home" Icon="house.png">
+   <FlyoutItem Title="Home" Icon="house.png" >
      <ShellContent
         ContentTemplate="{DataTemplate local.home:HomeView}"
         Route="HomeView" />
@@ -47,12 +48,6 @@
     <ShellContent
         ContentTemplate="{DataTemplate local.validarpdf:ValidarPDFView}"
         Route="ValidarPDFView" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="Catálogos" Icon="catalogos.png">
-    <ShellContent
-        ContentTemplate="{DataTemplate local.catalogos:CatalogosView}"
-        Route="CatalogosView" />
     </FlyoutItem>
 
 

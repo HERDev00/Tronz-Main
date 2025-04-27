@@ -258,7 +258,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if (catalogo is null) return "Erro: Informe os dados do catálogo";
         if (string.IsNullOrEmpty(catalogo.CatalogoTitulo)) return "Erro: Informe o título do catálogo";
         if (string.IsNullOrEmpty(catalogo.CatalogoDescricao)) return "Erro: Informe a CatalogoDescricao do catálogo";
-        if (string.IsNullOrEmpty(catalogo.CatalogoImagem)) return "Erro: Selecione a imagem do catálogo";
+        if (catalogo.Imagem is null) return "Erro: Selecione a imagem do catálogo";
         if (catalogo.CatalogoData == default) return "Erro: Informe a data do catálogo";
 
         var Catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = catalogo.CatalogoId });
@@ -268,11 +268,25 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         {
             Titulo = catalogo.CatalogoTitulo,
             Descricao = catalogo.CatalogoDescricao,
-            Imagem = catalogo.CatalogoImagem,
+            Imagem = catalogo.Imagem.FileName,
             Data = catalogo.CatalogoData,
         };
 
-        return await _repository.CriarCatalogo(c);
+        var response = await _repository.CriarCatalogo(c);
+        
+        if (response.Contains("Sucesso"))
+        {
+            string fullpath = Path.Combine(Storage, "Catalogos", c.Id.ToString());
+
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+            string caminhoArquivo = Path.Combine(fullpath, catalogo.Imagem.FileName);
+            await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+            await catalogo.Imagem.CopyToAsync(stream);       
+        }
+        return response;
     }
 
      public async Task<string> EditarCatalogo(CatalogoDTO catalogo)
@@ -280,7 +294,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if (catalogo is null) return "Informe os dados do catalogo";
         if (string.IsNullOrEmpty(catalogo.CatalogoTitulo)) return "Erro: Informe o título do catálogo";
         if (string.IsNullOrEmpty(catalogo.CatalogoDescricao)) return "Erro: Informe a CatalogoDescricao do catálogo";
-        if (string.IsNullOrEmpty(catalogo.CatalogoImagem)) return "Erro: Selecione a imagem do catálogo";
+         if (string.IsNullOrEmpty(catalogo.CatalogoImagem)) return "Erro: Selecione a imagem do catálogo";
         if (catalogo.CatalogoData == default) return "Erro: Informe a data do catálogo";
 
         var Catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = catalogo.CatalogoId });

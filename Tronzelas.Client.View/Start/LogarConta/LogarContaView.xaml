@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Client.View.Start.LogarConta.LogarContaView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Start.LogarConta;assembly=Tronzelas.Client.ViewModel"
+             BackgroundColor="#FFFFFF"
+             Shell.NavBarIsVisible="False"
+              Shell.TabBarIsVisible="False"
+             Title="Login">
+
+    <ContentPage.BindingContext>
+        <vm:LogarContaViewModel/>
+    </ContentPage.BindingContext>
+    
+
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">
+       
+        <!-- Linha de Indice 0 -->
+        <Image Source="tronz_logo.png" Grid.Row="0" 
+             WidthRequest="150"
+            HeightRequest="120"/>
+
+        <!-- Linha de Indice 1 -->
+            <Label Text="Bem Vindo de Volta a Tronzelas"
+                Grid.Row="1"
+                FontSize="28"
+                FontFamily="Roboto"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center"/>
+
+        <!-- Linha de Indice 2 -->
+
+        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+
+            <VerticalStackLayout Grid.Row="0">
+                <Label Text="Email" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Email}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Digite seu email"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1">
+                <Label Text="Senha" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Senha}"
+                        IsPassword="True"  
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Digite sua senha"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="Esqueceu a senha?"
+                FontSize="14"
+                FontFamily="Roboto"
+                TextColor="#6B7280"
+                HorizontalOptions="End"
+                Grid.Row="2"/>
+        </Grid>
+
+        <!-- Linha de Indice 3 -->
+        <VerticalStackLayout Grid.Row="3" Spacing="20">
+
+            <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20"  
+               HeightRequest="49" WidthRequest="274" Grid.Row="4">   
+                <Button Text="Logar" Command="{Binding LogarCommand}" 
+                    BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
+                    HeightRequest="50" WidthRequest="276"/>
+
+            </Border> 
+            <HorizontalStackLayout Spacing="3" HorizontalOptions="Center" Grid.Row="3">
+                <Label Text="Novo na Tronzelas?" 
+                    FontSize="14"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"/>
+                <Label Text="Crie uma Conta" 
+                    FontSize="14"
+                    FontFamily="Roboto"
+                    FontAttributes="Bold"
+                    TextDecorations="Underline"
+                    TextColor="Black"
+                    HorizontalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GotoCriarContaView}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+            
+       
+    </Grid>
+</ContentPage>

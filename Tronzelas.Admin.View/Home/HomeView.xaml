@@ -4,7 +4,7 @@
              x:Class="Tronzelas.Admin.View.Home.HomeView"
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
              Shell.NavBarIsVisible="False"
-             Shell.TabBarIsVisible="True"
+             Shell.TabBarIsVisible="False"
              BackgroundColor="#FAFAFA"
              Title="Home">
 
@@ -43,13 +43,15 @@
                             FontAttributes="Bold"
                             TextColor="Black"
                             HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoDescricao}" 
+                        
+                        <Label Text="{Binding CatalogoData}" 
                             Grid.Row="2"
                             TextColor="Gray"
                             HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoData}" 
+
+                            <Label Text="{Binding CatalogoDescricao}" 
                             Grid.Row="3"
-                            TextColor="Gray"
+                            TextColor="Gray"    
                             HorizontalOptions="Center"/>
                     </Grid>
                 </DataTemplate>
@@ -67,7 +69,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Center">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GotoCriarCatalogoViewCommand}" />
+                <TapGestureRecognizer Command="{Binding GotoCriarCatalogo}" />
             </Image.GestureRecognizers>
             </Image>
     </Grid>
