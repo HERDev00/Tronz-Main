@@ -20,7 +20,7 @@
                    BackgroundColor="LightGray"
                    CornerRadius="10"
                    Padding="0">
-                <Image Source="{Binding Lote.Fotos.FirstOrDefault()?.CaminhoFoto}"
+                <Image Source="{Binding Fotos[0].CaminhoFoto}"
                        Aspect="AspectFill"
                        HeightRequest="200"/>
             </Frame>
@@ -35,8 +35,8 @@
                     <Frame BorderColor="LightGray" CornerRadius="10" Padding="10">
                         <VerticalStackLayout Spacing="8">
                             <Label Text="Informações Básicas" FontAttributes="Bold" FontSize="14"/>
-                            <Label Text="{Binding Lote.LoteId, StringFormat='ID: {0}'}"/>
-                            <Label Text="{Binding Lote.LoteMarca, StringFormat='Marca: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteId, StringFormat='ID: {0}'}" TextColor="White"/>
+                            <Label Text="{Binding Lote.LoteMarca, StringFormat='Marca: {0}'}" TextColor="White"/>
                             <Label Text="{Binding Lote.LoteModelo, StringFormat='Modelo: {0}'}"/>
                             <Label Text="{Binding Lote.LoteTipodecarro, StringFormat='Tipo: {0}'}"/>
                         </VerticalStackLayout>
