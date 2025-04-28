@@ -58,7 +58,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             }
         }
 
-        public ICommand GotoValidarLoteViewCommand => new Command<int>(async (int id) =>
+        public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
         {
             if (id > 0)
             {
@@ -71,7 +71,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
         {
             if (LoteSelecionado != null && LoteSelecionado.LoteId > 0)
             {
-                GotoValidarLoteViewCommand.Execute(LoteSelecionado.LoteId);
+                GotoLoteViewCommand.Execute(LoteSelecionado.LoteId);
             }
 
             // Deselecionar após clicar

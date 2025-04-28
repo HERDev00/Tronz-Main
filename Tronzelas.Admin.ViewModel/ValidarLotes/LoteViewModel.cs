@@ -7,7 +7,7 @@ using Tronzelas.Admin.ViewModel.Base;
 
 namespace Tronzelas.Admin.ViewModel.ValidarLotes
 {
-    public class ValidarLoteViewModel : BindableObject
+    public class LoteViewModel : BindableObject
     {
         private readonly HttpClient client = new HttpClient();
         private readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
@@ -90,7 +90,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
                 var json = JsonSerializer.Serialize(Lote, options);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                var url = $"{UrlPath.BaseUrlPath}/atualizar/lote";
+                var url = $"{UrlPath.BaseUrlPath}/editar/lote";
                 var response = await client.PutAsync(url, content);
 
                 if (response.IsSuccessStatusCode)
@@ -122,7 +122,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
 
             try
             {
-                var url = $"{UrlPath.BaseUrlPath}/deletar/lote/{Lote.LoteId}";
+                var url = $"{UrlPath.BaseUrlPath}/excluir/lote/{Lote.LoteId}";
                 var response = await client.DeleteAsync(url);
 
                 if (response.IsSuccessStatusCode)
