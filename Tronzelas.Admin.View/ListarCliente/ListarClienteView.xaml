@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.ListarCliente;assembly=Tronzelas.Admin.ViewModel"
+             x:Class="Tronzelas.Admin.View.ListarCliente.ListarClienteView"
+             Title="ListarClienteView"
+             BackgroundColor="WhiteSmoke">
+        <ContentPage.BindingContext>
+            <vm:ListarClienteViewModel />
+        </ContentPage.BindingContext>
+    <VerticalStackLayout>
+
+        
+        <Grid ColumnDefinitions="80,*">
+            <!-- LEFT SIDE - Barra Lateral -->
+            <Border Grid.Column="0" 
+                    BackgroundColor="#F0F2F5"
+                    Stroke="#E0E0E0" 
+                    Padding="20">
+                
+                <VerticalStackLayout Spacing="20" Margin="0,40,0,0" HorizontalOptions="Center">
+                    <!-- Logo -->
+                    <Image Source="tronz_logo.png" HeightRequest="40" WidthRequest="40"/>
+                    
+                    <!-- Ícones de Navegação -->
+                    <Image Source="Home.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image Source="validarcliente.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image Source="pdfvalidar.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image Source="leiloes.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image Source="funcionario.png" HeightRequest="24" WidthRequest="24"/>
+                    <Image Source="lotes.png" HeightRequest="24" WidthRequest="24"/>
+                    
+                    <!-- Avatar do Usuário -->
+                    <Image Source="avatar.png" HeightRequest="40" WidthRequest="40" Margin="0,40,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- RIGHT SIDE - Lista de Contatos -->
+            <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+                <!-- Barra de Pesquisa -->
+                <Border Grid.Row="0" 
+                        BackgroundColor="#FFFFFF"
+                        Padding="15,10"
+                        Stroke="#E0E0E0">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Border  Grid.Row="1" Padding="10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+            HeightRequest="40" Margin="20">
+            <SearchBar Text="{Binding ClientesSearch}" BackgroundColor="#C4C7CC" TextColor="Black" Placeholder="Pesquisar" SearchCommand="{Binding PesquisarCommand}"
+                SearchCommandParameter="{Binding ClientesSearch}" PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="25" HorizontalOptions="Start" />
+        </Border>
+                        
+                    </Grid>
+                </Border>
+
+                <!-- Lista de Contatos -->
+                <RefreshView Grid.Row="1"
+                              Command="{Binding ListarClienteCommand}"
+                              IsRefreshing="{Binding IsRefreshing}">
+                    <CollectionView ItemsSource="{Binding Clientes}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="#E0E0E0" Padding="0,0,0,15" Margin="0,0,0,15">
+                                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                                        <!-- Foto de Perfil -->
+                                        <Image Source="avatar.png"
+                                               HeightRequest="50"
+                                               WidthRequest="50"
+                                               Grid.RowSpan="3"
+                                               Margin="0,0,15,0">
+                                            <Image.Clip>
+                                                <RoundRectangleGeometry CornerRadius="25" Rect="0,0,50,50"/>
+                                            </Image.Clip>
+                                        </Image>
+                                        
+                                        <!-- Nome -->
+                                        <Label Text="{Binding ClienteNome}" 
+                                               FontAttributes="Bold"
+                                               TextColor="#333333"
+                                               Grid.Column="1"/>
+                                        
+                                        <!-- Email -->
+                                        <Label Text="{Binding ClienteEmail}"
+                                               TextColor="#666666"
+                                               Grid.Row="1"
+                                               Grid.Column="1"/>
+                                        
+                                        <!-- Telefone -->
+                                        <Label Text="{Binding ClienteTelefone}"
+                                               TextColor="#666666"
+                                               Grid.Row="2"
+                                               Grid.Column="1"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+                <!-- Botão Atualizar -->
+                <Button Grid.Row="2"
+                        Text="Atualizar" 
+                        BackgroundColor="Black" 
+                        TextColor="White" 
+                        HeightRequest="55" 
+                        WidthRequest="100" 
+                        HorizontalOptions="End"
+                        Margin="0,0,30,20"
+                        Command="{Binding ListarClienteCommand}"/>
+            </Grid>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
