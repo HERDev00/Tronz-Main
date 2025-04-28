@@ -19,7 +19,7 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
         public async Task<string> LogarConta(ClienteModel cliente)
         {
             var query = from client in _context.Tabelacliente
-            where  client.Email == cliente.Email && client.Senha == cliente.Senha
+            where  client.Email.ToLower() == cliente.Email.ToLower() && client.Senha == cliente.Senha
             select client;
             return await query.FirstOrDefaultAsync() != null ? "Sucesso: Conta Logada com sucesso" : "Erro: Credenciais erradas";
         }

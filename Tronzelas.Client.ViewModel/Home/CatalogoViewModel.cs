@@ -86,12 +86,14 @@ public class CatalogoViewModel() : BindableObject
             using var responseStream = await Response.Content.ReadAsStreamAsync();
             Catalogo = await JsonSerializer.DeserializeAsync<CatalogoDTO>(responseStream, options);
         }
-        var url1 = $"{UrlPath.BaseUrlPath}/listar/lotes/c{Catalogo.CatalogoId}";
+        var url1 = $"{UrlPath.BaseUrlPath}/listar/lotes";
         var Response1 = await client.GetAsync(url1);
         if (Response1.IsSuccessStatusCode)
         {
             using var responseStream = await Response1.Content.ReadAsStreamAsync();
-            Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+            var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+            Lotes = new ObservableCollection<LoteDTO>
+            (result!.Where(l => l.LoteCatalogoFk == Catalogo.CatalogoId) );
         }
 
     }
@@ -112,6 +114,33 @@ public class CatalogoViewModel() : BindableObject
         }
     });
 
+    public ICommand PesquisarCatalogosCommand => new Command(async () =>
+    {
+        await Pesquisar();
+        if(string.IsNullOrEmpty(LotesSearch))
+        {
+            await Listar();
+        }
+      
+    });
+
+     private async Task Pesquisar()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                Lotes = new ObservableCollection<LoteDTO>
+                (result!.Where(l => l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteMarca.ToLower().Contains(LotesSearch.ToLower()) || 
+                l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteModelo.ToLower().Contains(LotesSearch.ToLower()) ||
+                l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteMatricula.ToLower().Contains(LotesSearch.ToLower()) ||
+                l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteMarca.ToLower().Contains(LotesSearch.ToLower()) ));
+            }
+        }
+    }
 
     
 }

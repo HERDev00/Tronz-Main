@@ -211,13 +211,15 @@ public class LeilaoViewModel() : BindableObject
     }
     private async Task GetLances()
     {
-        var url = $"{UrlPath.BaseUrlPath}/listar/lances/leilao/{Leilao.LeilaoId}";
+        var url = $"{UrlPath.BaseUrlPath}/listar/lances";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Lances = await JsonSerializer.DeserializeAsync<ObservableCollection<LanceDTO>>(responseStream, options);
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LanceDTO>>(responseStream, options);
+                Lances = new ObservableCollection<LanceDTO>
+                (result!.Where(l => l.Leilao.LeilaoLoteFk == Leilao.LeilaoLoteFk));
             }
         }
 

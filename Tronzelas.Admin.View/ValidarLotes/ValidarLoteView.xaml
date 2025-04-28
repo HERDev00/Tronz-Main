@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.ValidarLotes.ValidarLoteView"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.ValidarLotes;assembly=Tronzelas.Admin.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#FFFFFF"
+             Title="Detalhes do Lote">
+
+    <ContentPage.BindingContext>
+        <vm:ValidarLoteViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            <!-- Foto Principal do Lote -->
+            <Frame HeightRequest="200"
+                   HorizontalOptions="Fill"
+                   BackgroundColor="LightGray"
+                   CornerRadius="10"
+                   Padding="0">
+                <Image Source="{Binding Lote.Fotos[0].FotoPath}"
+                       Aspect="AspectFill"
+                       HeightRequest="200"/>
+            </Frame>
+
+            <!-- Seção de Informações em 3 Colunas -->
+            <Grid ColumnDefinitions="*,*,*" 
+                  ColumnSpacing="15"
+                  RowSpacing="15">
+                
+                <!-- Coluna 1 -->
+                <VerticalStackLayout Grid.Column="0" Spacing="10">
+                    <Frame BorderColor="LightGray" CornerRadius="10" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Informações Básicas" FontAttributes="Bold" FontSize="14"/>
+                            <Label Text="{Binding Lote.LoteId, StringFormat='ID: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteMarca, StringFormat='Marca: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteModelo, StringFormat='Modelo: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteTipodecarro, StringFormat='Tipo: {0}'}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BorderColor="LightGray" CornerRadius="10" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Detalhes Técnicos" FontAttributes="Bold" FontSize="14"/>
+                            <Label Text="{Binding Lote.LoteTipodemotor, StringFormat='Motor: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteCor, StringFormat='Cor: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteEstadodoveiculo, StringFormat='Estado: {0}'}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Coluna 2 -->
+                <VerticalStackLayout Grid.Column="1" Spacing="10">
+                    <Frame BorderColor="LightGray" CornerRadius="10" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Identificação" FontAttributes="Bold" FontSize="14"/>
+                            <Label Text="{Binding Lote.LoteMatricula, StringFormat='Matrícula: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteFabricante, StringFormat='Fabricante: {0}'}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BorderColor="LightGray" CornerRadius="10" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Histórico" FontAttributes="Bold" FontSize="14"/>
+                            <Label Text="Mudanças:" FontAttributes="Italic"/>
+                            <Label Text="{Binding Lote.LoteMudancas}" 
+                                   LineBreakMode="WordWrap"
+                                   MaxLines="5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Coluna 3 -->
+                <VerticalStackLayout Grid.Column="2" Spacing="10">
+                    <Frame BorderColor="LightGray" CornerRadius="10" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Informações Comerciais" FontAttributes="Bold" FontSize="14"/>
+                            <Label Text="{Binding Lote.LotePrecobase, StringFormat='Preço: {0:C}'}"/>
+                            <Label Text="{Binding Lote.LoteVendedorFk, StringFormat='Vendedor ID: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteCatalogoFk, StringFormat='Catálogo ID: {0}'}"/>
+                            <Label Text="{Binding Lote.LoteStatus, StringFormat='Status: {0}'}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BorderColor="LightGray" CornerRadius="10" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Observações" FontAttributes="Bold" FontSize="14"/>
+                            <Label Text="{Binding Lote.LoteNotas}" 
+                                   LineBreakMode="WordWrap"
+                                   MaxLines="5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Galeria de Fotos Adicionais -->
+            <Frame BorderColor="LightGray"
+                   CornerRadius="10"
+                   Padding="15"
+                   IsVisible="{Binding Lote.Fotos.Count, Converter={StaticResource CountToVisibilityConverter}}">
+                <StackLayout Spacing="10">
+                    <Label Text="Fotos Adicionais" 
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+                    
+                    <CollectionView ItemsSource="{Binding Lote.Fotos}"
+                                   HeightRequest="120">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding CaminhoFoto}" 
+                                       Aspect="AspectFill"
+                                       WidthRequest="150"
+                                       HeightRequest="100"/>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </Frame>
+
+            <!-- Botões de Ação -->
+            <Grid ColumnDefinitions="*,*,*" 
+                  ColumnSpacing="10"
+                  Margin="0,20,0,0">
+                <Button Text="Salvar" 
+                        Command="{Binding SaveLoteCommand}"
+                        IsEnabled="{Binding CanSave}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Grid.Column="0"/>
+                
+                <Button Text="Excluir" 
+                        Command="{Binding DeleteLoteCommand}"
+                        IsEnabled="{Binding CanDelete}"
+                        BackgroundColor="{StaticResource Error}"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Grid.Column="1"/>
+                
+                <Button Text="Voltar" 
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="{StaticResource Secondary}"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Grid.Column="2"/>
+            </Grid>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

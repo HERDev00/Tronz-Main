@@ -18,27 +18,13 @@ public class CatalogoService (ICatalogoRepository repository): ICatalogoService
         {
             CatalogoId = x.Id,
             CatalogoTitulo = x.Titulo,
-            CatalogoImagem = $"{URL.Server.URL}/catalogos/{x.Id}/{x.Imagem}",
+            CatalogoImagem = $"{URL.Server.URL}/Catalogos/{x.Id}/{x.Imagem}",
             CatalogoData = x.Data,
             CatalogoDescricao = x.Descricao
 
         });
     }
-    public async Task<IEnumerable<CatalogoDTO>?> PesquisarCatalogos(string busca)
-    {
-        if(string.IsNullOrEmpty(busca)) return null;
-        var response = await _repository.PesquisarCatalogos(busca);
-
-        return response.Select(x => new CatalogoDTO()
-        {
-            CatalogoId = x.Id,
-            CatalogoTitulo = x.Titulo,
-            CatalogoImagem = $"{URL.Server.URL}/catalogos/{x.Id}/{x.Imagem}",
-            CatalogoData = x.Data,
-            CatalogoDescricao = x.Descricao
-
-        });
-    }
+    
 
     public async Task<CatalogoDTO?> VisualizarCatalogo(CatalogoDTO catalogo)
     {
@@ -49,7 +35,7 @@ public class CatalogoService (ICatalogoRepository repository): ICatalogoService
         {
             CatalogoId = response.Id,
             CatalogoTitulo = response.Titulo,
-            CatalogoImagem = $"{URL.Server.URL}/catalogos/{response.Id}/{response.Imagem}",
+            CatalogoImagem = $"{URL.Server.URL}/Catalogos/{response.Id}/{response.Imagem}",
             CatalogoData = response.Data,
             CatalogoDescricao = response.Descricao
 

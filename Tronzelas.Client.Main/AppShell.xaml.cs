@@ -1,12 +1,11 @@
 
 using Tronzelas.Client.View.Home;
-using Tronzelas.Client.View.LogarConta;
+using Tronzelas.Client.View.Start.LogarConta;
 using Tronzelas.Client.View.MyLotes;
 using Tronzelas.Client.View.Paymant;
-using Tronzelas.Client.View.PoliticasPrivac;
-using Tronzelas.Client.View.CriarConta;
-using Tronzelas.Client.View.Termos;
-using Tronzelas.Client.View.EditarPerfil;
+using Tronzelas.Client.View.Start.TermosPoliticas;
+using Tronzelas.Client.View.Start.CriarConta;
+using Tronzelas.Client.View.Perfil;
 
 
 namespace Tronzelas.Client.Main;

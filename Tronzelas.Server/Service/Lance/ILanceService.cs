@@ -5,8 +5,7 @@ namespace Tronzelas.Server.Service.Lance;
 
 public interface ILanceService
 {
-    Task<IEnumerable<LanceDTO>?> ListarLances(int idLeilao);
-    Task<IEnumerable<LanceDTO>?> ListarLancesPorCliente(int idCliente);
+    Task<IEnumerable<LanceDTO>?> ListarLances();
     Task<string> FazerLance(LanceDTO lance);
    
 }

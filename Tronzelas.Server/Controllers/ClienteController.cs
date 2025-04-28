@@ -73,8 +73,8 @@ namespace Tronzelas.Server.Controllers
         public async Task<IActionResult> LogarConta(ClienteDTO cliente)
         {
             var response = await _cliente.LogarConta(cliente);
-            if (response.Contains("Sucesso")) return StatusCode(201, response);
-            return StatusCode(500, response);
+            if (response is not null) return StatusCode(201, response);
+            return StatusCode(500, "As credenciais estão incorretas ou não existem.");
         }
 
         [HttpPut, Route("/editar/perfil")]
@@ -99,10 +99,10 @@ namespace Tronzelas.Server.Controllers
 
         }
 
-        [HttpPost, Route("/buscar/cliente")]
-        public async Task<IActionResult> BuscarCliente(ClienteDTO cliente)
+        [HttpGet, Route("/buscar/cliente/{id}")]
+        public async Task<IActionResult> BuscarCliente(int id)
         {
-            var response = await _cliente.BuscarCliente(cliente);
+            var response = await _cliente.BuscarCliente(id);
             return response is not null ? StatusCode(200, response) : 
             StatusCode(400, "Cliente não encontrado");
         }

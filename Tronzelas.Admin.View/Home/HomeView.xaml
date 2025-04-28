@@ -4,7 +4,7 @@
              x:Class="Tronzelas.Admin.View.Home.HomeView"
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
              Shell.NavBarIsVisible="False"
-             Shell.TabBarIsVisible="True"
+             Shell.TabBarIsVisible="False"
              BackgroundColor="#FAFAFA"
              Title="Home">
 
@@ -27,29 +27,35 @@
             SelectionMode="Single"
             SelectedItem="{Binding Catalogo}"
             ItemsUpdatingScrollMode="KeepItemsInView"
-            VerticalOptions="Fill">
+            VerticalOptions="Fill"
+            HorizontalOptions="Center">
             <CollectionView.ItemsLayout>
-                <GridItemsLayout  Orientation="Vertical"  
+                <GridItemsLayout  Orientation="Horizontal"  
                            VerticalItemSpacing="20"
                            HorizontalItemSpacing="20"
+                           Span="1"
                            />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid RowDefinitions="Auto,Auto,Auto, Auto" Padding="20" BackgroundColor="#FFFFFF" HeightRequest="350" WidthRequest="350    ">    
-                        <Image Source="car.png" Grid.Row="0" Aspect="AspectFit"/>
+                    <Grid RowDefinitions="Auto,Auto,Auto, 20" Padding="20" BackgroundColor="#FFFFFF" HorizontalOptions="Center" VerticalOptions="Start">    
+                        <Image Source="car.png" Grid.Row="0" WidthRequest="250" Aspect="AspectFit"/>
                         <Label Text="{Binding CatalogoTitulo}" 
                             Grid.Row="1"
                             FontAttributes="Bold"
                             TextColor="Black"
                             HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoDescricao}" 
+                        
+                        <Label Text="{Binding CatalogoData}" 
                             Grid.Row="2"
                             TextColor="Gray"
                             HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoData}" 
+
+                            <Label Text="{Binding CatalogoDescricao}" 
                             Grid.Row="3"
+                            LineBreakMode="TailTruncation"
                             TextColor="Gray"
+                            HeightRequest="20"    
                             HorizontalOptions="Center"/>
                     </Grid>
                 </DataTemplate>
@@ -67,7 +73,7 @@
             Aspect="AspectFit" 
             HorizontalOptions="Center">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GotoCriarCatalogoViewCommand}" />
+                <TapGestureRecognizer Command="{Binding GotoCriarCatalogo}" />
             </Image.GestureRecognizers>
             </Image>
     </Grid>
