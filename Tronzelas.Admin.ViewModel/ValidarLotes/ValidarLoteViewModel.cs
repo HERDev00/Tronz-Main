@@ -90,7 +90,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
                 var json = JsonSerializer.Serialize(Lote, options);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                var url = $"{UrlPath.BaseUrlPath}/atualizar/lote";
+                var url = $"{UrlPath.BaseUrlPath}/aditar/lote";
                 var response = await client.PutAsync(url, content);
 
                 if (response.IsSuccessStatusCode)
