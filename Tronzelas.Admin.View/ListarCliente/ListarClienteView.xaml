@@ -4,7 +4,10 @@
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.ListarCliente;assembly=Tronzelas.Admin.ViewModel"
              x:Class="Tronzelas.Admin.View.ListarCliente.ListarClienteView"
              Title="ListarClienteView"
-             BackgroundColor="WhiteSmoke">
+             BackgroundColor="WhiteSmoke"
+             Shell.TabBarIsVisible="False"
+             Shell.NavBarIsVisible="False">
+             
         <ContentPage.BindingContext>
             <vm:ListarClienteViewModel />
         </ContentPage.BindingContext>

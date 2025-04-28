@@ -28,18 +28,18 @@
             SelectedItem="{Binding Catalogo}"
             ItemsUpdatingScrollMode="KeepItemsInView"
             VerticalOptions="Fill"
-            HorizontalOptions="Center">
+            HorizontalOptions="Fill">
             <CollectionView.ItemsLayout>
-                <GridItemsLayout  Orientation="Horizontal"  
+                <GridItemsLayout  Orientation="Vertical"  
                            VerticalItemSpacing="20"
                            HorizontalItemSpacing="20"
-                           Span="1"
+                           Span="3"
                            />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid RowDefinitions="Auto,Auto,Auto, 20" Padding="20" BackgroundColor="#FFFFFF" HorizontalOptions="Center" VerticalOptions="Start">    
-                        <Image Source="car.png" Grid.Row="0" WidthRequest="250" Aspect="AspectFit"/>
+                        <Image Source="{Binding CatalogoImagem}" Grid.Row="0" WidthRequest="250" Aspect="AspectFit"/>
                         <Label Text="{Binding CatalogoTitulo}" 
                             Grid.Row="1"
                             FontAttributes="Bold"
