@@ -8,7 +8,7 @@
     xmlns:local.leiloes="clr-namespace:Tronzelas.Admin.View.Leiloes;assembly=Tronzelas.Admin.View"
     xmlns:local.perfil="clr-namespace:Tronzelas.Admin.View.Perfil;assembly=Tronzelas.Admin.View"
     xmlns:local.lotes="clr-namespace:Tronzelas.Admin.View.Lotes;assembly=Tronzelas.Admin.View"
-    xmlns:local.validarcliente="clr-namespace:Tronzelas.Admin.View.ValidarCliente;assembly=Tronzelas.Admin.View"
+    xmlns:local.listarcliente="clr-namespace:Tronzelas.Admin.View.ListarCliente;assembly=Tronzelas.Admin.View"
     xmlns:local.validarlotes="clr-namespace:Tronzelas.Admin.View.ValidarLotes;assembly=Tronzelas.Admin.View"
     xmlns:local.validarpdf="clr-namespace:Tronzelas.Admin.View.ValidarPDF;assembly=Tronzelas.Admin.View"
     xmlns:local.criarfuncionario="clr-namespace:Tronzelas.Admin.View.CriarFuncionario;assembly=Tronzelas.Admin.View"
@@ -32,9 +32,9 @@
         Route="HomeView" />
 </FlyoutItem>
     
-    <FlyoutItem Title="Validar cliente/vendedor" Icon="validarcliente.png">
+    <FlyoutItem Title="Listar clientes/vendedor" Icon="ListarClientes.png">
     <ShellContent
-        ContentTemplate="{DataTemplate local.validarcliente:ValidarClienteView}"
+        ContentTemplate="{DataTemplate local.listarcliente:ListarClienteView}"
         Route="ValidarClienteView" />
     </FlyoutItem>
 

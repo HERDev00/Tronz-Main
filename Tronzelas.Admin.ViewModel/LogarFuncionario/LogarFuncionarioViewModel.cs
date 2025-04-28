@@ -63,13 +63,13 @@ public class LogarContaViewModel() : BindableObject
             {
                 var info = await func.PostAsync(url1, content);
                 var jsonInfo = await info.Content.ReadAsStringAsync();
-                var cliente = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
+                var trabalhador = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
 
                 await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
-                await SecureStorage.Default.SetAsync("idUsuario", cliente.FuncionarioId.ToString());
+                await SecureStorage.Default.SetAsync("idUsuario", trabalhador.FuncionarioId.ToString());
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
-                await SecureStorage.Default.SetAsync("nomeUsuario", cliente.FuncionarioNome);
-                await SecureStorage.Default.SetAsync("avatarUsuario", cliente.FuncionarioAvatar);
+                await SecureStorage.Default.SetAsync("nomeUsuario", trabalhador.FuncionarioNome);
+                await SecureStorage.Default.SetAsync("avatarUsuario", trabalhador.FuncionarioAvatar);
 
                 await Shell.Current.GoToAsync("///HomeView");
                 

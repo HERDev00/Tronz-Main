@@ -16,7 +16,6 @@
         <!-- Header with Back Button -->
         <Grid Grid.Row="0" Padding="10" ColumnDefinitions="Auto,*,Auto">
             <Button Text="← Voltar" 
-                    
                     BackgroundColor="Transparent"
                     TextColor="#0000A4"
                     FontAttributes="Bold"
