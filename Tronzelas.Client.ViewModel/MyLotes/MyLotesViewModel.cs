@@ -40,15 +40,14 @@ public class MyLotesViewModel() : BindableObject
     {
         var idUsuario = await SecureStorage.Default.GetAsync("idUsuario");
         int vendedorFk = int.Parse(idUsuario);
-        var url = $"{UrlPath.BaseUrlPath}/listar/lotes/v{vendedorFk}";
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Lotes = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
-
-
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                Lotes = new ObservableCollection<LoteDTO>(result.Where(l => l.LoteVendedorFk == vendedorFk));
             }
         }
     }

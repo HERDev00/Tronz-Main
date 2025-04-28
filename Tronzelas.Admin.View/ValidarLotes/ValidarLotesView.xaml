@@ -93,25 +93,25 @@
                                            TextColor="Black"
                                            Margin="5,0,0,0"/>
                                 </HorizontalStackLayout>
-                                                        <HorizontalStackLayout Spacing="4">
+                                <HorizontalStackLayout Spacing="4">
 
    
-    <Label Text="PREÇO BASE: "
-           FontSize="14"
-           FontFamily="Roboto"
-           TextColor="Gray"/>
+                                    <Label Text="PREÇO BASE: "
+                                        FontSize="14"
+                                        FontFamily="Roboto"
+                                        TextColor="Gray"/>
 
-    <Label Text="{Binding LotePrecobase}" 
-           FontSize="16"
-           FontFamily="Roboto"
-           TextColor="Black"/>
+                                    <Label Text="{Binding LotePrecobase}" 
+                                        FontSize="16"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"/>
 
-    <Label Text="Kz" 
-           FontSize="16"
-           FontFamily="Roboto"
-           TextColor="Black"/>
+                                    <Label Text="Kz" 
+                                        FontSize="16"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"/>
 
-</HorizontalStackLayout>
+                                </HorizontalStackLayout>
 
                                 
 

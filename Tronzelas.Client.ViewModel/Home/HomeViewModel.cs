@@ -82,13 +82,15 @@ public class HomeViewModel: BindableObject
 
      private async Task Pesquisar()
     {
-        var url = $"{UrlPath.BaseUrlPath}/pesquisar/catalogos/{CatalogosSearch}";
+        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+                Catalogos = new ObservableCollection<CatalogoDTO>
+                (result!.Where(c => c.CatalogoTitulo.ToLower().Contains(CatalogosSearch.ToLower())));
             }
         }
     }

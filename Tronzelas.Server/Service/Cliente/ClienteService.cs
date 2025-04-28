@@ -16,10 +16,9 @@ public class ClienteService: IClienteService
         _repository = repository;
     }
 
-     public async Task<ClienteDTO?> BuscarCliente(ClienteDTO cliente)
+     public async Task<ClienteDTO?> BuscarCliente(int id)
     {
-        var client = await _repository.BuscarCliente(new ClienteModel() { Id = cliente.ClienteId, 
-        Email = cliente.ClienteEmail, Nome = cliente.ClienteNome, BI = cliente.ClienteBI });
+        var client = await _repository.BuscarCliente(new ClienteModel() { Id = id });
         if (client is null) return null;
         var response = new ClienteDTO()
         {
@@ -98,18 +97,40 @@ public class ClienteService: IClienteService
         return response;
     }
 
-    public async Task<string> LogarConta(ClienteDTO cliente)
+    public async Task<ClienteDTO?> LogarConta(ClienteDTO cliente)
     {
-        if (cliente is null) return "Erro: Digite o dados da conta.";
-        if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
-        if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
+        if (cliente is null) return null;
+        if (string.IsNullOrEmpty(cliente.ClienteEmail)) return null;   
+        if (string.IsNullOrEmpty(cliente.ClienteSenha)) return null;
 
         var p = new ClienteModel()
         {
             Email = cliente.ClienteEmail,
             Senha = cliente.ClienteSenha,
         };
-        return await _repository.LogarConta(p);
+        var result = await _repository.LogarConta(p);
+        if (result.Contains("Sucesso"))
+        {
+            var c = await _repository.BuscarCliente(new ClienteModel() { Email = cliente.ClienteEmail });
+            if (c is null) return null;
+            var response = new ClienteDTO()
+            {
+                ClienteId = c.Id, 
+                ClienteNome = c.Nome,
+                ClienteEmail = c.Email,
+                ClienteTelefone = c.Telefone,
+                ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Avatar}",
+                ClienteSenha = c.Senha,
+                ClienteBI = c.BI,
+                ClientePais = c.Pais,
+                ClienteImgbiback = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbiback}",
+                ClienteImgbifront = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbifront}",
+                ClienteImgrosto = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgrosto}",
+                ClienteEstadoconta = c.Estadoconta
+            };
+            return response;
+        }
+        return null;
     }
 
     public async Task<string> EditarPerfil(ClienteDTO cliente)

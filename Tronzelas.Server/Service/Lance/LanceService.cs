@@ -30,11 +30,10 @@ public class LanceService (ILanceRepository repository): ILanceService
         }); 
     }
 
-    public async Task<IEnumerable<LanceDTO>?> ListarLances(int idLeilao)
-    {
-        if(idLeilao < 1) return null;
+    public async Task<IEnumerable<LanceDTO>?> ListarLances()
+    { 
         
-        var p = await _repository.ListarLances(idLeilao);
+        var p = await _repository.ListarLances();
         if (p == null) return null;
         
         IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()
@@ -62,35 +61,4 @@ public class LanceService (ILanceRepository repository): ILanceService
 
     }
 
-    public async Task<IEnumerable<LanceDTO>?> ListarLancesPorCliente(int idCliente)
-    {
-        if(idCliente < 1) return null;
-        
-        var p = await _repository.ListarLances(idCliente);
-        if (p == null) return null;
-        
-        IEnumerable<LanceDTO> Response = p.Select(c => new LanceDTO()
-        {
-           LanceId = c.Lance.Id,
-            LanceValor = c.Lance.Valor,
-            LanceData = c.Lance.Data,
-            Leilao = new LeilaoDTO()
-            {
-                LeilaoId = c.Leilao.Id,
-                LeilaoLanceactual = c.Leilao.Lanceactual,
-                LeilaoLoteFk = c.Leilao.LoteFk,
-            },
-            Cliente = new ClienteDTO()
-            {
-                ClienteId = c.Cliente.Id,
-                ClienteNome = c.Cliente.Nome,
-                ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Cliente.Nome}/{c.Cliente.Avatar}",
-                ClienteEmail = c.Cliente.Email,
-            }
-
-        });
-
-        return Response;
-
-    }
 }

@@ -30,21 +30,14 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpGet, Route("/listar/lances/leilao/{idLeilao}")]
-        public async Task<IActionResult> ListarLances(int idLeilao)
+        [HttpGet, Route("/listar/lances")]
+        public async Task<IActionResult> ListarLances()
         {
-            if(idLeilao < 1) return BadRequest("Erro: Informe os dados do lance");
-            var response = await service.ListarLances(idLeilao);
+            var response = await service.ListarLances();
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
 
-        [HttpGet, Route("/listar/lances/cliente/{idCliente}")]
-        public async Task<IActionResult> ListarLancesPorCliente(int idCliente)
-        {
-            if(idCliente < 1) return BadRequest("Erro: Informe os dados do lance");
-            var response = await service.ListarLances(idCliente);
-            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
-        }
+    
     
     }
 }

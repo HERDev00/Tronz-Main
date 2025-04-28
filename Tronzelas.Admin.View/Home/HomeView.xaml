@@ -27,17 +27,19 @@
             SelectionMode="Single"
             SelectedItem="{Binding Catalogo}"
             ItemsUpdatingScrollMode="KeepItemsInView"
-            VerticalOptions="Fill">
+            VerticalOptions="Fill"
+            HorizontalOptions="Center">
             <CollectionView.ItemsLayout>
-                <GridItemsLayout  Orientation="Vertical"  
+                <GridItemsLayout  Orientation="Horizontal"  
                            VerticalItemSpacing="20"
                            HorizontalItemSpacing="20"
+                           Span="1"
                            />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid RowDefinitions="Auto,Auto,Auto, Auto" Padding="20" BackgroundColor="#FFFFFF" HeightRequest="350" WidthRequest="350    ">    
-                        <Image Source="car.png" Grid.Row="0" Aspect="AspectFit"/>
+                    <Grid RowDefinitions="Auto,Auto,Auto, 20" Padding="20" BackgroundColor="#FFFFFF" HorizontalOptions="Center" VerticalOptions="Start">    
+                        <Image Source="car.png" Grid.Row="0" WidthRequest="250" Aspect="AspectFit"/>
                         <Label Text="{Binding CatalogoTitulo}" 
                             Grid.Row="1"
                             FontAttributes="Bold"
@@ -51,7 +53,9 @@
 
                             <Label Text="{Binding CatalogoDescricao}" 
                             Grid.Row="3"
-                            TextColor="Gray"    
+                            LineBreakMode="TailTruncation"
+                            TextColor="Gray"
+                            HeightRequest="20"    
                             HorizontalOptions="Center"/>
                     </Grid>
                 </DataTemplate>

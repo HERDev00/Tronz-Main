@@ -7,5 +7,5 @@ public interface ILeilaoService
 {
     Task<IEnumerable<LeilaoDTO>?> ListarLeiloes();
     Task<LeilaoDTO?> VisualizarLeilao(LeilaoDTO leilao);
-    Task<IEnumerable<LanceDTO>?> ListarLancesPorLeilao(int idLeilao);
+
 }

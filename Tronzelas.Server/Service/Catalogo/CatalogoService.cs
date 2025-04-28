@@ -24,21 +24,7 @@ public class CatalogoService (ICatalogoRepository repository): ICatalogoService
 
         });
     }
-    public async Task<IEnumerable<CatalogoDTO>?> PesquisarCatalogos(string busca)
-    {
-        if(string.IsNullOrEmpty(busca)) return null;
-        var response = await _repository.PesquisarCatalogos(busca);
-
-        return response.Select(x => new CatalogoDTO()
-        {
-            CatalogoId = x.Id,
-            CatalogoTitulo = x.Titulo,
-            CatalogoImagem = $"{URL.Server.URL}/Catalogos/{x.Id}/{x.Imagem}",
-            CatalogoData = x.Data,
-            CatalogoDescricao = x.Descricao
-
-        });
-    }
+    
 
     public async Task<CatalogoDTO?> VisualizarCatalogo(CatalogoDTO catalogo)
     {

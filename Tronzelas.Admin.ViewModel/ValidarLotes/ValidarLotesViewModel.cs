@@ -63,7 +63,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             if (id > 0)
             {
                 var loteIdJson = JsonSerializer.Serialize(id);
-                await Shell.Current.GoToAsync($"ValidarValidarLoteView?LoteIdJson={Uri.EscapeDataString(loteIdJson)}");
+                await Shell.Current.GoToAsync($"ValidarLoteView?LoteIdJson={Uri.EscapeDataString(loteIdJson)}");
             }
         });
 

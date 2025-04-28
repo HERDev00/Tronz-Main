@@ -55,15 +55,14 @@ public class LogarContaViewModel() : BindableObject
             };
 
             var url = $"{UrlPath.BaseUrlPath}/logar/conta";
-            var url1 = $"{UrlPath.BaseUrlPath}/buscar/cliente";
+
             var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await client.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
-                var info = await client.PostAsync(url1, content);
-                var jsonInfo = await info.Content.ReadAsStringAsync();
+                var jsonInfo = await response.Content.ReadAsStringAsync();
                 var cliente = JsonSerializer.Deserialize<ClienteDTO>(jsonInfo, options);
 
                 await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
