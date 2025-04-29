@@ -32,7 +32,7 @@
         Route="HomeView" />
 </FlyoutItem>
     
-    <FlyoutItem Title="Listar clientes/vendedor" Icon="ListarClientes.png">
+    <FlyoutItem Title="Listar clientes/vendedor" Icon="validarcliente.png">
     <ShellContent
         ContentTemplate="{DataTemplate local.listarcliente:ListarClienteView}"
         Route="ValidarClienteView" />

@@ -11,10 +11,10 @@ public partial class ListarClienteView : ContentPage
 
 	protected override void OnAppearing()
     {
-         if (BindingContext == null)
-    	{
-         BindingContext = new ListarClienteViewModel(); // Ou sua ViewModel
-    	}
+		base.OnAppearing();
+		var vm = (ListarClienteViewModel)BindingContext;
+
+		vm.ListarClienteCommand.Execute(null);
     }
 
 }
