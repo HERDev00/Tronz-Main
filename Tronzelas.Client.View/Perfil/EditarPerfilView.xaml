@@ -5,7 +5,8 @@
 			 x:Class="Tronzelas.Client.View.Perfil.EditarPerfilView"
              Title="EditarPerfilView"
              Shell.NavBarIsVisible="False"
-             Shell.TabBarIsVisible="False">
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#FAFAFA">
     
     <ContentPage.BindingContext>
         <vm:EditarPerfilViewModel/>
@@ -24,7 +25,7 @@
                 </Image.GestureRecognizers>
             </Image>
             
-            <Image Source="avatar" Grid.Row="1" HorizontalOptions="Center" Aspect="AspectFit"/>
+            <Image Source="{Binding Usuario.ClienteAvatar}" Grid.Row="1" HorizontalOptions="Center" Aspect="AspectFit"/>
             <Image Source="add" Grid.Row="1" HorizontalOptions="Center" Aspect="AspectFit" VerticalOptions="End" TranslationX="30" WidthRequest="15" TranslationY="-15"/>
             <Label Text="{Binding Usuario.ClienteNome}"
                  FontAttributes="Bold"
