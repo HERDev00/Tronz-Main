@@ -70,11 +70,9 @@ public class EditarPerfilViewModel : BindableObject
         int IdUsuario = int.Parse(idUsuario);
         ClienteDTO usuario = new ClienteDTO()  {ClienteId = IdUsuario};
 
-        var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
-        var url = $"{UrlPath.BaseUrlPath}/buscar/cliente";
-        var content = new StringContent(json, Encoding.UTF8, "application/json");
+        var url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{IdUsuario}";
 
-        var response = await client.PostAsync(url, content);
+        var response = await client.GetAsync(url);
         if (response.IsSuccessStatusCode)
         {
             using (var responseStream = await response.Content.ReadAsStreamAsync())

@@ -66,6 +66,7 @@
                             HorizontalOptions="Center"/>
                         <Label Text="{Binding CatalogoDescricao}" 
                             Grid.Row="2"
+                            HeightRequest="16"
                             TextColor="Gray"
                             HorizontalOptions="Center"/>
                     </VerticalStackLayout>
