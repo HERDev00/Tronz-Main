@@ -12,7 +12,7 @@ public partial class App : Application
 		MainPage = new AppShell();
 		
 	}
-	/*protected async override  void OnStart()
+	protected async override  void OnStart()
 	{
 		string? emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
 		
@@ -24,5 +24,5 @@ public partial class App : Application
 	private void Load()
 	{
 		Shell.Current.GoToAsync($"//{nameof(HomeView)}");
-	}*/
+	}
 }
