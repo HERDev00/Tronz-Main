@@ -117,7 +117,7 @@
         <!-- Linha de Indice 3 -->
 
          <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 15 1 10 10" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
-            <Button Grid.Row="3" Text="Enviar Catalogo" Command="{Binding SubmeterCatalogoCommand}" 
+            <Button Grid.Row="3" Text="Criar Catalogo" Command="{Binding SubmeterCatalogoCommand}" 
                 BackgroundColor="#0000AF" FontFamily="RobotoBold" TextColor="White" FontAttributes="Bold" FontSize="20"
                 HeightRequest="60" HorizontalOptions="Fill"/>
 

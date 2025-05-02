@@ -144,7 +144,7 @@ namespace Tronzelas.Server.Controllers
                         LoteTipodecarro = form["Tipodecarro"]!,
                         LoteTipodemotor = form["Tipodemotor"]!,
                         LoteEstadodoveiculo = form["Estadodoveiculo"]!,
-                        LoteCatalogoFk = 1,
+                        LoteCatalogoFk = int.Parse(form["CatalogoFk"]!),
                         LoteVendedorFk = int.Parse(form["VendedorFk"]!),
                     },
                     Files =  form.Files.ToList()

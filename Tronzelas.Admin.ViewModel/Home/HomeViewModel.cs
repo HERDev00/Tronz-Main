@@ -65,8 +65,9 @@ public class HomeViewModel : BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
-            }
+                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+                Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoId > 1));
+                }
         }
     }
 
