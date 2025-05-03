@@ -1,7 +1,9 @@
 ﻿using Tronzelas.Admin.View.Home;
 using Tronzelas.Admin.View.Configuracoes;
 using Tronzelas.Admin.View.ValidarLotes; 
-using Tronzelas.Admin.View.Lotes;  
+using Tronzelas.Admin.View.Lotes;
+using Tronzelas.Admin.View.BanirClienteView;
+
 
 namespace Tronzelas.Admin.Main;
 
@@ -22,6 +24,7 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(nameof(CriarCatalogoView), typeof(CriarCatalogoView));
 		Routing.RegisterRoute(nameof(CatalogoView), typeof(CatalogoView));
 		Routing.RegisterRoute(nameof(LoteView), typeof(LoteView));
+		Routing.RegisterRoute(nameof(BanirClienteView), typeof(BanirClienteView));
 		
 	}
 
