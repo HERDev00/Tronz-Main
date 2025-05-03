@@ -31,13 +31,11 @@
         </VerticalStackLayout>
         
        
-        <Border  Grid.Row="1" Padding="10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
-            HeightRequest="40" Margin="20">
+        <Border  Grid.Row="1" Padding="10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" >
          <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
-                PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"
+                PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="20"
                 Text="{Binding CatalogosSearch}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                SearchCommandParameter="{Binding CatalogosSearch}">
-        </SearchBar>
+                SearchCommandParameter="{Binding CatalogosSearch}"/>
         </Border>
 
         <CollectionView Grid.Row="2"  

@@ -151,8 +151,8 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if(string.IsNullOrEmpty(lote.Loteres.LoteNotas)) return "Erro: Descreva as condições do veiculo";
         if(string.IsNullOrEmpty(lote.Loteres.LoteEstadodoveiculo)) return "Erro: Informe se o veiculo está em leilão ou se já foi leiloado";
         if(lote.Files is null) return "Erro: Selecione as fotos do veiculo";
-        if(lote.Loteres.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
-        if(lote.Loteres.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
+        //if(lote.Loteres.LoteCatalogoFk < 1) return "Erro: Informe o catalogo do veiculo";
+        //if(lote.Loteres.LoteVendedorFk < 1) return "Erro: Informe o vendedor do veiculo";
         
         var Lote = await _repository.BuscarLote(new LoteModel { Id = lote.Loteres.LoteId, Matricula = lote.Loteres.LoteMatricula });
         if(Lote is not null) return "Erro: Este lote já foi cadastrado";

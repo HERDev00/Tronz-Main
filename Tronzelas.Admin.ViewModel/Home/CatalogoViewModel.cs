@@ -72,6 +72,18 @@ public class CatalogoViewModel() : BindableObject
         }
     }
 
+    private ObservableCollection<LoteDTO> lotesValidos { get; set; } = [];
+    public ObservableCollection<LoteDTO> LotesValidos
+    {
+        get => lotesValidos;
+        set
+        {
+            lotesValidos = value;
+            OnPropertyChanged(nameof(LotesValidos));
+        }
+    }
+    
+
     public ICommand ListarLotesCommand => new Command(async () =>
     {
         await Listar();
@@ -98,16 +110,35 @@ public class CatalogoViewModel() : BindableObject
 
     }
     
-     public ICommand PesquisarCatalogosCommand => new Command(async () =>
+     public ICommand ListarLotesValidosCommand => new Command(async () =>
     {
-        await Pesquisar();
-        if(string.IsNullOrEmpty(LotesSearch))
-        {
-            await Listar();
-        }
+        await ListarLotesValidos();
       
     });
 
+
+     private async Task ListarLotesValidos()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                LotesValidos = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == 1 && l.LoteStatus == true));
+            }
+        }
+    }
+
+   public ICommand PesquisarLotesCommand => new Command(async () =>
+    {
+        await Pesquisar();
+        if (string.IsNullOrEmpty(LotesSearch))
+        {
+            await Listar();
+        }
+    });
      private async Task Pesquisar()
     {
         var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
@@ -142,9 +173,10 @@ public class CatalogoViewModel() : BindableObject
         }
     });
 
-    public ICommand GotoAdicionarLoteView => new Command(async () =>
+    public ICommand GotoCriarLoteView => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("AdicionarLoteView");
+        var CatalogoIdJson = JsonSerializer.Serialize(Catalogo.CatalogoId);
+        await Shell.Current.GoToAsync($"CriarLoteView?CatalogoIdJson={Uri.EscapeDataString(CatalogoIdJson)}");
     });
 
 

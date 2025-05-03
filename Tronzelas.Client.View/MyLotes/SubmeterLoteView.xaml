@@ -279,16 +279,17 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -60" StrokeShape="RoundRectangle 5" WidthRequest="318" HeightRequest="120"> 
-                    <Entry Text="{Binding Lote.LoteNotas}" 
+                    <Editor Text="{Binding Lote.LoteNotas}" 
                         FontSize="16"
+                        AutoSize="TextChanges"
                         FontFamily="Roboto"
                         TextColor="Black"
-                        HorizontalOptions="Start"
+                        HorizontalOptions="Fill"
                         VerticalOptions="Start"
-                        Placeholder="Descrição"
+                        Placeholder="Notas"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="210"
-                        WidthRequest="280"/>
+                        HeightRequest="120"
+                        WidthRequest="300"/>
                 </Border>
             </VerticalStackLayout>
         </Grid>

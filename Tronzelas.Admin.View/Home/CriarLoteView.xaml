@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.Home.CriarLoteView"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#FAFAFA"
+             Title="CriarLoteView">
+             
+   <ContentPage.BindingContext>
+        <vm:CriarLoteViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+    <Grid RowDefinitions="Auto, *, Auto, *, Auto" Padding="40, 20" RowSpacing="20">
+
+       <!-- Linha de Indice 0 -->
+
+       <Grid Grid.Row="0"
+            ColumnSpacing="30"
+            VerticalOptions="Center"
+            HorizontalOptions="Fill">
+
+            <Button Text="←"       
+                BackgroundColor="Transparent"
+                TextColor="#000000"
+                FontSize="35"
+                FontFamily="RobotoBold"
+                FontAttributes="Bold"
+                HorizontalOptions="Start"
+                Command="{Binding GoBackCommand}"/>
+                
+            <Label Text="Criar Lote" 
+                    FontSize="32"
+                    FontFamily="RobotoBold"
+                    TextColor="Black"
+                   HorizontalOptions="Center"/>
+        </Grid>
+
+        
+        <!-- Linha de Indice 1 -->
+
+     <Grid Grid.Row="1" RowDefinitions="200, auto" HorizontalOptions="Fill" >
+        <CollectionView   
+            ItemsSource="{Binding Fotos}"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            SelectionMode="Single"
+            SelectedItem="{Binding Foto}"
+            ItemsUpdatingScrollMode="KeepItemsInView"
+            Margin="20">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout  Orientation="Horizontal"  
+                           ItemSpacing="3"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFit"
+                             HeightRequest="200" WidthRequest="500" HorizontalOptions="Center">
+                             <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
+                             </Image.GestureRecognizers>
+                        </Image>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                    <StackLayout>
+                        <Label Text="Nenhuma foto selecionada" 
+                            FontSize="16"
+                            FontFamily="Roboto"
+                            TextColor="#6B7280"
+                            HorizontalOptions="Center"/>
+                    </StackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <Image Source="fotoadd.jpg" 
+                    Grid.Row="1"
+                    Aspect="AspectFit" 
+                    HorizontalOptions="Center"
+                    HeightRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+        </Grid>
+
+        <!-- Linha de Indice 2 -->
+         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  
+             HorizontalOptions="Center" Grid.Row="2">
+            
+            <VerticalStackLayout Grid.Row="0" HorizontalOptions="Fill">
+                <Label Text="Marca" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"
+                    Padding="5"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteMarca}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Fill"
+                        Placeholder="Marca"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" >
+                <Label Text="Modelo" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"
+                    Padding="5"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteModelo}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Modelo"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"
+                        />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="2"  Spacing="5" >
+                <Label Text="Matricula" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteMatricula}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Matricula"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="3" Spacing="5">
+                <Label Text="Cor" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteCor}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Cor"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="4" Spacing="5">
+                <Label Text="Mudanças" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteMudancas}"
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Mudanças"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="5" Spacing="5">
+                <Label Text="Tipo de Motor" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteTipodemotor}"
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Tipo de Motor"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="6" Spacing="5">
+                <Label Text="Tipo de Carro" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteTipodecarro}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Tipo de Carro"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="7" Spacing="5">
+                <Label Text="Estado do Veículo" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteEstadodoveiculo}"
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Estado do Veículo"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="8" Spacing="5">
+            <Label Text="Fabricante" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LoteFabricante}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Fabricante"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="9" Spacing="5">
+            <Label Text="Preço" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Entry Text="{Binding Lote.LotePrecobase}" 
+                        Keyboard="Numeric"
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        Placeholder="Preço"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="10" Spacing="5">
+            <Label Text="Notas" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border  StrokeShape="RoundRectangle 5"  VerticalOptions="Fill" HorizontalOptions="Fill"> 
+                    <Editor Text="{Binding Lote.LoteNotas}" 
+                        FontSize="16"
+                        AutoSize="TextChanges"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Start"
+                        Placeholder="Notas"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="120"
+                        WidthRequest="300"
+                        />
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+
+
+        <!-- Linha de Indice 3 -->
+
+         
+        <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 15 1 10 10" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
+            <Button Grid.Row="3" Text="Criar Lote" Command="{Binding SubmeterLoteCommand}" 
+                BackgroundColor="#0000AF" FontFamily="RobotoBold" TextColor="White" FontAttributes="Bold" FontSize="20"
+                HeightRequest="60" HorizontalOptions="Fill"/>
+
+        </Border> 
+
+        
+    </Grid>
+
+    </ScrollView>
+</ContentPage>
