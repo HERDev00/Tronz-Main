@@ -8,7 +8,7 @@ public partial class LoteView : ContentPage
 	{
 		InitializeComponent();
 	}
-	protected override void OnAppearing()
+	protected override void OnAppearing() 
     {
         base.OnAppearing();
 		var vm = (LoteViewModel)BindingContext;

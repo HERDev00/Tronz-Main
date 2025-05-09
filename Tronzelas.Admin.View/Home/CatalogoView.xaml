@@ -12,7 +12,7 @@
         <vm:CatalogoViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto, 30"  RowSpacing="10">
+    <Grid RowDefinitions="Auto, Auto, *, Auto, 100 " Padding="0,0,0,10" RowSpacing="10">
 
         <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
                 <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
@@ -127,7 +127,7 @@
         </CollectionView>
 
 
-        <VerticalStackLayout Grid.Column="1" VerticalOptions="Start" HorizontalOptions="Center">
+        <VerticalStackLayout Grid.Column="1" VerticalOptions="Start" HorizontalOptions="End">
             <Label Text="Adicionar ao Catálogo:" 
                 FontSize="20"
                 FontFamily="RobotoBold"
@@ -139,7 +139,7 @@
                 SelectionMode="Single" 
                 SelectedItem="{Binding LoteValido}"
                 ItemsUpdatingScrollMode="KeepItemsInView"
-                HorizontalOptions="Start">
+                HorizontalOptions="End">
                 <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
                             ItemSpacing="20"/>
@@ -226,18 +226,18 @@
             </CollectionView>
             </VerticalStackLayout>
         </Grid>
-        <Grid Grid.Row="4" ColumnDefinitions="Auto, Auto" HorizontalOptions="Center">
+        <Grid Grid.Row="4" Grid.ColumnSpan="3" HorizontalOptions="Fill" VerticalOptions="End" Padding="20">
 
             <Button Text="Gerir Lotes"
                     Command="{Binding GerirLotesCommand}"
                     FontFamily="RobotoBold" 
                     HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    IsVisible="{Binding !GerirLotes}"/>
+                    VerticalOptions="Center"/>
                     
-            <Image Source="add.png" Grid.Column="1" 
+            <Image Source="add.png" 
                 Aspect="AspectFit" 
-                HorizontalOptions="End">
+                HorizontalOptions="End"
+                HeightRequest="35" WidthRequest="35">
                 <Image.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding GotoCriarLoteView}" />
                 </Image.GestureRecognizers>

@@ -28,10 +28,10 @@
             </Grid>
         
         <!-- Main Content -->
-        <Grid ColumnDefinitions="1000,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" 
-              RowSpacing="10" Grid.Row="1" Padding="0,0,0,10">
+        <Grid ColumnDefinitions="900,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" 
+              RowSpacing="10" Grid.Row="1" Padding="0,10,0,10">
 
-            <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="1" HorizontalOptions="Start" VerticalOptions="Fill">
+            <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="0" HorizontalOptions="Start" VerticalOptions="Fill">
                 <!-- Car Image Gallery -->
                 <CollectionView HeightRequest="250" ItemsSource="{Binding Lote.Fotos}">
                     <CollectionView.ItemsLayout>
@@ -125,7 +125,7 @@
                 </Grid>
                 
               <Grid Grid.Row="2" Padding="20" BackgroundColor="White">
-              <Button Text="Entrar no Leilão" 
+              <Button Text="Acompanhar Leilão" 
                      BackgroundColor="#0000A4"
                      TextColor="White"
                      FontAttributes="Bold"
@@ -141,7 +141,7 @@
                <!-- Footer with Auction Button -->
         
         <VerticalStackLayout Grid.Column="1" VerticalOptions="Start" HorizontalOptions="End">
-            <Label Text="Outros lotes:" 
+            <Label Text="Lotes Relacionados:" 
                 FontSize="20"
                 FontFamily="RobotoBold"
                 TextColor="Black"

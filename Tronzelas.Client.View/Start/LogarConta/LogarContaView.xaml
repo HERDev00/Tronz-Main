@@ -87,7 +87,6 @@
                 <Button Text="Logar" Command="{Binding LogarCommand}" 
                     BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
                     HeightRequest="50" WidthRequest="276"/>
-
             </Border> 
             <HorizontalStackLayout Spacing="3" HorizontalOptions="Center" Grid.Row="3">
                 <Label Text="Novo na Tronzelas?" 

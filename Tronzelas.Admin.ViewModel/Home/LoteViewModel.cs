@@ -35,6 +35,8 @@ readonly HttpClient client = new();
         {
             lote = value;
             OnPropertyChanged(nameof(Lote));
+            Lotes = new ObservableCollection<LoteDTO>
+            (LotesResult!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk && l.LoteId != Lote.LoteId));
         }
     }
     private ObservableCollection<LoteDTO> lotes { get; set; } = [];
@@ -47,11 +49,21 @@ readonly HttpClient client = new();
             OnPropertyChanged(nameof(Lotes));
         }
     }
+    private ObservableCollection<LoteDTO> lotesResult { get; set; } = [];
+    public ObservableCollection<LoteDTO> LotesResult
+    {
+        get => lotesResult;
+        set
+        {
+            lotesResult = value;
+            OnPropertyChanged(nameof(LotesResult));
+        }
+    }
 
    
     public ICommand GetLoteCommand => new Command(async () =>
     {
-        await Get();
+        await Get();    
     });
 
     private async Task Get()
@@ -65,14 +77,17 @@ readonly HttpClient client = new();
                 Lote = await JsonSerializer.DeserializeAsync<LoteDTO>(responseStream, options);
             }
         }
+
         var url1 = $"{UrlPath.BaseUrlPath}/listar/lotes";
         var Response1 = await client.GetAsync(url1);
         if (Response1.IsSuccessStatusCode)
         {
             using var responseStream = await Response1.Content.ReadAsStreamAsync();
-            var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
-            Lotes = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk));
+            LotesResult = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+            Lotes = new ObservableCollection<LoteDTO>
+            (LotesResult!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk && l.LoteId != Lote.LoteId));
         }
+        
 
     }
 
@@ -86,6 +101,14 @@ readonly HttpClient client = new();
         {
             var LoteIdJson = JsonSerializer.Serialize(Lote.LoteId);
             await Shell.Current.GoToAsync($"LoteView/LeilaoView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+        }
+    });
+    public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
+    {
+        if(id > 0)
+        {
+            var LoteIdJson = JsonSerializer.Serialize(id);
+            await Shell.Current.GoToAsync($"LoteView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
     });
 
