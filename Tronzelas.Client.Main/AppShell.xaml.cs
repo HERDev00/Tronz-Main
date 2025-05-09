@@ -23,7 +23,6 @@ public partial class AppShell : Shell
 	}
 	private void RegistrarRotas()
 	{
-		
 		Routing.RegisterRoute(nameof(LeilaoView), typeof(LeilaoView));
 		Routing.RegisterRoute(nameof(MyLotesView), typeof(MyLotesView));
 		Routing.RegisterRoute(nameof(SubmeterLoteView), typeof(SubmeterLoteView));

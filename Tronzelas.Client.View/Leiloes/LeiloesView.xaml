@@ -13,23 +13,19 @@
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, Auto, *, Auto">
-       <VerticalStackLayout Grid.Row="0" Spacing="-5">
         
-            <Grid BackgroundColor="White" HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 5">
-                <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="60" WidthRequest="70" HorizontalOptions="Start"/>
-                <Image Source="lot.png" Grid.Column="1" HeightRequest="30" WidthRequest="30" HorizontalOptions="End">
+            <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+                <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" />
+                    <Label Text="Leilões" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+                <Image Source="lot.png" WidthRequest="30" HeightRequest="30" 
+                    HorizontalOptions="End" VerticalOptions="Center" >
                     <Image.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding GotoMyLotesView}" />
                     </Image.GestureRecognizers>
-                </Image>
-            </Grid>
-
-            <Line X1="0" X2="600" Stroke="#000000" Opacity="0.5" StrokeThickness="1">
-                <Line.Shadow>
-                <Shadow  Offset="0,2" Brush="#000000" Radius="4" Opacity="1" />
-            </Line.Shadow>
-            </Line>
-        </VerticalStackLayout>
+                    </Image>
+            </Grid> 
         
         <StackLayout Grid.Row="1" Padding="30, 10" >
            

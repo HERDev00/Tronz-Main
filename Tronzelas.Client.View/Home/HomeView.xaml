@@ -13,31 +13,27 @@
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, Auto, *, Auto">
-       <VerticalStackLayout Grid.Row="0" Spacing="-5">
-            <Grid BackgroundColor="White" HorizontalOptions="Fill" ColumnDefinitions="*, Auto" Padding="20, 5">
-                <Image Source="tronz_logo.png" Grid.Column="0" HeightRequest="60" WidthRequest="70" HorizontalOptions="Start"/>
-                <Image Source="lot.png" Grid.Column="1" HeightRequest="30" WidthRequest="30" HorizontalOptions="End">
+      <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+                <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" />
+                    <Label Text="Home" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+                <Image Source="lot.png" WidthRequest="30" HeightRequest="30" 
+                    HorizontalOptions="End" VerticalOptions="Center">
                     <Image.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding GotoMyLotesView}" />
                     </Image.GestureRecognizers>
-                </Image>
-            </Grid>
-
-            <Line X1="0" X2="600" Stroke="#000000" Opacity="0.5" StrokeThickness="1">
-                <Line.Shadow>
-                <Shadow  Offset="0,2" Brush="#000000" Radius="4" Opacity="1" />
-            </Line.Shadow>
-            </Line>
-        </VerticalStackLayout>
+                    </Image>
+            </Grid> 
         
        
-        <Border  Grid.Row="1" Padding="10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
-            HeightRequest="40" Margin="20">
-         <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
-                PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"
-                Text="{Binding CatalogosSearch}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                SearchCommandParameter="{Binding CatalogosSearch}">
-        </SearchBar>
+        <Border  Grid.Row="1" Padding="0" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+             Margin="20" VerticalOptions="Center" HeightRequest="40">
+            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="20"
+                        Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                        SearchCommandParameter="{Binding Search}" VerticalOptions="Fill">
+                        </SearchBar>
         </Border>
 
         <CollectionView Grid.Row="2"  
@@ -51,24 +47,25 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid Padding="20" BackgroundColor="#FAFAFA">
-                    <VerticalStackLayout Spacing="1" BackgroundColor="#FFFFFF">
-                        
-                        <Image Source="cat.jpg" Grid.Row="0" Aspect="AspectFit"/>
+                    <Grid RowDefinitions="Auto,Auto,Auto, 20" Padding="20" BackgroundColor="#FFFFFF" HorizontalOptions="Fill" VerticalOptions="Start">    
+                        <Image Source="{Binding CatalogoImagem}" Grid.Row="0" WidthRequest="250" Aspect="AspectFit"/>
                         <Label Text="{Binding CatalogoTitulo}" 
                             Grid.Row="1"
                             FontAttributes="Bold"
                             TextColor="Black"
                             HorizontalOptions="Center"/>
+                        
                         <Label Text="{Binding CatalogoData}" 
-                            Grid.Row="3"
-                            TextColor="Gray"
-                            HorizontalOptions="Center"/>
-                        <Label Text="{Binding CatalogoDescricao}" 
                             Grid.Row="2"
                             TextColor="Gray"
                             HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
+
+                            <Label Text="{Binding CatalogoDescricao}" 
+                            Grid.Row="3"
+                            LineBreakMode="TailTruncation"
+                            TextColor="Gray"
+                            HeightRequest="20"    
+                            HorizontalOptions="Center"/>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

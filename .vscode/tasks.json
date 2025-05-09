@@ -1,0 +1,33 @@
+{
+    "tasks": [
+        {
+            "type": "maui",
+            "targetFramework": "net8.0-android",
+            "configuration": "Debug",
+            "project": "C:\\Users\\herhg.DESKTOP-PJCMOM9\\Documents\\Tronz-Main\\Tronzelas.Client.Main\\Tronzelas.Client.Main.csproj",
+            "problemMatcher": [
+                "$msCompile",
+                "maui-problem-matcher-location",
+                "maui-problem-matcher",
+                "maui-problem-matcher-location-multiline",
+                "maui-problem-matcher-multiline"
+            ],
+            "label": "maui: Build"
+        },
+
+        {
+            "type": "maui",
+            "targetFramework": "net8.0-windows10.0.19041.0",
+            "configuration": "Debug",
+            "project": "C:\\Users\\herhg.DESKTOP-PJCMOM9\\Documents\\Tronz-Main\\Tronzelas.Admin.Main\\Tronzelas.Admin.Main.csproj",
+            "problemMatcher": [
+                "$msCompile",
+                "maui-problem-matcher-location",
+                "maui-problem-matcher",
+                "maui-problem-matcher-location-multiline",
+                "maui-problem-matcher-multiline"
+            ],
+            "label": "maui: Build"
+        }
+    ]
+}

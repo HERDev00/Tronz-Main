@@ -12,30 +12,16 @@
         <vm:MyLotesViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="30, Auto, *, Auto"  Padding="20, 5" RowSpacing="10">
+    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10">
 
-        <HorizontalStackLayout Grid.Row="1"
-            Spacing="60"
-            VerticalOptions="Center">
-            <HorizontalStackLayout.Shadow>
-                <Shadow Offset="0,2" Radius="4" Opacity="0.25" />
-            </HorizontalStackLayout.Shadow>
-
-        <Button Text="← Voltar"       
-            BackgroundColor="Transparent"
-            TextColor="#0000A4"
-            FontAttributes="Bold"
-            HorizontalOptions="Start"
-            Command="{Binding GoBackCommand}"/>
-        
-        <Label Text="Meus Lotes" 
-                FontSize="32"
-                FontFamily="RobotoBold"
-                TextColor="Black"
-                HorizontalOptions="Center"/>
-        </HorizontalStackLayout>
-
-        <CollectionView Grid.Row="2"  
+        <Grid BackgroundColor="#ffffff" Padding="5">
+                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                    <Label Text="Meus Lotes" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+            </Grid>  
+         <Grid HorizontalOptions ="Fill" VerticalOptions="Fill" Padding="5" Grid.Row="2">
+        <CollectionView  
             ItemsSource="{Binding Lotes}"  
             SelectionMode="Single"
             SelectedItem="{Binding Lote}"
@@ -46,40 +32,74 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                   <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
-                        HeightRequest="100"> 
-                    <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
-                        <Image Source="{Binding Fotos[0]}" Grid.Column="0" Aspect="AspectFill"/>
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <HorizontalStackLayout>
-                            <Label Text="Lot: "  
-                                FontSize="16"
-                                FontFamily="Roboto"
-                                TextColor="Gray"/> 
-                            <Label Text="{Binding LoteId}"
-                                FontSize="16"
-                                FontFamily="Roboto"
-                                TextColor="Black"/>
-                            </HorizontalStackLayout>
-                                    
-                                <Label Text="PREÇO BASE: "  
-                                    FontSize="14"
-                                    FontFamily="Roboto"
-                                    TextColor="Gray"/> 
-                            <HorizontalStackLayout>
-                                <Label Text="{Binding LotePrecoBase}" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    TextColor="Black"/>
-                                <Label Text=" Kz" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    TextColor="Black"/>    
-                        </HorizontalStackLayout>
-                        </VerticalStackLayout>
-                    </Grid>
-                    </Border>
+                   <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" HorizontalOptions="Fill"> 
+                            <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
+                                
+                                <!-- Imagem do Lote -->
+                                <Image Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
 
+                                <!-- Informações do Lote -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="10">
+                                    
+                                    <!-- ID do Lote -->
+                                    <HorizontalStackLayout>
+                                        <Label Text="Lot: "
+                                            FontSize="16"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/> 
+                                        <Label Text="{Binding LoteId}"
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"/>
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout>
+                                        <Label Text="Marca:" 
+                                            FontSize="18"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/>
+                                        <Label Text="{Binding LoteMarca}" 
+                                            FontSize="18"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"
+                                            Margin="5,0,0,0"/>
+                                    </HorizontalStackLayout>
+                                    
+                                    <HorizontalStackLayout>
+                                        <Label Text="Modelo:" 
+                                            FontSize="16"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/>
+                                        <Label Text="{Binding LoteModelo}" 
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"
+                                            Margin="5,0,0,0"/>
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="4">
+
+    
+                                        <Label Text="Preço Base: "
+                                            FontSize="16"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/>
+
+                                        <Label Text="{Binding LotePrecobase}" 
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"/>
+
+                                        <Label Text="Kz" 
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"/>
+
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                         </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>
@@ -90,6 +110,7 @@
                 </Grid>
             </CollectionView.EmptyView>
         </CollectionView>
+            </Grid>
 
         <Image Source="add.png" Grid.Row="3" 
             Aspect="AspectFit" 

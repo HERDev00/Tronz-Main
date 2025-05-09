@@ -41,14 +41,14 @@ public class HomeViewModel: BindableObject
         }
     }
 
-    private string catalogosSearch = String.Empty;
-    public string CatalogosSearch
+    private string search = String.Empty;
+    public string Search
     {
-        get => catalogosSearch;
+        get => search;
         set
         {
-            catalogosSearch = value;
-            OnPropertyChanged(nameof(CatalogosSearch));
+            search = value;
+            OnPropertyChanged(nameof(Search));
         }
     }
 
@@ -65,7 +65,8 @@ public class HomeViewModel: BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+                Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoId > 1));
             }
         }
     }
@@ -74,7 +75,7 @@ public class HomeViewModel: BindableObject
      public ICommand PesquisarCatalogosCommand => new Command(async () =>
     {
         await Pesquisar();
-        if(string.IsNullOrEmpty(CatalogosSearch))
+        if(string.IsNullOrEmpty(Search))
         {
             await Listar();
         }
@@ -90,7 +91,7 @@ public class HomeViewModel: BindableObject
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
                 Catalogos = new ObservableCollection<CatalogoDTO>
-                (result!.Where(c => c.CatalogoTitulo.ToLower().Contains(CatalogosSearch.ToLower())));
+                (result!.Where(c => c.CatalogoTitulo.ToLower().Contains(Search.ToLower())));
             }
         }
     }

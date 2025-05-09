@@ -86,6 +86,7 @@ public class SubmeterLoteViewModel(): BindableObject
                 { new StringContent(Lote.LoteCor), "Cor" },
                 { new StringContent(Lote.LotePrecobase.ToString()), "Precobase" },
                 { new StringContent(Lote.LoteNotas), "Notas" },
+                { new StringContent(1.ToString()), "CatalogoFk" },
                 { new StringContent(id), "VendedorFk" },
             };
             /* --------------------------------------------------------------------------------------------------- */

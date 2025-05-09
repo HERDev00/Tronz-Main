@@ -31,7 +31,7 @@ public class LoteDTO
 
     public int LoteVendedorFk {get; set;}
     
-    public int LoteCatalogoFk {get; set;}
+    public int LoteCatalogoFk {get; set;} 
     
     public bool LoteStatus { get; set; } = false;
 

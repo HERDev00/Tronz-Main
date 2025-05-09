@@ -45,7 +45,6 @@ public class ClienteService: IClienteService
         if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
         if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
-        if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
         if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
         if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
@@ -63,7 +62,7 @@ public class ClienteService: IClienteService
             Nome = cliente.ClienteNome,
             Telefone = cliente.ClienteTelefone,
             Email = cliente.ClienteEmail,
-            Avatar = cliente.ClienteAvatar,
+            Avatar = "avatar.jpg",
             Senha = cliente.ClienteSenha,
             BI = cliente.ClienteBI,
             Imgbiback = cliente.Imgbiback.FileName,
@@ -85,7 +84,7 @@ public class ClienteService: IClienteService
                 Directory.CreateDirectory(fullpath);
             }
 
-            IEnumerable<IFormFile>? Files = new List<IFormFile> { cliente.Imgbiback, cliente.Imgbifront, cliente.Imgrosto };
+            IEnumerable<IFormFile>? Files = new List<IFormFile> {  cliente.Imgbiback, cliente.Imgbifront, cliente.Imgrosto };
             foreach (var item in Files)
             {
                 string caminhoArquivo = Path.Combine(fullpath, item.FileName);
@@ -133,31 +132,40 @@ public class ClienteService: IClienteService
         return null;
     }
 
-    public async Task<string> EditarPerfil(ClienteDTO cliente)
+    public async Task<string> EditarPerfil(ClienteCadastrarDTO cliente)
     {
         if (cliente is null) return "Erro: Digite o dados do usuario.";
-        if (string.IsNullOrEmpty(cliente.ClienteNome)) return "Nome é obrigatório.";
-        if (string.IsNullOrEmpty(cliente.ClienteEmail)) return "Email é obrigatório.";   
-        if (string.IsNullOrEmpty(cliente.ClienteTelefone)) return "Telefone é obrigatório.";
-        if (string.IsNullOrEmpty(cliente.ClienteAvatar)) return "Avatar é obrigatório.";
-        if (string.IsNullOrEmpty(cliente.ClienteSenha)) return "Senha é obrigatória.";
-        if (string.IsNullOrEmpty(cliente.ClienteBI)) return "BI é obrigatório.";
-        if (string.IsNullOrEmpty(cliente.ClientePais)) return "País é obrigatório.";
-        
 
         var c = await _repository.BuscarCliente(new ClienteModel() { Id = cliente.ClienteId });
         if (c is null) return "Erro: Cliente não encontrado.";
 
-        c.Nome = cliente.ClienteNome;
-        c.Telefone = cliente.ClienteTelefone;
-        c.Email = cliente.ClienteEmail;
-        c.Avatar = cliente.ClienteAvatar;
-        c.Senha = cliente.ClienteSenha;
-        c.BI = cliente.ClienteBI;
-        c.Pais = cliente.ClientePais;
-        //Tem necessidade de editar as fotos do bi, front back?
+        if (!string.IsNullOrEmpty(cliente.ClienteNome)) c.Nome = cliente.ClienteNome;
+        if (!string.IsNullOrEmpty(cliente.ClienteEmail)) c.Email = cliente.ClienteEmail;
+        if (!string.IsNullOrEmpty(cliente.ClienteTelefone)) c.Telefone = cliente.ClienteTelefone;
+        if (cliente.ClienteAvatar is not null) c.Avatar = cliente.ClienteAvatar.FileName;
+        if (!string.IsNullOrEmpty(cliente.ClienteSenha)) c.Senha = cliente.ClienteSenha;
+        if (!string.IsNullOrEmpty(cliente.ClienteBI)) c.BI = cliente.ClienteBI;
+        if (!string.IsNullOrEmpty(cliente.ClientePais)) c.Pais = cliente.ClientePais;
         
-        return await _repository.EditarPerfil(c);
+        var response = await _repository.EditarPerfil(c); 
+        if (response.Contains("Sucesso"))
+        {
+            string fullpath = Path.Combine(Storage, "Usuario", c.Nome);
+
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+            if(cliente.ClienteAvatar is not null)
+            {
+                string caminhoArquivo = Path.Combine(fullpath, cliente.ClienteAvatar.FileName);
+                await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+                await cliente.ClienteAvatar.CopyToAsync(stream);
+
+            }   
+        }
+        return response;
+
     }
 
     public async Task<string?> EliminarConta(int id)

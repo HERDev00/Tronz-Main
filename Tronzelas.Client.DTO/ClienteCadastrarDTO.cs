@@ -8,7 +8,7 @@ namespace Tronzelas.Client.DTO
     public string ClienteNome {get; set;} = string.Empty; 
     public string ClienteEmail {get; set;} = string.Empty;
     public string ClienteTelefone {get; set;} = string.Empty;
-    public string ClienteAvatar {get; set;} = string.Empty;
+    public IFormFile? ClienteAvatar {get; set;}
     public string ClienteSenha {get; set;} = string.Empty;
     public string ClienteBI {get; set;} = string.Empty;
     public string ClientePais {get; set;}= string.Empty;

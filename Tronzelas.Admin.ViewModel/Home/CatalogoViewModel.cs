@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
@@ -9,10 +10,11 @@ namespace Tronzelas.Admin.ViewModel.Home;
 
 [QueryProperty(nameof(CatalogoIdJson), "catalogoIdJson")]
 
-public class CatalogoViewModel() : BindableObject
+public class CatalogoViewModel : BindableObject
 {
     readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
+    
 
     private CatalogoDTO catalogo = new();
     public CatalogoDTO Catalogo
@@ -32,7 +34,64 @@ public class CatalogoViewModel() : BindableObject
         set
         {
             lote = value;
-            GotoLoteViewCommand.Execute(Lote.LoteId);
+            if (GerirLotes is true)
+            {
+                AdicionarAoCatalogoCommand.Execute(Lote.LoteId);
+            }
+            else
+            { 
+                GotoLoteViewCommand.Execute(Lote.LoteId);
+                
+            }
+        }
+    }
+    
+    private LoteDTO lotevalido = new();
+    public LoteDTO LoteValido
+    {
+        get => lotevalido;
+        set
+        {
+            lote = value;
+            if (GerirLotes is true)
+            {
+                AdicionarAoCatalogoCommand.Execute(Lote.LoteId);
+            }
+            else
+            { 
+               GotoLoteViewCommand.Execute(Lote.LoteId);
+            }
+        }
+    }
+    private ObservableCollection<LoteDTO> lotes { get; set; } = [];
+    public ObservableCollection<LoteDTO> Lotes
+    {
+        get => lotes;
+        set
+        {
+            lotes = value;
+            OnPropertyChanged(nameof(Lotes));
+        }
+    }
+
+    private ObservableCollection<LoteDTO> lotesValidos { get; set; } = [];
+    public ObservableCollection<LoteDTO> LotesValidos
+    {
+        get => lotesValidos;
+        set
+        {
+            lotesValidos = value;
+            OnPropertyChanged(nameof(LotesValidos));
+        }
+    }
+    private bool gerirlotes = false;
+    public bool GerirLotes
+    {
+        get => gerirlotes;
+        set
+        {
+            gerirlotes = value;
+            OnPropertyChanged(nameof(GerirLotes));
         }
     }
 
@@ -46,6 +105,27 @@ public class CatalogoViewModel() : BindableObject
             OnPropertyChanged(nameof(LotesSearch));
         }
     }
+    private string image1 = String.Empty;
+    public string Image1
+    {
+        get => image1;
+        set
+        {
+            image1 = value;
+            OnPropertyChanged(nameof(Image1));
+        }
+    }
+    private string image2 = String.Empty;
+    public string Image2
+    {
+        get => image2;
+        set
+        {
+            image2 = value;
+            OnPropertyChanged(nameof(Image2));
+        }
+    }
+   
 
     private string catalogoIdJson = string.Empty;
     public string CatalogoIdJson
@@ -61,16 +141,8 @@ public class CatalogoViewModel() : BindableObject
             }
         }
     }
-    private ObservableCollection<LoteDTO> lotes { get; set; } = [];
-    public ObservableCollection<LoteDTO> Lotes
-    {
-        get => lotes;
-        set
-        {
-            lotes = value;
-            OnPropertyChanged(nameof(Lotes));
-        }
-    }
+   
+    
 
     public ICommand ListarLotesCommand => new Command(async () =>
     {
@@ -92,41 +164,56 @@ public class CatalogoViewModel() : BindableObject
         {
             using var responseStream = await Response1.Content.ReadAsStreamAsync();
             var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
-            Lotes = new ObservableCollection<LoteDTO>
-            (result!.Where(l => l.LoteCatalogoFk == Catalogo.CatalogoId) );
+            Lotes = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == Catalogo.CatalogoId));
+            LotesValidos = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == 1 ));
         }
 
     }
     
-     public ICommand PesquisarCatalogosCommand => new Command(async () =>
+    
+
+    
+    public ICommand AdicionarAoCatalogoCommand => new Command<int>(async (int id) =>
     {
-        await Pesquisar();
-        if(string.IsNullOrEmpty(LotesSearch))
+        if (id > 0)
         {
-            await Listar();
+            var url = $"{UrlPath.BaseUrlPath}/editar/lote";
+            LoteDTO lote = Lotes.FirstOrDefault(l => l.LoteId == id);
+            if (lote is null) 
+            {
+                lote = LotesValidos.FirstOrDefault(l => l.LoteId == id);
+            }
+            var json = JsonSerializer.Serialize(new LoteDTO{ LoteId = id, LoteCatalogoFk = 1 }, options);
+            if (lote.LoteCatalogoFk == 1)
+            {
+               json = JsonSerializer.Serialize(new LoteDTO{ LoteId = id, LoteCatalogoFk = Catalogo.CatalogoId }, options);
+            }
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var Response = await client.PutAsync(url, content);
+            if (Response.IsSuccessStatusCode)
+            {
+                await Listar();
+            }
+            
         }
-      
+
     });
 
-     private async Task Pesquisar()
+    public ICommand GerirLotesCommand => new Command(async () =>
     {
-        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
-        var Response = await client.GetAsync(url);
-        if (Response.IsSuccessStatusCode)
+        GerirLotes = !GerirLotes;
+        if (GerirLotes is true)
         {
-            using (var responseStream = await Response.Content.ReadAsStreamAsync())
-            {
-                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
-                Lotes = new ObservableCollection<LoteDTO>
-                (result!.Where(l => l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteMarca.ToLower().Contains(LotesSearch.ToLower()) || 
-                l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteModelo.ToLower().Contains(LotesSearch.ToLower()) ||
-                l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteMatricula.ToLower().Contains(LotesSearch.ToLower()) ||
-                l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteMarca.ToLower().Contains(LotesSearch.ToLower()) ));
-            }
+            Image1 = "adicionar.png";
+            Image2 = "eliminar.png";
+            
         }
-    }
-
-    
+        else
+        {
+           Image1 = "";
+           Image2 = "";
+        }
+    });
 
     public ICommand GoBackCommand => new Command(async () =>
     {
@@ -142,9 +229,10 @@ public class CatalogoViewModel() : BindableObject
         }
     });
 
-    public ICommand GotoAdicionarLoteView => new Command(async () =>
+    public ICommand GotoCriarLoteView => new Command(async () =>
     {
-        await Shell.Current.GoToAsync("AdicionarLoteView");
+        var CatalogoIdJson = JsonSerializer.Serialize(Catalogo.CatalogoId);
+        await Shell.Current.GoToAsync($"CriarLoteView?CatalogoIdJson={Uri.EscapeDataString(CatalogoIdJson)}");
     });
 
 
