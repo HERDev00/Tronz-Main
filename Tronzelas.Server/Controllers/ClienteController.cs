@@ -39,7 +39,7 @@ namespace Tronzelas.Server.Controllers
                     ClienteSenha = form["Senha"]!,
                     ClientePais = form["Pais"]!,
                     ClienteBI = form["BI"]!,
-                    ClienteAvatar = "avatar.jpg",
+                    ClienteEstadoconta = false,
                     // Documentos anexados
                     Imgrosto = form.Files.GetFile("Rosto"),
                     Imgbifront = form.Files.GetFile("BilheteFrente"),
@@ -78,7 +78,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         [HttpPut, Route("/editar/perfil")]
-        public async Task<IActionResult> EditarPerfil(ClienteDTO cliente)
+        public async Task<IActionResult> EditarPerfil(ClienteCadastrarDTO cliente)
         {
             var response = await _cliente.EditarPerfil(cliente);
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);

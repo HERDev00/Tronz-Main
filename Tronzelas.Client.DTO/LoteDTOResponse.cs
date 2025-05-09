@@ -5,6 +5,7 @@ namespace Tronzelas.Client.DTO;
 public class LoteDTOResponse
 {
     public int LoteId { get; set; }
+ 
     public string LoteMarca { get; set; } = string.Empty;
 
     public string LoteTipodecarro { get; set; } = string.Empty;
@@ -21,7 +22,7 @@ public class LoteDTOResponse
 
     public string  LoteCor { get; set; } = string.Empty;
 
-    public double LotePrecobase  { get; set; } = 0;
+    public double LotePrecobase { get; set; }
 
     public string LoteNotas {get; set;} = string.Empty;
 
@@ -29,7 +30,9 @@ public class LoteDTOResponse
 
     public int LoteVendedorFk {get; set;}
     
-    public int LoteCatalogoFk {get; set;}
+    public int LoteCatalogoFk {get; set;} 
+    
+    public bool LoteStatus { get; set; } = false;
 
     
 }

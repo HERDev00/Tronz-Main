@@ -66,53 +66,7 @@ namespace Tronzelas.Server.Controllers
             
         }
 
-        
-        [HttpPut, Route("/banir/usuario")]
-        public async Task<IActionResult> BanirUsuario(int id)
-        {
-            if(id < 1) return BadRequest("Erro: Informe o id do usuário!");
-             
-            var resp = await _service.BanirUsuario(id);
 
-            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
-        }
-
-        [HttpPut, Route("/iniciar/leilao")]
-        public async Task<IActionResult> IniciarLeilao(int id)
-        {
-            if(id < 1) return BadRequest("Erro: Informe o id do leilão");
-
-            var resp = await _service.IniciarLeilao(id);
-
-            if(resp.Contains("Sucesso"))
-            {
-                var mensagem = $"Leilão iniciado com sucesso!";
-                await _lance.Clients.Group(id.ToString()).SendAsync("ReceberNotificacao", mensagem);
-                return StatusCode(200, resp);
-            } 
-            return StatusCode(404, resp);
-        }
-
-        [HttpPut, Route("/fechar/leilao")]
-        public async Task<IActionResult> FecharLeilao(int idLeilao)
-        {
-
-            if(idLeilao < 1) return BadRequest("Erro: Informe o id do leilão!");
-
-            var resp = await _service.FecharLeilao(idLeilao);
-
-             if(resp.Contains("Sucesso"))
-            {
-                var lance = await _service.BuscarUltimoLance(idLeilao);
-                if(lance is null) return BadRequest("Erro: Não foi possível encontrar o lance!");
-
-                var mensagem = $"Leilão finalizado e {lance.Cliente.ClienteNome} ganhou o leilão com o valor de {lance.LanceValor} Kzs!";
-                await _lance.Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("ReceberNotificacao", mensagem);
-                await _lance.Clients.User(lance.Cliente.ClienteId.ToString()).SendAsync("ReceberNotificacao", mensagem);
-                return StatusCode(200, resp);
-            } 
-            return StatusCode(404, resp);
-        }
 
         [HttpPost, Route("/cadastrar/lote")]
         public async Task<IActionResult> CadastrarLote()
@@ -161,10 +115,10 @@ namespace Tronzelas.Server.Controllers
         }
 
         [HttpPut, Route("/editar/lote")]
-        public async Task<IActionResult> EditarLote(LoteDTO lote)
+        public async Task<IActionResult> EditarLote(LoteDTOResponse lote)
         {
             if (lote == null) return BadRequest("Erro: Informe os dados do lote");
-            if (lote.LoteId < 1) return BadRequest("Erro: Selecione as imagens do lote");
+            if (lote.LoteId < 1) return BadRequest("Erro: Selecione o lote que deseja editar!");
 
             var resp = await _service.EditarLote(lote);
 
@@ -241,15 +195,7 @@ namespace Tronzelas.Server.Controllers
         }
 
         
-        [HttpPut, Route("/desbanir/usuario")]
-        public async Task<IActionResult> DesbanirUsuario(int id)
-        {
-            if(id < 1) return BadRequest("Erro: Informe o id do usuário!");
-             
-            var resp = await _service.DesbanirUsuario(id);
 
-            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
-        }
 
         
         [HttpPost, Route("/criar/leilao")]

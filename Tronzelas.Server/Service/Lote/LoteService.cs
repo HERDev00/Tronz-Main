@@ -60,6 +60,8 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
             LoteTipodemotor = l.Lote.Tipodemotor,
             LoteCor = l.Lote.Cor,
             LoteNotas = l.Lote.Notas,
+            LoteCatalogoFk = l.Lote.CatalogoFk,
+            LoteVendedorFk = l.Lote.VendedorFk,
             LoteEstadodoveiculo = l.Lote.Estadodoveiculo,
             Fotos = l.Fotos.Select(x=> new FotoDTO 
             {

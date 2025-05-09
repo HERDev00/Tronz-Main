@@ -1,4 +1,5 @@
 using Microsoft.Maui.Controls.PlatformConfiguration;
+using Tronzelas.Client.View.Home;
 
 
 namespace Tronzelas.Client.Main;

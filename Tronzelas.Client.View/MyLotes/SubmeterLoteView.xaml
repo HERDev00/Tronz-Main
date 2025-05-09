@@ -259,16 +259,18 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Lote.LotePrecobase}" 
-                        Keyboard="Numeric"
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="Preço"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+            <Border  StrokeShape="RoundRectangle 5"  VerticalOptions="Fill" HorizontalOptions="Fill"> 
+                <Editor Text="{Binding Lote.LoteNotas}" 
+                    FontSize="16"
+                    AutoSize="TextChanges"
+                    FontFamily="Roboto"
+                    TextColor="Black"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Start"
+                    Placeholder="Notas"
+                    PlaceholderColor="#6B7280"
+                    HeightRequest="120"
+                    WidthRequest="300"/>
                 </Border>
             </VerticalStackLayout>
 
@@ -278,7 +280,7 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -60" StrokeShape="RoundRectangle 5" WidthRequest="318" HeightRequest="120"> 
+                <Border Padding="24, -20" StrokeShape="RoundRectangle 5" WidthRequest="318" HeightRequest="120"> 
                     <Editor Text="{Binding Lote.LoteNotas}" 
                         FontSize="16"
                         AutoSize="TextChanges"

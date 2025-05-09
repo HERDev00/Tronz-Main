@@ -205,42 +205,30 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
     }
 
-   public async Task<string> EditarLote(LoteDTO lote)
+   public async Task<string> EditarLote(LoteDTOResponse lote)
 {
     if (lote is null) return "Erro: Informe os dados do lote";
     if (lote.LoteId < 1) return "Erro: Informe o id do lote";
-    if (string.IsNullOrEmpty(lote.LoteModelo)) return "Erro: Informe o modelo do veículo no lote";
-    if (string.IsNullOrEmpty(lote.LoteTipodecarro)) return "Erro: Informe o tipo de carro do lote";
-    if (string.IsNullOrEmpty(lote.LoteFabricante)) return "Erro: Informe o fabricante do carro";
-    if (string.IsNullOrEmpty(lote.LoteMatricula)) return "Erro: Informe a matrícula (placa) do carro";
-    if (string.IsNullOrEmpty(lote.LoteTipodemotor)) return "Erro: Informe o tipo de motor do carro";
-    if (string.IsNullOrEmpty(lote.LoteCor)) return "Erro: Informe a cor do veículo";
-    if (string.IsNullOrEmpty(lote.LoteNotas)) return "Erro: Descreva as condições do veículo";
-    if (string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) return "Erro: Informe o estado do veículo (em leilão ou leiloado)";
-
+   
     var l = await _repository.BuscarLote(new LoteModel { Id = lote.LoteId });
     if (l is null) return "Erro: Este lote não existe no banco";
+     
+    if (!string.IsNullOrEmpty(lote.LoteModelo))  l.Lote.Modelo = lote.LoteModelo;
+    if (!string.IsNullOrEmpty(lote.LoteMarca) ) l.Lote.Marca = lote.LoteMarca;
+    if (!string.IsNullOrEmpty(lote.LoteStatus.ToString())) l.Lote.Status = lote.LoteStatus;
+    if (!string.IsNullOrEmpty(lote.LoteMudancas)) l.Lote.Mudancas = lote.LoteMudancas;
+    if (!string.IsNullOrEmpty(lote.LoteFabricante)) l.Lote.Fabricante = lote.LoteFabricante;
+    if (!string.IsNullOrEmpty(lote.LoteMatricula)) l.Lote.Matricula = lote.LoteMatricula;
+    if (!string.IsNullOrEmpty(lote.LoteTipodecarro)) l.Lote.Tipodecarro = lote.LoteTipodecarro;
+    if (!string.IsNullOrEmpty(lote.LoteTipodemotor)) l.Lote.Tipodemotor = lote.LoteTipodemotor;
+    if (!string.IsNullOrEmpty(lote.LoteCor)) l.Lote.Cor = lote.LoteCor;
+    if (!string.IsNullOrEmpty(lote.LoteNotas)) l.Lote.Notas = lote.LoteNotas;
+    if (!string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) l.Lote.Estadodoveiculo = lote.LoteEstadodoveiculo;
+    if (lote.LotePrecobase > 0) l.Lote.PrecoBase = lote.LotePrecobase;
+    if (lote.LoteVendedorFk > 0) l.Lote.VendedorFk = lote.LoteVendedorFk;
+    if (lote.LoteCatalogoFk > 0) l.Lote.CatalogoFk = lote.LoteCatalogoFk;
 
-    var loteModel = new LoteModel
-    {
-        Id = lote.LoteId,
-        Marca = lote.LoteMarca,
-        Tipodecarro = lote.LoteTipodecarro,
-        Modelo = lote.LoteModelo,
-        Fabricante = lote.LoteFabricante,
-        Matricula = lote.LoteMatricula,
-        Mudancas = lote.LoteMudancas,
-        Tipodemotor = lote.LoteTipodemotor,
-        Cor = lote.LoteCor,
-        Notas = lote.LoteNotas,
-        Estadodoveiculo = lote.LoteEstadodoveiculo,
-        CatalogoFk = lote.LoteCatalogoFk,
-        PrecoBase = lote.LotePrecobase,
-        Status = lote.LoteStatus,
-        VendedorFk = lote.LoteVendedorFk,
-    };
-
-    return await _repository.EditarLote(loteModel);
+    return await _repository.EditarLote(l.Lote);
 
 }
 
@@ -291,23 +279,18 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
      public async Task<string> EditarCatalogo(CatalogoDTO catalogo)
     {
+        if (catalogo.CatalogoId < 1) return "Erro: Informe o id do catalogo";
         if (catalogo is null) return "Informe os dados do catalogo";
-        if (string.IsNullOrEmpty(catalogo.CatalogoTitulo)) return "Erro: Informe o título do catálogo";
-        if (string.IsNullOrEmpty(catalogo.CatalogoDescricao)) return "Erro: Informe a CatalogoDescricao do catálogo";
-         if (string.IsNullOrEmpty(catalogo.CatalogoImagem)) return "Erro: Selecione a imagem do catálogo";
-        if (catalogo.CatalogoData == default) return "Erro: Informe a data do catálogo";
 
         var Catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = catalogo.CatalogoId });
         if(Catalogo is null) return "Erro: Este Catalogo não existe no banco";
 
-       
-            Catalogo.Id = catalogo.CatalogoId;
-            Catalogo.Titulo = catalogo.CatalogoTitulo;
-            Catalogo.Imagem = catalogo.CatalogoImagem;
-            Catalogo.Data = catalogo.CatalogoData;
-            Catalogo.Descricao = catalogo.CatalogoDescricao;
-            
-
+        if (!string.IsNullOrEmpty(catalogo.CatalogoTitulo)) Catalogo.Titulo = catalogo.CatalogoTitulo;
+        if (!string.IsNullOrEmpty(catalogo.CatalogoDescricao)) Catalogo.Descricao = catalogo.CatalogoDescricao;
+        if (!string.IsNullOrEmpty(catalogo.CatalogoImagem)) Catalogo.Imagem = catalogo.CatalogoImagem;
+        if (catalogo.CatalogoData != default) Catalogo.Data = catalogo.CatalogoData;
+        if (catalogo.Imagem is not null) Catalogo.Imagem = catalogo.Imagem.FileName;
+        
         return await _repository.EditarCatalogo(Catalogo);
     }
 
@@ -341,16 +324,14 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
     public async Task<string> EditarLeilao(LeilaoDTO leilao)
     {
         if (leilao is null) return "Erro: Informe os dados do leilão";
-       // if (leilao.LeilaoLanceinicial < 1) return "Erro: Informe o lance inicial do leilão";
         if (leilao.LeilaoLoteFk < 1) return "Erro: Informe o lote do leilão";
 
         var Leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = leilao.LeilaoId });
         if (Leilao is null) return "Erro: Este leilão não existe no banco";
 
-        //Leilao.Lanceinicial = leilao.LeilaoLanceinicial;
-        Leilao.Lanceactual = leilao.LeilaoLanceactual;
-        Leilao.Estado = leilao.LeilaoEstado;
-        Leilao.LoteFk = leilao.LeilaoLoteFk;
+        if (leilao.LeilaoLanceactual > 0 ) Leilao.Lanceactual = leilao.LeilaoLanceactual;
+        if (!string.IsNullOrEmpty(leilao.LeilaoEstado.ToString())) Leilao.Estado = leilao.LeilaoEstado;
+        if (leilao.LeilaoLoteFk > 0 ) Leilao.LoteFk = leilao.LeilaoLoteFk;
 
         return await _repository.EditarLeilao(Leilao);
     }
@@ -447,21 +428,3 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
     
 }
-
-
- /*"loteId": 1,
-    "loteMarca": "Toyota",
-    "loteTipodecarro": "SUV",
-    "loteModelo": "RAV4",
-    "loteFabricante": "Toyota Motor Corporation",
-    "loteMatricula": "ABC1234",
-    "loteMudancas": "Automático",
-    "loteTipodemotor": "Gasolina",
-    "loteCor": "Preto",
-    "lotePrecobase": 25000,
-    "loteNotas": "Carro em ótimo estado, sem sinistros.",
-    "loteEstadodoveiculo": "Usado",
-    "loteVendedorFk": 1,
-    "loteCatalogoFk": 1,
-    "loteStatus": false,
-    "fotos": []*/

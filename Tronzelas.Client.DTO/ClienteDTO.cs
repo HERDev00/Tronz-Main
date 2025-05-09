@@ -15,7 +15,7 @@ public class ClienteDTO
     public string ClienteImgbifront {get; set;} = string.Empty;
     public string ClienteImgbiback {get; set;} = string.Empty; 
     public string ClienteImgrosto { get; set; } = string.Empty;
-    public bool ClienteEstadoconta {get; set;} = true;
+    public bool ClienteEstadoconta {get; set;} = false;
    
    
 }

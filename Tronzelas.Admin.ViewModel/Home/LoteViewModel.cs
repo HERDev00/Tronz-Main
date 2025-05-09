@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
@@ -9,7 +10,7 @@ namespace Tronzelas.Admin.ViewModel.Home;
 [QueryProperty(nameof(LoteIdJson), "LoteIdJson")]
 public class LoteViewModel() : BindableObject
 {
-     readonly HttpClient client = new();
+readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
 
     private string loteIdJson = string.Empty;
@@ -36,6 +37,16 @@ public class LoteViewModel() : BindableObject
             OnPropertyChanged(nameof(Lote));
         }
     }
+    private ObservableCollection<LoteDTO> lotes { get; set; } = [];
+    public ObservableCollection<LoteDTO> Lotes
+    {
+        get => lotes;
+        set
+        {
+            lotes = value;
+            OnPropertyChanged(nameof(Lotes));
+        }
+    }
 
    
     public ICommand GetLoteCommand => new Command(async () =>
@@ -53,6 +64,14 @@ public class LoteViewModel() : BindableObject
             {
                 Lote = await JsonSerializer.DeserializeAsync<LoteDTO>(responseStream, options);
             }
+        }
+        var url1 = $"{UrlPath.BaseUrlPath}/listar/lotes";
+        var Response1 = await client.GetAsync(url1);
+        if (Response1.IsSuccessStatusCode)
+        {
+            using var responseStream = await Response1.Content.ReadAsStreamAsync();
+            var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+            Lotes = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk));
         }
 
     }

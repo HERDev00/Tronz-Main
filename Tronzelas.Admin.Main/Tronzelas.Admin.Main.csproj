@@ -48,12 +48,14 @@
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
-		<MauiImage Update="Resources\Images\validarcliente.png" BaseSize="70,70" />
-		<MauiImage Update="Resources\Images\validaloto.png" BaseSize="70,70" />
-		<MauiImage Update="Resources\Images\pdfvalidar.png" BaseSize="70,70" />
-		<MauiImage Update="Resources\Images\lotes.png" BaseSize="70,70" />
-		<MauiImage Update="Resources\Images\leiloes.png" BaseSize="70,70" />
-		<MauiImage Update="Resources\Images\funcionario.png" BaseSize="70,70" />
+		<MauiImage Update="Resources\Images\home.png" BaseSize="150,150" />
+		<MauiImage Update="Resources\Images\validarcliente.png" BaseSize="150,150" />
+		<MauiImage Update="Resources\Images\validarlote.png" BaseSize="150,150" />
+		<MauiImage Update="Resources\Images\pdfvalidar.png" BaseSize="150,150" />
+		<MauiImage Update="Resources\Images\lotes.png" BaseSize="150,150" />
+		<MauiImage Update="Resources\Images\leiloes.png" BaseSize="150,150" />
+		<MauiImage Update="Resources\Images\funcionario.png" BaseSize="150,150" />
+		<MauiImage Update="Resources\Images\config.png" BaseSize="150,150" />
 
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
