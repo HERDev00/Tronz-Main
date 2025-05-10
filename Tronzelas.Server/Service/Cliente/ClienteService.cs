@@ -137,6 +137,7 @@ public class ClienteService: IClienteService
         if (!string.IsNullOrEmpty(cliente.ClienteSenha)) c.Senha = cliente.ClienteSenha;
         if (!string.IsNullOrEmpty(cliente.ClienteBI)) c.BI = cliente.ClienteBI;
         if (!string.IsNullOrEmpty(cliente.ClientePais)) c.Pais = cliente.ClientePais;
+        if (cliente.ClienteEstadoconta) c.Estadoconta = cliente.ClienteEstadoconta;
         
         var response = await _repository.EditarPerfil(c); 
         if (response.Contains("Sucesso"))

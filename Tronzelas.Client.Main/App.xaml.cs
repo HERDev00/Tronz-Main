@@ -24,6 +24,6 @@ public partial class App : Application
 	}
 	private void Load()
 	{
-		Shell.Current.GoToAsync($"//{nameof(HomeView)}");
+	 Shell.Current.GoToAsync($"//{nameof(HomeView)}");
 	}
 }

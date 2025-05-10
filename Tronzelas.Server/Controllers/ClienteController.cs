@@ -50,18 +50,7 @@ namespace Tronzelas.Server.Controllers
                 // Chamar o serviço para processar o cadastro
                 var response = await _cliente.CriarConta(cliente);
                 if (response.Contains("Sucesso")) return StatusCode(201, response);
-            return StatusCode(500, response);
-
-               /* 
-                var response = await _isms.EnviarSMS(sms);
-                if(response is null) return BadRequest();
-                if(response.Sucesso) return Ok(response.Mensagem);
-
-                return StatusCode(500, "Erro interno");
-
-                return resultado.Contains("sucesso", StringComparison.CurrentCultureIgnoreCase) ?
-                 StatusCode(201, resultado) :
-                 BadRequest(resultado);*/
+                return StatusCode(500, response);
             }
             catch(System.Exception ex)
             {
