@@ -36,7 +36,8 @@ readonly HttpClient client = new();
             lote = value;
             OnPropertyChanged(nameof(Lote));
             Lotes = new ObservableCollection<LoteDTO>
-            (LotesResult!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk && l.LoteId != Lote.LoteId));
+            (LotesResult!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk && l.LoteId != Lote.LoteId
+            && l.LoteStatus == true ));
         }
     }
     private ObservableCollection<LoteDTO> lotes { get; set; } = [];

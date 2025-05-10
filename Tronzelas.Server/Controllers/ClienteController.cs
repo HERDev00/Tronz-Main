@@ -39,7 +39,6 @@ namespace Tronzelas.Server.Controllers
                     ClienteSenha = form["Senha"]!,
                     ClientePais = form["Pais"]!,
                     ClienteBI = form["BI"]!,
-                    ClienteEstadoconta = false,
                     // Documentos anexados
                     Imgrosto = form.Files.GetFile("Rosto"),
                     Imgbifront = form.Files.GetFile("BilheteFrente"),

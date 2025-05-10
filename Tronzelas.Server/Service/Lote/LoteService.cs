@@ -28,6 +28,7 @@ public class LoteService (ILoteRepository repository) : ILoteService
            LoteTipodemotor = x.Lote.Tipodemotor,
            LoteCatalogoFk = x.Lote.CatalogoFk,
            LoteVendedorFk = x.Lote.VendedorFk,
+           LoteStatus = x.Lote.Status,
            Fotos = x.Fotos.Select(f => new FotoDTO
            {
                 FotoId = f.Id,

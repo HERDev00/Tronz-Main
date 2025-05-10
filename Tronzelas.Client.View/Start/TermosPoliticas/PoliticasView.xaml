@@ -6,8 +6,7 @@
 		xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Start.TermosPoliticas;assembly=Tronzelas.Client.ViewModel"
 			 Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             d:NavigationPage.HasNavigationBar="False"
-             >
+             BackgroundColor="#FFFFFF">
 
        <ContentPage.BindingContext>
             <vm:PoliticasViewModel/>

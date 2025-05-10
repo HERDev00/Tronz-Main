@@ -28,7 +28,7 @@
             </Grid>
         
         <!-- Main Content -->
-        <Grid ColumnDefinitions="900,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" 
+        <Grid ColumnDefinitions="820,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" 
               RowSpacing="10" Grid.Row="1" Padding="0,10,0,10">
 
             <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="0" HorizontalOptions="Start" VerticalOptions="Fill">
@@ -140,7 +140,7 @@
         
                <!-- Footer with Auction Button -->
         
-        <VerticalStackLayout Grid.Column="1" VerticalOptions="Start" HorizontalOptions="End">
+        <VerticalStackLayout Grid.Column="1" VerticalOptions="Fill" HorizontalOptions="End">
             <Label Text="Lotes Relacionados:" 
                 FontSize="20"
                 FontFamily="RobotoBold"
@@ -160,7 +160,7 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" HorizontalOptions="Start"> 
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->

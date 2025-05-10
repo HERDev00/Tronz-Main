@@ -4,6 +4,7 @@
 		xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Start.TermosPoliticas;assembly=Tronzelas.Client.ViewModel"
 			 x:Class="Tronzelas.Client.View.Start.TermosPoliticas.TermosView"
              Shell.NavBarIsVisible="False"
+             BackgroundColor="#FFFFFF"
              Title="TermosView">
     
     <ContentPage.BindingContext>

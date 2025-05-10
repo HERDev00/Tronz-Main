@@ -51,11 +51,11 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
                 return;
             }
 
-            if (Cliente.ClienteEstadoconta==false)
+            if (Cliente.ClienteEstadoconta=="desativada")
             {
-                Cliente.ClienteEstadoconta = true;
-                var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
-                var json = JsonSerializer.Serialize<ClienteDTO>(Cliente, options);
+                Cliente.ClienteEstadoconta = "ativada";
+                var url = $"{UrlPath.BaseUrlPath}/banir/usuario/{Cliente.ClienteId}";
+                var json = JsonSerializer.Serialize(Cliente.ClienteId, options);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
                 var response = await client.PutAsync(url, content);
                 if(response.IsSuccessStatusCode)
@@ -68,9 +68,13 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
                     await Shell.Current.DisplayAlert("Erro", "Não foi editado com sucesso", "ok");
                 }
             }
-            else
+            else if (Cliente.ClienteEstadoconta == "ativada")
             {
                 await Shell.Current.DisplayAlert("Info", "A conta já está ativa.", "Ok");
+            }
+            else 
+            {  
+                await Shell.Current.DisplayAlert("Info", "Esta conta está banida", "Ok");
             }
         }
         catch (Exception ex) when (ex is NullReferenceException || ex is ArgumentException)
@@ -94,13 +98,13 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
                 return;
             }
 
-            if(Cliente.ClienteEstadoconta==false)
+            if(Cliente.ClienteEstadoconta=="desativada")
             {
                 await Shell.Current.DisplayAlert("Erro", "Está conta não está ativa!", "Ok");
             }
-            else if(Cliente.ClienteEstadoconta==true)
+            else if(Cliente.ClienteEstadoconta=="ativada")
             {
-                Cliente.ClienteEstadoconta = false;
+                Cliente.ClienteEstadoconta = "banida";
                 var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
                 var json = JsonSerializer.Serialize<ClienteDTO>(Cliente, options);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");

@@ -29,7 +29,7 @@
                         SearchCommandParameter="{Binding Search}" VerticalOptions="Fill">
                         </SearchBar>
         </Border>
-
+    
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Catalogos}"  
             SelectionMode="Single"

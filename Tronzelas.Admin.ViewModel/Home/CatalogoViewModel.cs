@@ -172,8 +172,8 @@ public class CatalogoViewModel : BindableObject
         {
             using var responseStream = await Response1.Content.ReadAsStreamAsync();
             var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
-            Lotes = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == Catalogo.CatalogoId));
-            LotesValidos = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == 1 ));
+            Lotes = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == Catalogo.CatalogoId && l.LoteStatus == true ));
+            LotesValidos = new ObservableCollection<LoteDTO>(result!.Where(l => l.LoteCatalogoFk == 1 && l.LoteStatus == true ));
         }
 
     }

@@ -23,7 +23,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     {
 
         _context.Tabelacliente.Update(cliente);
-        if(cliente.Estadoconta is false) return await _context.SaveChangesAsync() > 0 ? "Sucesso: Usuário banido com sucesso!" : 
+        if(cliente.Estadoconta is "banida") return await _context.SaveChangesAsync() > 0 ? "Sucesso: Usuário banido com sucesso!" : 
         "Erro: Não foi possível banir!";
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Usuário desbanido com sucesso!" : 
         "Erro: Não foi possível desbanir!";

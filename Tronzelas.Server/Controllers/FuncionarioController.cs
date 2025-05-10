@@ -66,6 +66,17 @@ namespace Tronzelas.Server.Controllers
             
         }
 
+        [HttpPut, Route("/banir/usuario/{id}")]
+        public async Task<IActionResult> BanirUsuario(int id)
+        {
+            if(id < 1) return BadRequest("Erro: Digite o id do cliente que deseja banir!");
+
+            var resp = await _service.BanirUsuario(id);
+
+            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
+            
+        }
+
 
 
         [HttpPost, Route("/cadastrar/lote")]
