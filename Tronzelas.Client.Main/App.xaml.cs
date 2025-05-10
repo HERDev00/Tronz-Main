@@ -1,4 +1,5 @@
 using Microsoft.Maui.Controls.PlatformConfiguration;
+using Tronzelas.Client.View.Home;
 
 
 namespace Tronzelas.Client.Main;
@@ -23,6 +24,6 @@ public partial class App : Application
 	}
 	private void Load()
 	{
-		Shell.Current.GoToAsync($"//{nameof(HomeView)}");
+	 Shell.Current.GoToAsync($"//{nameof(HomeView)}");
 	}
 }
