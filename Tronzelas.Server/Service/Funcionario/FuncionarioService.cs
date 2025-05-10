@@ -24,9 +24,9 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
 
         if (cliente == null) return "Erro: Este Cliente não existe no banco";
-        if(cliente.Estadoconta == false) return "Erro: Este usuario já foi banido";
-        cliente.Estadoconta = false;
-
+        if(cliente.Estadoconta == "banido") return "Erro: Este usuario já está banido";
+        if(cliente.Estadoconta == "desativada") return "Erro: Esta conta ainda não foi validada";
+        cliente.Estadoconta = "banido";
         return await _repository.BanirUsuario(cliente);
     }
 
@@ -35,8 +35,9 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if (id < 1) return "Informe o id do usuário que deseja banir";
         var cliente = await _repository.BuscarCliente(new ClienteModel { Id = id });
         if (cliente == null) return "Erro: Este cliente não existe no banco";
-        if(cliente.Estadoconta == true) return "Erro: Este usuario não está banido";
-        cliente.Estadoconta = true;
+        if(cliente.Estadoconta == "ativada") return "Erro: Este usuario não está banido";
+        if(cliente.Estadoconta == "desativada") return "Erro: Esta conta ainda não foi validada";
+        cliente.Estadoconta = "ativada";
 
         return await _repository.BanirUsuario(cliente);
     }

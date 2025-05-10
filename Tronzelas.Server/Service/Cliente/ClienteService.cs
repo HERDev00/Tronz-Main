@@ -108,24 +108,15 @@ public class ClienteService: IClienteService
             Senha = cliente.ClienteSenha,
         };
         var result = await _repository.LogarConta(p);
-        if (result.Contains("Sucesso"))
+        if (result is not null)
         {
-            var c = await _repository.BuscarCliente(new ClienteModel() { Email = cliente.ClienteEmail });
-            if (c is null) return null;
             var response = new ClienteDTO()
             {
-                ClienteId = c.Id, 
-                ClienteNome = c.Nome,
-                ClienteEmail = c.Email,
-                ClienteTelefone = c.Telefone,
-                ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Avatar}",
-                ClienteSenha = c.Senha,
-                ClienteBI = c.BI,
-                ClientePais = c.Pais,
-                ClienteImgbiback = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbiback}",
-                ClienteImgbifront = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbifront}",
-                ClienteImgrosto = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgrosto}",
-                ClienteEstadoconta = c.Estadoconta
+                ClienteId = result.Id, 
+                ClienteNome = result.Nome,
+                ClienteEmail = result.Email,
+                ClienteAvatar = $"{URL.Server.URL}/Usuario/{result.Nome}/{result.Avatar}",
+                ClienteEstadoconta = result.Estadoconta,
             };
             return response;
         }

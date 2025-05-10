@@ -64,15 +64,26 @@ public class LogarContaViewModel() : BindableObject
             {
                 var jsonInfo = await response.Content.ReadAsStringAsync();
                 var cliente = JsonSerializer.Deserialize<ClienteDTO>(jsonInfo, options);
-
+                if(cliente is null)
+                {
+                    await Shell.Current!.DisplayAlert("Erro", "Não encontramos nenhum usuário com estas credenciais", "Ok");
+                    return;
+                } else if(cliente.ClienteEstadoconta == "banida")
+                {
+                    await Shell.Current!.DisplayAlert("Erro", "Sua conta está bloqueada, entre em contato com o suporte", "Ok");
+                    return;
+                }
+                else if(cliente.ClienteEstadoconta == "desativada")
+                {
+                    await Shell.Current!.DisplayAlert("Erro", "Sua conta está desativada, entre em contato com o suporte", "Ok");
+                    return;
+                }
                 await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
                 await SecureStorage.Default.SetAsync("idUsuario", cliente.ClienteId.ToString());
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
                 await SecureStorage.Default.SetAsync("nomeUsuario", cliente.ClienteNome);
                 await SecureStorage.Default.SetAsync("avatarUsuario", cliente.ClienteAvatar);
-
-                await Shell.Current.GoToAsync("//HomeView");
-                
+                await Shell.Current.GoToAsync("//HomeView"); 
             }
             else
             {

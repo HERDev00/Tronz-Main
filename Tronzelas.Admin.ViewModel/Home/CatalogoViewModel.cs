@@ -156,9 +156,17 @@ public class CatalogoViewModel : BindableObject
         if (Response.IsSuccessStatusCode)
         {
             using var responseStream = await Response.Content.ReadAsStreamAsync();
-            Catalogo = await JsonSerializer.DeserializeAsync<CatalogoDTO>(responseStream, options);
+            var catalogo = await JsonSerializer.DeserializeAsync<CatalogoDTO>(responseStream, options);
+            if (catalogo is not null)
+            {
+                Catalogo = catalogo;
+            }
         }
-         var url1 = $"{UrlPath.BaseUrlPath}/listar/lotes";
+        if (Catalogo is null)
+        {
+            return;
+        }
+        var url1 = $"{UrlPath.BaseUrlPath}/listar/lotes";
         var Response1 = await client.GetAsync(url1);
         if (Response1.IsSuccessStatusCode)
         {
@@ -178,12 +186,22 @@ public class CatalogoViewModel : BindableObject
         if (id > 0)
         {
             var url = $"{UrlPath.BaseUrlPath}/editar/lote";
-            LoteDTO lote = Lotes.FirstOrDefault(l => l.LoteId == id);
+            if (Lotes is null || Lotes.Count == 0)
+            {
+                await Listar();
+            }
+            var lote = Lotes?.FirstOrDefault(l => l.LoteId == id);
             if (lote is null) 
             {
                 lote = LotesValidos.FirstOrDefault(l => l.LoteId == id);
+                if (lote is null)
+                {
+                    return;
+                }
             }
-            var json = JsonSerializer.Serialize(new LoteDTO{ LoteId = id, LoteCatalogoFk = 1 }, options);
+            var json = JsonSerializer.Serialize(new LoteDTO
+            { LoteId = id, LoteCatalogoFk = 1 }, options);
+            
             if (lote.LoteCatalogoFk == 1)
             {
                json = JsonSerializer.Serialize(new LoteDTO{ LoteId = id, LoteCatalogoFk = Catalogo.CatalogoId }, options);
@@ -199,7 +217,7 @@ public class CatalogoViewModel : BindableObject
 
     });
 
-    public ICommand GerirLotesCommand => new Command(async () =>
+    public ICommand GerirLotesCommand => new Command( () =>
     {
         GerirLotes = !GerirLotes;
         if (GerirLotes is true)

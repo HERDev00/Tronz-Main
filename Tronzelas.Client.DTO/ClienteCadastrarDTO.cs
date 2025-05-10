@@ -15,6 +15,6 @@ namespace Tronzelas.Client.DTO
     public IFormFile? Imgbifront {get; set;}
     public IFormFile? Imgbiback { get; set; }
     public IFormFile? Imgrosto {get; set;}
-    public bool ClienteEstadoconta {get; set;} = true;
+    public string ClienteEstadoconta {get; set;} = string.Empty;
     }
 }

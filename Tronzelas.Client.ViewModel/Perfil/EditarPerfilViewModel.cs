@@ -67,6 +67,10 @@ public class EditarPerfilViewModel : BindableObject
     private async Task Get()
     {
         var idUsuario = await SecureStorage.Default.GetAsync("idUsuario");
+        if (string.IsNullOrEmpty(idUsuario))
+        {
+            return;
+        }
         int IdUsuario = int.Parse(idUsuario);
         ClienteDTO usuario = new ClienteDTO()  {ClienteId = IdUsuario};
 
@@ -77,7 +81,15 @@ public class EditarPerfilViewModel : BindableObject
         {
             using (var responseStream = await response.Content.ReadAsStreamAsync())
             {
-                Usuario = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options);
+                var deserializedUsuario = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options);
+                if (deserializedUsuario != null)
+                {
+                    Usuario = deserializedUsuario;
+                }
+                else
+                {
+                    await Shell.Current.DisplayAlert("Erro", "Erro ao processar os dados do usuário", "Ok");
+                }
             }
         }
     }
