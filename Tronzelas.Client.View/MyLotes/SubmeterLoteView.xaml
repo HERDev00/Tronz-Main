@@ -14,36 +14,20 @@
 
     <ScrollView>
 
-    <Grid RowDefinitions="Auto, *, Auto, *, Auto" 
-       Padding="40, 20" RowSpacing="20">
+    <Grid RowDefinitions="Auto, *, Auto, *, Auto" Padding="40, 20" RowSpacing="20">
 
-       <!-- Linha de Indice 0 -->
-
-        <HorizontalStackLayout Grid.Row="0"
-            Spacing="30"
-            VerticalOptions="Center">
-
-        <Button Text="← Voltar"       
-            BackgroundColor="Transparent"
-            TextColor="#0000A4"
-            FontAttributes="Bold"
-            HorizontalOptions="Start"
-            Command="{Binding GoBackCommand}"/>
-            
-        <Label Text="Submeter Lote" 
-                FontSize="32"
-                FontFamily="RobotoBold"
-                TextColor="Black"
-                HorizontalOptions="Center"/>
-        </HorizontalStackLayout>
-
+       <Grid BackgroundColor="#ffffff" Padding="5">
+                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                    <Label Text="Submeter Lote" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+            </Grid> 
         
         <!-- Linha de Indice 1 -->
 
-     <VerticalStackLayout Grid.Row="1" >
+     <Grid Grid.Row="1" >
         <CollectionView   
             ItemsSource="{Binding Fotos}"
-            HeightRequest="160" 
             SelectionMode="Single"
             SelectedItem="{Binding Foto}"
             ItemsUpdatingScrollMode="KeepItemsInView"
@@ -56,7 +40,8 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFit">
+                        <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFit"
+                            HeightRequest="100" WidthRequest="100">
                              <Image.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
                              </Image.GestureRecognizers>
@@ -77,18 +62,20 @@
         <Image Source="fotoadd.jpg" 
                     Aspect="AspectFit" 
                     HorizontalOptions="Center"
+                    VerticalOptions="End"
                     HeightRequest="50">
                     <Image.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
                     </Image.GestureRecognizers>
                 </Image>
 
-        </VerticalStackLayout>
+        </Grid>
 
-        <!-- Linha de Indice 2 -->
-         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+<!-- Linha de Indice 2 -->
+         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10"  
+             HorizontalOptions="Center" Grid.Row="2">
             
-            <VerticalStackLayout Grid.Row="0" Spacing="-5">
+            <VerticalStackLayout Grid.Row="0" HorizontalOptions="Fill">
                 <Label Text="Marca" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -100,14 +87,14 @@
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
-                        HorizontalOptions="Start"
+                        HorizontalOptions="Fill"
                         Placeholder="Marca"
                         PlaceholderColor="#6B7280"
                         HeightRequest="70"/>
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="1" Spacing="-5">
+            <VerticalStackLayout Grid.Row="1" >
                 <Label Text="Modelo" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -127,7 +114,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="2" >
+            <VerticalStackLayout Grid.Row="2"  Spacing="5" >
                 <Label Text="Matricula" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -145,7 +132,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="3">
+            <VerticalStackLayout Grid.Row="3" Spacing="5">
                 <Label Text="Cor" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -163,7 +150,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="4">
+            <VerticalStackLayout Grid.Row="4" Spacing="5">
                 <Label Text="Mudanças" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -181,7 +168,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="5">
+            <VerticalStackLayout Grid.Row="5" Spacing="5">
                 <Label Text="Tipo de Motor" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -199,7 +186,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="6">
+            <VerticalStackLayout Grid.Row="6" Spacing="5">
                 <Label Text="Tipo de Carro" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -217,7 +204,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="7">
+            <VerticalStackLayout Grid.Row="7" Spacing="5">
                 <Label Text="Estado do Veículo" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -235,7 +222,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="8">
+            <VerticalStackLayout Grid.Row="8" Spacing="5">
             <Label Text="Fabricante" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -253,7 +240,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="9">
+            <VerticalStackLayout Grid.Row="9" Spacing="5">
             <Label Text="Preço" 
                     FontSize="18"
                     FontFamily="Roboto"
@@ -272,13 +259,13 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="10">
-            <Label Text="Descrição" 
+            <VerticalStackLayout Grid.Row="10" Spacing="5">
+            <Label Text="Notas" 
                     FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -60" StrokeShape="RoundRectangle 5" WidthRequest="318" HeightRequest="120"> 
+                <Border  StrokeShape="RoundRectangle 5"  VerticalOptions="Fill" HorizontalOptions="Fill"> 
                     <Editor Text="{Binding Lote.LoteNotas}" 
                         FontSize="16"
                         AutoSize="TextChanges"
@@ -289,20 +276,20 @@
                         Placeholder="Notas"
                         PlaceholderColor="#6B7280"
                         HeightRequest="120"
-                        WidthRequest="300"/>
+                        WidthRequest="300"
+                        />
                 </Border>
             </VerticalStackLayout>
         </Grid>
 
-
         <!-- Linha de Indice 3 -->
 
-         <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
-            <Button Grid.Row="3" Text="Enviar Lote" Command="{Binding SubmeterLoteCommand}" 
-                BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
-                HeightRequest="60" WidthRequest="320"/>
-
-        </Border> 
+         <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20"  
+               HeightRequest="49" WidthRequest="274" Grid.Row="4">   
+                <Button Text="Submeter Lote" Command="{Binding SubmeterLoteCommand}" 
+                    BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
+                    HeightRequest="50" WidthRequest="276"/>
+            </Border> 
 
         
     </Grid>

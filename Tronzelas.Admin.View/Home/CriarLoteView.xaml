@@ -17,26 +17,14 @@
 
        <!-- Linha de Indice 0 -->
 
-       <Grid Grid.Row="0"
-            ColumnSpacing="30"
-            VerticalOptions="Center"
-            HorizontalOptions="Fill">
-
-            <Button Text="←"       
-                BackgroundColor="Transparent"
-                TextColor="#000000"
-                FontSize="35"
-                FontFamily="RobotoBold"
-                FontAttributes="Bold"
-                HorizontalOptions="Start"
-                Command="{Binding GoBackCommand}"/>
-                
-            <Label Text="Criar Lote" 
-                    FontSize="32"
-                    FontFamily="RobotoBold"
-                    TextColor="Black"
-                   HorizontalOptions="Center"/>
-        </Grid>
+       <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+              <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                     <Label Text="Criar Lote" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                            HorizontalOptions="Center" VerticalOptions="Center" />
+              <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+                     HorizontalOptions="End" VerticalOptions="Center" />
+            </Grid>
 
         
         <!-- Linha de Indice 1 -->

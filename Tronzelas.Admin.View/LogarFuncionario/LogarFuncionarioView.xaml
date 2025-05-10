@@ -71,7 +71,8 @@
                         HorizontalOptions="Start"
                         Placeholder="Digite seu email"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+                        HeightRequest="70"
+                        IsSpellCheckEnabled="False"/>
                 </Border>
                
             </VerticalStackLayout>

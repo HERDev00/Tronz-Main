@@ -14,33 +14,16 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
         <!-- Header with Back Button -->
-        <Grid Grid.Row="0" Padding="10" ColumnDefinitions="Auto,*,Auto">
-            <Button Text="← Voltar" 
-                    BackgroundColor="Transparent"
-                    TextColor="#0000A4"
-                    FontAttributes="Bold"
-                    HorizontalOptions="Start"
-                    Command="{Binding GoBackCommand}"
-                    />
-            
-            <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
-                <Label.FormattedText>
-                    <FormattedString>
-                        <Span Text="ID:"  
-                            FontSize="14"
-                            FontFamily="Roboto"
-                            TextColor="#6B7280"/> 
-                        <Span Text="{Binding Lote.LoteId}" FontSize="14"
-                            FontFamily="Roboto"
-                            FontAttributes="Bold"
-                            TextDecorations="Underline"
-                            TextColor="Black">
-                        </Span> 
-                    </FormattedString>
-                </Label.FormattedText>
-            </Label>
-        </Grid>
-        
+       <Grid BackgroundColor="#ffffff" Padding="5">
+                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label Text="Lote: " FontFamily="RobotoBold"
+                                   FontSize="20" TextColor="Black"/>
+                            <Label Text="{Binding Lote.LoteId}" FontFamily="RobotoBold" 
+                                   FontSize="20" TextColor="Black"/>
+                    </HorizontalStackLayout>
+            </Grid>          
         <!-- Main Content -->
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="20" Spacing="15">

@@ -17,24 +17,12 @@
         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" 
        Padding="40, 20" RowSpacing="20">
 
-        <VerticalStackLayout Grid.Row="0">
-
-            <Image  Source="Back" Grid.Row="0" HorizontalOptions="Start" Aspect="AspectFit">
-                <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command ="{Binding GobackCommand}"/>
-                </Image.GestureRecognizers>
-            </Image>
-            
-            <Image Source="{Binding Usuario.ClienteAvatar}" Grid.Row="1" HorizontalOptions="Center" Aspect="AspectFit"/>
-            <Image Source="add" Grid.Row="1" HorizontalOptions="Center" Aspect="AspectFit" VerticalOptions="End" TranslationX="30" WidthRequest="15" TranslationY="-15"/>
-            <Label Text="{Binding Usuario.ClienteNome}"
-                 FontAttributes="Bold"
-                 FontFamily="Roboto" FontSize="30"
-                 Grid.Row="1"
-                 VerticalOptions="End"
-                 HorizontalOptions="Center"
-                 />
-        </VerticalStackLayout>
+         <Grid BackgroundColor="#ffffff" Padding="5">
+                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                    <Label Text="Editar Perfil" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+            </Grid> 
 
     <VerticalStackLayout Grid.Row="2">
                 <Label Text="Telefone" 
