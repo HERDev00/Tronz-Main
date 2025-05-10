@@ -39,7 +39,7 @@ namespace Tronzelas.Server.Model
         public string Pais { get; set; } = string.Empty;
 
         [Column("estadoconta")]
-        public bool Estadoconta { get; set; } = true;
+        public bool Estadoconta { get; set; } = false;
         
     }
 

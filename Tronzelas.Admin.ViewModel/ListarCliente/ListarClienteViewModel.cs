@@ -26,6 +26,18 @@ public class ListarClienteViewModel() : BindableObject
         }
     }
 
+    private ClienteDTO cliente = new();
+
+    public ClienteDTO Cliente
+    {
+        get => cliente;
+        set
+        {
+            cliente = value;
+            GotoBanirClienteView.Execute(Cliente.ClienteId);
+        }
+    }
+
      private string clientesSearch = String.Empty;
     public string ClientesSearch
     {
@@ -47,6 +59,16 @@ public class ListarClienteViewModel() : BindableObject
         if(string.IsNullOrEmpty(ClientesSearch))
         await Listar();
 
+    });
+
+    public ICommand GotoBanirClienteView => new Command<int> (async (int id) =>
+    {
+        if(id>0)
+        {
+            var ClienteIdJSon = JsonSerializer.Serialize(id);
+            await Shell.Current.GoToAsync($"BanirClienteView?ClienteIdJson={Uri.EscapeDataString(ClienteIdJSon)}");
+        }
+        
     });
 
     private async Task Listar()

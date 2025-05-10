@@ -155,6 +155,7 @@ public class ClienteService: IClienteService
         c.Senha = cliente.ClienteSenha;
         c.BI = cliente.ClienteBI;
         c.Pais = cliente.ClientePais;
+        c.Estadoconta = cliente.ClienteEstadoconta;
         //Tem necessidade de editar as fotos do bi, front back?
         
         return await _repository.EditarPerfil(c);

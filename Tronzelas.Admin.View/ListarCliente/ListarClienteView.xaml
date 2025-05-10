@@ -35,10 +35,10 @@
                               Command="{Binding ListarClienteCommand}"
                               IsRefreshing="{Binding IsRefreshing}">
                     <CollectionView ItemsSource="{Binding Clientes}"
-                                    SelectionMode="None">
+                                    SelectionMode="Single" SelectedItem="{Binding Cliente}">
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
-                                <Border Stroke="#E0E0E0" Padding="0,0,0,15" Margin="0,0,0,15">
+                                <Border Stroke="#E0E0E0" Padding="0,0,0,15" Margin="0,0,0,15" >
                                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
                                         <!-- Foto de Perfil -->
                                         <Image Source="avatar.png"
@@ -49,14 +49,17 @@
                                             <Image.Clip>
                                                 <RoundRectangleGeometry CornerRadius="25" Rect="0,0,50,50"/>
                                             </Image.Clip>
+                                          
                                         </Image>
                                         
                                         <!-- Nome -->
                                         <Label Text="{Binding ClienteNome}" 
-                                            FontFamily="Roboto"
+                                            FontFamily="Roboto" 
                                                FontAttributes="Bold"
                                                TextColor="#333333"
-                                               Grid.Column="1"/>
+                                               Grid.Column="1">
+                                               
+                                               </Label>
                                         
                                         <!-- Email -->
                                         <Label Text="{Binding ClienteEmail}"
@@ -71,6 +74,8 @@
                                                FontFamily="Roboto"
                                                Grid.Row="2"
                                                Grid.Column="1"/>
+
+                                              
                                     </Grid>
                                 </Border>
                             </DataTemplate>

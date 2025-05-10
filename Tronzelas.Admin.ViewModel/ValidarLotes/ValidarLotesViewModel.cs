@@ -58,14 +58,10 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             }
         }
 
-        public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
-        {
-            if (id > 0)
-            {
-                var loteIdJson = JsonSerializer.Serialize(id);
-                await Shell.Current.GoToAsync($"ValidarLoteView?LoteIdJson={Uri.EscapeDataString(loteIdJson)}");
-            }
-        });
+       public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
+{
+    await Shell.Current.GoToAsync($"ValidarLoteView?LoteId={id}");
+});
 
         public ICommand SelectionChangedCommand => new Command(() =>
         {

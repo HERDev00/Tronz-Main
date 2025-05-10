@@ -16,5 +16,6 @@ public partial class ListarClienteView : ContentPage
 
 		vm.ListarClienteCommand.Execute(null);
     }
+	
 
 }
