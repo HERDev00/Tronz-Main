@@ -21,6 +21,9 @@ namespace Tronzelas.Server.Model
 
         [Column("senha")]
         public string Senha { get; set; } = string.Empty;
+
+        [Column("admin")]
+        public bool Admin { get; set; } = false;
     
     }
 }

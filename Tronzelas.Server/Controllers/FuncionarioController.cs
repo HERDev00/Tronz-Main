@@ -40,8 +40,8 @@ namespace Tronzelas.Server.Controllers
         public async Task<IActionResult> LogarContaFuncionario(FuncionarioDTO funcionario)
         {
             var response = await _service.LogarContaFuncionario(funcionario);
-            if (response.Contains("Sucesso")) return StatusCode(201, response);
-            return StatusCode(500, response);
+            return response is not null ? StatusCode(200, response) 
+            : StatusCode(400, "As credenciais estão incorretas ou não existem.");
         }
 
 

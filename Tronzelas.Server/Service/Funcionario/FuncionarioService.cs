@@ -53,9 +53,50 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
             FuncionarioTelefone = c.Telefone,
             FuncionarioAvatar = c.Avatar,
             FuncionarioSenha = c.Senha,
+            FuncionarioAdmin = c.Admin,
               
         });
         return Response;
+    }
+    public async Task<FuncionarioDTO?> LogarContaFuncionario(FuncionarioDTO funcionario)
+    {
+        if (funcionario is null) return null;
+        if (string.IsNullOrEmpty(funcionario.FuncionarioEmail)) return null;   
+        if (string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return null;
+        
+        var func = await _repository.LogarContaFuncionario(new FuncionarioModel() 
+        {Email = funcionario.FuncionarioEmail, Senha = funcionario.FuncionarioSenha,});
+        if (func is null) return null;
+        var response = new FuncionarioDTO()
+        {
+            FuncionarioId = func.Id,
+            FuncionarioNome = func.Nome,
+            FuncionarioEmail = func.Email,
+            FuncionarioTelefone = func.Telefone,
+            FuncionarioAvatar = func.Avatar,
+            FuncionarioSenha = func.Senha,
+            FuncionarioAdmin = func.Admin
+        };
+        return response;
+    }
+     public async Task<FuncionarioDTO?> BuscarFuncionario(FuncionarioDTO funcionario)
+    {
+        var func = await _repository.BuscarFuncionario(new FuncionarioModel() { Id = funcionario.FuncionarioId, 
+        Email = funcionario.FuncionarioEmail, Nome = funcionario.FuncionarioNome, Telefone = funcionario.FuncionarioTelefone});
+        if (func is null) return null;
+        var response = new FuncionarioDTO()
+        {
+            FuncionarioId = func.Id,
+            FuncionarioNome = func.Nome,
+            FuncionarioEmail = func.Email,
+            FuncionarioTelefone = func.Telefone,
+            FuncionarioAvatar = func.Avatar,
+            FuncionarioSenha = func.Senha,
+            FuncionarioAdmin = func.Admin
+            
+        };
+        return response;
+
     }
 
      public async Task<string> CadastrarFuncionario(FuncionarioDTO funcionario)
@@ -73,6 +114,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
             Telefone = funcionario.FuncionarioTelefone,
             Avatar = funcionario.FuncionarioAvatar,
             Senha = funcionario.FuncionarioSenha,
+            Admin = funcionario.FuncionarioAdmin,
 
         };
 
@@ -113,20 +155,17 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
     {
         if(funcionario is null) return "Erro: Informe os dados do funcionario";
         if(funcionario.FuncionarioId < 1) return"Erro: Informe o id do funcionario";
-        if(string.IsNullOrEmpty(funcionario.FuncionarioNome)) return "Erro: Informe  nome do funcionario";
-        if(string.IsNullOrEmpty(funcionario.FuncionarioEmail)) return "Erro: Informe Emai do funcionario";
-        if(string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return "Erro: Informe senha do funcionario";
-        if(funcionario.FuncionarioAvatar is null) return "Erro: indica a imagem do funcionario";
 
 
         var func = await _repository.BuscarFuncionario(new FuncionarioModel { Id = funcionario.FuncionarioId});
         if (func == null) return "Erro: Funcionario não encontrado";
 
-        func.Nome = funcionario.FuncionarioNome;
-        func.Email = funcionario.FuncionarioEmail;
-        func.Telefone = funcionario.FuncionarioTelefone;
-        func.Avatar = funcionario.FuncionarioAvatar;
-        func.Senha = funcionario.FuncionarioSenha;
+        if(!string.IsNullOrEmpty(funcionario.FuncionarioNome)) func.Nome = funcionario.FuncionarioNome;
+        if(!string.IsNullOrEmpty(funcionario.FuncionarioEmail)) func.Email = funcionario.FuncionarioEmail;
+        if(!string.IsNullOrEmpty(funcionario.FuncionarioTelefone)) func.Telefone = funcionario.FuncionarioTelefone;
+        if(!string.IsNullOrEmpty(funcionario.FuncionarioAvatar)) func.Avatar = funcionario.FuncionarioAvatar;
+        if(!string.IsNullOrEmpty(funcionario.FuncionarioSenha)) func.Senha = funcionario.FuncionarioSenha;
+        if(!string.IsNullOrEmpty(funcionario.FuncionarioAdmin.ToString())) func.Admin = funcionario.FuncionarioAdmin;
 
         return await _repository.EditarFuncionario(func);
     }
@@ -395,37 +434,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         return await _repository.EditarLeilao(leilao);
     }
 
-     public async Task<string> LogarContaFuncionario(FuncionarioDTO funcionario)
-    {
-        if (funcionario is null) return "Erro: Digite o dados da conta.";
-        if (string.IsNullOrEmpty(funcionario.FuncionarioEmail)) return "Email é obrigatório.";   
-        if (string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return "Senha é obrigatória.";
-
-        var p = new FuncionarioModel()
-        {
-            Email = funcionario.FuncionarioEmail,
-            Senha = funcionario.FuncionarioSenha,
-        };
-        return await _repository.LogarContaFuncionario(p);
-    }
-     public async Task<FuncionarioDTO?> BuscarFuncionario(FuncionarioDTO funcionario)
-    {
-        var func = await _repository.BuscarFuncionario(new FuncionarioModel() { Id = funcionario.FuncionarioId, 
-        Email = funcionario.FuncionarioEmail, Nome = funcionario.FuncionarioNome, Telefone = funcionario.FuncionarioTelefone});
-        if (func is null) return null;
-        var response = new FuncionarioDTO()
-        {
-            FuncionarioId = func.Id,
-            FuncionarioNome = func.Nome,
-            FuncionarioEmail = func.Email,
-            FuncionarioTelefone = func.Telefone,
-            FuncionarioAvatar = func.Avatar,
-            FuncionarioSenha = func.Senha
-            
-        };
-        return response;
-
-    }
+     
 
     
 }

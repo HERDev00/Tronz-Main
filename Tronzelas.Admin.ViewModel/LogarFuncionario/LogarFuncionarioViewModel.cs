@@ -54,22 +54,21 @@ public class LogarContaViewModel() : BindableObject
             };
 
             var url = $"{UrlPath.BaseUrlPath}/logar/conta/funcionario";
-            var url1 = $"{UrlPath.BaseUrlPath}/buscar/funcionario";
-            var json = JsonSerializer.Serialize<FuncionarioDTO>(usuario, options);
+            var json = JsonSerializer.Serialize(usuario, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await func.PostAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
-                var info = await func.PostAsync(url1, content);
-                var jsonInfo = await info.Content.ReadAsStringAsync();
+                var jsonInfo = await response.Content.ReadAsStringAsync();
                 var trabalhador = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
-
                 await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
-                await SecureStorage.Default.SetAsync("idUsuario", trabalhador.FuncionarioId.ToString());
-                await SecureStorage.Default.SetAsync("emailUsuario", Email);
-                await SecureStorage.Default.SetAsync("nomeUsuario", trabalhador.FuncionarioNome);
-                await SecureStorage.Default.SetAsync("avatarUsuario", trabalhador.FuncionarioAvatar);
+
+                await SecureStorage.Default.SetAsync("idFuncionario", trabalhador.FuncionarioId.ToString());
+                await SecureStorage.Default.SetAsync("emailFuncionario", Email);
+                await SecureStorage.Default.SetAsync("nomeFuncionario", trabalhador.FuncionarioNome);
+                await SecureStorage.Default.SetAsync("avatarFuncionario", trabalhador.FuncionarioAvatar);
+                await SecureStorage.Default.SetAsync("adminFuncionario", trabalhador.FuncionarioAdmin.ToString());
 
                 await Shell.Current.GoToAsync("///HomeView");
                 
