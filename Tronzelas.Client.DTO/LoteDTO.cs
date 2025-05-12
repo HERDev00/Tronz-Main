@@ -33,7 +33,7 @@ public class LoteDTO
     
     public int LoteCatalogoFk {get; set;} 
     
-    public bool LoteStatus { get; set; } = false;
+    public bool LoteStatus { get; set; }
 
     public IEnumerable<FotoDTO> Fotos { get; set; } = [];
 

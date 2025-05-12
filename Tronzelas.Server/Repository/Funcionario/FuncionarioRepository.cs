@@ -82,8 +82,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         select new LoteModelResponse
         {
             Lote = lot,
-            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).ToList(),
-
+            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).OrderBy(f => f.Path).ToList(),
         };
         return await query.FirstOrDefaultAsync();
 

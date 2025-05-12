@@ -181,40 +181,20 @@ public class CatalogoViewModel : BindableObject
     
 
     
-    public ICommand AdicionarAoCatalogoCommand => new Command<int>(async (int id) =>
+    public ICommand AdicionarAoCatalogoCommand => new Command(async () =>
     {
-        if (id > 0)
+        var url = $"{UrlPath.BaseUrlPath}/editar/lote";
+        var json = JsonSerializer.Serialize(new LoteDTO{ LoteId = Lote.LoteId, LoteCatalogoFk = 1, LoteStatus = true }, options);
+        if(Lote.LoteCatalogoFk == 1)
         {
-            var url = $"{UrlPath.BaseUrlPath}/editar/lote";
-            if (Lotes is null || Lotes.Count == 0)
-            {
-                await Listar();
-            }
-            var lote = Lotes?.FirstOrDefault(l => l.LoteId == id);
-            if (lote is null) 
-            {
-                lote = LotesValidos.FirstOrDefault(l => l.LoteId == id);
-                if (lote is null)
-                {
-                    return;
-                }
-            }
-            var json = JsonSerializer.Serialize(new LoteDTO
-            { LoteId = id, LoteCatalogoFk = 1 }, options);
-            
-            if (lote.LoteCatalogoFk == 1)
-            {
-               json = JsonSerializer.Serialize(new LoteDTO{ LoteId = id, LoteCatalogoFk = Catalogo.CatalogoId }, options);
-            }
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-            var Response = await client.PutAsync(url, content);
-            if (Response.IsSuccessStatusCode)
-            {
-                await Listar();
-            }
-            
+            json = JsonSerializer.Serialize(new LoteDTO{ LoteId = Lote.LoteId, LoteCatalogoFk = Catalogo.CatalogoId, LoteStatus = true }, options);
         }
-
+        var content = new StringContent(json, Encoding.UTF8, "application/json");
+        var Response = await client.PutAsync(url, content);
+        if (Response.IsSuccessStatusCode)
+        {
+            await Listar();
+        }
     });
 
     public ICommand GerirLotesCommand => new Command( () =>

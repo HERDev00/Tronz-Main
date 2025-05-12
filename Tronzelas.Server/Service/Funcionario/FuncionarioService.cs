@@ -264,6 +264,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
     if (!string.IsNullOrEmpty(lote.LoteCor)) l.Lote.Cor = lote.LoteCor;
     if (!string.IsNullOrEmpty(lote.LoteNotas)) l.Lote.Notas = lote.LoteNotas;
     if (!string.IsNullOrEmpty(lote.LoteEstadodoveiculo)) l.Lote.Estadodoveiculo = lote.LoteEstadodoveiculo;
+    if (!string.IsNullOrEmpty(lote.LoteStatus.ToString())) l.Lote.Status = lote.LoteStatus;
     if (lote.LotePrecobase > 0) l.Lote.PrecoBase = lote.LotePrecobase;
     if (lote.LoteVendedorFk > 0) l.Lote.VendedorFk = lote.LoteVendedorFk;
     if (lote.LoteCatalogoFk > 0) l.Lote.CatalogoFk = lote.LoteCatalogoFk;

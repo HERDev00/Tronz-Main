@@ -12,13 +12,37 @@ namespace Tronzelas.Server.Controllers
     {
         private readonly IFotoService _service = service;
 
-        [HttpPost, Route("/carregar/imagem/")]
-        public async Task<IActionResult> CarregarImagem(FotoDTO foto)
+        [HttpPost, Route("/carregar/imagem")]
+        public async Task<IActionResult> CarregarImagem()
         {
-            if (foto == null) return BadRequest("Erro: Informe os dados deste imagem");
-            var response = await _service.CarregarImagem(foto);
-            if (response.Contains ("Sucesso")) return Ok(response);
-            return Ok(null);
+            try
+            {
+                // Verificar se a requisição possui conteúdo multimídia
+                if (!Request.HasFormContentType)
+                {
+                    return BadRequest("O conteúdo deve ser enviado como multipart/form-data");
+                }
+
+                var form = await Request.ReadFormAsync();
+
+                // Mapear os dados do formulário para o DTO
+                var fot = new FotoDTO
+                {
+                    // Dados pessoais
+                    FotoLoteFk = int.Parse(form["FotoLoteFk"]!),
+                    FotoPath = form["FotoPath"]!,
+                    FotoImagem = form.Files.GetFile("FotoImagem"),
+                };
+
+                // Chamar o serviço para processar o cadastro
+                var response = await _service.CarregarImagem(fot);
+                if (response.Contains ("Sucesso")) return Ok(response);
+                return Ok(null);
+            }
+            catch (System.Exception ex)
+            {
+                return StatusCode(500, $"Ocorreu um erro interno ao processar a solicitação:\n{ex}");
+            }
         }
 
         [HttpGet, Route("/listar/imagens/{LoteFk}")]
@@ -30,7 +54,7 @@ namespace Tronzelas.Server.Controllers
         }
 
 
-        [HttpDelete, Route("/excluir/lance/{id}")]
+        [HttpDelete, Route("/excluir/imagem/{id}")]
         public async Task<IActionResult> EliminarImagem(FotoDTO foto)
         {
             if(foto == null) return BadRequest("Erro: Informe os dados da imagem");

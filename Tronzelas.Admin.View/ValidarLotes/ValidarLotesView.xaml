@@ -12,25 +12,25 @@
         <vm:ValidarLotesViewModel />
     </ContentPage.BindingContext>
 
-   <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10">
+   <Grid RowDefinitions="Auto, *" RowSpacing="10">
       <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
                 <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" />
-                    <Label Text="Home" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                    <Label Text="Validar Lotes" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                         HorizontalOptions="Center" VerticalOptions="Center" />
                 <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
                     HorizontalOptions="End" VerticalOptions="Center" />
             </Grid>
 
         <!-- Lista de Lotes -->
-        <Grid ColumnDefinitions="400, auto" ColumnSpacing="10" 
+        <Grid ColumnDefinitions="600, *" ColumnSpacing="10" 
               RowSpacing="10" Grid.Row="1" Padding="20">
 
 
         <CollectionView 
                         ItemsSource="{Binding Lotes}"
                         SelectionMode="Single"
-                        SelectedItem="{Binding LoteSelecionado}"
+                        SelectedItem="{Binding Lote}"
                         SelectionChangedCommand="{Binding SelectionChangedCommand}"
                         ItemsUpdatingScrollMode="KeepItemsInView">
 
@@ -122,9 +122,10 @@
 
         </CollectionView>
 
-        <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="0" Grid.Column="1" HorizontalOptions="Start" VerticalOptions="Fill">
+         <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="0" IsVisible="{Binding LoteView}"
+            Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Fill">
                 <!-- Car Image Gallery -->
-                <CollectionView HeightRequest="250" ItemsSource="{Binding Lote.Fotos}">
+                <CollectionView HeightRequest="250" HorizontalOptions="Center" ItemsSource="{Binding Lote.Fotos}">
                     <CollectionView.ItemsLayout>
                         <LinearItemsLayout Orientation="Horizontal"/>
                     </CollectionView.ItemsLayout>
@@ -137,6 +138,7 @@
                     </CollectionView.ItemTemplate>
                 </CollectionView>
                 
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Start">
                 <!-- Vehicle Title -->
                 <Label Text="{Binding Lote.LoteMarca}" 
                        FontSize="20"
@@ -153,7 +155,7 @@
                        TextColor="Gray"/>
                 
                 <!-- Initial Value -->
-                <HorizontalStackLayout Spacing="4">
+                <HorizontalStackLayout Spacing="4" >
                     
                     <Label Text="{Binding Lote.LotePrecobase}" 
                            FontSize="16"
@@ -171,59 +173,85 @@
                 <!-- Table -->
                 <Grid ColumnDefinitions="auto,auto,auto" 
                       RowDefinitions="Auto,Auto,Auto,Auto"
-                      ColumnSpacing="20"
+                      ColumnSpacing="150"
                       RowSpacing="10"
-                      Padding="0,10,0,10">
+                      Padding="0,10,0,10"
+                      HorizontalOptions="Center">
                     
                     <!-- Header Row -->
                     <Label Text="Matrícula" 
-                           FontAttributes="Bold"
+                           FontFamily="RobotoBold"
+                           FontSize="16"
                            Grid.Row="0" Grid.Column="0"
                            TextColor="Black"/>
                     <Label Text="Mudanças" 
-                           FontAttributes="Bold"
+                           FontFamily="RobotoBold"
+                           FontSize="16"
                            Grid.Row="0" Grid.Column="1" TextColor="Black"/>
                     <Label Text="Tipo de carro" 
-                           FontAttributes="Bold"
+                          FontFamily="RobotoBold"
+                           FontSize="16"
                            Grid.Row="0" Grid.Column="2" TextColor="Black"/>
                     
                     <!-- Data Row 1 -->
-                    <Label Text="{Binding Lote.LoteMatricula}" 
+                    <Label Text="{Binding Lote.LoteMatricula}" FontFamily="Roboto" FontSize="14"
                            Grid.Row="1" Grid.Column="0" TextColor="Black"/>
-                    <Label Text="{Binding Lote.LoteMudancas}" 
+                    <Label Text="{Binding Lote.LoteMudancas}"  FontFamily="Roboto" FontSize="14"
                            Grid.Row="1" Grid.Column="1" TextColor="Black"/>
-                    <Label Text="{Binding Lote.LoteTipodecarro}" 
+                    <Label Text="{Binding Lote.LoteTipodecarro}" FontFamily="Roboto" FontSize="14"
                            Grid.Row="1" Grid.Column="2" TextColor="Black"/>
                     
                     <!-- Header Row 2 -->
                     <Label Text="Fabricante" 
-                           FontAttributes="Bold"
+                           FontFamily="RobotoBold"
+                           FontSize="16"
                            Grid.Row="2" Grid.Column="0" TextColor="Black"/>
                     <Label Text="Tipo de Motor" 
-                           FontAttributes="Bold"
+                           FontFamily="RobotoBold"
+                           FontSize="16"
                            Grid.Row="2" Grid.Column="1" TextColor="Black"/>
                     <Label Text="Estado do veículo" 
-                           FontAttributes="Bold"
+                           FontFamily="RobotoBold"
+                           FontSize="16"
                            Grid.Row="2" Grid.Column="2" TextColor="Black"/>
                     
                     <!-- Data Row 2 -->
-                    <Label Text="{Binding Lote.LoteFabricante}" 
+                    <Label Text="{Binding Lote.LoteFabricante}" FontFamily="Roboto" FontSize="14"
                            Grid.Row="3" Grid.Column="0" TextColor="Black"/>
-                    <Label Text="{Binding Lote.LoteTipodemotor}" 
+                    <Label Text="{Binding Lote.LoteTipodemotor}" FontFamily="Roboto" FontSize="14" 
                            Grid.Row="3" Grid.Column="1" TextColor="Black"/>
-                    <Label Text="{Binding Lote.LoteEstadodoveiculo}" LineBreakMode="WordWrap"
+                    <Label Text="{Binding Lote.LoteEstadodoveiculo}"  FontFamily="Roboto" FontSize="14"
                            Grid.Row="3" Grid.Column="2" TextColor="Black"/>
                 </Grid>
                 
-              <Grid Grid.Row="2" Padding="20" BackgroundColor="White">
-              <Button Text="Acompanhar Leilão" 
+                    
+                </VerticalStackLayout>
+              <Grid Grid.Row="2" HorizontalOptions="Fill">
+              <Button Text="Recusar Lotes" 
+                     BackgroundColor="Red"
+                     TextColor="White"
+                     FontAttributes="Bold"
+                     HorizontalOptions="Start"
+                     HeightRequest="39"
+                     WidthRequest="200"
+                     CornerRadius="25" Command="{Binding ValidarLoteCommand}"/>
+                <Button Text="Editar Lote" 
+                     BackgroundColor="Gray"
+                     TextColor="White"
+                     FontAttributes="Bold"
+                     HorizontalOptions="Center"
+                     HeightRequest="39"
+                     WidthRequest="200"
+                     CornerRadius="25" Command="{Binding GoToEditarLoteCommand}"/>
+                 <Button Text="Validar Lote" 
                      BackgroundColor="#0000A4"
                      TextColor="White"
                      FontAttributes="Bold"
-                     HorizontalOptions="Fill"
+                     HorizontalOptions="End"
                      HeightRequest="39"
                      WidthRequest="200"
-                     CornerRadius="25" Command="{Binding GotoLeilaoViewCommand}"/>
+                     CornerRadius="25" 
+                     Command="{Binding ValidarLoteCommand}"/>
                             
               </Grid>
             </VerticalStackLayout>

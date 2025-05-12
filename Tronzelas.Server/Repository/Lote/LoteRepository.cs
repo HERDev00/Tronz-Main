@@ -14,7 +14,7 @@ public class LoteRepository (AppDbContext context) : ILoteRepository
         select new LoteModelResponse
         {
             Lote = lote,
-            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lote.Id).ToList(),
+            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lote.Id).OrderBy(f => f.Path).ToList(),
 
         };
         return await query.ToListAsync();
@@ -30,7 +30,7 @@ public class LoteRepository (AppDbContext context) : ILoteRepository
         select new LoteModelResponse
         {
             Lote = lot,
-            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).ToList(),
+            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).OrderBy(f => f.Path).ToList(),
 
         };
         return await query.FirstOrDefaultAsync();

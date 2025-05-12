@@ -1,3 +1,5 @@
+using Tronzelas.Admin.ViewModel.Lotes;
+
 namespace Tronzelas.Admin.View.Lotes;
 
 public partial class LotesView : ContentPage
@@ -6,4 +8,11 @@ public partial class LotesView : ContentPage
 	{
 		InitializeComponent();
 	}
+	protected override void OnAppearing()
+    {
+        base.OnAppearing();
+		var vm = (LotesViewModel)BindingContext;
+
+		vm.ListarLotesCommand.Execute(null);
+    }
 }

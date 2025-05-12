@@ -1,3 +1,4 @@
+
 using System;
 using Tronzelas.Client.DTO;
 using Tronzelas.Server.Model;
@@ -25,7 +26,23 @@ public class FotoService (IFotoRepository repository) : IFotoService
             LoteFk = foto.FotoLoteFk,
             
         };
-        return await _repository.CarregarImagem(f);
+        var response = await _repository.CarregarImagem(f);
+         if (response.Contains("Sucesso"))
+        {
+            string fullpath = Path.Combine(URL.Server.Storage, "Lotes", f.LoteFk.ToString());
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+            if (foto.FotoImagem is not null)
+            {
+                string caminhoArquivo = Path.Combine(fullpath, foto.FotoImagem.FileName);
+                await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+                await foto.FotoImagem.CopyToAsync(stream);
+            }
+            
+        }
+        return response;
     }
 
 
@@ -33,7 +50,7 @@ public class FotoService (IFotoRepository repository) : IFotoService
     public async Task<string> EliminarImagem(FotoDTO foto)
     {
         if (foto == null) return "Erro: Informe os dados da imagem";
-        var f = await _repository.BuscarFoto(new FotoModel(){Id = foto.FotoId, Path = foto.FotoPath, LoteFk = foto.FotoLoteFk});
+        var f = await _repository.BuscarFoto(new FotoModel(){Id = foto.FotoId});
         if(f is null) return "Erro: Imagem não encontrada";
         return await _repository.EliminarImagem(f);
     }
