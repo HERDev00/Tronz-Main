@@ -27,9 +27,9 @@
                 Grid.Column="0"
                 Source="{Binding Cliente.ClienteImgbifront}"
                 Aspect="AspectFill"
-                BackgroundColor="Transparent">
+                BackgroundColor="Transparent"/>
             
-            </Image>
+            
 
             <!-- Imagem 2 (Pequena, canto superior direito) -->
             <Image Grid.Row="0" 
@@ -68,21 +68,32 @@
                     <Label Text="BI:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
                     <Label Text="{Binding Cliente.ClienteBI}" FontSize="Medium" TextColor="{DynamicResource SecondaryTextColor}"/>
 
-                    <Label Text="Apto:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
+                    <Label Text="Estado:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
                      <Label Text="{Binding Cliente.ClienteEstadoconta}" FontSize="Medium" TextColor="{DynamicResource SecondaryTextColor}"/>
                 </VerticalStackLayout>
             </Frame>
 
             <!-- Botões de Ação (Rodapé) -->
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,20,0,0">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15" Margin="0,20,0,0">
                 <!-- Botão "Banir" -->
                 <Button Text="Banir" 
                         BackgroundColor="#FF3B30" 
                         TextColor="White"
                         CornerRadius="10"
                         HeightRequest="50"
+                        WidthRequest="300"
                         Grid.Column="0"
                         Command="{Binding BanirCommand}"/>
+
+                <Button Text="Desbanir" 
+                        BackgroundColor="Gray" 
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        WidthRequest="300"
+                        TranslationX="20"
+                        Grid.Column="1"
+                        Command="{Binding }"/>
 
                 <!-- Botão "Validar" -->
                 <Button Text="Validar" 
@@ -90,7 +101,9 @@
                         TextColor="White"
                         CornerRadius="10"
                         HeightRequest="50"
-                        Grid.Column="1"
+                        WidthRequest="300"
+                        TranslationX="40"
+                        Grid.Column="2"
                         Command="{Binding ValidarCommand}"/>
             </Grid>
         </VerticalStackLayout>

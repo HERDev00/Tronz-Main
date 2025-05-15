@@ -26,13 +26,13 @@ public class ClienteService: IClienteService
             ClienteNome = client.Nome,
             ClienteEmail = client.Email,
             ClienteTelefone = client.Telefone,
-            ClienteAvatar = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Avatar}",
+            ClienteAvatar = $"{URL.Server.URL}/Usuario/{client.Id}/{client.Avatar}",
             ClienteSenha = client.Senha,
             ClienteBI = client.BI,
             ClientePais = client.Pais,
-            ClienteImgbiback = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Imgbiback}",
-            ClienteImgbifront = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Imgbifront}",
-            ClienteImgrosto = $"{URL.Server.URL}/Usuario/{client.Nome}/{client.Imgrosto}",
+            ClienteImgbiback = $"{URL.Server.URL}/Usuario/{client.Id}/{client.Imgbiback}",
+            ClienteImgbifront = $"{URL.Server.URL}/Usuario/{client.Id}/{client.Imgbifront}",
+            ClienteImgrosto = $"{URL.Server.URL}/Usuario/{client.Id}/{client.Imgrosto}",
             ClienteEstadoconta = client.Estadoconta
         };
         return response;
@@ -68,7 +68,7 @@ public class ClienteService: IClienteService
             Imgbiback = cliente.Imgbiback.FileName,
             Imgbifront = cliente.Imgbifront.FileName,
             Imgrosto = cliente.Imgrosto.FileName,
-            Pais = cliente.ClientePais,      
+            Pais = cliente.ClientePais, 
         };
 
         
@@ -115,7 +115,7 @@ public class ClienteService: IClienteService
                 ClienteId = result.Id, 
                 ClienteNome = result.Nome,
                 ClienteEmail = result.Email,
-                ClienteAvatar = $"{URL.Server.URL}/Usuario/{result.Nome}/{result.Avatar}",
+                ClienteAvatar = $"{URL.Server.URL}/Usuario/{result.Id}/{result.Avatar}",
                 ClienteEstadoconta = result.Estadoconta,
             };
             return response;
@@ -176,13 +176,13 @@ public class ClienteService: IClienteService
             ClienteNome = c.Nome,
             ClienteEmail = c.Email,
             ClienteTelefone = c.Telefone,
-            ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Avatar}",
+            ClienteAvatar = $"{URL.Server.URL}/Usuario/{c.Id}/{c.Avatar}",
             ClienteSenha = c.Senha,
             ClienteBI = c.BI,
             ClientePais = c.Pais,
-            ClienteImgbiback =  $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbiback}",
-            ClienteImgbifront =  $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgbifront}",
-            ClienteImgrosto =  $"{URL.Server.URL}/Usuario/{c.Nome}/{c.Imgrosto}",
+            ClienteImgbiback =  $"{URL.Server.URL}/Usuario/{c.Id}/{c.Imgbiback}",
+            ClienteImgbifront =  $"{URL.Server.URL}/Usuario/{c.Id}/{c.Imgbifront}",
+            ClienteImgrosto =  $"{URL.Server.URL}/Usuario/{c.Id}/{c.Imgrosto}",
             ClienteEstadoconta = c.Estadoconta
 
         });

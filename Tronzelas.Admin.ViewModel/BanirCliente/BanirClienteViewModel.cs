@@ -53,9 +53,10 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
 
             if (Cliente.ClienteEstadoconta=="desativada")
             {
-                Cliente.ClienteEstadoconta = "ativada";
-                var url = $"{UrlPath.BaseUrlPath}/banir/usuario/{Cliente.ClienteId}";
-                var json = JsonSerializer.Serialize(Cliente.ClienteId, options);
+                
+                var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
+                var json = JsonSerializer.Serialize(new ClienteCadastrarDTO
+                {ClienteId = Cliente.ClienteId, ClienteEstadoconta="ativada"}, options);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
                 var response = await client.PutAsync(url, content);
                 if(response.IsSuccessStatusCode)
@@ -65,7 +66,7 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
                 }
                 else
                 {
-                    await Shell.Current.DisplayAlert("Erro", "Não foi editado com sucesso", "ok");
+                    await Shell.Current.DisplayAlert("Erro", "Não foi possível ativar a conta", "ok");
                 }
             }
             else if (Cliente.ClienteEstadoconta == "ativada")

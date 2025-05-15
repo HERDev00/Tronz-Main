@@ -1,12 +1,151 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Tronzelas.Admin.View.CriarFuncionario.CriarFuncionarioView"
-             Title="CriarFuncionarioView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+		xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.CriarFuncionario;assembly=Tronzelas.Admin.ViewModel"
+			 x:Class="Tronzelas.Admin.View.CriarFuncionario.CriarFuncionarioView"
+             Title="Cadastro de Funcionário"
+             BackgroundColor="#F5F5F5"
+             Shell.NavBarIsVisible="False">
+
+             <ContentPage.BindingContext>
+                <vm:CriarFuncionarioViewModel/>
+             </ContentPage.BindingContext>
+
+    <ScrollView>
+        <Grid  RowSpacing="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Logo -->
+            <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+                        <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
+                        HorizontalOptions="Start" VerticalOptions="Center" />
+                        <Label Text="Criação de conta" FontSize="20" TextColor="Black" FontAttributes="Bold"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+                        HorizontalOptions="End" VerticalOptions="Center" />
+                    </Grid>
+
+           
+
+            <!-- Formulário -->
+            <Grid  Padding="10,20" Grid.Row="2">
+
+                <Frame Grid.Row="2"
+                   Padding="30"
+                   CornerRadius="16"
+                   BackgroundColor="White"
+                   HasShadow="True"
+                   >
+
+                <VerticalStackLayout Spacing="18">
+                    
+                    <!-- Nome -->
+                    <VerticalStackLayout>
+                        <Label Text="Nome Completo" FontSize="16" TextColor="#374151"/>
+                        <Border Stroke="#D1D5DB" BackgroundColor="#F9FAFB" StrokeShape="RoundRectangle 10" HeightRequest="50">
+                            <Entry Text="{Binding Nome}"
+                                   Placeholder="Digite seu nome completo"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   TextColor="Black"
+                                   Margin="10,0"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Email -->
+                    <VerticalStackLayout>
+                        <Label Text="Email" FontSize="16" TextColor="#374151"/>
+                        <Border Stroke="#D1D5DB" BackgroundColor="#F9FAFB" StrokeShape="RoundRectangle 10" HeightRequest="50">
+                            <Entry Text="{Binding Email}"
+                                   Placeholder="Digite seu email"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   Keyboard="Email"
+                                   TextColor="Black"
+                                   Margin="10,0"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Telefone -->
+                    <VerticalStackLayout>
+                        <Label Text="Telefone" FontSize="16" TextColor="#374151"/>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Border Stroke="#D1D5DB" BackgroundColor="#F9FAFB" StrokeShape="RoundRectangle 10" HeightRequest="50" WidthRequest="120">
+                                <Picker Title="{Binding CodigoSelecionado.PhoneCode}"
+                                        ItemsSource="{Binding Paises}"
+                                        SelectedItem="{Binding CodigoSelecionado}"
+                                        BackgroundColor="Transparent"
+                                        FontSize="14"
+                                        Margin="10,0">
+                                    <Picker.ItemDisplayBinding>
+                                        <MultiBinding StringFormat="{}{0} {1} ({2})">
+                                            <Binding Path="CountryFlag"/>
+                                            <Binding Path="CountryShortCode"/>
+                                            <Binding Path="PhoneCode"/>
+                                        </MultiBinding>
+                                    </Picker.ItemDisplayBinding>
+                                </Picker>
+                            </Border>
+
+                            <Border Stroke="#D1D5DB" BackgroundColor="#F9FAFB" StrokeShape="RoundRectangle 10" HeightRequest="50">
+                                <Entry Text="{Binding Telefone}"
+                                       Placeholder="Número"
+                                       FontSize="16"
+                                       Keyboard="Telephone"
+                                       BackgroundColor="Transparent"
+                                       WidthRequest="1105"
+                                       TextColor="Black"
+                                       Margin="10,0"/>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Senha -->
+                    <VerticalStackLayout>
+                        <Label Text="Senha" FontSize="16" TextColor="#374151"/>
+                        <Border Stroke="#D1D5DB" BackgroundColor="#F9FAFB" StrokeShape="RoundRectangle 10" HeightRequest="50">
+                            <Entry Text="{Binding Senha}"
+                                   Placeholder="Digite sua senha"
+                                   IsPassword="True"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   TextColor="Black"
+                                   Margin="10,0"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Confirmar Senha -->
+                    <VerticalStackLayout>
+                        <Label Text="Confirmar Senha" FontSize="16" TextColor="#374151"/>
+                        <Border Stroke="#D1D5DB" BackgroundColor="#F9FAFB" StrokeShape="RoundRectangle 10" HeightRequest="50">
+                            <Entry Text="{Binding ConfirmarSenha}"
+                                   Placeholder="Confirme sua senha"
+                                   IsPassword="True"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   TextColor="Black"
+                                   Margin="10,0"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Botão -->
+                    <Button Text="Criar Conta"
+                            Command="{Binding SalvarDocumentosCommand}"
+                            BackgroundColor="#0000AF"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            CornerRadius="10"
+                            HeightRequest="50"
+                            Margin="0,20,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            </Grid>
+        </Grid>
+    </ScrollView>
 </ContentPage>

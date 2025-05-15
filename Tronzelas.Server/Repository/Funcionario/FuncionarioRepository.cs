@@ -33,7 +33,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     public async Task<FuncionarioModel?> BuscarFuncionario(FuncionarioModel funcionario)
     {
         var query = from func in _context.Tabelafuncionario
-        where func.Email == funcionario.Email || func.Nome == funcionario.Nome || func.Telefone == funcionario.Telefone
+        where func.Id == funcionario.Id || func.Email == funcionario.Email || func.Nome == funcionario.Nome || func.Telefone == funcionario.Telefone
         select func;
         return await query.FirstOrDefaultAsync();
     }

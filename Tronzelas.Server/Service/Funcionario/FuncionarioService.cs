@@ -65,6 +65,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if(string.IsNullOrEmpty(funcionario.FuncionarioEmail)) return "Erro: Informe Emai do funcionario";
         if(string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return "Erro: Informe senha do funcionario";
         if(funcionario.FuncionarioAvatar is null) return "Erro: indica a imagem do funcionario";
+
         var f = new FuncionarioModel()
         {
         
@@ -76,17 +77,9 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
         };
 
-       
 
-        var func = await _repository.BuscarFuncionario(f);
-        if (func != null) return "Erro: Este funcionario já foi cadastrado";
 
-        var response = await _repository.CadastrarFuncionario(f);
-
-        if(!response.Contains("Sucesso")) return response;
-       
-
-       var mensagem = new Mensagem
+        var mensagem = new Mensagem
         {
            PhoneNumber = funcionario.FuncionarioTelefone,
            MessageBody = "Bem vindo a Tronzelas, você foi escolhido para fazer parte da equipe!",
@@ -106,7 +99,18 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
             Mensagem = i.Mensagem
         };
 
+        var func = await _repository.BuscarFuncionario(f);
+        if (func != null) return "Erro: Este funcionario já foi cadastrado";
+
+        var response = await _repository.CadastrarFuncionario(f);
+
+        if(response.Contains("Sucesso")) return response;
+         
+
         return smsresp.Mensagem;
+
+        
+
 
     }
     public async Task <string> EditarFuncionario (FuncionarioDTO funcionario)
