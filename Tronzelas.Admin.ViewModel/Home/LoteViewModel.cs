@@ -75,7 +75,7 @@ readonly HttpClient client = new();
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Lote = await JsonSerializer.DeserializeAsync<LoteDTO>(responseStream, options);
+                Lote = await JsonSerializer.DeserializeAsync<LoteDTO>(responseStream, options) ?? new LoteDTO();
             }
         }
 
@@ -84,9 +84,9 @@ readonly HttpClient client = new();
         if (Response1.IsSuccessStatusCode)
         {
             using var responseStream = await Response1.Content.ReadAsStreamAsync();
-            LotesResult = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+            LotesResult = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options) ?? [];
             Lotes = new ObservableCollection<LoteDTO>
-            (LotesResult!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk && l.LoteId != Lote.LoteId));
+            (LotesResult!.Where(l => l.LoteCatalogoFk == Lote.LoteCatalogoFk && l.LoteId != Lote.LoteId && l.LoteStatus == true ));
         }
         
 

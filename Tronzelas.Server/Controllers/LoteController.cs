@@ -21,7 +21,7 @@ namespace Tronzelas.Server.Controllers
          [HttpGet, Route("/Buscar/lote/{id}")]
         public async Task<IActionResult> BuscarLote(int id)
         {
-            if(id == 0) return BadRequest("Erro: Informe os dados do lote");
+            if(id < 1) return BadRequest("Erro: Informe os dados do lote");
             LoteDTO lote = new()
             {
                 LoteId = id

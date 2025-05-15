@@ -17,6 +17,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         select client;
         return await query.FirstOrDefaultAsync();
     }
+
     
 
     public async Task<string> BanirUsuario(ClienteModel cliente)
@@ -40,6 +41,13 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     public async Task<IEnumerable<FuncionarioModel>> ListarFuncionario()
     {
        return await _context.Tabelafuncionario.ToListAsync();
+    }
+    public async Task<FuncionarioModel?> LogarContaFuncionario(FuncionarioModel funcionario)
+    {
+        var query = from funcionar in _context.Tabelafuncionario
+        where  funcionar.Email == funcionario.Email && funcionario.Senha == funcionar.Senha
+        select funcionar;
+        return await query.FirstOrDefaultAsync();
     }
     
      public async Task<string> CadastrarFuncionario(FuncionarioModel funcionario)
@@ -74,8 +82,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         select new LoteModelResponse
         {
             Lote = lot,
-            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).ToList(),
-
+            Fotos = _context.Tabelafoto.Where(f=> f.LoteFk == lot.Id).OrderBy(f => f.Path).ToList(),
         };
         return await query.FirstOrDefaultAsync();
 
@@ -210,13 +217,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
          "Erro: Não foi possível eliminar o catálogo!";
     }
 
-      public async Task<string> LogarContaFuncionario(FuncionarioModel funcionario)
-        {
-            var query = from funcionar in _context.Tabelafuncionario
-            where  funcionar.Email == funcionario.Email && funcionario.Senha == funcionar.Senha
-            select funcionar;
-            return await query.FirstOrDefaultAsync() != null ? "Sucesso: Conta Logada com sucesso" : "Erro: Credenciais erradas";
-        }
+      
         
     
    

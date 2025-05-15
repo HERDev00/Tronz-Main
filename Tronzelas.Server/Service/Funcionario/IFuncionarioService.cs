@@ -8,7 +8,7 @@ public interface IFuncionarioService
    Task<string> CadastrarFuncionario (FuncionarioDTO funcionario);
     Task<IEnumerable<FuncionarioDTO>> ListarFuncionario();
     Task <string> EditarFuncionario (FuncionarioDTO funcionario);
-    Task <string> LogarContaFuncionario(FuncionarioDTO funcionario);
+    Task <FuncionarioDTO?> LogarContaFuncionario(FuncionarioDTO funcionario);
     Task<FuncionarioDTO?> BuscarFuncionario(FuncionarioDTO funcionario);
     Task<string> EliminarFuncionario (int id);
     Task<string> BanirUsuario (int id);

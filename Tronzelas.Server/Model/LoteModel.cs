@@ -50,6 +50,6 @@ namespace Tronzelas.Server.Model
         public int CatalogoFk { get; set; }
 
         [Column("status")]
-        public bool Status { get; set; } = false; 
+        public bool Status { get; set; } 
     }
 }

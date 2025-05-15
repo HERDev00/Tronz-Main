@@ -15,5 +15,6 @@ public class FuncionarioDTO
     public string FuncionarioAvatar { get; set; } = string.Empty;
 
     public string FuncionarioSenha { get; set; } = string.Empty;
+    public bool FuncionarioAdmin { get; set; }
     
 }

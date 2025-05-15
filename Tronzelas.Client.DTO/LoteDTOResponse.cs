@@ -32,7 +32,7 @@ public class LoteDTOResponse
     
     public int LoteCatalogoFk {get; set;} 
     
-    public bool LoteStatus { get; set; } = false;
+    public bool LoteStatus { get; set; }
 
     
 }
