@@ -29,7 +29,7 @@ namespace Tronzelas.Server.Controllers
                 
 
             
-           // if(resp is null) return BadRequest();
+           if(resp is null) return BadRequest();
           // if(resp.Sucesso) return Ok(resp.Mensagem);
 
                 

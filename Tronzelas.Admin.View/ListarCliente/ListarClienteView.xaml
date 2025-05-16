@@ -15,23 +15,31 @@
 
         
             <!-- Lista de Contatos -->
-            <Grid  RowDefinitions="Auto,*" RowSpacing="20" >
+            <Grid  RowDefinitions="Auto,Auto,Auto,*" RowSpacing="20" >
                 <!-- Barra de Pesquisa -->
                 
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Border  Grid.Row="0" Padding="10" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
-                       Margin="20" VerticalOptions="Fill" HorizontalOptions="Fill" >
-                        <SearchBar Text="{Binding ClientesSearch}" BackgroundColor="#C4C7CC" 
-                            TextColor="Black" FontFamily="Roboto" Placeholder="Pesquisar" SearchCommand="{Binding PesquisarCommand}"
-                            SearchCommandParameter="{Binding ClientesSearch}" PlaceholderColor="#6B7280" 
-                            CancelButtonColor="Black"  HeightRequest="40" />
-                    </Border>
-                        
+                    <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+                        <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
+                        HorizontalOptions="Start" VerticalOptions="Center" />
+                        <Label Text="Clientes" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+                        HorizontalOptions="End" VerticalOptions="Center" />
                     </Grid>
+                <Border  Grid.Row="1" Padding="3" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+                    Margin="20" VerticalOptions="Center" HeightRequest="50">
+                    <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"
+                        Text="{Binding ClientesSearch}" SearchCommand="{Binding PesquisarCommand}"
+                        SearchCommandParameter="{Binding ClientesSearch}" VerticalOptions="Fill">
+                        </SearchBar>
+                </Border>
+                        
+            
                 
 
                 <!-- Lista de Contatos -->
-                <RefreshView Grid.Row="1"
+                <RefreshView Grid.Row="2"
                               Command="{Binding ListarClienteCommand}"
                               IsRefreshing="{Binding IsRefreshing}">
                     <CollectionView ItemsSource="{Binding Clientes}"

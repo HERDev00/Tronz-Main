@@ -105,8 +105,8 @@
 
     <FlyoutItem Title="Funcionário" Icon="funcionario.png">
         <ShellContent
-            ContentTemplate="{DataTemplate local.criarfuncionario:CriarFuncionarioView}"
-            Route="CriarFuncionarioView" />
+            ContentTemplate="{DataTemplate local.criarfuncionario:FuncionariosView}"
+            Route="FuncionariosView" />
         <Shell.ItemTemplate>
             <DataTemplate>
                     <Image Source="funcionario.png" WidthRequest="30" 

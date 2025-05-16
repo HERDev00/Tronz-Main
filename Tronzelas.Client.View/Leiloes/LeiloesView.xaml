@@ -45,47 +45,74 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                   <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10"
-                        HeightRequest="100"> 
-                    <Grid ColumnDefinitions="170, Auto" ColumnSpacing="1"> 
-                        <Image Source="car.png" Grid.Column="0" Aspect="AspectFill"/>
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                        <HorizontalStackLayout>
-                        <Label Text="Lot:"  
-                            FontSize="16"
-                            FontFamily="Roboto"
-                            TextColor="Gray"/> 
-                        <Label Text="{Binding LeilaoId}"
-                            FontSize="16"
-                            FontFamily="Roboto"
-                            FontAttributes="Bold"
-                            TextColor="Gray"/>
-                        </HorizontalStackLayout>
-                        <Label LineBreakMode="WordWrap" HorizontalTextAlignment="Center" HorizontalOptions="End" TranslationX="260">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="Lance Actual: "  
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        TextColor="Black"/> 
-                                    <Span Text="{Binding LeilaoLanceactual}" 
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Black">
-                                    </Span> 
-                                    <Span Text=" Kz" 
-                                        FontSize="14"
-                                        FontFamily="Roboto"
-                                        FontAttributes="Bold"
-                                        TextColor="Black">
-                                    </Span>
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                        </VerticalStackLayout>
-                    </Grid>
-                    </Border>
+                   <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" HorizontalOptions="Start"> 
+                            <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
+                                
+                                <!-- Imagem do Lote -->
+                                <Image Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
+
+                                <!-- Informações do Lote -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="10">
+                                    
+                                    <!-- ID do Lote -->
+                                    <HorizontalStackLayout>
+                                        <Label Text="Lot: "
+                                            FontSize="16"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/> 
+                                        <Label Text="{Binding LoteId}"
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"/>
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout>
+                                        <Label Text="Marca:" 
+                                            FontSize="18"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/>
+                                        <Label Text="{Binding LoteMarca}" 
+                                            FontSize="18"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"
+                                            Margin="5,0,0,0"/>
+                                    </HorizontalStackLayout>
+                                    
+                                    <HorizontalStackLayout>
+                                        <Label Text="Modelo:" 
+                                            FontSize="16"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/>
+                                        <Label Text="{Binding LoteModelo}" 
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"
+                                            Margin="5,0,0,0"/>
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="4">
+
+    
+                                        <Label Text="Preço Base: "
+                                            FontSize="16"
+                                            FontFamily="RobotoBold"
+                                            TextColor="Gray"/>
+
+                                        <Label Text="{Binding LotePrecobase}" 
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"/>
+
+                                        <Label Text="Kz" 
+                                            FontSize="16"
+                                            FontFamily="Roboto"
+                                            TextColor="Black"/>
+
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                        </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             

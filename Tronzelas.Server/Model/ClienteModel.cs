@@ -39,8 +39,9 @@ namespace Tronzelas.Server.Model
         public string Pais { get; set; } = string.Empty;
 
         [Column("estadoconta")]
-        public string Estadoconta { get; set; } = string.Empty;
+        public string Estadoconta { get; set; } = "desativada";
         
     }
+    
 
 }

@@ -36,10 +36,11 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
             {
                 LeilaoId = l.Id,
                 LeilaoLanceactual = l.Lanceactual,
+                LeilaoLoteFk = l.LoteFk,
                 LeilaoEstado = l.Estado,
             };
         };
-        if(leilao. LeilaoLoteFk> 0) 
+        if(leilao.LeilaoLoteFk > 0) 
         { 
             var l = await _repository.VisualizarLeilao(new LeilaoModel(){ LoteFk = leilao.LeilaoLoteFk});
             if (l is null) return null;
@@ -48,6 +49,7 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
             {
                 LeilaoId = l.Id,
                 LeilaoLanceactual = l.Lanceactual,
+                LeilaoLoteFk = l.LoteFk,
                 LeilaoEstado = l.Estado,
             };
         };

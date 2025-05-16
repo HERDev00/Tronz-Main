@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.CriarFuncionario;assembly=Tronzelas.Admin.ViewModel"
+             x:Class="Tronzelas.Admin.View.CriarFuncionario.FuncionariosView"
+             Title="FuncionariosView"
+             BackgroundColor="#F5F5F5"
+             Shell.NavBarIsVisible="False">
+    
+
+        <ContentPage.BindingContext>
+            <vm:FuncionariosViewModel />
+        </ContentPage.BindingContext>
+
+      <!-- Lista de Contatos -->
+            <Grid  RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="20" >
+                <!-- Barra de Pesquisa -->
+                
+                    <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+                        <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
+                        HorizontalOptions="Start" VerticalOptions="Center" />
+                        <Label Text="Funcionários" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                        HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+                        HorizontalOptions="End" VerticalOptions="Center" />
+                    </Grid>
+                <Border  Grid.Row="1" Padding="3" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
+                    Margin="20" VerticalOptions="Center" HeightRequest="50">
+                    <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"
+                        Text="{Binding FuncionariosSearch}" SearchCommand="{Binding PesquisarCommand}"
+                        SearchCommandParameter="{Binding FuncionariosSearch}" VerticalOptions="Fill">
+                        </SearchBar>
+                </Border>
+                        
+            
+                
+
+                <!-- Lista de Contatos -->
+                <RefreshView Grid.Row="2"
+                              Command="{Binding FuncionariosCommand}"
+                              IsRefreshing="{Binding IsRefreshing}">
+                    <CollectionView ItemsSource="{Binding Funcionarios}"
+                                    SelectionMode="Single" SelectedItem="{Binding Worker}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="#E0E0E0" Padding="0,0,0,15" Margin="0,0,0,15" >
+                                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                                        <!-- Foto de Perfil -->
+                                        <Image Source="avatar.png"
+                                               HeightRequest="50"
+                                               WidthRequest="50"
+                                               Grid.RowSpan="3"
+                                               Margin="0,0,15,0">
+                                            <Image.Clip>
+                                                <RoundRectangleGeometry CornerRadius="25" Rect="0,0,50,50"/>
+                                            </Image.Clip>
+                                          
+                                        </Image>
+                                        
+                                        <!-- Nome -->
+                                        <Label Text="{Binding FuncionarioNome}" 
+                                            FontFamily="Roboto" 
+                                               FontAttributes="Bold"
+                                               TextColor="#333333"
+                                               Grid.Column="1">
+                                               
+                                               </Label>
+                                        
+                                        <!-- Email -->
+                                        <Label Text="{Binding FuncionarioEmail}"
+                                               TextColor="#666666"
+                                               FontFamily="Roboto"
+                                               Grid.Row="1"
+                                               Grid.Column="1"/>
+                                        
+                                        <!-- Telefone -->
+                                        <Label Text="{Binding FuncionarioTelefone}"
+                                               TextColor="#666666"
+                                               FontFamily="Roboto"
+                                               Grid.Row="2"
+                                               Grid.Column="1"/>
+
+                                              
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+                    <Image Source="add.png"
+                        WidthRequest="30"
+                        Aspect="AspectFit"
+                        Grid.Row="4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GotoCriarFuncionario}"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                
+            </Grid>
+
+</ContentPage>

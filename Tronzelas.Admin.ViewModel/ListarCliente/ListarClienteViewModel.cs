@@ -52,11 +52,13 @@ public class ListarClienteViewModel() : BindableObject
     public ICommand PesquisarCommand => new Command (async () =>
     {
         await Pesquisar();
+        if(string.IsNullOrEmpty(ClientesSearch))
+        await Listar();
     });
 
     public ICommand ListarClienteCommand => new Command(async () =>
     {
-        if(string.IsNullOrEmpty(ClientesSearch))
+        
         await Listar();
 
     });
