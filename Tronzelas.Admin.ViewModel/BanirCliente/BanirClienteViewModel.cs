@@ -12,8 +12,8 @@ namespace Tronzelas.Admin.ViewModel.BanirCliente;
 public class BanirClienteViewModel : BindableObject
 {
 
-readonly HttpClient client = new ();
-readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = true};
+    readonly HttpClient client = new ();
+    readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = true};
 
     private ClienteDTO cliente = new();
     public ClienteDTO Cliente
@@ -26,8 +26,8 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
         }
     }
 
-  private string clienteIdJson = string.Empty;
-  public string ClienteIdJson 
+    private string clienteIdJson = string.Empty;
+    public string ClienteIdJson 
     {
         get => clienteIdJson;
         set
@@ -45,7 +45,7 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
         
         try
         {
-            if (Cliente == null)
+            if (Cliente.ClienteId < 1)
             {
                 await Shell.Current.DisplayAlert("Erro", "Cliente não encontrado.", "Ok");
                 return;
@@ -53,20 +53,20 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
 
             if (Cliente.ClienteEstadoconta=="desativada")
             {
-                
-                var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
-                var json = JsonSerializer.Serialize(new ClienteCadastrarDTO
-                {ClienteId = Cliente.ClienteId, ClienteEstadoconta="ativada"}, options);
+                Cliente.ClienteEstadoconta = "ativada";
+                var url = $"{UrlPath.BaseUrlPath}/editar/perfil";  
+                var json = JsonSerializer.Serialize(Cliente, options);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
                 var response = await client.PutAsync(url, content);
                 if(response.IsSuccessStatusCode)
                 {
-                    await Shell.Current.DisplayAlert("Sucesso", "Estado da conta atualizado com sucesso.", "Ok");
+                    await Shell.Current.DisplayAlert("Sucesso", "Conta ativada com sucesso.", "Ok");
                     await Shell.Current.GoToAsync("..");
                 }
                 else
                 {
-                    await Shell.Current.DisplayAlert("Erro", "Não foi possível ativar a conta", "ok");
+                    string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
                 }
             }
             else if (Cliente.ClienteEstadoconta == "ativada")
@@ -93,39 +93,50 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
     {
         try
         {
-            if(Cliente == null)
+            if (Cliente.ClienteId < 1)
             {
-                await Shell.Current.DisplayAlert("Erro", "Cliente não encontrado", "Ok");
+                await Shell.Current.DisplayAlert("Erro", "Cliente não encontrado.", "Ok");
                 return;
             }
 
-            if(Cliente.ClienteEstadoconta=="desativada")
-            {
-                await Shell.Current.DisplayAlert("Erro", "Está conta não está ativa!", "Ok");
-            }
-            else if(Cliente.ClienteEstadoconta=="ativada")
+            if (Cliente.ClienteEstadoconta == "ativada")
             {
                 Cliente.ClienteEstadoconta = "banida";
-                var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
-                var json = JsonSerializer.Serialize<ClienteDTO>(Cliente, options);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
-                var response = await client.PutAsync(url, content);
-                if(response.IsSuccessStatusCode)
+            }
+            else if (Cliente.ClienteEstadoconta == "banida")
+            {
+                Cliente.ClienteEstadoconta = "ativada";            }
+            else
+            {
+                await Shell.Current.DisplayAlert("Info", "Esta conta está desativada", "Ok");
+            }
+            var url = $"{UrlPath.BaseUrlPath}/editar/perfil";  
+            var json = JsonSerializer.Serialize(Cliente, options);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var response = await client.PutAsync(url, content);
+            if(response.IsSuccessStatusCode)
+            {
+                if (Cliente.ClienteEstadoconta == "banida")
                 {
-                    await Shell.Current.DisplayAlert("Sucesso", "Conta banída com sucesso", "Ok");
-                    await Shell.Current.GoToAsync("..");
+                    await Shell.Current.DisplayAlert("Sucesso", "Conta banida com sucesso.", "Ok");
                 }
                 else
                 {
-                    await Shell.Current.DisplayAlert("Erro", "Não foi possível banir a conta", "Ok");
+                    await Shell.Current.DisplayAlert("Sucesso", "Conta ativada com sucesso.", "Ok");
                 }
+                await Shell.Current.GoToAsync("..");
             }
             else
             {
-                await Shell.Current.DisplayAlert("Erro", "A conta já foi banida", "Ok");
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+            await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
             }
         }
-        catch(Exception ex)
+        catch (Exception ex) when (ex is NullReferenceException || ex is ArgumentException)
+        {
+            await Shell.Current.DisplayAlert("Erro", $"Erro de dados: {ex.Message}", "Ok");
+        }
+        catch (Exception ex)
         {
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "Ok");
         }
@@ -149,7 +160,7 @@ readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = t
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Cliente = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options);
+                Cliente = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options) ?? new ClienteDTO();
             }
         }
     }

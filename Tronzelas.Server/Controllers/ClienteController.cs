@@ -66,8 +66,11 @@ namespace Tronzelas.Server.Controllers
         }
 
         [HttpPut, Route("/editar/perfil")]
-        public async Task<IActionResult> EditarPerfil(ClienteCadastrarDTO cliente)
+        public async Task<IActionResult> EditarPerfil(ClienteDTO cliente)
         {
+            if (cliente is null) return BadRequest("Erro: Informe os dados do cliente");
+            if (cliente.ClienteId < 1) return BadRequest("Erro: Informe o id do cliente");
+            
             var response = await _cliente.EditarPerfil(cliente);
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
         }

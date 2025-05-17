@@ -9,7 +9,7 @@ public interface IClienteService
     Task <ClienteDTO?> LogarConta(ClienteDTO cliente);
     Task <ClienteDTO?> BuscarCliente(int id);
     Task<IEnumerable<ClienteDTO>> ListarClientes();
-    Task <string> EditarPerfil(ClienteCadastrarDTO cliente);
+    Task <string> EditarPerfil(ClienteDTO cliente);
     Task <string?> EliminarConta(int id);
     
         

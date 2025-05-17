@@ -123,24 +123,24 @@ public class ClienteService: IClienteService
         return null;
     }
 
-    public async Task<string> EditarPerfil(ClienteCadastrarDTO cliente)
+    public async Task<string> EditarPerfil(ClienteDTO cliente)
     {
         if (cliente is null) return "Erro: Digite o dados do usuario.";
 
-        var c = await _repository.BuscarCliente(new ClienteModel() { Id = cliente.ClienteId });
-        if (c is null) return "Erro: Cliente não encontrado.";
+        var c = await _repository.BuscarCliente(new ClienteModel { Id = cliente.ClienteId });
+       // if (c is null) return "Erro: Cliente não encontrado.";
 
         if (!string.IsNullOrEmpty(cliente.ClienteNome)) c.Nome = cliente.ClienteNome;
         if (!string.IsNullOrEmpty(cliente.ClienteEmail)) c.Email = cliente.ClienteEmail;
         if (!string.IsNullOrEmpty(cliente.ClienteTelefone)) c.Telefone = cliente.ClienteTelefone;
-        if (cliente.ClienteAvatar is not null) c.Avatar = cliente.ClienteAvatar.FileName;
+        if (cliente.ClienteAvatar is not null) c.Avatar = cliente.ClienteAvatar;
         if (!string.IsNullOrEmpty(cliente.ClienteSenha)) c.Senha = cliente.ClienteSenha;
         if (!string.IsNullOrEmpty(cliente.ClienteBI)) c.BI = cliente.ClienteBI;
         if (!string.IsNullOrEmpty(cliente.ClientePais)) c.Pais = cliente.ClientePais;
         if (!string.IsNullOrEmpty(cliente.ClienteEstadoconta)) c.Estadoconta = cliente.ClienteEstadoconta;
         
         var response = await _repository.EditarPerfil(c); 
-        if (response.Contains("Sucesso"))
+        /*if (response.Contains("Sucesso"))
         {
             string fullpath = Path.Combine(Storage, "Usuario", c.Nome);
 
@@ -155,7 +155,7 @@ public class ClienteService: IClienteService
                 await cliente.ClienteAvatar.CopyToAsync(stream);
 
             }   
-        }
+        }*/
         return response;
 
     }
