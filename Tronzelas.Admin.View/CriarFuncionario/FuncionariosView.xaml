@@ -41,7 +41,8 @@
                               Command="{Binding FuncionariosCommand}"
                               IsRefreshing="{Binding IsRefreshing}">
                     <CollectionView ItemsSource="{Binding Funcionarios}"
-                                    SelectionMode="Single" SelectedItem="{Binding Worker}">
+                                    SelectionMode="Single" 
+                                    SelectedItem="{Binding Funcionario}">
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
                                 <Border Stroke="#E0E0E0" Padding="0,0,0,15" Margin="0,0,0,15" >

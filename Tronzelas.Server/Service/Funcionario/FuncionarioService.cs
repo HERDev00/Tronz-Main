@@ -81,8 +81,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
     }
      public async Task<FuncionarioDTO?> BuscarFuncionario(FuncionarioDTO funcionario)
     {
-        var func = await _repository.BuscarFuncionario(new FuncionarioModel() { Id = funcionario.FuncionarioId, 
-        Email = funcionario.FuncionarioEmail, Nome = funcionario.FuncionarioNome, Telefone = funcionario.FuncionarioTelefone});
+        var func = await _repository.BuscarFuncionario(new FuncionarioModel() { Id = funcionario.FuncionarioId });
         if (func is null) return null;
         var response = new FuncionarioDTO()
         {

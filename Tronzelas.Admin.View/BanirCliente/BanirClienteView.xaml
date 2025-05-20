@@ -14,7 +14,13 @@
         <VerticalStackLayout Spacing="20" Padding="20">
 
             <!-- Images Grid - Modified to show all images side by side -->
-            <Grid RowDefinitions="*" 
+           
+
+            <!-- Dados do Usuário -->
+            <Frame CornerRadius="10" Padding="15" BackgroundColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+
+                     <Grid RowDefinitions="*" 
                   ColumnDefinitions="*,*,*" 
                   Padding="10"
                   ColumnSpacing="5"
@@ -42,37 +48,34 @@
                        BackgroundColor="Transparent"/>
             </Grid>
 
-            <!-- Dados do Usuário -->
-            <Frame CornerRadius="10" Padding="15" BackgroundColor="#0000A4">
-                <VerticalStackLayout Spacing="10">
                     <!-- Nome -->
-                    <Label Text="Nome:" FontAttributes="Bold" TextColor="{DynamicResource PrimaryTextColor}"/>
-                    <Label Text="{Binding Cliente.ClienteNome}" FontSize="Medium" TextColor="White"/>
+                    <Label Text="Nome:" FontAttributes="Bold" TextColor="Black"/>
+                    <Label Text="{Binding Cliente.ClienteNome}" FontSize="Medium" TextColor="Black"/>
 
                     <!-- Email -->
-                    <Label Text="Email:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
-                    <Label Text="{Binding Cliente.ClienteEmail}" FontSize="Medium" TextColor="{DynamicResource SecondaryTextColor}"/>
+                    <Label Text="Email:" FontAttributes="Bold" TextColor="Black" Margin="0,10,0,0"/>
+                    <Label Text="{Binding Cliente.ClienteEmail}" FontSize="Medium" TextColor="Black"/>
 
                     <!-- Telefone -->
-                    <Label Text="Telefone:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
-                    <Label Text="{Binding Cliente.ClienteTelefone}" FontSize="Medium" TextColor="{DynamicResource SecondaryTextColor}"/>
+                    <Label Text="Telefone:" FontAttributes="Bold" TextColor="Black" Margin="0,10,0,0"/>
+                    <Label Text="{Binding Cliente.ClienteTelefone}" FontSize="Medium" TextColor="Black"/>
 
                     <!-- País -->
-                    <Label Text="País:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
-                    <Label Text="{Binding Cliente.ClientePais}" FontSize="Medium" TextColor="{DynamicResource SecondaryTextColor}"/>
+                    <Label Text="País:" FontAttributes="Bold" TextColor="Black" Margin="0,10,0,0"/>
+                    <Label Text="{Binding Cliente.ClientePais}" FontSize="Medium" TextColor="Black"/>
 
-                    <Label Text="BI:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
-                    <Label Text="{Binding Cliente.ClienteBI}" FontSize="Medium" TextColor="{DynamicResource SecondaryTextColor}"/>
+                    <Label Text="BI:" FontAttributes="Bold" TextColor="Black" Margin="0,10,0,0"/>
+                    <Label Text="{Binding Cliente.ClienteBI}" FontSize="Medium" TextColor="Black"/>
 
-                    <Label Text="Estado:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0"/>
-                    <Label Text="{Binding Cliente.ClienteEstadoconta}" FontSize="Medium" TextColor="{DynamicResource SecondaryTextColor}"/>
+                    <Label Text="Estado:" FontAttributes="Bold" TextColor="Black" Margin="0,10,0,0"/>
+                    <Label Text="{Binding Cliente.ClienteEstadoconta}" FontSize="Medium" TextColor="Black"/>
                 </VerticalStackLayout>
             </Frame>
 
             <!-- Botões de Ação (Rodapé) -->
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15" Margin="0,20,0,0">
                 <!-- Botão "Banir" -->
-                <Button Text="Banir" 
+                <Button Text="{Binding Operacao}" 
                         BackgroundColor="#FF3B30" 
                         TextColor="White"
                         CornerRadius="10"

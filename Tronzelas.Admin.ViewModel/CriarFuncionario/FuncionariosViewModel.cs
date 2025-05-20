@@ -39,20 +39,11 @@ public class FuncionariosViewModel : BindableObject
         set
         {
             funcionario = value;
-            OnPropertyChanged(nameof(Funcionario));
+            GotoDetalhesCommand.Execute(Funcionario.FuncionarioId);
         }
     }
 
-    private FuncionarioDTO worker = new ();
-    public FuncionarioDTO Worker
-    {
-        get => worker;
-        set
-        {
-            worker = value;
-            GotoDetalhesCommand.Execute(Worker.FuncionarioId);
-        }
-    }
+    
 
    public ICommand GotoCriarFuncionario => new Command (async() =>
     {
@@ -61,7 +52,7 @@ public class FuncionariosViewModel : BindableObject
 
     public ICommand GotoDetalhesCommand => new Command<int> (async(int id) =>
     {
-        if(id>0)
+        if(id > 0)
         {
             var FuncionarioIdJson = JsonSerializer.Serialize(id);
             await Shell.Current.GoToAsync($"DetalhesFuncionarioView?FuncionarioIdJson={Uri.EscapeDataString(FuncionarioIdJson)}");

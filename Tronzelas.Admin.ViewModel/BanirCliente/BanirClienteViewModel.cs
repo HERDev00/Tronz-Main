@@ -26,6 +26,18 @@ public class BanirClienteViewModel : BindableObject
         }
     }
 
+    private string operacao = string.Empty;
+    public string Operacao
+    {
+        get => operacao;
+        set
+        {
+            OnPropertyChanged(nameof(Cliente.ClienteEstadoconta));
+            if (Cliente.ClienteEstadoconta == "banida") operacao = "Desbanir";
+            else operacao = "Banir";
+        }
+    }
+
     private string clienteIdJson = string.Empty;
     public string ClienteIdJson 
     {
@@ -105,7 +117,8 @@ public class BanirClienteViewModel : BindableObject
             }
             else if (Cliente.ClienteEstadoconta == "banida")
             {
-                Cliente.ClienteEstadoconta = "ativada";            }
+                Cliente.ClienteEstadoconta = "ativada";
+            }
             else
             {
                 await Shell.Current.DisplayAlert("Info", "Esta conta está desativada", "Ok");

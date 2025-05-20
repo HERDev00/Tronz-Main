@@ -55,7 +55,7 @@ namespace Tronzelas.Server.Controllers
 
         }
 
-        [HttpDelete, Route("/eliminar/funcionario")]
+        [HttpDelete, Route("/eliminar/funcionario/{id}")]
         public async Task<IActionResult> EliminarFuncionario(int id)
         {
             if(id < 1) return BadRequest("Erro: Digite o id do funcionario que deseja eliminar!");
@@ -243,10 +243,10 @@ namespace Tronzelas.Server.Controllers
         }
 
 
-        [HttpPost, Route("/buscar/funcionario")]
-        public async Task<IActionResult> BuscarFuncionario(FuncionarioDTO funcionario)
-        {
-            var response = await _service.BuscarFuncionario(funcionario);
+        [HttpGet, Route("/buscar/funcionario/{id}")]
+        public async Task<IActionResult> BuscarFuncionario(int id)
+        { 
+            var response = await _service.BuscarFuncionario(new FuncionarioDTO{FuncionarioId = id});
             return response is not null ? StatusCode(200, response) : 
             StatusCode(400, "Funcionario não encontrado");
         } 

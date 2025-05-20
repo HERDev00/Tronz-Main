@@ -37,8 +37,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
                     LoteView = false;
                 }
                 OnPropertyChanged(nameof(Lote));
-                Lotes = new ObservableCollection<LoteDTO>
-                (LotesResult!.Where(l => l.LoteCatalogoFk == 1 && l.LoteId != Lote.LoteId && l.LoteStatus == false));
+                ListarLotesCommand.Execute(null);
             }
         }
         private ClienteDTO cliente = new();
@@ -84,7 +83,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             {
                 using var responseStream = await response.Content.ReadAsStreamAsync();
                 LotesResult = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options) ?? [];
-                Lotes = new ObservableCollection<LoteDTO>( LotesResult!.Where(l => l.LoteStatus == false));
+                Lotes = new ObservableCollection<LoteDTO>( LotesResult!.Where(l => l.LoteStatus == false && l.LoteId != Lote.LoteId));
             }
             url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{Lote.LoteVendedorFk}";
             response = await client.GetAsync(url);
