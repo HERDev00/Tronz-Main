@@ -162,24 +162,15 @@ public class EditarPerfilViewModel : BindableObject
             };
 
             var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
-            var url1 = $"{UrlPath.BaseUrlPath}/buscar/cliente";
             var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await client.PutAsync(url, content);
             if(response.IsSuccessStatusCode)
             {
-                var info = await client.PutAsync(url1, content);
-                var jsonInfo = await info.Content.ReadAsStringAsync();
-                var cliente = JsonSerializer.Deserialize<ClienteDTO>(jsonInfo, options);
 
-                await Shell.Current!.DisplayAlert("Sucesso", "Editado com sucesso", "Ok");
-                //await SecureStorage.Default.SetAsync("idUsuario", cliente.ClienteId.ToString());
-                //await SecureStorage.Default.SetAsync("emailUsuario", Email);
-                //await SecureStorage.Default.SetAsync("nomeUsuario", cliente.ClienteNome);
-                //await SecureStorage.Default.SetAsync("avatarUsuario", cliente.ClienteAvatar); 
-
-                await Shell.Current.GoToAsync("//HomeView");
+                await Shell.Current!.DisplayAlert("Sucesso", "Conta editada com sucesso", "Ok");
+                await Shell.Current.GoToAsync("..");
                 
             }
             else
@@ -196,64 +187,5 @@ public class EditarPerfilViewModel : BindableObject
         }
 
    });
-
-   /*  SUGESTÃO DO DS public ICommand EditarPerfilCommand => new Command(async () =>
-{
-    try
-    {
-        // Validações dos campos obrigatórios
-        if (string.IsNullOrEmpty(Usuario.ClienteEmail) || string.IsNullOrEmpty(Usuario.ClienteNome) || string.IsNullOrEmpty(Usuario.ClienteSenha) || string.IsNullOrEmpty(Usuario.ClienteTelefone))
-        {
-            await Shell.Current.DisplayAlert("Erro", "Preencha todos os campos obrigatórios", "Ok");
-            return;
-        }
-
-        // Obter o ID e avatar atual do SecureStorage
-        var userId = await SecureStorage.Default.GetAsync("idUsuario");
-        var avatarAtual = await SecureStorage.Default.GetAsync("avatarUsuario");
-
-        if (string.IsNullOrEmpty(userId))
-        {
-            await Shell.Current.DisplayAlert("Erro", "Usuário não identificado", "Ok");
-            return;
-        }
-
-        var usuario = new ClienteDTO
-        {
-            ClienteId = int.Parse(userId),
-            ClienteNome = Usuario.ClienteNome,
-            ClienteEmail = Usuario.ClienteEmail,
-            ClienteSenha = Usuario.ClienteSenha,
-            ClientePais = Usuario.ClientePais,
-            ClienteTelefone = Usuario.ClienteTelefone,
-            ClienteAvatar = Usuario.ClienteAvatar // Mantém o avatar existente
-        };
-
-        var url = $"{UrlPath.BaseUrlPath}/editar/cliente";
-        var json = JsonSerializer.Serialize(usuario, options);
-        var content = new StringContent(json, Encoding.UTF8, "application/json");
-
-        var response = await client.PutAsync(url, content);
-
-        if (response.IsSuccessStatusCode)
-        {
-            // Atualiza os dados no SecureStorage
-            await SecureStorage.Default.SetAsync("emailUsuario", Usuario.ClienteEmail);
-            await SecureStorage.Default.SetAsync("nomeUsuario", Usuario.ClienteNome);
-            
-            await Shell.Current.DisplayAlert("Sucesso", "Perfil atualizado!", "Ok");
-        }
-        else
-        {
-            var errorContent = await response.Content.ReadAsStringAsync();
-            await Shell.Current.DisplayAlert("Erro", $"Falha na atualização: {errorContent}", "OK");
-        }
-    }
-    catch (Exception ex)
-    {
-        await Shell.Current.DisplayAlert("Erro", $"Exceção: {ex.Message}", "OK");
-    }
-});*/
-
 
 }

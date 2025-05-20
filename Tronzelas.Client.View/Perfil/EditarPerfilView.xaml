@@ -132,7 +132,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <Button Text="Editar Conta" 
+            <Button Text="Editar Conta" TextColor="White"
                 Grid.Row="8"
                 WidthRequest="239"
                 HeightRequest="50"
