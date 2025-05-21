@@ -85,6 +85,8 @@ public class EditarPerfilViewModel : BindableObject
                 if (deserializedUsuario != null)
                 {
                     Usuario = deserializedUsuario;
+                    string caminho = UrlPath.BaseUrlPath+ "/images/Usuario/"+ Usuario.ClienteId+"/";
+                    Usuario.ClienteAvatar = Usuario.ClienteAvatar.Replace(caminho, string.Empty);
                 }
                 else
                 {
