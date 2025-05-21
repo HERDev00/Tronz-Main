@@ -102,10 +102,14 @@ public class LeilaoViewModel() : BindableObject
         connection = new HubConnectionBuilder()
             .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
             .Build();
+             await connection.StartAsync();
+            await Shell.Current.DisplayAlert("Sucesso", "conexão iniciada", "Ok");
+            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+            {ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id)});
+
          connection.On<LanceDTO>("LanceRecebido", (lance) =>
             {
-                Lances.Add(lance);
-                Leilao.LeilaoLanceactual = lance.LanceValor;
+               RefreshCommand.Execute(null);
                
             });
 
@@ -114,19 +118,7 @@ public class LeilaoViewModel() : BindableObject
                await Task.Delay(new Random().Next(0, 5) * 1000);
                await connection.StartAsync();
            };
-        try
-        {
-            await connection.StartAsync();
-            await Shell.Current.DisplayAlert("Sucesso", "conexão iniciada", "Ok");
-            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
-            {ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id)});
-
-        }
-        catch (Exception ex)
-        {
-            await Shell.Current.DisplayAlert("Erro", $"Erro iniciando conexão: {ex.Message}", "Ok");
-
-        }
+       
     }
 
 
@@ -134,6 +126,11 @@ public class LeilaoViewModel() : BindableObject
     {
         await DarLance();
 
+    });
+    public ICommand RefreshCommand => new Command(async () =>
+    {
+        await GetLeilao();
+        await GetLances();
     });
 
      private async Task DarLance()
@@ -171,17 +168,15 @@ public class LeilaoViewModel() : BindableObject
             Lance.LanceValor = NovoLance;
             Lance.LanceData = DateTime.Now.ToUniversalTime();
 
-            var url =  $"{UrlPath.BaseUrlPath}/fazer/lance";
-            var json =  JsonSerializer.Serialize<LanceDTO>(Lance, options);
-            var content =  new StringContent(json, Encoding.UTF8, "application/json");
+            var url = $"{UrlPath.BaseUrlPath}/fazer/lance";
+            var json = JsonSerializer.Serialize<LanceDTO>(Lance, options);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await client.PostAsync(url, content);
-            if(response.IsSuccessStatusCode)
+            if (response.IsSuccessStatusCode)
             {
                 await connection.InvokeAsync("DarLance", Lance);
                 await Shell.Current.DisplayAlert("Sucesso", "Lance enviado com sucesso", "Ok");
-                Lances.Add(Lance);
-                NovoLance = 0;
 
             }
             else
