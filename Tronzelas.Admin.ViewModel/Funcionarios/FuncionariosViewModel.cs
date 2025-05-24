@@ -55,7 +55,7 @@ public class FuncionariosViewModel : BindableObject
         if(id > 0)
         {
             var FuncionarioIdJson = JsonSerializer.Serialize(id);
-            await Shell.Current.GoToAsync($"DetalhesFuncionarioView?FuncionarioIdJson={Uri.EscapeDataString(FuncionarioIdJson)}");
+            await Shell.Current.GoToAsync($"FuncionarioView?FuncionarioIdJson={Uri.EscapeDataString(FuncionarioIdJson)}");
         }
     });
 

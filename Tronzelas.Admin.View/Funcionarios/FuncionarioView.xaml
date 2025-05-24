@@ -4,7 +4,7 @@
 		     xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Funcionarios;assembly=Tronzelas.Admin.ViewModel"
 			 x:Class="Tronzelas.Admin.View.Funcionarios.FuncionarioView"
              Title="FuncionarioView"
-             BackgroundColor="White"
+             BackgroundColor="#f3f4f6"
              Shell.NavBarIsVisible="False">
 
              <ContentPage.BindingContext>

@@ -5,7 +5,7 @@
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              Title="LoteView">
 
     <ContentPage.BindingContext>
@@ -28,7 +28,7 @@
             </Grid>
         
         <!-- Main Content -->
-        <Grid ColumnDefinitions="820,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" 
+        <Grid ColumnDefinitions="620,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" 
               RowSpacing="10" Grid.Row="1" Padding="0,10,0,10">
 
             <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="0" HorizontalOptions="Start" VerticalOptions="Fill">
@@ -64,23 +64,17 @@
                 <!-- Initial Value -->
                 <HorizontalStackLayout Spacing="4" >
                     
-                    <Label Text="{Binding Lote.LotePrecobase}" 
+                    <Label Text="{Binding Lote.LotePrecobase, StringFormat='Kz {0:N2}'}"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="Black"/>
 
-                    <Label Text="Kz" 
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           TextColor="Black"/>
-
-                
                 </HorizontalStackLayout>
                 
                 <!-- Table -->
                 <Grid ColumnDefinitions="auto,auto,auto" 
                       RowDefinitions="Auto,Auto,Auto,Auto"
-                      ColumnSpacing="80"
+                      ColumnSpacing="120"
                       RowSpacing="10"
                       Padding="0,10,0,10" >
                     
@@ -127,10 +121,10 @@
                     <Label Text="{Binding Lote.LoteTipodemotor}" FontFamily="Roboto" FontSize="14" 
                            Grid.Row="3" Grid.Column="1" TextColor="Black"/>
                     <Label Text="{Binding Lote.LoteEstadodoveiculo}"  FontFamily="Roboto" FontSize="14"
-                           Grid.Row="3" Grid.Column="2" TextColor="Black"/>
+                           Grid.Row="3" Grid.Column="2" TextColor="Black" WidthRequest="150"/>
                 </Grid>
                 
-              <Grid Grid.Row="2" Padding="20" HorizontalOptions="Center">
+              <Grid Grid.Row="2" HorizontalOptions="Center">
               <Button Text="Acompanhar Leilão" 
                      BackgroundColor="#0000A4"
                      TextColor="White"
@@ -146,7 +140,7 @@
         
                <!-- Footer with Auction Button -->
         
-        <VerticalStackLayout Grid.Column="1" VerticalOptions="Fill" HorizontalOptions="End">
+        <VerticalStackLayout Grid.Column="1" VerticalOptions="Fill" HorizontalOptions="Center" WidthRequest="400">
             <Label Text="Lotes Relacionados:" 
                 FontSize="20"
                 FontFamily="RobotoBold"
@@ -158,7 +152,7 @@
                 SelectionMode="Single" 
                 SelectedItem="{Binding Lote}"
                 ItemsUpdatingScrollMode="KeepItemsInView"
-                HorizontalOptions="Start">
+                HorizontalOptions="Center">
                 <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
                             ItemSpacing="20"/>
@@ -166,7 +160,7 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -218,12 +212,7 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
-                                        <Label Text="Kz" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}' }" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
