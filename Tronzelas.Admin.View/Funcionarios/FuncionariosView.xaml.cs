@@ -1,6 +1,6 @@
-using Tronzelas.Admin.ViewModel.CriarFuncionario;
+using Tronzelas.Admin.ViewModel.Funcionarios;
 
-namespace Tronzelas.Admin.View.CriarFuncionario;
+namespace Tronzelas.Admin.View.Funcionarios;
 
 public partial class FuncionariosView : ContentPage
 {

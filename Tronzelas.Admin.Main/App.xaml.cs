@@ -2,6 +2,7 @@
 using Tronzelas.Admin.View.LogarFuncionario;
 namespace Tronzelas.Admin.Main;
 
+
 public partial class App : Application
 {
 	public App()
@@ -9,6 +10,7 @@ public partial class App : Application
 		InitializeComponent();
 		MainPage = new AppShell();
 		OnStart();
+		
 	}
 	protected override async void OnStart()
 	{

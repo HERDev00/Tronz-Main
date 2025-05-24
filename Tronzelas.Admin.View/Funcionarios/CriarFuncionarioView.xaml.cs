@@ -1,4 +1,4 @@
-namespace Tronzelas.Admin.View.CriarFuncionario;
+namespace Tronzelas.Admin.View.Funcionarios;
 
 public partial class CriarFuncionarioView : ContentPage
 {

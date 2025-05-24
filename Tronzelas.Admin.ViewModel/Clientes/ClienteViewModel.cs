@@ -5,11 +5,11 @@ using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
-namespace Tronzelas.Admin.ViewModel.BanirCliente;
+namespace Tronzelas.Admin.ViewModel.Clientes;
 
 [QueryProperty(nameof(ClienteIdJson), "ClienteIdJson")]
 
-public class BanirClienteViewModel : BindableObject
+public class ClienteViewModel : BindableObject
 {
 
     readonly HttpClient client = new ();

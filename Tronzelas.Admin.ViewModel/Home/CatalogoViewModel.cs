@@ -181,14 +181,21 @@ public class CatalogoViewModel : BindableObject
     
 
     
-    public ICommand AdicionarAoCatalogoCommand => new Command(async () =>
+    public ICommand AdicionarAoCatalogoCommand => new Command<int>(async id =>
     {
         var url = $"{UrlPath.BaseUrlPath}/editar/lote";
-        var json = JsonSerializer.Serialize(new LoteDTO{ LoteId = Lote.LoteId, LoteCatalogoFk = 1, LoteStatus = true }, options);
-        if(Lote.LoteCatalogoFk == 1)
+        var json = JsonSerializer.Serialize(new LoteDTO{ LoteId = id, LoteCatalogoFk = Catalogo.CatalogoId, LoteStatus = true }, options);
+        var content = new StringContent(json, Encoding.UTF8, "application/json");
+        var Response = await client.PutAsync(url, content);
+        if (Response.IsSuccessStatusCode)
         {
-            json = JsonSerializer.Serialize(new LoteDTO{ LoteId = Lote.LoteId, LoteCatalogoFk = Catalogo.CatalogoId, LoteStatus = true }, options);
+            await Listar();
         }
+    });
+     public ICommand RemoverDoCatalogoCommand => new Command<int>(async id =>
+    {
+        var url = $"{UrlPath.BaseUrlPath}/editar/lote";
+        var json = JsonSerializer.Serialize(new LoteDTO{ LoteId = id, LoteCatalogoFk = 1, LoteStatus = true }, options);
         var content = new StringContent(json, Encoding.UTF8, "application/json");
         var Response = await client.PutAsync(url, content);
         if (Response.IsSuccessStatusCode)
@@ -197,19 +204,20 @@ public class CatalogoViewModel : BindableObject
         }
     });
 
-    public ICommand GerirLotesCommand => new Command( () =>
+
+    public ICommand GerirLotesCommand => new Command(() =>
     {
         GerirLotes = !GerirLotes;
         if (GerirLotes is true)
         {
             Image1 = "adicionar.png";
             Image2 = "eliminar.png";
-            
+
         }
         else
         {
-           Image1 = "";
-           Image2 = "";
+            Image1 = "";
+            Image2 = "";
         }
     });
 

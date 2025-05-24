@@ -5,7 +5,7 @@
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              Title="CatalogoView">
 
    <ContentPage.BindingContext>
@@ -14,23 +14,32 @@
 
     <Grid RowDefinitions="Auto, Auto, *, Auto, 50 " Padding="0,0,0,10" RowSpacing="10">
 
-        <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+        <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
                 <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                    <Border  Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
+             Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
+                <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
+                        Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                        SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
+                </SearchBar>
+            </Border> 
                     <Label Text="{Binding Catalogo.CatalogoTitulo}" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                         HorizontalOptions="Center" VerticalOptions="Center" />
                 <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
                     HorizontalOptions="End" VerticalOptions="Center" />
             </Grid>
-        <Border  Grid.Row="1" Padding="3" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
-             Margin="20" VerticalOptions="Center" HeightRequest="50">
-            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
-                PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"
-                Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                SearchCommandParameter="{Binding Search}" VerticalOptions="Fill">
-            </SearchBar>
-        </Border>
-        <Grid Grid.Row="2" ColumnDefinitions="820, auto" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+        <Grid Grid.Row="1" ColumnDefinitions="720, auto" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+            <VerticalStackLayout Spacing="10">
+
+            <Label Text="Lotes Disponíveis:" 
+                FontFamily="RobotoBold" 
+                FontSize="20" 
+                TextColor="Black"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                Padding="20, 0"/>
             <CollectionView Grid.Column="0" 
                 ItemsSource="{Binding Lotes}"  
                 SelectionMode="Single" 
@@ -45,7 +54,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                         <Grid ColumnDefinitions ="auto, auto" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -97,18 +106,19 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
-                                        <Label Text="Kz" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'   }" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
 
                                     </HorizontalStackLayout>
                                 </VerticalStackLayout>
+                                <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Remover do Catálogo" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, 
+                                            Path=BindingContext.RemoverDoCatalogoCommand}" CommandParameter="{Binding LoteId}"/>
+                                    </MenuFlyout>   
+                                </FlyoutBase.ContextFlyout>
                             </Grid>
                         </Border>
                         <Image Source="{Binding Image1}"  Grid.Column="1"
@@ -125,6 +135,7 @@
                 </Grid>
             </CollectionView.EmptyView>
         </CollectionView>
+            </VerticalStackLayout>
 
 
         <Grid Grid.Column="1" RowSpacing="10" RowDefinitions="auto, *" VerticalOptions="Fill" HorizontalOptions="End">
@@ -132,7 +143,7 @@
                 FontSize="20"
                 FontFamily="RobotoBold"
                 TextColor="Black"
-                HorizontalOptions="Center"
+                HorizontalOptions="Start"
                 VerticalOptions="Start"/>
 
                 <CollectionView Grid.Column="1" Grid.Row="1" 
@@ -148,7 +159,7 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -200,18 +211,17 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'}" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
-
-                                        <Label Text="Kz" 
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
                                     </HorizontalStackLayout>
                                 </VerticalStackLayout>
+                                 <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Adicionar ao Catálogo" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AdicionarAoCatalogoCommand}" CommandParameter="{Binding LoteId}"/>
+                                    </MenuFlyout>   
+                                </FlyoutBase.ContextFlyout>
                             </Grid>
                         </Border>
                         <Image Source="{Binding Image1}"  Grid.Column="1"
@@ -228,11 +238,6 @@
             </Grid>
         </Grid>
         <Grid Grid.Row="4" Grid.ColumnSpan="3" HorizontalOptions="Fill" VerticalOptions="End" Padding="20, 0">
-
-            <Button Text="Gerir Lotes"
-                    Command="{Binding GerirLotesCommand}"
-                    FontFamily="RobotoBold" 
-                    HorizontalOptions="Center"/>
                     
             <Image Source="add.png" 
                 Aspect="AspectFit" 

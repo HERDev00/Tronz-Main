@@ -5,10 +5,10 @@ using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
-namespace Tronzelas.Admin.ViewModel.CriarFuncionario;
+namespace Tronzelas.Admin.ViewModel.Funcionarios;
 [QueryProperty(nameof(FuncionarioIdJson), "FuncionarioIdJson")]
 
-public class DetalhesFuncionarioViewModel : BindableObject
+public class FuncionarioViewModel : BindableObject
 {
 
     readonly HttpClient client = new ();

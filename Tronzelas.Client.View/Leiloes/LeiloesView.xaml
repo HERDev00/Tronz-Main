@@ -20,9 +20,9 @@
                     <Label Text="Leilões" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                         HorizontalOptions="Center" VerticalOptions="Center" />
                 <Image Source="lot.png" WidthRequest="30" HeightRequest="30" 
-                    HorizontalOptions="End" VerticalOptions="Center" >
+                    HorizontalOptions="End" VerticalOptions="Center">
                     <Image.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GotoMyLotesView}" />
+                        <TapGestureRecognizer Command="{Binding GotoMyLotesView}"/>
                     </Image.GestureRecognizers>
                     </Image>
             </Grid> 
@@ -34,13 +34,13 @@
                         PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"/>
         </Border>
         </StackLayout>
-        <CollectionView Grid.Row="2"  
-            ItemsSource="{Binding Leiloes}"  
+        <CollectionView Grid.Row="2"
+            ItemsSource="{Binding Leilao}"
             SelectionMode="Single"
             SelectedItem="{Binding Leilao}"
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
-                <LinearItemsLayout  Orientation="Vertical"  
+                <LinearItemsLayout  Orientation="Vertical"
                            ItemSpacing="20"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
@@ -68,11 +68,11 @@
                                     </HorizontalStackLayout>
 
                                     <HorizontalStackLayout>
-                                        <Label Text="Marca:" 
+                                        <Label Text="Marca:"
                                             FontSize="18"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
-                                        <Label Text="{Binding LoteMarca}" 
+                                        <Label Text="{Binding LoteMarca}"
                                             FontSize="18"
                                             FontFamily="Roboto"
                                             TextColor="Black"
@@ -80,11 +80,11 @@
                                     </HorizontalStackLayout>
                                     
                                     <HorizontalStackLayout>
-                                        <Label Text="Modelo:" 
+                                        <Label Text="Modelo:"
                                             FontSize="16"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
-                                        <Label Text="{Binding LoteModelo}" 
+                                        <Label Text="{Binding LoteModelo}"
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"
@@ -98,12 +98,12 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
+                                        <Label Text="{Binding LotePrecobase}"
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
 
-                                        <Label Text="Kz" 
+                                        <Label Text="Kz"
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>

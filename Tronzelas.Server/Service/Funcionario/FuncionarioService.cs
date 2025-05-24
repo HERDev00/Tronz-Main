@@ -304,6 +304,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
             Data = catalogo.CatalogoData,
         };
 
+
         var response = await _repository.CriarCatalogo(c);
         
         if (response.Contains("Sucesso"))

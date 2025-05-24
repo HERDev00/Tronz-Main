@@ -5,7 +5,7 @@ using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
-namespace Tronzelas.Admin.ViewModel.CriarFuncionario;
+namespace Tronzelas.Admin.ViewModel.Funcionarios;
 
 public class FuncionariosViewModel : BindableObject
 {
@@ -55,7 +55,7 @@ public class FuncionariosViewModel : BindableObject
         if(id > 0)
         {
             var FuncionarioIdJson = JsonSerializer.Serialize(id);
-            await Shell.Current.GoToAsync($"DetalhesFuncionarioView?FuncionarioIdJson={Uri.EscapeDataString(FuncionarioIdJson)}");
+            await Shell.Current.GoToAsync($"FuncionarioView?FuncionarioIdJson={Uri.EscapeDataString(FuncionarioIdJson)}");
         }
     });
 

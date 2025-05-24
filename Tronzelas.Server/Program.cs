@@ -28,6 +28,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+
+
+
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
@@ -72,7 +75,7 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles(
     new StaticFileOptions
     {
-        FileProvider = new PhysicalFileProvider("C:/Users/herhg.DESKTOP-PJCMOM9/Pictures/StorageTronzelas"),
+        FileProvider = new PhysicalFileProvider("C:/Users/Ruben/Images/StorageTronzelas"),
         RequestPath = "/images",
         ServeUnknownFileTypes = false,
         DefaultContentType = "image/jpeg",

@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
+using Java.Util;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 
@@ -28,6 +29,17 @@ public class LeiloesViewModel: BindableObject
             leilao = value;
             GotoLeilaoView.Execute(Leilao.LeilaoId);
         }
+    }
+
+    private LoteDTO lote = new LoteDTO();
+    public LoteDTO? Lote
+    {
+        get => lote;
+        set
+        {
+            lote = value;
+            OnPropertyChanged(nameof(Lote));
+        } 
     }
 
     private ObservableCollection<LeilaoDTO>? _leiloes = [];

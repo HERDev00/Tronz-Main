@@ -7,9 +7,9 @@ using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
-namespace Tronzelas.Admin.ViewModel.ListarCliente;
+namespace Tronzelas.Admin.ViewModel.Clientes;
 
-public class ListarClienteViewModel() : BindableObject
+public class ClientesViewModel() : BindableObject
 {
     
     HttpClient client = new HttpClient();
@@ -68,7 +68,7 @@ public class ListarClienteViewModel() : BindableObject
         if(id>0)
         {
             var ClienteIdJSon = JsonSerializer.Serialize(id);
-            await Shell.Current.GoToAsync($"BanirClienteView?ClienteIdJson={Uri.EscapeDataString(ClienteIdJSon)}");
+            await Shell.Current.GoToAsync($"ClienteView?ClienteIdJson={Uri.EscapeDataString(ClienteIdJSon)}");
         }
         
     });

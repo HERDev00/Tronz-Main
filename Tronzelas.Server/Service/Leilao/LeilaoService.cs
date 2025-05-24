@@ -9,7 +9,7 @@ public class LeilaoService(ILeilaoRepository repository): ILeilaoService
 {
     private readonly ILeilaoRepository _repository = repository;
    
-    public async Task<IEnumerable<LeilaoDTO>?> ListarLeiloes()
+    public async Task<IEnumerable<LeilaoDTO>?> ListarLeiloes(int loteid)
     {
          var lista = await _repository.ListarLeiloes();
          if (lista is null) return null;
