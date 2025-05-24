@@ -5,7 +5,7 @@ using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
-namespace Tronzelas.Admin.ViewModel.CriarFuncionario;
+namespace Tronzelas.Admin.ViewModel.Funcionarios;
 
 public class FuncionariosViewModel : BindableObject
 {

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-		xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.CriarFuncionario;assembly=Tronzelas.Admin.ViewModel"
-			 x:Class="Tronzelas.Admin.View.CriarFuncionario.CriarFuncionarioView"
+		xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Funcionarios;assembly=Tronzelas.Admin.ViewModel"
+			 x:Class="Tronzelas.Admin.View.Funcionarios.CriarFuncionarioView"
              Title="Cadastro de Funcionário"
              BackgroundColor="#F5F5F5"
              Shell.NavBarIsVisible="False">

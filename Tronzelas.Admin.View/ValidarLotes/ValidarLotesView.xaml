@@ -153,23 +153,11 @@
                 <Label Text="{Binding Lote.LoteCor}" 
                        FontSize="16"
                        TextColor="Gray"/>
-                
-                <!-- Initial Value -->
-                <HorizontalStackLayout Spacing="4" >
-                    
-                    <Label Text="{Binding Lote.LotePrecobase}" 
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           TextColor="Black"/>
-
-                    <Label Text="Kz" 
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           TextColor="Black"/>
-
-                
-                </HorizontalStackLayout>
-                
+               
+                <Label Text="{Binding Lote.LotePrecobase, StringFormat='Kz {0:N2}'}" 
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="Black"/>
                 <!-- Table -->
                 <Grid ColumnDefinitions="auto,auto,auto" 
                       RowDefinitions="Auto,Auto,Auto,Auto"

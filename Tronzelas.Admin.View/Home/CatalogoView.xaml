@@ -30,7 +30,7 @@
                 SearchCommandParameter="{Binding Search}" VerticalOptions="Fill">
             </SearchBar>
         </Border>
-        <Grid Grid.Row="2" ColumnDefinitions="820, auto" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+        <Grid Grid.Row="2" ColumnDefinitions="720, auto" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
             <CollectionView Grid.Column="0" 
                 ItemsSource="{Binding Lotes}"  
                 SelectionMode="Single" 
@@ -45,7 +45,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                         <Grid ColumnDefinitions ="auto, auto" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -97,12 +97,7 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
-                                        <Label Text="Kz" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'   }" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
@@ -148,7 +143,7 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -200,16 +195,10 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'}" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
-
-                                        <Label Text="Kz" 
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
                                     </HorizontalStackLayout>
                                 </VerticalStackLayout>
                             </Grid>

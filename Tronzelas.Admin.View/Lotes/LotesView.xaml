@@ -41,7 +41,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                         <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -93,16 +93,10 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'}" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
-
-                                        <Label Text="Kz" 
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
                                     </HorizontalStackLayout>
                                 </VerticalStackLayout>
                             </Grid>
@@ -154,21 +148,14 @@
                        FontSize="16"
                        TextColor="Gray"/>
                 
-                <!-- Initial Value -->
-                <HorizontalStackLayout Spacing="4" >
+           
                     
-                    <Label Text="{Binding Lote.LotePrecobase}" 
+                    <Label Text="{Binding Lote.LotePrecobase, StringFormat='Kz {0:N2}'}" 
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="Black"/>
 
-                    <Label Text="Kz" 
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           TextColor="Black"/>
-
-                
-                </HorizontalStackLayout>
+              
                 
                 <!-- Table -->
                 <Grid ColumnDefinitions="auto,auto,auto" 

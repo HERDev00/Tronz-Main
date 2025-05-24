@@ -28,8 +28,14 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="CriarFuncionario\DetalhesFuncionarioView.xaml.cs">
-	    <DependentUpon>DetalhesFuncionarioView.xaml</DependentUpon>
+	  <Compile Update="Clientes\ClienteView.xaml.cs">
+	    <DependentUpon>ClienteView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Funcionarios\FuncionarioView.xaml.cs">
+	    <DependentUpon>FuncionarioView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Clientes\ClientesView.xaml.cs">
+	    <DependentUpon>ClientesView.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 

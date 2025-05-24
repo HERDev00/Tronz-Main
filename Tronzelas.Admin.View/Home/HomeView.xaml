@@ -5,30 +5,30 @@
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             BackgroundColor="#FAFAFA"
+             Shell.UnselectedColor="Black"
+             BackgroundColor="#f8fafc"
              Title="Home">
 
     <ContentPage.BindingContext>
         <vm:HomeViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, auto, *, 30, Auto" RowSpacing="20">
-        <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
-                <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
-                    HorizontalOptions="Start" VerticalOptions="Center" />
+    <Grid RowDefinitions="Auto, auto, *, 30, Auto" RowSpacing="20" BackgroundColor="#ffffff">
+        <Grid BackgroundColor="#f8fafc" Padding="10" Margin="0,0,0,0">
+            <Border  Grid.Row="1" Padding="5,0" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
+             Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="400" HorizontalOptions="Start">
+                <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black" HorizontalOptions="Fill"
+                        Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                        SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
+                </SearchBar>
+            </Border>    
                     <Label Text="Home" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                         HorizontalOptions="Center" VerticalOptions="Center" />
                 <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
                     HorizontalOptions="End" VerticalOptions="Center" />
             </Grid>
-        <Border  Grid.Row="1" Padding="3" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
-             Margin="20" VerticalOptions="Center" HeightRequest="50">
-            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"
-                        Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                        SearchCommandParameter="{Binding Search}" VerticalOptions="Fill">
-                        </SearchBar>
-        </Border>
+        
     
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Catalogos}"  
