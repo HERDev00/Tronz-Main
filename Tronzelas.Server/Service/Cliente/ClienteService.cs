@@ -7,14 +7,13 @@ using Tronzelas.Server.Service.Sms;
 
 namespace Tronzelas.Server.Service.Cliente;
 
-public class ClienteService: IClienteService
+public class ClienteService(IClienteRepository repository, ISMS isms): IClienteService
 {
+
+    private readonly ISMS _isms = isms;
     private readonly string Storage = URL.Server.Storage;
-    private readonly IClienteRepository _repository;
-    public ClienteService(IClienteRepository repository)
-    {
-        _repository = repository;
-    }
+    private readonly IClienteRepository _repository = repository;
+    
 
      public async Task<ClienteDTO?> BuscarCliente(int id)
     {
@@ -128,7 +127,7 @@ public class ClienteService: IClienteService
         if (cliente is null) return "Erro: Digite o dados do usuario.";
 
         var c = await _repository.BuscarCliente(new ClienteModel { Id = cliente.ClienteId });
-       // if (c is null) return "Erro: Cliente não encontrado.";
+        // if (c is null) return "Erro: Cliente não encontrado.";
 
         if (!string.IsNullOrEmpty(cliente.ClienteNome)) c.Nome = cliente.ClienteNome;
         if (!string.IsNullOrEmpty(cliente.ClienteEmail)) c.Email = cliente.ClienteEmail;
@@ -138,8 +137,8 @@ public class ClienteService: IClienteService
         if (!string.IsNullOrEmpty(cliente.ClienteBI)) c.BI = cliente.ClienteBI;
         if (!string.IsNullOrEmpty(cliente.ClientePais)) c.Pais = cliente.ClientePais;
         if (!string.IsNullOrEmpty(cliente.ClienteEstadoconta)) c.Estadoconta = cliente.ClienteEstadoconta;
-        
-        var response = await _repository.EditarPerfil(c); 
+
+        var response = await _repository.EditarPerfil(c);
         /*if (response.Contains("Sucesso"))
         {
             string fullpath = Path.Combine(Storage, "Usuario", c.Nome);
@@ -156,7 +155,41 @@ public class ClienteService: IClienteService
 
             }   
         }*/
-        return response;
+
+            string estado = cliente.ClienteEstadoconta;
+
+            switch (estado)
+            {
+                case "ativada": estado = "A sua conta foi ativada com sucesso"; break;
+                case "banida": estado = "A sua conta foi banida, para mais informações contacte o apoio ao cliente"; break;
+                case "desativa": estado = "A sua conta ainda não foi aprovada!"; break;
+                default: estado = "Não conseguimos identificar o estado da conta!"; break;
+            }
+
+            var mensagem = new Mensagem()
+            {
+                PhoneNumber = cliente.ClienteTelefone,
+                MessageBody = estado,
+            };
+
+            var sms = new EnviarMensagem()
+            {
+                Mensagem = mensagem
+            };
+
+            var i = await _isms.EnviarSMS(sms);
+
+            var smsresp = new SMSResponse()
+            {
+                Sucesso = i.Sucesso,
+                Mensagem = i.Mensagem,
+            };
+
+
+        if (response.Contains("Sucesso")) return response;
+
+        return smsresp.Mensagem;
+
 
     }
 
