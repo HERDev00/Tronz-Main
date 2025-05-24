@@ -8,126 +8,132 @@
     xmlns:local.leiloes="clr-namespace:Tronzelas.Admin.View.Leiloes;assembly=Tronzelas.Admin.View"
     xmlns:local.perfil="clr-namespace:Tronzelas.Admin.View.Perfil;assembly=Tronzelas.Admin.View"
     xmlns:local.lotes="clr-namespace:Tronzelas.Admin.View.Lotes;assembly=Tronzelas.Admin.View"
-    xmlns:local.listarcliente="clr-namespace:Tronzelas.Admin.View.ListarCliente;assembly=Tronzelas.Admin.View"
+    xmlns:local.clientes="clr-namespace:Tronzelas.Admin.View.Clientes;assembly=Tronzelas.Admin.View"
     xmlns:local.validarlotes="clr-namespace:Tronzelas.Admin.View.ValidarLotes;assembly=Tronzelas.Admin.View"
     xmlns:local.validarpdf="clr-namespace:Tronzelas.Admin.View.ValidarPDF;assembly=Tronzelas.Admin.View"
-    xmlns:local.criarfuncionario="clr-namespace:Tronzelas.Admin.View.CriarFuncionario;assembly=Tronzelas.Admin.View"
+    xmlns:local.funcionarios="clr-namespace:Tronzelas.Admin.View.Funcionarios;assembly=Tronzelas.Admin.View"
     xmlns:local.configuracoes="clr-namespace:Tronzelas.Admin.View.Configuracoes;assembly=Tronzelas.Admin.View"
-    Shell.FlyoutWidth="60"
+    Shell.FlyoutWidth="150"
     Shell.TabBarDisabledColor="#646669"
-    Shell.UnselectedColor="#646669"
-    FlyoutBackgroundColor="#252F3F"
-    FlyoutBehavior="Locked"
-    >
-    
+    Shell.UnselectedColor="Black"
+    Shell.TabBarTitleColor="Black"
+    FlyoutBackgroundColor="#f3f4f6"
+    FlyoutBehavior="Locked"> 
    
-    
     <ShellContent
         Title="Login"
         ContentTemplate="{DataTemplate local.login:LogarFuncionarioView}"
         Route="LogarFuncionarioView"
          FlyoutItemIsVisible="False" />
           
-   <FlyoutItem>
+   <FlyoutItem >
         <ShellContent
             ContentTemplate="{DataTemplate local.home:HomeView}"
             Route="HomeView" />
         <Shell.ItemTemplate>
             <DataTemplate>
-                <Grid >
-                    <Image Source="home.png" WidthRequest="30" 
-                        HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
-                </Grid>
+                <HorizontalStackLayout Spacing="15" Padding="10">
+                    <Image Source="home.png" WidthRequest="20" 
+                        HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="Home" FontSize="12" FontFamily="RobotoSemiBold" TextColor="#18181b" HorizontalOptions="Center" VerticalOptions="Center" />
+                </HorizontalStackLayout>
             </DataTemplate>
          </Shell.ItemTemplate>
     </FlyoutItem>
     
-    <FlyoutItem Title="Listar clientes/vendedor" >
+    <FlyoutItem >
         <ShellContent
-            ContentTemplate="{DataTemplate local.listarcliente:ListarClienteView}"
+            ContentTemplate="{DataTemplate local.clientes:ClientesView}"
             Route="ValidarClienteView" />
-        <Shell.ItemTemplate>
+            <Shell.ItemTemplate>
             <DataTemplate>
-                    <Image Source="validarcliente.png" WidthRequest="32" 
-                        HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
+                <HorizontalStackLayout Spacing="15" Padding="10">
+                    <Image Source="validarcliente.png" WidthRequest="20" 
+                        HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="Clientes" FontSize="12" FontFamily="RobotoSemiBold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                </HorizontalStackLayout>
             </DataTemplate>
          </Shell.ItemTemplate>
     </FlyoutItem>
 
-    <FlyoutItem Title="Validar lotes">
-        <ShellContent
-            ContentTemplate="{DataTemplate local.validarlotes:ValidarLotesView}"
-            Route="ValidarLotesView" />
-        <Shell.ItemTemplate>
-            <DataTemplate>
-                    <Image Source="validarlote.png" WidthRequest="30" 
-                        HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
-            </DataTemplate>
-         </Shell.ItemTemplate>
-    </FlyoutItem>
-
-    <FlyoutItem Title="Validar PDF" Icon="pdfvalidar.png">
-        <ShellContent
-            ContentTemplate="{DataTemplate local.validarpdf:ValidarPDFView}"
-            Route="ValidarPDFView" />
-        <Shell.ItemTemplate>
-            <DataTemplate>
-                    <Image Source="pdfvalidar.png" WidthRequest="30"
-                        HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center" />
-            </DataTemplate>
-         </Shell.ItemTemplate>
-    </FlyoutItem>
-
-
-    <FlyoutItem Title="Lotes">
+     <FlyoutItem >
         <ShellContent
             ContentTemplate="{DataTemplate local.lotes:LotesView}"
             Route="LotesView" />
             <Shell.ItemTemplate>
             <DataTemplate>
-                    <Image Source="lotes.png" WidthRequest="30" 
-                        HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
+                <HorizontalStackLayout Spacing="15" Padding="10">
+                    <Image Source="lotes.png" WidthRequest="20" 
+                        HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="Lotes" FontSize="12" FontFamily="RobotoSemiBold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                </HorizontalStackLayout>
             </DataTemplate>
          </Shell.ItemTemplate>
     </FlyoutItem>
 
-    <FlyoutItem Title="Leilões" Icon="leiloes.png">
+    <FlyoutItem>
         <ShellContent
             ContentTemplate="{DataTemplate local.leiloes:LeiloesView}"
             Route="LeiloesView" />
-        <Shell.ItemTemplate>
+            <Shell.ItemTemplate>
             <DataTemplate>
-                    <Image Source="leiloes.png" WidthRequest="30" 
-                        HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
+                <HorizontalStackLayout Spacing="15" Padding="10">
+                    <Image Source="leiloes.png" WidthRequest="20" 
+                        HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="Leilões" FontSize="12" FontFamily="RobotoSemiBold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                </HorizontalStackLayout>
             </DataTemplate>
          </Shell.ItemTemplate>
     </FlyoutItem>
 
-    <FlyoutItem Title="Funcionário" Icon="funcionario.png">
+    <FlyoutItem >
         <ShellContent
-            ContentTemplate="{DataTemplate local.criarfuncionario:FuncionariosView}"
-            Route="FuncionariosView" />
-        <Shell.ItemTemplate>
+            ContentTemplate="{DataTemplate local.validarlotes:ValidarLotesView}"
+            Route="ValidarLotesView" />
+            <Shell.ItemTemplate>
             <DataTemplate>
-                    <Image Source="funcionario.png" WidthRequest="30" 
-                        HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
+                <HorizontalStackLayout Spacing="15" Padding="10">
+                    <Image Source="validarlote.png" WidthRequest="20" 
+                        HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="Validar lotes" FontSize="12" FontFamily="RobotoSemiBold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </DataTemplate>
+         </Shell.ItemTemplate>
+    </FlyoutItem>
+
+    <FlyoutItem >
+        <ShellContent
+            ContentTemplate="{DataTemplate local.funcionarios:FuncionariosView}"
+            Route="FuncionariosView" />
+            <ShellContent
+            ContentTemplate="{DataTemplate local.validarpdf:ValidarPDFView}"
+            Route="ValidarPDFView" />
+             <Shell.ItemTemplate>
+            <DataTemplate>
+                <HorizontalStackLayout Spacing="15" Padding="10">
+                    <Image Source="funcionario.png" WidthRequest="20" 
+                        HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="Funcionário" FontSize="12" FontFamily="RobotoSemiBold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                </HorizontalStackLayout>
             </DataTemplate>
          </Shell.ItemTemplate>
     </FlyoutItem>
 
    
+    <Shell.FlyoutHeaderTemplate>
+        <DataTemplate>
+            <Grid BackgroundColor="Transparent" HorizontalOptions="Center" VerticalOptions="Start">
+                <StackLayout Padding="20" Margin="10">
+                    <Border StrokeShape="RoundRectangle 20" StrokeThickness="-10" BackgroundColor="#252F3F" HorizontalOptions="Center" VerticalOptions="Start">
+                        <Image Source="tronz.png" WidthRequest="80" HeightRequest="50" BackgroundColor="White"/>
+                    </Border>
+                   
+                </StackLayout>
+            </Grid>
+            
+        </DataTemplate>
+    </Shell.FlyoutHeaderTemplate>
+            
 
-
-    <Shell.FlyoutFooter>
-        <ShellContent
-            ContentTemplate="{DataTemplate local.configuracoes:ConfiguracoesView}"
-            Route="ConfiguracoesView" />
-    </Shell.FlyoutFooter>
-         <Shell.FlyoutFooterTemplate>
-            <DataTemplate>
-                    <Image Source="config.png" WidthRequest="30"
-                        HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
-            </DataTemplate>
-         </Shell.FlyoutFooterTemplate>
     
 </Shell>
