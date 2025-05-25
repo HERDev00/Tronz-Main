@@ -21,8 +21,8 @@
                             Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
                                 <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
                                         PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
-                                        Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                                        SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
+                                        Text="{Binding FuncionariosSearch}" SearchCommand="{Binding PesquisarCommand}"
+                                        SearchCommandParameter="{Binding FuncionariosSearch}" VerticalOptions="Center">
                                 </SearchBar>
                          </Border>    
                         <Label Text="Funcionários" FontFamily="RobotoBold" FontSize="20" TextColor="Black"

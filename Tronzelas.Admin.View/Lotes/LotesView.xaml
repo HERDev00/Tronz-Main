@@ -18,7 +18,7 @@
                 Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
                     <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
                             PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
-                            Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                            Text="{Binding Search}" SearchCommand="{Binding PesquisarCommand}"
                             SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
                     </SearchBar>
                 </Border>    

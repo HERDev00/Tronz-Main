@@ -56,7 +56,7 @@
                        TextColor="Gray"/>
                 
                 <!-- Initial Value -->
-                <Label Text="{Binding Lote.LotePrecobase}" 
+                <Label Text="{Binding Lote.LotePrecobase, StringFormat='Kz {0:N2}'}" 
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="Black"/>

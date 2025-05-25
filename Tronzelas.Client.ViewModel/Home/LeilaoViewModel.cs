@@ -104,7 +104,7 @@ public class LeilaoViewModel() : BindableObject
             .Build();
              await connection.StartAsync();
             await Shell.Current.DisplayAlert("Sucesso", "conexão iniciada", "Ok");
-            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+           await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
             {ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id)});
 
          connection.On<LanceDTO>("LanceRecebido", (lance) =>
@@ -176,8 +176,6 @@ public class LeilaoViewModel() : BindableObject
             if (response.IsSuccessStatusCode)
             {
                 await connection.InvokeAsync("DarLance", Lance);
-                await Shell.Current.DisplayAlert("Sucesso", "Lance enviado com sucesso", "Ok");
-
             }
             else
             {
@@ -214,7 +212,7 @@ public class LeilaoViewModel() : BindableObject
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LanceDTO>>(responseStream, options);
                 Lances = new ObservableCollection<LanceDTO>
-                (result!.Where(l => l.Leilao.LeilaoLoteFk == Leilao.LeilaoLoteFk));
+                (result!.Where(l => l.Leilao.LeilaoLoteFk == Leilao.LeilaoLoteFk).OrderByDescending(l => l.LanceId));
             }
         }
 

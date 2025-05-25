@@ -43,6 +43,16 @@ public class LotesViewModel: BindableObject
             (LotesResult!.Where(l => l.LoteCatalogoFk == 1 && l.LoteId != Lote.LoteId && l.LoteStatus == true));
         }
     }
+    private string search = String.Empty;
+    public string Search
+    {
+        get => search;
+        set
+        {
+            search = value;
+            OnPropertyChanged(nameof(Search));
+        }
+    }
     private ClienteDTO cliente = new();
     public ClienteDTO Cliente
     {
@@ -86,7 +96,7 @@ public class LotesViewModel: BindableObject
         {
             using var responseStream = await response.Content.ReadAsStreamAsync();
             LotesResult = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options) ?? [];
-            Lotes = new ObservableCollection<LoteDTO>( LotesResult!.Where(l => l.LoteStatus == true));
+            Lotes = new ObservableCollection<LoteDTO>( LotesResult!.Where(l => l.LoteStatus == true && l.LoteId != Lote.LoteId));
         }
         url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{Lote.LoteVendedorFk}";
         response = await client.GetAsync(url);
@@ -96,6 +106,32 @@ public class LotesViewModel: BindableObject
             Cliente = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options) ?? new ClienteDTO();
         }
         
+    }
+     public ICommand PesquisarCommand => new Command(async () =>
+    {
+        await Pesquisar();
+        if(string.IsNullOrEmpty(Search))
+        {
+            await Listar();
+        }
+    });
+    
+     private async Task Pesquisar()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                Lotes = new ObservableCollection<LoteDTO>
+                (result!.Where(l => l.LoteMarca.ToLower().Contains(Search.ToLower()) && l.LoteStatus == true && l.LoteId != Lote.LoteId||
+                l.LoteModelo.ToLower().Contains(Search.ToLower()) && l.LoteStatus == true && l.LoteId != Lote.LoteId||
+                l.LoteMatricula.ToLower().Contains(Search.ToLower()) && l.LoteStatus == true && l.LoteId != Lote.LoteId||
+                l.LoteMarca.ToLower().Contains(Search.ToLower()) && l.LoteStatus == true && l.LoteId != Lote.LoteId));
+            }
+        }
     }
 
     public ICommand GotoEditarLoteCommand => new Command(async () =>

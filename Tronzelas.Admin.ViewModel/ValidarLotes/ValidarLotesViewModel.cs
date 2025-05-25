@@ -40,6 +40,16 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
                 ListarLotesCommand.Execute(null);
             }
         }
+        private string search = string.Empty;
+        public string Search
+        {
+            get => search;
+            set
+            {
+                search = value;
+                OnPropertyChanged(nameof(Search));
+            }
+        }
         private ClienteDTO cliente = new();
         public ClienteDTO Cliente
         {
@@ -94,12 +104,38 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             }
            
         }
+          public ICommand PesquisarCommand => new Command(async () =>
+        {
+            await Pesquisar();
+            if(string.IsNullOrEmpty(Search))
+            {
+                await Listar();
+            }
+        });
+        
+        private async Task Pesquisar()
+        {
+            var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
+            var Response = await client.GetAsync(url);
+            if (Response.IsSuccessStatusCode)
+            {
+                using (var responseStream = await Response.Content.ReadAsStreamAsync())
+                {
+                    var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                    Lotes = new ObservableCollection<LoteDTO>
+                    (result!.Where(l => l.LoteMarca.ToLower().Contains(Search.ToLower()) && l.LoteStatus == false && l.LoteId != Lote.LoteId||
+                    l.LoteModelo.ToLower().Contains(Search.ToLower()) && l.LoteStatus == false && l.LoteId != Lote.LoteId ||
+                    l.LoteMatricula.ToLower().Contains(Search.ToLower()) && l.LoteStatus == false && l.LoteId != Lote.LoteId ||
+                    l.LoteMarca.ToLower().Contains(Search.ToLower()) && l.LoteStatus == false && l.LoteId != Lote.LoteId));
+                }
+            }
+        }
 
         public ICommand ValidarLoteCommand => new Command(async () =>
         {
-          
+
             var url = $"{UrlPath.BaseUrlPath}/editar/lote";
-            var json = JsonSerializer.Serialize(new LoteDTO{ LoteId = Lote.LoteId, LoteStatus = true }, options);
+            var json = JsonSerializer.Serialize(new LoteDTO { LoteId = Lote.LoteId, LoteStatus = true }, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
             var Response = await client.PutAsync(url, content);
             if (Response.IsSuccessStatusCode)
@@ -107,7 +143,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
                 await Listar();
                 Lote = new LoteDTO();
             }
-           
+
         });
         public ICommand GotoEditarLoteCommand => new Command(async () =>
         {

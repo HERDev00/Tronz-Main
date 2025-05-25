@@ -45,6 +45,16 @@ public class CatalogoViewModel : BindableObject
             }
         }
     }
+    private string search = String.Empty;
+    public string Search
+    {
+        get => search;
+        set
+        {
+            search = value;
+            OnPropertyChanged(nameof(Search));
+        }
+    }
     
     private LoteDTO lotevalido = new();
     public LoteDTO LoteValido
@@ -178,8 +188,32 @@ public class CatalogoViewModel : BindableObject
 
     }
     
+     public ICommand PesquisarCatalogosCommand => new Command(async () =>
+    {
+        await PesquisarLotes();
+        if(string.IsNullOrEmpty(Search))
+        {
+            await Listar();
+        }
+    });
     
-
+     private async Task PesquisarLotes()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                Lotes = new ObservableCollection<LoteDTO>
+                (result!.Where(l => l.LoteMarca.ToLower().Contains(Search.ToLower()) && l.LoteId != Catalogo.CatalogoId ||
+                l.LoteModelo.ToLower().Contains(Search.ToLower()) && l.LoteId != Catalogo.CatalogoId ||
+                l.LoteMatricula.ToLower().Contains(Search.ToLower()) && l.LoteId != Catalogo.CatalogoId ||
+                l.LoteMarca.ToLower().Contains(Search.ToLower()) && l.LoteId != Catalogo.CatalogoId));
+            }
+        }
+    }
     
     public ICommand AdicionarAoCatalogoCommand => new Command<int>(async id =>
     {

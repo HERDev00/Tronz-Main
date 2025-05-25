@@ -84,7 +84,6 @@ public class HomeViewModel : BindableObject
      public ICommand PesquisarCatalogosCommand => new Command(async () =>
     {
         await Pesquisar();
-        await PesquisarLotes();
         if(string.IsNullOrEmpty(Search))
         {
             await Listar();
@@ -100,24 +99,7 @@ public class HomeViewModel : BindableObject
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
-                Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoTitulo.ToLower().Contains(Search.ToLower())));
-            }
-        }
-    }
-     private async Task PesquisarLotes()
-    {
-        var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
-        var Response = await client.GetAsync(url);
-        if (Response.IsSuccessStatusCode)
-        {
-            using (var responseStream = await Response.Content.ReadAsStreamAsync())
-            {
-                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
-                Lotes = new ObservableCollection<LoteDTO>
-                (result!.Where(l => l.LoteMarca.ToLower().Contains(Search.ToLower()) || 
-                l.LoteModelo.ToLower().Contains(Search.ToLower()) ||
-                l.LoteMatricula.ToLower().Contains(Search.ToLower()) ||
-                l.LoteMarca.ToLower().Contains(Search.ToLower()) ));
+                Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoTitulo.ToLower().Contains(Search.ToLower())&& c.CatalogoId != 1 ));
             }
         }
     }

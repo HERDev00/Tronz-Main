@@ -14,13 +14,13 @@
 
     <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="0,0,0,10" RowSpacing="10">
 
-       <Grid BackgroundColor="#ffffff" Padding="5">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+       <Grid BackgroundColor="#ffffff" Padding="5" Grid.Row="0">
+                <Button TextColor="Black" Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                     <Label Text="{Binding Catalogo.CatalogoTitulo}" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
                         HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid>        
-        <Border  Grid.Row="1" Padding="-40" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" >
+        <Border  Grid.Row="1" Padding="8" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" >
              <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
                 PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="20"
                 Text="{Binding LotesSearch}" SearchCommand="{Binding PesquisarLotesCommand}"
@@ -93,7 +93,7 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'}" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>

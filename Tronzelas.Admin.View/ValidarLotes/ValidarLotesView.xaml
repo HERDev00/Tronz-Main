@@ -18,7 +18,7 @@
                 Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
                     <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
                             PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
-                            Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                            Text="{Binding Search}" SearchCommand="{Binding PesquisarCommand}"
                             SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
                     </SearchBar>
                 </Border>    
@@ -46,8 +46,8 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                        <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="360" HorizontalOptions="Start"> 
+                        <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10" >
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -103,12 +103,6 @@
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
-
-                                        <Label Text="Kz" 
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
                                     </HorizontalStackLayout>
                                 </VerticalStackLayout>
                             </Grid>
@@ -127,10 +121,10 @@
             </CollectionView.EmptyView>
 
         </CollectionView>
-        <ScrollView>
+        <ScrollView  Grid.Column="1" >
 
          <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="0" IsVisible="{Binding LoteView}"
-            Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Fill">
+           HorizontalOptions="Center" VerticalOptions="Fill">
                 <!-- Car Image Gallery -->
                 <CollectionView HeightRequest="250" HorizontalOptions="Center" ItemsSource="{Binding Lote.Fotos}">
                     <CollectionView.ItemsLayout>

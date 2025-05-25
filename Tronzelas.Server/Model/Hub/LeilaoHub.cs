@@ -14,7 +14,7 @@ public class LeilaoHub : Hub
     public async Task DarLance(LanceDTO lance)
     {
         Console.WriteLine(lance.Cliente.ClienteNome + ": " + lance.LanceValor + " no leilão " + lance.Leilao.LeilaoId);
-        await Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("DarLance", lance);
+        await Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("LanceRecebido", lance);
         //await Clients.All.SendAsync("LanceRecebido", lance);
     }
 

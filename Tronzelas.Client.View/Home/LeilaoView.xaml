@@ -11,7 +11,7 @@
     <ContentPage.BindingContext>
         <vm:LeilaoViewModel />
     </ContentPage.BindingContext>
-    
+
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
        <Grid BackgroundColor="#ffffff" Padding="5">
                 <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
@@ -24,7 +24,7 @@
                     </HorizontalStackLayout>
             </Grid> 
         
-        <VerticalStackLayout Grid.Row="1">
+    <ScrollView Grid.Row="1">
             <CollectionView   
             ItemsSource="{Binding Lances}"  
             SelectionMode="None"
@@ -45,7 +45,7 @@
                                 FontFamily="Roboto"
                                 TextColor="#0000AF"/>
                             <HorizontalStackLayout>
-                            <Label Text="{Binding LanceValor}"
+                            <Label Text="{Binding LanceValor, StringFormat='Kz {0:N2}'}"
                                 FontSize="20"
                                 FontFamily="Roboto"
                                 FontAttributes="Bold"
@@ -73,7 +73,10 @@
             </CollectionView.EmptyView>
         </CollectionView>
 
-        <Entry Text="{Binding NovoLance}"
+    </ScrollView>
+            <VerticalStackLayout Grid.Row="2">
+
+        <Entry Text="{Binding NovoLance, StringFormat='{0:N2}'}"
             Placeholder="Type your message here..."
             FontFamily="Roboto"
             FontSize="16"

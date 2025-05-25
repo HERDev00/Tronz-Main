@@ -29,11 +29,14 @@
        
         <Border  Grid.Row="1" Padding="0" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
              Margin="20" VerticalOptions="Center" HeightRequest="40">
-            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="20"
+            <Border  Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
+             Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
+                <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
+                        PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
                         Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                        SearchCommandParameter="{Binding Search}" VerticalOptions="Fill">
-                        </SearchBar>
+                        SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
+                </SearchBar>
+            </Border>   
         </Border>
 
         <CollectionView Grid.Row="2"  

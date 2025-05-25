@@ -12,9 +12,12 @@ public class LanceRepository (AppDbContext context) : ILanceRepository
     public async Task<string> FazerLance(LanceModel lance)
     {
         var leilao = await _context.Tabelaleilao.FirstOrDefaultAsync(l => l.Id == lance.LeilaoFk);
-        if (leilao != null)
+        if (leilao != null && leilao.Lanceactual < lance.Valor)
         {
             leilao.Lanceactual = lance.Valor;
+        } else if(leilao.Lanceactual >= lance.Valor)
+        {
+            return "Erro: O lance deve ser maior que o lance anterior.";
         }
         _context.Tabelaleilao.Update(leilao);
         await _context.Tabelalance.AddAsync(lance);
