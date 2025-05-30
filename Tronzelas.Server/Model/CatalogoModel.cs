@@ -16,9 +16,11 @@ namespace Tronzelas.Server.Model
 
         [Column("ddata")]
         public DateTime Data { get; set; }
-        
+
         [Column("descricao")]
         public string Descricao { get; set; } = string.Empty;
+        [Column("status")]
+        public string Status { get; set; } = string.Empty;
 
     }
 }

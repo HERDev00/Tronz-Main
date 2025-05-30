@@ -98,13 +98,23 @@ public class CriarContaViewModel (): BindableObject
         }
     }
 
-    
-
-    public ICommand SalvarDocumentosCommand => new Command(async () =>
+    private bool isLoading { get; set; } = true;
+    public bool IsLoading
     {
+        get => isLoading;
+        set
+        {
+            isLoading = value;
+            OnPropertyChanged(nameof(IsLoading));
+        }
+    }
+
+    public ICommand CriarContaCommand => new Command(async () =>
+    {
+        IsLoading = true;
         try
         {
-            if (Check1 == "unchecked.png" )
+            if (Check1 == "unchecked.png")
             {
                 await Shell.Current.DisplayAlert("Erro", "Você precisa aceitar os termos de uso e política de privacidade", "OK");
                 return;
@@ -139,6 +149,7 @@ public class CriarContaViewModel (): BindableObject
 
                 await Shell.Current.DisplayAlert("Sucesso", "Usuário cadastrado com sucesso!", "OK");
                 await SecureStorage.Default.SetAsync("emailUsuario", Usuario.ClienteEmail);
+                IsLoading = false;
                 await Shell.Current.GoToAsync("///HomeView");
             }
             else

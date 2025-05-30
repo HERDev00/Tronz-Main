@@ -24,16 +24,28 @@ namespace Tronzelas.Server.Controllers
             {
                 var mensagem = $"{lance.Cliente.ClienteNome}: {lance.LanceValor} Kzs";
                 await _lance.Clients.Group(lance.Leilao.LeilaoId.ToString()).SendAsync("DarLance", mensagem);
-                return Ok(response);   
+                return Ok(response);
             }
             return BadRequest(response);
         }
 
-        
+
         [HttpGet, Route("/listar/lances")]
         public async Task<IActionResult> ListarLances()
         {
             var response = await service.ListarLances();
+            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
+        }
+        [HttpGet, Route("/listar/lances/leilao/{id}")]
+        public async Task<IActionResult> ListarLancesLeilao(int id)
+        {
+            var response = await service.ListarLancesLeilao(id);
+            return response is not null ? StatusCode(200, response) : StatusCode(404, response);
+        }
+        [HttpGet, Route("/listar/lances/cliente/{id}")]
+        public async Task<IActionResult> ListarLancesCliente(int id)
+        {
+            var response = await service.ListarLancesCliente(id);
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
 

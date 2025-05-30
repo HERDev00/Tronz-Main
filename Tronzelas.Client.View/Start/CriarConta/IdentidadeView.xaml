@@ -13,7 +13,7 @@
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, Auto, Auto" 
-       Padding="20, 70" RowSpacing="70">
+       Padding="20, 50" RowSpacing="70">
 
         <!-- Linha de Indice 0 -->
        <VerticalStackLayout Grid.Row="0" Spacing="5">
@@ -21,9 +21,8 @@
                 Grid.Row="0" 
                 Grid.Column="0"
                 Grid.ColumnSpan="1"
-                FontSize="32"
-                FontFamily="Roboto"
-                FontAttributes="Bold"
+                FontSize="28"
+                FontFamily="RobotoSemiBold"
                 TextColor="#FFFFFF"
                 HorizontalOptions="Center"/>
 
@@ -31,17 +30,16 @@
             <Label Text="Este processo só levará"
                 Grid.Row="1" 
                 Grid.Column="0"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="#FFFFFF"
                 HorizontalOptions="Center"/>
 
-            <Label Text="3 minutos.."
+            <Label Text="3 minutos..."
                 Grid.Row="1" 
                 Grid.Column="1"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
-                FontAttributes="Bold"
                 TextColor="#6B7280"
                 HorizontalOptions="Start"/>
 
@@ -51,11 +49,11 @@
         <!-- Linha de Indice 1 -->
        <VerticalStackLayout Grid.Row="1" Spacing="25">
         <Border BackgroundColor="#2E323D"  StrokeShape="RoundRectangle 10" StrokeThickness="0">
-            <HorizontalStackLayout Spacing="5" Padding="10">
+            <HorizontalStackLayout Spacing="15" Padding="10">
             <Image Source="imgbifront.png" 
                 HorizontalOptions="Start"
-                HeightRequest="48"
-                WidthRequest="48"
+                HeightRequest="40"
+                WidthRequest="40"
                 Grid.Row="0"
                 Grid.Column="0"
                 Grid.RowSpan="1"
@@ -64,14 +62,13 @@
             <VerticalStackLayout >
             <Label Text="Documento de identidade"
                 Grid.Row="0" 
-                FontSize="20"
-                FontFamily="Roboto"
-                FontAttributes="Bold"
+                FontSize="18"
+                FontFamily="RobotoSemiBold"
                 TextColor="{Binding BiFrontColor}"
                 HorizontalOptions="Start"/>
             
              <Label Text="Tire a foto na parte frontal do BI"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalOptions="Start"/>
@@ -84,11 +81,11 @@
         </Border>
 
         <Border BackgroundColor="#2E323D" StrokeShape="RoundRectangle 10" StrokeThickness="0">
-            <HorizontalStackLayout Spacing="5" Padding="10">
+            <HorizontalStackLayout Spacing="15" Padding="10">
             <Image Source="imgbiback.png" 
                 HorizontalOptions="Start"
-                HeightRequest="48"
-                WidthRequest="48"
+                HeightRequest="40"
+                WidthRequest="40"
                 Grid.Row="0"
                 Grid.Column="0"
                 Grid.RowSpan="1"/>
@@ -98,7 +95,7 @@
             <Label Text="Documento de identidade"
                 Grid.Row="0" 
                 Grid.Column="1"
-                FontSize="20"
+                FontSize="18"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
                 TextColor="{Binding BiBackColor}"
@@ -107,7 +104,7 @@
              <Label Text="Tire a foto na parte de atrás do BI"
                 Grid.Row="1" 
                 Grid.Column="1"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalOptions="Start"/>
@@ -120,11 +117,11 @@
         </Border>
 
         <Border BackgroundColor="#2E323D" StrokeShape="RoundRectangle 10" StrokeThickness="0">
-            <HorizontalStackLayout Spacing="5" Padding="10">
+            <HorizontalStackLayout Spacing="15" Padding="10">
             <Image Source="imgrosto.png" 
                 HorizontalOptions="Start"
-                HeightRequest="48"
-                WidthRequest="48"
+                HeightRequest="40"
+                WidthRequest="40"
                 Grid.Row="0"
                 Grid.Column="0"
                 Grid.RowSpan="1"/>
@@ -133,7 +130,7 @@
             <Label Text="Foto do Rosto"
                 Grid.Row="0" 
                 Grid.Column="1"
-                FontSize="20"
+                FontSize="18"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
                 TextColor="{Binding RostoColor}"
@@ -142,7 +139,7 @@
              <Label Text="Agora é a parte do rosto lindo"
                 Grid.Row="1" 
                 Grid.Column="1"
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalOptions="Start"/>
@@ -159,7 +156,7 @@
        <Grid Grid.Row="2" RowDefinitions="*, Auto" RowSpacing="30" HorizontalOptions="Center">
             <Label Text="Ao tirar a foto, remova óculos, chapéu ou qualquer acessório que cubra o rosto e escolha um local sem interferência de luz."
                 Grid.Row="0" 
-                FontSize="16"
+                FontSize="14"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalTextAlignment="Center"
@@ -169,7 +166,7 @@
                 Grid.Row="1"
                 CornerRadius="10"
                 BackgroundColor="#E11D5D" 
-                FontSize="20"
+                FontSize="16"
                 FontFamily="Roboto"
                 FontAttributes="Bold"
                 TextColor="#FFFFFF"

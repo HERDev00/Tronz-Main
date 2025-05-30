@@ -17,33 +17,45 @@ public class LogarContaViewModel() : BindableObject
 
     public string Email
     {
-    get => email;
-    set
-    {
-        email = value;
-        OnPropertyChanged(nameof(Email));
-    }
+        get => email;
+        set
+        {
+            email = value;
+            OnPropertyChanged(nameof(Email));
+        }
 
     }
     public string Senha
     {
-    get => senha;
-    set
-    {
-        senha = value;
-        OnPropertyChanged(nameof(Senha));
+        get => senha;
+        set
+        {
+            senha = value;
+            OnPropertyChanged(nameof(Senha));
+        }
     }
+    private bool isLoading { get; set; } = true;
+    public bool IsLoading
+    {
+        get => isLoading;
+        set
+        {
+            isLoading = value;
+            OnPropertyChanged(nameof(IsLoading));
+        }
     }
 
     public ICommand LogarCommand => new Command(async () =>
     {
-        try{
+        IsLoading = true;
+        try
+        {
             if (string.IsNullOrEmpty(Email))
             {
                 await Shell.Current!.DisplayAlert("Erro", "O e-mail é um campo obrigatório", "Ok");
                 return;
             }
-            else if(string.IsNullOrEmpty(Senha))
+            else if (string.IsNullOrEmpty(Senha))
             {
                 await Shell.Current!.DisplayAlert("Erro", "A senha é um campo obrigatório", "Ok");
                 return;
@@ -60,34 +72,35 @@ public class LogarContaViewModel() : BindableObject
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await client.PostAsync(url, content);
-            if(response.IsSuccessStatusCode)
+            if (response.IsSuccessStatusCode)
             {
                 var jsonInfo = await response.Content.ReadAsStringAsync();
                 var cliente = JsonSerializer.Deserialize<ClienteDTO>(jsonInfo, options);
-                if(cliente is null)
+                if (cliente is null)
                 {
                     await Shell.Current!.DisplayAlert("Erro", "Não encontramos nenhum usuário com estas credenciais", "Ok");
                     return;
-                } else if(cliente.ClienteEstadoconta == "banida")
+                }
+                else if (cliente.ClienteEstadoconta == "banida")
                 {
                     await Shell.Current!.DisplayAlert("Erro", "Sua conta está bloqueada, entre em contato com o suporte", "Ok");
                     return;
                 }
-                else if(cliente.ClienteEstadoconta == "desativada")
+                else if (cliente.ClienteEstadoconta == "desativada")
                 {
                     await Shell.Current!.DisplayAlert("Erro", "Sua conta está desativada, entre em contato com o suporte", "Ok");
                     return;
                 }
-                await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
                 await SecureStorage.Default.SetAsync("idUsuario", cliente.ClienteId.ToString());
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
                 await SecureStorage.Default.SetAsync("nomeUsuario", cliente.ClienteNome);
                 await SecureStorage.Default.SetAsync("avatarUsuario", cliente.ClienteAvatar);
-                await Shell.Current.GoToAsync("//HomeView"); 
+                IsLoading = false;
+                await Shell.Current.GoToAsync("//HomeView");
             }
             else
             {
-            string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
                 await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
 
             }
@@ -97,7 +110,7 @@ public class LogarContaViewModel() : BindableObject
         {
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
         }
-        
+
     });
 
 

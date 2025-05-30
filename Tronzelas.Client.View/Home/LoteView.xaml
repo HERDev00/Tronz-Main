@@ -6,7 +6,7 @@
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
-             BackgroundColor="White">
+             BackgroundColor="#f3f4f6">
 
              <ContentPage.BindingContext>
                 <vm:LoteViewModel/>
@@ -14,8 +14,8 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
         <!-- Header with Back Button -->
-       <Grid BackgroundColor="#ffffff" Padding="5">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+       <Grid BackgroundColor="Transparent" Padding="5">
+                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" FontSize="20"
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                     <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
                             <Label Text="Lote: " FontFamily="RobotoBold"
@@ -112,7 +112,7 @@
         </ScrollView>
         
         <!-- Footer with Auction Button -->
-        <Grid Grid.Row="2" Padding="20" BackgroundColor="White">
+        <Grid Grid.Row="2" Padding="20" BackgroundColor="Transparent">
             <Button Text="Entrar no Leilão" 
                     BackgroundColor="#0000A4"
                     TextColor="White"

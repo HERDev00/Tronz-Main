@@ -12,8 +12,9 @@
         <vm:LogarContaViewModel/>
     </ContentPage.BindingContext>
     
+    <Grid>
 
-    <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="20" RowSpacing="40">
        
         <!-- Linha de Indice 0 -->
         <Image Source="tronz_logo.png" Grid.Row="0" 
@@ -32,7 +33,7 @@
 
         <!-- Linha de Indice 2 -->
 
-        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10" HorizontalOptions="Fill" Grid.Row="2">
 
             <VerticalStackLayout Grid.Row="0">
                 <Label Text="Email" 
@@ -40,15 +41,15 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
                     <Entry Text="{Binding Email}" 
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
-                        HorizontalOptions="Start"
+                        HorizontalOptions="Fill"
                         Placeholder="Digite seu email"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+                        HeightRequest="65"/>
                 </Border>
             </VerticalStackLayout>
 
@@ -58,7 +59,7 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
                     <Entry Text="{Binding Senha}"
                         IsPassword="True"  
                         FontSize="16"
@@ -67,7 +68,7 @@
                         HorizontalOptions="Start"
                         Placeholder="Digite sua senha"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+                        HeightRequest="65"/>
                 </Border>
             </VerticalStackLayout>
 
@@ -108,5 +109,11 @@
         </VerticalStackLayout>
             
        
+    </Grid>
+     <ActivityIndicator IsRunning="{Binding IsLoading}" 
+            IsVisible="{Binding IsLoading}" 
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Color="#0000A4"/>
     </Grid>
 </ContentPage>

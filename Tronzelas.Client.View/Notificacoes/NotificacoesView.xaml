@@ -4,10 +4,10 @@
              x:Class="Tronzelas.Client.View.Notificacoes.NotificacoesView"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="True"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              Title="NotificacoesView">
     <Grid RowDefinitions="Auto, Auto, *, Auto">
-       <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+       <Grid BackgroundColor="Transparent" Padding="10" Margin="0,0,0,0">
                 <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" />
                     <Label Text="Notificações" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
