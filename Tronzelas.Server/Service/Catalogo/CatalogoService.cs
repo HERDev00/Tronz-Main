@@ -20,7 +20,8 @@ public class CatalogoService (ICatalogoRepository repository): ICatalogoService
             CatalogoTitulo = x.Titulo,
             CatalogoImagem = $"{URL.Server.URL}/Catalogos/{x.Id}/{x.Imagem}",
             CatalogoData = x.Data,
-            CatalogoDescricao = x.Descricao
+            CatalogoDescricao = x.Descricao,
+            CatalogoStatus = x.Status
 
         });
     }
@@ -37,7 +38,9 @@ public class CatalogoService (ICatalogoRepository repository): ICatalogoService
             CatalogoTitulo = response.Titulo,
             CatalogoImagem = $"{URL.Server.URL}/Catalogos/{response.Id}/{response.Imagem}",
             CatalogoData = response.Data,
-            CatalogoDescricao = response.Descricao
+            CatalogoDescricao = response.Descricao,
+            CatalogoStatus = response.Status
+
 
         };
 

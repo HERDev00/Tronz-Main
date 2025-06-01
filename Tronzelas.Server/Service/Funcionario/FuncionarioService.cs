@@ -302,6 +302,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
             Descricao = catalogo.CatalogoDescricao,
             Imagem = catalogo.Imagem.FileName,
             Data = catalogo.CatalogoData,
+            Status = "desativado",
         };
 
 
@@ -333,6 +334,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if (!string.IsNullOrEmpty(catalogo.CatalogoTitulo)) Catalogo.Titulo = catalogo.CatalogoTitulo;
         if (!string.IsNullOrEmpty(catalogo.CatalogoDescricao)) Catalogo.Descricao = catalogo.CatalogoDescricao;
         if (!string.IsNullOrEmpty(catalogo.CatalogoImagem)) Catalogo.Imagem = catalogo.CatalogoImagem;
+        if (!string.IsNullOrEmpty(catalogo.CatalogoStatus)) Catalogo.Status = catalogo.CatalogoStatus;
         if (catalogo.CatalogoData != default) Catalogo.Data = catalogo.CatalogoData;
         if (catalogo.Imagem is not null) Catalogo.Imagem = catalogo.Imagem.FileName;
         

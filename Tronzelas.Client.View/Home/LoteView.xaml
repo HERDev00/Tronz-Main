@@ -6,7 +6,7 @@
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
              NavigationPage.HasNavigationBar="False"
-             BackgroundColor="White">
+             BackgroundColor="#f3f4f6">
 
              <ContentPage.BindingContext>
                 <vm:LoteViewModel/>
@@ -112,7 +112,7 @@
         </ScrollView>
         
         <!-- Footer with Auction Button -->
-        <Grid Grid.Row="2" Padding="20" BackgroundColor="White">
+        <Grid Grid.Row="2" Padding="20" BackgroundColor="Transparent">
             <Button Text="Entrar no Leilão" 
                     BackgroundColor="#0000A4"
                     TextColor="White"

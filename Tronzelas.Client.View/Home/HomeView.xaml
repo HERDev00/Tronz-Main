@@ -5,15 +5,17 @@
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="True"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              Title="Leilões">
 
     <ContentPage.BindingContext>
         <vm:HomeViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto">
-      <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="10" BackgroundColor="#f3f4f6">
+        
+        <!-- Header with Logo and Title -->
+      <Grid BackgroundColor="Transparent" Padding="0" Margin="0,0,0,0">
                 <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" />
                     <Label Text="Home" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
@@ -27,17 +29,14 @@
             </Grid> 
         
        
-        <Border  Grid.Row="1" Padding="0" BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" 
-             Margin="20" VerticalOptions="Center" HeightRequest="40">
-            <Border  Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
-             Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
-                <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
-                        Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                        SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
-                </SearchBar>
-            </Border>   
-        </Border>
+        <Border Grid.Row="1" Padding="-10" BackgroundColor="#ffffff" StrokeThickness="0.5" 
+                    StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
+                    HeightRequest="40" HorizontalOptions="Fill">
+                <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
+                           PlaceholderColor="#6B7280" CancelButtonColor="Black" 
+                           Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                           SearchCommandParameter="{Binding Search}" VerticalOptions="Center" HorizontalOptions="Fill"/>
+        </Border> 
 
         <CollectionView Grid.Row="2"  
             ItemsSource="{Binding Catalogos}"  
@@ -50,26 +49,39 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid RowDefinitions="Auto,Auto,Auto, 20" Padding="20" BackgroundColor="#FFFFFF" HorizontalOptions="Fill" VerticalOptions="Start">    
-                        <Image Source="{Binding CatalogoImagem}" Grid.Row="0" WidthRequest="250" Aspect="AspectFit"/>
-                        <Label Text="{Binding CatalogoTitulo}" 
-                            Grid.Row="1"
-                            FontAttributes="Bold"
-                            TextColor="Black"
-                            HorizontalOptions="Center"/>
-                        
-                        <Label Text="{Binding CatalogoData}" 
-                            Grid.Row="2"
-                            TextColor="Gray"
-                            HorizontalOptions="Center"/>
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" Padding="20" BackgroundColor="Transparent"
+                            HorizontalOptions="Center" VerticalOptions="Start">
+                            
+                            
+                            <Border StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
+                                  BackgroundColor="#ffffff" Margin="0,-10,0,0" WidthRequest="230"
+                                  Grid.Row="0" Stroke="#e4e4e7">
+                                <Image Source="{Binding CatalogoImagem}" Grid.Row="1" WidthRequest="230" 
+                                     Aspect="AspectFit" HorizontalOptions="Fill"/>
+                            </Border>
 
-                            <Label Text="{Binding CatalogoDescricao}" 
-                            Grid.Row="3"
-                            LineBreakMode="TailTruncation"
-                            TextColor="Gray"
-                            HeightRequest="20"    
-                            HorizontalOptions="Center"/>
-                    </Grid>
+                            <Label Text="{Binding CatalogoTitulo}" 
+                                 Grid.Row="1"
+                                 FontFamily="RobotoSemiBold" Margin="5"
+                                 TextColor="Black" WidthRequest="220"
+                                 HorizontalOptions="Center"/>
+                            
+                        
+                        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="Start"
+                                               VerticalOptions="Start" Spacing="10">
+
+                                <Label Text="{Binding CatalogoData, StringFormat='{0:dd MMM} às {0:HH}h'}"
+                                     TextColor="Gray" FontFamily="Roboto"
+                                     HorizontalOptions="Start" />
+                                     <!-- Status Label -->
+                            <Label Text="{Binding CatalogoStatus, StringFormat='Estado: {0}'}" 
+                                   FontFamily="Roboto"
+                                   TextColor="Gray"
+                                   HorizontalOptions="Start"/>
+                        </HorizontalStackLayout>
+                                
+                              
+                        </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             

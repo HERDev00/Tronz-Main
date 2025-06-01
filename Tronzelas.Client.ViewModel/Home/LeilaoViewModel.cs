@@ -27,7 +27,16 @@ public class LeilaoViewModel() : BindableObject
             }
         }
     }
-    
+    private ObservableCollection<ClienteDTO> participantes { get; set; } = [];
+    public ObservableCollection<ClienteDTO> Participantes
+    {
+        get => participantes;
+        set
+        {
+            participantes = value;
+            OnPropertyChanged(nameof(Participantes));
+        }
+    }
     private ObservableCollection<LanceDTO> lances { get; set; } = [];
     public ObservableCollection<LanceDTO> Lances
     {
@@ -71,28 +80,41 @@ public class LeilaoViewModel() : BindableObject
             OnPropertyChanged(nameof(NovoLance));
         }
     }
+    private bool isLoading { get; set; } = true;
+    public bool IsLoading
+    {
+        get => isLoading;
+        set
+        {
+            isLoading = value;
+            OnPropertyChanged(nameof(IsLoading));
+        }
+    }
+
+    
     
     public ICommand ConectarCommand => new Command(async () =>
     {
-        await GetLeilao();
-        await GetLances();
+        string? id = await SecureStorage.Default.GetAsync("idUsuario");
+        string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
+        string? nome = await SecureStorage.Default.GetAsync("nomeUsuario");
+        IsLoading = true;
+        OnPropertyChanged(nameof(IsLoading));
         await Conectar();
         if (connection.State == HubConnectionState.Connected)
         {
-            await Shell.Current.DisplayAlert("Sucesso", "Conexão iniciada", "Ok");   
-           
+            await GetLeilao();
+            await GetLances();
             await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
-            {
-                ClienteNome = "Cliente",
-                ClienteAvatar = "Avatar",
-                ClienteId = 1
-            });
+        { ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id) });
         }
         else
         {
             await Shell.Current.DisplayAlert("Erro", "Erro ao iniciar conexão", "Ok");
         }
-      
+        IsLoading = false;
+        OnPropertyChanged(nameof(IsLoading));
+
     });
     private async Task Conectar()
     {
@@ -102,19 +124,39 @@ public class LeilaoViewModel() : BindableObject
         connection = new HubConnectionBuilder()
             .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
             .Build();
-             await connection.StartAsync();
-            await Shell.Current.DisplayAlert("Sucesso", "conexão iniciada", "Ok");
-           await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
-            {ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id)});
-
-         connection.On<LanceDTO>("LanceRecebido", (lance) =>
-            {
-               RefreshCommand.Execute(null);
-               
-            });
-
-        connection.Closed += async (error) =>
+        await connection.StartAsync();
+        connection.On<LanceDTO>("LanceRecebido", (lance) =>
            {
+               Lances.Add(lance);
+               OnPropertyChanged(nameof(Lances));      
+           });
+        connection.On<ClienteDTO, string>("ClienteEntrou", (cliente, leilaoId) =>
+        {
+            if (leilaoId == Leilao.LeilaoLoteFk.ToString())
+            {
+                Participantes.Add(cliente);
+                OnPropertyChanged(nameof(Participantes));
+            }
+
+        });
+
+        connection.On<ClienteDTO, string>("ClienteSaiu", (cliente, leilaoId) =>
+        {
+            if (leilaoId == Leilao.LeilaoLoteFk.ToString())
+            {
+                Participantes.Remove(cliente);
+                OnPropertyChanged(nameof(Participantes));
+            }
+        });
+           connection.Closed += async (error) =>
+           {
+                await connection.InvokeAsync("RemoverDoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+                {
+                    ClienteNome = nome,
+                    ClienteAvatar = avatar,
+                    ClienteId = int.Parse(id)
+                });
+
                await Task.Delay(new Random().Next(0, 5) * 1000);
                await connection.StartAsync();
            };
@@ -175,7 +217,7 @@ public class LeilaoViewModel() : BindableObject
             var response = await client.PostAsync(url, content);
             if (response.IsSuccessStatusCode)
             {
-                await connection.InvokeAsync("DarLance", Lance);
+                await connection.InvokeAsync("DarLance", Leilao.LeilaoId.ToString(), Lance);
             }
             else
             {
@@ -204,15 +246,23 @@ public class LeilaoViewModel() : BindableObject
     }
     private async Task GetLances()
     {
-        var url = $"{UrlPath.BaseUrlPath}/listar/lances";
+        var url = $"{UrlPath.BaseUrlPath}/listar/lances/leilao/{Leilao.LeilaoId}";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LanceDTO>>(responseStream, options);
-                Lances = new ObservableCollection<LanceDTO>
-                (result!.Where(l => l.Leilao.LeilaoLoteFk == Leilao.LeilaoLoteFk).OrderByDescending(l => l.LanceId));
+                foreach (var lance in result ?? [])
+                {
+                    if (lance.Cliente != null && !Participantes.Any(c => c.ClienteId == lance.Cliente.ClienteId))
+                    {
+                        Participantes.Add(lance.Cliente);
+                        Lances.Add(lance);
+                    }
+                }
+                OnPropertyChanged(nameof(Lances));
+                
             }
         }
 

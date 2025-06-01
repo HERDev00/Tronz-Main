@@ -5,7 +5,7 @@
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              Title="Leilão">
 
     <ContentPage.BindingContext>
@@ -19,24 +19,32 @@
                     <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
                             <Label Text="Lote: " FontFamily="RobotoBold"
                                    FontSize="20" TextColor="Black"/>
-                            <Label Text="{Binding Leilao.LeilaoLoteFk}" FontFamily="RobotoBold" 
+                            <Label Text="{Binding Leilao.LeilaoLoteFk}" FontFamily="RobotoSemiBold" 
                                    FontSize="20" TextColor="Black"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout HorizontalOptions="End" VerticalOptions="Center">
+                        <Image Source="avatar.png" 
+                            WidthRequest="30" HeightRequest="30" 
+                            HorizontalOptions="Start" VerticalOptions="Center"/>
+                    <Label Text="{Binding Participantes.Count, StringFormat=': {0}'}" 
+                        FontFamily="Roboto" FontSize="16" TextColor="Black"
+                        HorizontalOptions="End" VerticalOptions="Center"/>
                     </HorizontalStackLayout>
             </Grid> 
         
     <ScrollView Grid.Row="1">
             <CollectionView   
-            ItemsSource="{Binding Lances}"  
             SelectionMode="None"
+            ItemsSource="{Binding Lances}"
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
-                           ItemSpacing="20"/>
+                           ItemSpacing="20" />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border  BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 3"
-                        HeightRequest="60"> 
+                        HeightRequest="60" StrokeThickness="0"> 
                     <Grid ColumnDefinitions="50, Auto,*, Auto" ColumnSpacing="1"> 
                         <Image Source="{Binding Cliente.ClienteAvatar}" Grid.Column="0" Aspect="AspectFill"/>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
@@ -47,13 +55,12 @@
                             <HorizontalStackLayout>
                             <Label Text="{Binding LanceValor, StringFormat='Kz {0:N2}'}"
                                 FontSize="20"
-                                FontFamily="Roboto"
-                                FontAttributes="Bold"
+                                FontFamily="RobotoSemiBold"
                                 TextColor="#000000"
                                 />
                             </HorizontalStackLayout>  
                         </VerticalStackLayout>
-                        <Label Text="{Binding LanceData, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}"
+                        <Label Text="{Binding LanceData, StringFormat='{0:dd MMM} às {0:HH}h'}"
                             FontSize="12"
                             FontFamily="Roboto"
                             TextColor="#000000"
@@ -84,7 +91,7 @@
             HorizontalOptions="Fill"
             Keyboard="Numeric"/>
 
-        <Button Text="Send"
+        <Button Text="Enviar"
             Command="{Binding DarLanceCommand}"
             BackgroundColor="#0000A4"
             TextColor="White"
@@ -93,7 +100,14 @@
             FontSize="16"
             HorizontalOptions="Fill"/>
         </VerticalStackLayout>
+        
 
 
+    </Grid>
+        <ActivityIndicator IsRunning="{Binding IsLoading}" 
+            IsVisible="{Binding IsLoading}" 
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Color="#0000A4"/>
     </Grid>
 </ContentPage>

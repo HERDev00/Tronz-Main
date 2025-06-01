@@ -12,22 +12,23 @@
         <vm:CriarContaViewModel/>
     </ContentPage.BindingContext>
 
+    <Grid>
 
     <ScrollView >
     <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" 
-       Padding="40, 20" RowSpacing="20">
+       Padding="20" RowSpacing="20">
         
         <!-- Linha de Indice 0 -->
         <Image Source="tronz_logo.png" Grid.Row="0" 
-             WidthRequest="150"
-            HeightRequest="120"/>
+             WidthRequest="120"
+            HeightRequest="100"/>
 
         <!-- Linha de Indice 1 -->
 
         <VerticalStackLayout Grid.Row="1">
             <Label Text="Crie sua conta" 
                 FontSize="30"
-                FontFamily="RobotoBold"
+                FontFamily="RobotoSemiBold"
                 TextColor="Black"
                 HorizontalOptions="Center"/>
             
@@ -63,7 +64,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"
                     Padding="5"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
                     <Entry Text="{Binding Usuario.ClienteNome}" 
                         FontSize="16"
                         FontFamily="Roboto"
@@ -71,7 +72,7 @@
                         HorizontalOptions="Start"
                         Placeholder="Digite seu nome"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"
+                        HeightRequest="65"
                         />
                 </Border>
             </VerticalStackLayout>
@@ -82,7 +83,7 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
                     <Entry Text="{Binding Usuario.ClienteEmail}" 
                         FontSize="16"
                         FontFamily="Roboto"
@@ -90,7 +91,7 @@
                         HorizontalOptions="Start"
                         Placeholder="Digite seu email"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+                        HeightRequest="65"/>
                 </Border>
             </VerticalStackLayout>
 
@@ -100,9 +101,9 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                    <Border Padding="24, -15" StrokeShape="RoundRectangle 40" HeightRequest="40"
-                            WidthRequest="318">
-                        <HorizontalStackLayout Spacing="3" HeightRequest="70">
+                    <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HeightRequest="40"
+                            HorizontalOptions="Fill">
+                        <HorizontalStackLayout Spacing="3" HeightRequest="65">
 
                         <Picker Title="{Binding CodigoSelecionado.PhoneCode}"
                             BackgroundColor="White"
@@ -111,7 +112,7 @@
                             TextColor="Black"
                             ItemsSource="{Binding Paises}"
                             SelectedItem="{Binding CodigoSelecionado}"
-                            HeightRequest="70">
+                            HeightRequest="65">
                             <Picker.ItemDisplayBinding>
                                 <MultiBinding StringFormat="{} {0} {1} ({2})">  
                                     <Binding Path="CountryFlag"/>
@@ -129,7 +130,7 @@
                             HorizontalOptions="Fill"
                             Placeholder="Nº de Telefone"
                             PlaceholderColor="#6B7280"
-                            HeightRequest="70"/>
+                            HeightRequest="65"/>
 
                             </HorizontalStackLayout>
                     </Border>
@@ -142,7 +143,7 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
                     <Entry Text="{Binding Usuario.ClienteSenha}"
                         IsPassword="True"  
                         FontSize="16"
@@ -151,7 +152,7 @@
                         HorizontalOptions="Start"
                         Placeholder="Digite sua senha"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+                        HeightRequest="65"/>
                 </Border>
             </VerticalStackLayout>
 
@@ -161,7 +162,7 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
                     <Entry Text="{Binding ConfirmarSenha}"
                         IsPassword="True" 
                         FontSize="16"
@@ -170,7 +171,7 @@
                         HorizontalOptions="Start"
                         Placeholder="Digite sua senha"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+                        HeightRequest="65"/>
                 </Border>
             </VerticalStackLayout>
 
@@ -180,14 +181,14 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -25" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="40">
+                <Border Padding="24, -25" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" HeightRequest="40">
                 <Picker Title="Selecione um País"
                     BackgroundColor="White"
                     FontSize="16"
                     FontFamily="Roboto"
                     TextColor="Black"
                     ItemsSource="{Binding Paises}"
-                    HeightRequest="70"
+                    HeightRequest="65"
                     ItemDisplayBinding="{Binding CountryName}"
                     SelectedItem="{Binding PaisSelecionado}"/>
                 </Border>
@@ -199,7 +200,7 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
                     <Entry Text="{Binding Usuario.ClienteBI}"
                         FontSize="16"
                         FontFamily="Roboto"
@@ -207,14 +208,19 @@
                         HorizontalOptions="Start"
                         Placeholder="Digite o código do seu BI"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
+                        HeightRequest="65"/>
                 </Border>
             </VerticalStackLayout>
-
-            <Border Padding="10" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="50" Grid.Row="7">  
+            <VerticalStackLayout Grid.Row="7">
+                <Label Text="Identidade" 
+                    FontSize="16"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+            <Border Padding="10" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" HeightRequest="45" Grid.Row="7">  
                 <HorizontalStackLayout >
                     <Image Source="avatar.png"
-                        HeightRequest="28"
+                        HeightRequest="23"
                         HorizontalOptions="Start"/>
                     <Label Text="Confirme a sua identidade" 
                         FontSize="16"
@@ -229,6 +235,7 @@
                     <TapGestureRecognizer Command="{Binding GotoIdentidadeView}" />
                 </Border.GestureRecognizers>
             </Border>
+            </VerticalStackLayout>
         </Grid>
 
          <!-- Linha de Indice 3 -->
@@ -292,7 +299,7 @@
         <!-- Linha de Indice 4 -->
         <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 16" 
             HeightRequest="49" WidthRequest="274" Grid.Row="4">   
-            <Button Grid.Row="4" Text="Criar conta" Command="{Binding SalvarDocumentosCommand}" 
+            <Button Grid.Row="4" Text="Criar conta" Command="{Binding CriarContaCommand}" 
                 BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="16"
                 HeightRequest="50" WidthRequest="276"/>
 
@@ -300,4 +307,10 @@
 
     </Grid>
     </ScrollView>
+     <ActivityIndicator IsRunning="{Binding IsLoading}" 
+            IsVisible="{Binding IsLoading}" 
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Color="#0000A4"/>
+    </Grid>
 </ContentPage>
