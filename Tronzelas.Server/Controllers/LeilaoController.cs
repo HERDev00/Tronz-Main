@@ -14,12 +14,12 @@ namespace Tronzelas.Server.Controllers
         private readonly ILeilaoService _service = service;
         private readonly IHubContext<LeilaoHub> _lance = lance;
 
-        [HttpGet, Route("/listar/leiloes/lote/{loteid}")]
-        public async Task<IActionResult> ListarLeiloes(int loteid)
+        [HttpGet, Route("/listar/leiloes")]
+        public async Task<IActionResult> ListarLeiloes()
         {
-            LoteDTO lote = new LoteDTO { LoteId = loteid };
-            if (lote == null) return BadRequest("Erro: Informe o id do lote");
-            var response = await _service.ListarLeiloes(loteid);
+            
+           
+            var response = await _service.ListarLeiloes();
             return response is not null ? StatusCode(200, response) : StatusCode(404, response);
         }
 

@@ -35,7 +35,7 @@
         </Border>
         </StackLayout>
         <CollectionView Grid.Row="2"
-            ItemsSource="{Binding Leilao}"
+            ItemsSource="{Binding Leiloes}"
             SelectionMode="Single"
             SelectedItem="{Binding Leilao}"
             ItemsUpdatingScrollMode="KeepItemsInView">
@@ -50,7 +50,7 @@
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
-                                <Image Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
+                                <Image Source="{Binding Foto.FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
 
                                 <!-- Informações do Lote -->
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="10">
@@ -61,7 +61,7 @@
                                             FontSize="16"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/> 
-                                        <Label Text="{Binding LoteId}"
+                                        <Label Text="{Binding Lote.LoteId}"
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
@@ -72,7 +72,7 @@
                                             FontSize="18"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
-                                        <Label Text="{Binding LoteMarca}"
+                                        <Label Text="{Binding Lote.LoteMarca}"
                                             FontSize="18"
                                             FontFamily="Roboto"
                                             TextColor="Black"
@@ -84,7 +84,7 @@
                                             FontSize="16"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
-                                        <Label Text="{Binding LoteModelo}"
+                                        <Label Text="{Binding Lote.LoteModelo}"
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"
@@ -98,7 +98,7 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase}"
+                                        <Label Text="{Binding Lote.LotePrecobase}"
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
@@ -118,7 +118,8 @@
             
             <CollectionView.EmptyView>
                 <Grid Padding="15">
-                    <Label Text="Nenhum leilão disponível" 
+                    <Label Text="Nenhum leilão disponível" TextColor="Black"
+                        FontFamily="Roboto"
                         HorizontalOptions="Center"
                         VerticalOptions="Center" />
                 </Grid>

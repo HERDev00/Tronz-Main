@@ -14,7 +14,7 @@
 
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
        <Grid BackgroundColor="#ffffff" Padding="5">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                <Button Text="←" TextColor="Black" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                     <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
                             <Label Text="Lote: " FontFamily="RobotoBold"
