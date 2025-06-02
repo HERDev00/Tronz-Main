@@ -65,7 +65,7 @@ public async Task<LoteDTO?> BuscarLote(LoteDTO lote)
             LoteVendedorFk = l.Lote.VendedorFk,
             LoteEstadodoveiculo = l.Lote.Estadodoveiculo,
             LoteStatus = l.Lote.Status,
-            Fotos = l.Fotos.Select(x=> new FotoDTO 
+            Fotos = l.Fotos.Select(x=> new FotoDTO
             {
                 FotoId = x.Id,
                 FotoPath = $"{URL.Server.URL}/Lotes/{l.Lote.Id}/{x.Path}",

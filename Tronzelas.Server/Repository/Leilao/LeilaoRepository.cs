@@ -9,9 +9,16 @@ public class LeilaoRepository(AppDbContext context): ILeilaoRepository
 {
     private readonly AppDbContext _context = context;
    
-    public async Task<IEnumerable<LeilaoModel>> ListarLeiloes()
+    public async Task<IEnumerable<LeilaoModelResponse>> ListarLeiloes()
     {
-        return await _context.Tabelaleilao.ToListAsync();
+        var query = from lote in _context.Tabelalote
+        select new LeilaoModelResponse
+        {
+            Lote = lote,
+            Leilao = _context.Tabelaleilao.FirstOrDefault(l => l.LoteFk == lote.Id) ?? new LeilaoModel(),
+            Foto = _context.Tabelafoto.FirstOrDefault(f => f.LoteFk == lote.Id) ?? new FotoModel(),
+        };
+        return await query.ToListAsync();
     }
 
     public async Task<LeilaoModel?> VisualizarLeilao(LeilaoModel leilao)
