@@ -2,7 +2,6 @@ using System;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Windows.Input;
-using Java.Util;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 

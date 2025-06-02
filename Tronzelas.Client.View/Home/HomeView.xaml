@@ -45,7 +45,7 @@
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
-                           ItemSpacing="20"/>
+                           ItemSpacing="0"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
@@ -62,7 +62,7 @@
 
                             <Label Text="{Binding CatalogoTitulo}" 
                                  Grid.Row="1"
-                                 FontFamily="RobotoSemiBold" Margin="5"
+                                 FontFamily="RobotoSemiBold"
                                  TextColor="Black" WidthRequest="220"
                                  HorizontalOptions="Center"/>
                             

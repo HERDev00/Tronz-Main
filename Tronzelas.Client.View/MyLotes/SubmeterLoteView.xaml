@@ -17,10 +17,11 @@
     <Grid RowDefinitions="Auto, *, Auto, *, Auto" Padding="20" RowSpacing="20">
 
        <Grid BackgroundColor="Transparent">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                <ImageButton Source="back.png" Aspect="AspectFit" 
+                    WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
-                    <Label Text="Submeter Lote" FontFamily="RobotoBold" FontSize="14" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Text="Submeter Lote" FontFamily="RobotoBold" FontSize="14" TextColor="Black"
+                    HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid> 
         
         <!-- Linha de Indice 1 -->

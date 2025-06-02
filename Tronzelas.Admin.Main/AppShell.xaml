@@ -125,7 +125,7 @@
             <Grid BackgroundColor="Transparent" HorizontalOptions="Center" VerticalOptions="Start">
                 <StackLayout Padding="20" Margin="10">
                     <Border StrokeShape="RoundRectangle 20" StrokeThickness="-10" BackgroundColor="#252F3F" HorizontalOptions="Center" VerticalOptions="Start">
-                        <Image Source="tronz.png" WidthRequest="80" HeightRequest="50" BackgroundColor="White"/>
+                        <Image Source="tronz.png" WidthRequest="80" HeightRequest="50" BackgroundColor="Transparent"/>
                     </Border>
                    
                 </StackLayout>

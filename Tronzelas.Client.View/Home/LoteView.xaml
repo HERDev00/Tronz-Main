@@ -15,7 +15,8 @@
     <Grid RowDefinitions="Auto,*,Auto">
         <!-- Header with Back Button -->
        <Grid BackgroundColor="Transparent" Padding="5">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" FontSize="20"
+                <ImageButton Source="back.png" Aspect="AspectFit" 
+                    WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                     <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
                             <Label Text="Lote: " FontFamily="RobotoBold"

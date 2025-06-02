@@ -15,10 +15,11 @@
     <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10">
 
         <Grid BackgroundColor="#f3f4f6" Padding="5">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                <ImageButton Source="back.png" Aspect="AspectFit" 
+                    WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
-                    <Label Text="Meus Lotes" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Text="Meus Lotes" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
+                    HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid>  
          <Grid HorizontalOptions ="Fill" VerticalOptions="Fill" Padding="5" Grid.Row="2">
         <CollectionView  

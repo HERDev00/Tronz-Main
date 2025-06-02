@@ -7,6 +7,7 @@ using CountryData.Standard;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 using MvvmHelpers;
+using System.Linq;
 
 
 
@@ -87,6 +88,67 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(Check2));
         }
     }
+    private string senhaAlert = string.Empty;
+    public string SenhaAlert
+    {
+        get => senhaAlert;
+        set
+        {
+            senhaAlert = value;
+            OnPropertyChanged(nameof(SenhaAlert));
+        }
+    } 
+    private string senha = string.Empty;
+    public string Senha
+    {
+        get => senha;
+        set
+        {
+            senha = value;
+            if (string.IsNullOrEmpty(senha))
+            {
+                SenhaAlert = String.Empty;
+                OnPropertyChanged(nameof(Senha));
+                return;
+            }
+            if (senha.Length < 6)
+            {
+                SenhaAlert = "A senha deve ter pelo menos 6 caracteres";
+                OnPropertyChanged(nameof(Senha));
+                return;
+            }
+            if (!senha.Any(char.IsUpper))
+            {
+                SenhaAlert = "A senha deve conter pelo menos uma letra maiúscula";
+                OnPropertyChanged(nameof(Senha));
+                return;
+            }
+            if (!senha.Any(char.IsDigit))
+            {
+                SenhaAlert = "A senha deve conter pelo menos um número";
+                OnPropertyChanged(nameof(Senha));
+                return;
+            }
+            if (!string.IsNullOrEmpty(senha))
+            {
+                SenhaAlert = string.Empty;
+                Usuario.ClienteSenha = senha;
+                return;
+            }
+            
+            OnPropertyChanged(nameof(Senha));
+        }
+    }
+    private string confirmarSenhaAlert = string.Empty;
+    public string ConfirmarSenhaAlert
+    {
+        get => confirmarSenhaAlert;
+        set
+        {
+            confirmarSenhaAlert = value;
+            OnPropertyChanged(nameof(ConfirmarSenhaAlert));
+        }
+    } 
     private string confirmarSenha = string.Empty;
     public string ConfirmarSenha
     {
@@ -94,11 +156,19 @@ public class CriarContaViewModel (): BindableObject
         set
         {
             confirmarSenha = value;
+            if(!string.IsNullOrEmpty(confirmarSenha) && confirmarSenha != Senha)
+            {
+                ConfirmarSenhaAlert = "As senhas não coincidem";
+            }
+            else
+            {
+                ConfirmarSenhaAlert = string.Empty;
+            }
             OnPropertyChanged(nameof(ConfirmarSenha));
         }
     }
 
-    private bool isLoading { get; set; } = true;
+    private bool isLoading { get; set; } = false;
     public bool IsLoading
     {
         get => isLoading;
@@ -116,12 +186,20 @@ public class CriarContaViewModel (): BindableObject
         {
             if (Check1 == "unchecked.png")
             {
+                IsLoading = false;
                 await Shell.Current.DisplayAlert("Erro", "Você precisa aceitar os termos de uso e política de privacidade", "OK");
                 return;
             }
-            if (Usuario.ClienteSenha != ConfirmarSenha)
+            if (SenhaAlert != string.Empty)
             {
-                await Shell.Current.DisplayAlert("Erro", "As senhas não coincidem", "OK");
+                IsLoading = false;
+                await Shell.Current.DisplayAlert("Erro", SenhaAlert, "OK");
+                return;
+            }
+            if (ConfirmarSenhaAlert != string.Empty)
+            {
+                IsLoading = false;
+                await Shell.Current.DisplayAlert("Erro", ConfirmarSenhaAlert, "OK");
                 return;
             }
             using var formData = new MultipartFormDataContent
@@ -146,22 +224,23 @@ public class CriarContaViewModel (): BindableObject
 
             if (response.IsSuccessStatusCode)
             {
-
-                await Shell.Current.DisplayAlert("Sucesso", "Usuário cadastrado com sucesso!", "OK");
-                await SecureStorage.Default.SetAsync("emailUsuario", Usuario.ClienteEmail);
                 IsLoading = false;
+                await Shell.Current.DisplayAlert("Sucesso", "Conta criada com sucesso!", "OK");
+                await SecureStorage.Default.SetAsync("emailUsuario", Usuario.ClienteEmail);
                 await Shell.Current.GoToAsync("///HomeView");
             }
             else
             {
-
+                IsLoading = false;
                 string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
                 await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
 
             }
+
         }
         catch (Exception ex)
         {
+            IsLoading = false;
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
         }
     });

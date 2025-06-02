@@ -166,7 +166,9 @@ public class LeilaoViewModel() : BindableObject
 
     public ICommand DarLanceCommand => new Command(async () =>
     {
+        IsLoading = true;
         await DarLance();
+        IsLoading = false;
 
     });
     public ICommand RefreshCommand => new Command(async () =>

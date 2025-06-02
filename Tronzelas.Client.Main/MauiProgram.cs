@@ -1,5 +1,4 @@
-﻿using DotNet.Meteor.HotReload.Plugin;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 
 
 namespace Tronzelas.Client.Main;
@@ -11,9 +10,6 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-			#if DEBUG
-			.EnableHotReload()
-			#endif
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("Roboto-Regular.ttf", "Roboto");
