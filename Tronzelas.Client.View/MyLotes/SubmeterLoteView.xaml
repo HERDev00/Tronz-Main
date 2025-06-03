@@ -19,8 +19,8 @@
        <Grid BackgroundColor="Transparent">
                 <Button Text="←" TextColor="Black" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
-                    <Label Text="Submeter Lote" FontFamily="RobotoBold" FontSize="14" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Text="Submeter Lote" FontFamily="RobotoBold" FontSize="14" TextColor="Black"
+                    HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid> 
         
         <!-- Linha de Indice 1 -->

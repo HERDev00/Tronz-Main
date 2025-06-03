@@ -144,7 +144,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
-                    <Entry Text="{Binding Usuario.ClienteSenha}"
+                    <Entry Text="{Binding Senha}"
                         IsPassword="True"  
                         FontSize="16"
                         FontFamily="Roboto"
@@ -154,6 +154,11 @@
                         PlaceholderColor="#6B7280"
                         HeightRequest="65"/>
                 </Border>
+                <Label Text="{Binding SenhaAlert}" 
+                    FontSize="12"
+                    FontFamily="Roboto"
+                    TextColor="Red"
+                    HorizontalOptions="Start"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="4">
@@ -173,6 +178,11 @@
                         PlaceholderColor="#6B7280"
                         HeightRequest="65"/>
                 </Border>
+                <Label Text="{Binding ConfirmarSenhaAlert}" 
+                    FontSize="12"
+                    FontFamily="Roboto"
+                    TextColor="Red"
+                    HorizontalOptions="Start"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="5">

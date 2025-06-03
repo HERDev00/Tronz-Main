@@ -15,10 +15,11 @@
     <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10">
 
        <Grid BackgroundColor="Transparent" Grid.Row="0">
-                <Button TextColor="Black" Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
-                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}" FontSize="20"/>
-                    <Label Text="{Binding Catalogo.CatalogoTitulo}" FontFamily="RobotoBold" FontSize="14" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
+               <ImageButton Source="back.png" Aspect="AspectFit" 
+                    WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                <Label Text="{Binding Catalogo.CatalogoTitulo}" FontFamily="RobotoBold" FontSize="14" TextColor="Black"
+                    HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid>        
         <Border Grid.Row="1" Padding="-10" BackgroundColor="#ffffff" StrokeThickness="0.5" 
                     StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
