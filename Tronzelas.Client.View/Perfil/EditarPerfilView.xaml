@@ -6,147 +6,159 @@
              Title="EditarPerfilView"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             BackgroundColor="#FAFAFA">
+             BackgroundColor="#f3f4f6">
     
     <ContentPage.BindingContext>
         <vm:EditarPerfilViewModel/>
     </ContentPage.BindingContext>
 
-    <ScrollView>
 
-        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" 
-       Padding="40, 20" RowSpacing="20">
-
-         <Grid BackgroundColor="#ffffff" Padding="5">
+        <Grid RowDefinitions="Auto, Auto, Auto" 
+       Padding=" 20" RowSpacing="40">
+         <Grid BackgroundColor="#f3f4f6" Padding="5">
                 <ImageButton Source="back.png" Aspect="AspectFit" 
                     WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                 <Label Text="Editar Perfil" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
                     HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid> 
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout>
 
-    <VerticalStackLayout Grid.Row="2">
-                <Label Text="Telefone" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                    <Border Padding="24, -15" StrokeShape="RoundRectangle 40" HeightRequest="40"
-                            WidthRequest="318">
-                        <Entry Text="{Binding Usuario.ClienteTelefone}" 
-                            FontSize="16"
-                            FontFamily="Roboto"
-                            TextColor="Black"
-                            Keyboard="Telephone"
-                            HorizontalOptions="Fill"
-                            Placeholder="{Binding Cliente.ClienteTelefone}"
-                            PlaceholderColor="#6B7280"
-                            HeightRequest="70"/>
-                    </Border>
-                    
-            </VerticalStackLayout>
+                        <Image Source="{Binding Cliente.ClienteAvatar}"
+                            Grid.Row="1" 
+                            Aspect="AspectFit" 
+                            HorizontalOptions="Center"
+                            HeightRequest="50">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    <VerticalStackLayout  Spacing="10">
 
-            <VerticalStackLayout Grid.Row="3">
-                <Label Text="Email" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Usuario.ClienteEmail}"  
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="{Binding Cliente.ClienteEmail}"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-                </Border>
-            </VerticalStackLayout>
+                        <VerticalStackLayout >
+                            <Label Text="Telefone" 
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="#6B7280"
+                                HorizontalOptions="Fill"/>
+                                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" 
+                                    HeightRequest="40" BackgroundColor="#FFFFFF">
+                                    <Entry Text="{Binding Usuario.ClienteTelefone}" 
+                                        FontSize="16"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"
+                                        Keyboard="Telephone"
+                                        HorizontalOptions="Fill"
+                                        Placeholder="{Binding Cliente.ClienteTelefone}"
+                                        BackgroundColor="#FFFFFF"
+                                        PlaceholderColor="#6B7280"
+                                        HeightRequest="70"/>
+                                </Border>
+                                
+                            </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="4">
-                <Label Text="Senha" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Usuario.ClienteSenha}"
-                        IsPassword="True" 
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="{Binding Cliente.ClienteSenha}"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-                </Border>
-            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="3">
+                                <Label Text="Email" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="#6B7280"
+                                    HorizontalOptions="Fill"/>
+                                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" BackgroundColor="#FFFFFF"> 
+                                    <Entry Text="{Binding Usuario.ClienteEmail}"  
+                                        FontSize="16"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"
+                                        HorizontalOptions="Fill"
+                                        Placeholder="{Binding Cliente.ClienteEmail}"
+                                        PlaceholderColor="#6B7280"
+                                        BackgroundColor="#FFFFFF"
+                                        HeightRequest="70"/>
+                                </Border>
+                            </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="5">
-                <Label Text="País" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                <Border Padding="24, -25" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="40">
-                <Picker Title="{Binding Usuario.ClientePais}"
-                    BackgroundColor="White"
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="Black"
-                    HeightRequest="70"/>
-                </Border>
-            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="4">
+                                <Label Text="Senha" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="#6B7280"
+                                    HorizontalOptions="Fill"/>
+                                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" BackgroundColor="#FFFFFF"> 
+                                    <Entry Text="{Binding Usuario.ClienteSenha}"
+                                        IsPassword="True" 
+                                        FontSize="16"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"
+                                        HorizontalOptions="Fill"
+                                        Placeholder="{Binding Cliente.ClienteSenha}"
+                                        PlaceholderColor="#6B7280"
+                                        HeightRequest="70"/>
+                                </Border>
+                            </VerticalStackLayout>
 
-             <VerticalStackLayout Grid.Row="6">
-                <Label Text="Nome" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                <Border Padding="24, -25" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="40">
-                <Entry Text="{Binding Usuario.ClienteNome}"  
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="{Binding Cliente.ClienteEmail}"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-                </Border>
-            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="5">
+                                <Label Text="País" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="#6B7280"
+                                    HorizontalOptions="Fill"/>
+                                <Border Padding="24, -25" StrokeShape="RoundRectangle 5" 
+                                    HeightRequest="40" BackgroundColor="#FFFFFF">
+                                <Picker Title="{Binding Usuario.ClientePais}"
+                                    BackgroundColor="White"
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"
+                                    HeightRequest="70"/>
+                                </Border>
+                            </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="7">
-                <Label Text="BI" 
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                <Border Padding="24, -25" StrokeShape="RoundRectangle 40" WidthRequest="318" HeightRequest="40">
-                <Picker Title="{Binding Usuario.ClienteBI}"
-                    BackgroundColor="White"
-                    FontSize="16"
-                    FontFamily="Roboto"
-                    TextColor="Black"
-                    HeightRequest="70"/>
-                </Border>
-            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="6">
+                                <Label Text="Nome" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="#6B7280"
+                                    HorizontalOptions="Fill"/>
+                                <Border Padding="24, -25" StrokeShape="RoundRectangle 5" 
+                                    HeightRequest="40" BackgroundColor="#FFFFFF">
+                                <Entry Text="{Binding Usuario.ClienteNome}"  
+                                        FontSize="16"
+                                        FontFamily="Roboto"
+                                        TextColor="Black"
+                                        HorizontalOptions="Fill"
+                                        BackgroundColor="#FFFFFF"
+                                        Placeholder="{Binding Cliente.ClienteEmail}"
+                                        PlaceholderColor="#6B7280"
+                                        HeightRequest="70"/>
+                                </Border>
+                            </VerticalStackLayout>
 
-            <Button Text="Editar Conta" TextColor="White"
-                Grid.Row="8"
-                WidthRequest="239"
-                HeightRequest="50"
-                FontAttributes="Bold"
-                FontFamily="Roboto" 
-                FontSize="24"
-                BackgroundColor="#0000AF"
-                CornerRadius="30" VerticalOptions="Center"
-                HorizontalOptions="Center"
-                TranslationY="60"
-                Command ="{Binding EditarCommand}"/>
+                            <VerticalStackLayout Grid.Row="7">
+                                <Label Text="BI" 
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="#6B7280"
+                                    HorizontalOptions="Fill"/>
+                                <Border Padding="24, -25" StrokeShape="RoundRectangle 5" HeightRequest="40" BackgroundColor="#FFFFFF">
+                                <Picker Title="{Binding Usuario.ClienteBI}"
+                                    BackgroundColor="White"
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"
+                                    HeightRequest="70"/>
+                                </Border>
+                            </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+        </ScrollView>
+             <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20"  
+               HeightRequest="45" WidthRequest="274" Grid.Row="4">   
+                <Button Text="Editar Conta" Command="{Binding EditarCommand}" 
+                    BackgroundColor="#0000AF" FontFamily="RobotoSemiBold" TextColor="White" FontSize="20"
+                    HeightRequest="50" WidthRequest="276"/>
+            </Border> 
 
         </Grid>
-    </ScrollView>
+    
 
 </ContentPage>

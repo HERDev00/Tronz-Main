@@ -12,7 +12,7 @@
         <vm:MyLotesViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10">
+    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10" Padding="20">
 
         <Grid BackgroundColor="#f3f4f6" Padding="5">
                 <ImageButton Source="back.png" Aspect="AspectFit" 
@@ -21,21 +21,22 @@
                 <Label Text="Meus Lotes" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
                     HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid>  
-         <Grid HorizontalOptions ="Fill" VerticalOptions="Fill" Padding="5" Grid.Row="2">
+         <Grid HorizontalOptions ="Fill" VerticalOptions="Fill" Grid.Row="2">
         <CollectionView  
             ItemsSource="{Binding Lotes}"  
             SelectionMode="Single"
             SelectedItem="{Binding Lote}"
+            HorizontalOptions="Center"
             ItemsUpdatingScrollMode="KeepItemsInView">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
-                           ItemSpacing="20"/>
+                           ItemSpacing="10"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                   <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10" HorizontalOptions="Center">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="310"> 
-                            <Grid ColumnDefinitions="140, Auto" ColumnSpacing="0" WidthRequest="310" >
+                   <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10" HorizontalOptions="Fill">
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="300"> 
+                            <Grid ColumnDefinitions="135, Auto" ColumnSpacing="0" WidthRequest="310" >
                                 
                                 <!-- Imagem do Lote -->
                                 <Image Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>

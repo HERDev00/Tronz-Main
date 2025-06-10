@@ -4,10 +4,10 @@
              x:Class="Tronzelas.Admin.View.Leiloes.LeiloesView"
              Title="LeiloesView"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="White">
+             BackgroundColor="#f3f4f6">
     
-    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
-       <Grid BackgroundColor="#ffffff" Padding="5">
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20" BackgroundColor="#f8fafc">
+       <Grid BackgroundColor="#f3f4f6" Padding="5">
                 <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                     <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">

@@ -5,16 +5,16 @@
              xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Perfil;assembly=Tronzelas.Client.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="True"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              
              Title="PerfilView">
 
     <ContentPage.BindingContext>
         <vm:PerfilViewModel/>
     </ContentPage.BindingContext>
-    <Grid RowDefinitions="Auto, Auto, Auto">
+    <Grid RowDefinitions="Auto, Auto, Auto" Padding="10" RowSpacing="20">
         
-       <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
+       <Grid BackgroundColor="#f3f4f6" Margin="0,0,0,0">
                 <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" />
                     <Label Text="Meu Perfil" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
@@ -23,7 +23,7 @@
                     HorizontalOptions="End" VerticalOptions="Center" />
             </Grid> 
 
-        <VerticalStackLayout Grid.Row="1" Spacing="10" Padding="20" HorizontalOptions="Start">
+        <VerticalStackLayout Grid.Row="1" Spacing="10"  HorizontalOptions="Start">
             <Image Source="{Binding Usuario.ClienteAvatar}" HeightRequest="80" WidthRequest="60" HorizontalOptions="Start"/>
              <Label Text="{Binding Usuario.ClienteNome}" 
                             FontAttributes="Bold"
@@ -34,7 +34,7 @@
                             FontAttributes="Bold"
                             FontSize="16"
                             TextColor="Red"
-                            HorizontalOptions="Center">
+                            HorizontalOptions="Start">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding TerminarSessao}"/>
                         </Label.GestureRecognizers>
@@ -47,7 +47,7 @@
                                 HeightRequest="45"
                                 FontFamily="Roboto"
                                 FontAttributes="Bold"
-                                FontSize="24"
+                                FontSize="20"
                                 Command="{Binding GoToEditarPerfil}"/>
 
         </VerticalStackLayout>
