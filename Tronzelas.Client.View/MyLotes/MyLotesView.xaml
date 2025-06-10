@@ -15,8 +15,7 @@
     <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10" Padding="20">
 
         <Grid BackgroundColor="#f3f4f6" Padding="5">
-                <ImageButton Source="back.png" Aspect="AspectFit" 
-                    WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
+                <Button Text="←" TextColor="Black" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                 <Label Text="Meus Lotes" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
                     HorizontalOptions="Center" VerticalOptions="Center" />
