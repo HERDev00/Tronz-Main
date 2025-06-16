@@ -88,6 +88,7 @@ public class SubmeterLoteViewModel(): BindableObject
                 { new StringContent(Lote.LoteNotas), "Notas" },
                 { new StringContent(1.ToString()), "CatalogoFk" },
                 { new StringContent(id), "VendedorFk" },
+                { new StringContent("false"), "Status" },
             };
             /* --------------------------------------------------------------------------------------------------- */
             // Adicionando as imagens ao formulário de maneira otimizada

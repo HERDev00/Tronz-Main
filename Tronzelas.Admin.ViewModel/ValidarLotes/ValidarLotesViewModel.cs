@@ -140,6 +140,16 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             var Response = await client.PutAsync(url, content);
             if (Response.IsSuccessStatusCode)
             {
+                var url1 = $"{UrlPath.BaseUrlPath}/criar/leilao/{Lote.LoteId}";
+                var response1 = await client.PostAsync(url1, null);
+                if (response1.IsSuccessStatusCode)
+                {
+                    await Shell.Current.DisplayAlert("Sucesso", "Lote validado e leilão criado com sucesso!", "OK");
+                }
+                else
+                {
+                    await Shell.Current.DisplayAlert("Erro", "Falha ao criar leilão.", "OK");
+                }     
                 await Listar();
                 Lote = new LoteDTO();
             }

@@ -75,7 +75,43 @@ namespace Tronzelas.Server.Controllers
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
         }
 
-        [HttpDelete ,Route("/eliminar/conta")]
+        [HttpGet, Route("/redefinir/senha/codigo/{email}/{codigo}")]
+        public async Task<IActionResult> RedefinirSenhaCodigo(string email, string codigo)
+        {
+            if (email is null) return BadRequest("Erro: Informe o seu email");
+            var cliente = await _cliente.BuscarCliente(email);
+            if (cliente is null) return BadRequest("Erro: Não existe nenhum usuário com esse email");
+
+            var mensagem = new Mensagem
+            {
+                PhoneNumber = cliente.ClienteTelefone,
+                MessageBody = "Seu código de redefinição de senha é: " + codigo + ".\n" +
+                            "Por favor, não compartilhe este código com ninguém."
+            };
+            var sms = new EnviarMensagem
+            {
+                Mensagem = mensagem
+            };
+            var i = await _isms.EnviarSMS(sms);
+
+            var smsresp = new SMSResponse
+            {
+                Sucesso = i.Sucesso,
+                Mensagem = i.Mensagem
+            }; 
+            return !smsresp.Sucesso ? StatusCode(200, cliente.ClienteId) : StatusCode(400);
+        }
+        [HttpPut, Route("/redefinir/senha")]
+        public async Task<IActionResult> RedefinirSenha(int id, string senha)
+        {
+            if (id < 1) return BadRequest("Erro: Não foi possível identificar o usuário");
+            if (string.IsNullOrEmpty(senha)) return BadRequest("Erro: Informe a nova senha");
+
+            var response = await _cliente.EditarPerfil(new ClienteDTO { ClienteId = id, ClienteSenha = senha });
+            return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
+        }
+        
+        [HttpDelete, Route("/eliminar/conta")]
         public async Task<IActionResult> EliminarConta(int id)
         {
             var response = await _cliente.EliminarConta(id);
@@ -90,10 +126,10 @@ namespace Tronzelas.Server.Controllers
 
         }
 
-        [HttpGet, Route("/buscar/cliente/{id}")]
-        public async Task<IActionResult> BuscarCliente(int id)
+        [HttpGet, Route("/buscar/cliente/{busca}")]
+        public async Task<IActionResult> BuscarCliente(string busca)
         {
-            var response = await _cliente.BuscarCliente(id);
+            var response = await _cliente.BuscarCliente(busca);
             return response is not null ? StatusCode(200, response) : 
             StatusCode(400, "Cliente não encontrado");
         }

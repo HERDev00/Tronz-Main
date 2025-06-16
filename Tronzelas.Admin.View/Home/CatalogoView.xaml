@@ -107,7 +107,7 @@
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'   }" 
+                                        <Label Text="{Binding LotePrecobase, StringFormat='{0:N2}'}" 
                                             FontSize="16"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>

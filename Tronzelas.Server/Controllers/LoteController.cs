@@ -10,6 +10,50 @@ namespace Tronzelas.Server.Controllers
     public class LoteController(ILoteService service) : ControllerBase
     {
         private readonly ILoteService _service = service;
+        [HttpPost, Route("/submeter/lote")]
+        public async Task<IActionResult> SubmeterLote()
+        {
+           try
+            {
+                // Verificar se a requisição possui conteúdo multimídia
+                if (!Request.HasFormContentType)
+                {
+                    return BadRequest("O conteúdo deve ser enviado como multipart/form-data");
+                }
+                var form = await Request.ReadFormAsync();
+                // Mapear os dados do formulário para o DTO
+                var produto = new StoqueResponseDTO()
+                {
+                    Loteres =
+                    {
+                        LoteMarca = form["Marca"]!,
+                        LoteModelo = form["Modelo"]!,
+                        LoteFabricante = form["Fabricante"]!,
+                        LoteMudancas = form["Mudancas"]!,
+                        LoteMatricula = form["Matricula"]!,
+                        LoteCor = form["Cor"]!,
+                        LoteNotas = form["Notas"]!,
+                        LotePrecobase = double.Parse(form["Precobase"]!),
+                        LoteTipodecarro = form["Tipodecarro"]!,
+                        LoteTipodemotor = form["Tipodemotor"]!,
+                        LoteEstadodoveiculo = form["Estadodoveiculo"]!,
+                        LoteCatalogoFk = int.Parse(form["CatalogoFk"]!),
+                        LoteVendedorFk = int.Parse(form["VendedorFk"]!),
+                        LoteStatus = form["Status"]! == "true",
+
+                    },
+                    Files =  form.Files.ToList()
+                };
+                var response = await _service.SubmeterLote(produto);
+                return response.Contains("sucesso", StringComparison.CurrentCultureIgnoreCase) ?
+                    StatusCode(201, response) :
+                    BadRequest(response);
+                }
+                catch(System.Exception ex)
+                {
+                    return StatusCode(500, $"Ocorreu um erro interno ao processar a solicitação:\n{ex}");
+                }
+        }
        
         [HttpGet, Route("/listar/lotes")]
         public async Task<IActionResult> ListarLotes()

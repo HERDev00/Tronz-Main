@@ -7,7 +7,7 @@ public interface IClienteService
 {
     Task <string> CriarConta(ClienteCadastrarDTO cliente);
     Task <ClienteDTO?> LogarConta(ClienteDTO cliente);
-    Task <ClienteDTO?> BuscarCliente(int id);
+    Task <ClienteDTO?> BuscarCliente(string busca);
     Task<IEnumerable<ClienteDTO>> ListarClientes();
     Task <string> EditarPerfil(ClienteDTO cliente);
     Task <string?> EliminarConta(int id);

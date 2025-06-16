@@ -1,7 +1,9 @@
 using System;
 using Microsoft.EntityFrameworkCore;
+using Tronzelas.Client.DTO;
 using Tronzelas.Server.Data;
 using Tronzelas.Server.Model;
+using Tronzelas.Server.Model.Cryptography;
 
 namespace Tronzelas.Server.Repository.Funcionario;
 
@@ -45,7 +47,8 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     public async Task<FuncionarioModel?> LogarContaFuncionario(FuncionarioModel funcionario)
     {
         var query = from funcionar in _context.Tabelafuncionario
-        where  funcionar.Email == funcionario.Email && funcionario.Senha == funcionar.Senha
+        where  funcionar.Email.ToLower() == funcionario.Email.ToLower() &&
+            Sha3PasswordHasher.VerifyPassword(funcionario.Senha, funcionar.Senha, 600_000)
         select funcionar;
         return await query.FirstOrDefaultAsync();
     }
@@ -104,7 +107,17 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
                 await _context.Tabelafoto.AddAsync(foto);
                 await _context.SaveChangesAsync();
             }
+            LeilaoModel leilao = new LeilaoModel
+            {
+                LoteFk = _lote.Id,
+                Estado = false,
+                Lanceactual = lote.Lote.PrecoBase,
+            };
+            await _context.Tabelaleilao.AddAsync(leilao);
+            if (await _context.SaveChangesAsync() == 0)
+            throw new Exception("Erro: Não foi possível salvar as alterações do leilão");
             await transacao.CommitAsync();
+
             response = "Lote cadastrado com sucesso";
         }
         catch(System.Exception ex)
@@ -157,12 +170,86 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Catálogo criado com sucesso!" : 
         "Erro: Não foi possível criar o catálogo!";
     }
+    public async Task<string> IniciarLeilao (int idcatalogo)
+    {
+        var response = string.Empty;
+        using var transacao = _context.Database.BeginTransaction();
+        try
+        {
+            var catalogo = await _context.Tabelacatalogo.FirstOrDefaultAsync(c => c.Id == idcatalogo);
+            catalogo!.Status = "ativado";
+            catalogo!.Data = DateTime.Now.ToUniversalTime();
+            _context.Tabelacatalogo.Update(catalogo);
+            if (await _context.SaveChangesAsync() == 0)
+            throw new Exception("Erro: Não foi possível salvar as alterações do catálogo");
+            
+            var lotes = await _context.Tabelalote.Where(l => l.CatalogoFk == idcatalogo && l.Status == true).ToListAsync();
+            if (lotes.Count == 0) return "Erro: Não existem lotes disponíveis para iniciar o leilão!";
+            // Verifica se já existe um leilão ativo para o catálogo
+            foreach (var lote in lotes)
+            {
+                var leilaoExistente = await _context.Tabelaleilao.FirstOrDefaultAsync(l => l.LoteFk == lote.Id);
+                if (leilaoExistente is null) return "Erro: Não foi possível iniciar o leilão, leilão não encontrado!";
+                leilaoExistente.Estado = true; // Define o estado do leilão como ativo
+                _context.Tabelaleilao.Update(leilaoExistente);
+                await _context.SaveChangesAsync();
+
+            }
+            await _context.SaveChangesAsync();
+            
+            await transacao.CommitAsync();
+
+            response = "Sucesso: Leilão iniciado com sucesso!";
+            }
+        catch(System.Exception ex)
+        {
+            await transacao.RollbackAsync();
+            response = "Erro: Não foi possível iniciar o leilão!" + ex.Message;
+        }
+        return response;
+    }
+    public async Task<string> FecharLeilao (int idcatalogo)
+    {
+        var response = string.Empty;
+        using var transacao = _context.Database.BeginTransaction();
+        try
+        {
+            var catalogo = await _context.Tabelacatalogo.FirstOrDefaultAsync(c => c.Id == idcatalogo);
+            catalogo!.Status = "encerrado";
+            catalogo!.Data = catalogo.Data.ToUniversalTime();
+            _context.Tabelacatalogo.Update(catalogo);
+            var lotes = await _context.Tabelalote.Where(l => l.CatalogoFk == idcatalogo && l.Status == true).ToListAsync();
+            if (!lotes.Any()) return "Erro: Não existem lotes disponíveis para fechar o leilão!";
+            // Verifica se já existe um leilão ativo para o catálogo
+            foreach (var lote in lotes)
+            {
+                var leilaoExistente = await _context.Tabelaleilao.FirstOrDefaultAsync(l => l.LoteFk == lote.Id);
+                if (leilaoExistente is null) return "Erro: Não foi possível fechar o leilão, leilão não encontrado!";
+                leilaoExistente.Estado = false; // Define o estado do leilão como ativo
+                _context.Tabelaleilao.Update(leilaoExistente);
+
+            }
+            await _context.SaveChangesAsync();
+            
+            await transacao.CommitAsync();
+
+            response = "Sucesso: Leilão fechado com sucesso!";
+            }
+        catch(System.Exception ex)
+        {
+            await transacao.RollbackAsync();
+            response = "Erro: Não foi possível fechar o leilão!" + ex.Message;
+        }
+        return response;
+    }
+
+    
 
     public async Task<string> EditarCatalogo(CatalogoModel catalogo)
     {
         _context.Tabelacatalogo.Update(catalogo);
-       return await _context.SaveChangesAsync()>0 ? "Sucesso: Catálogo editado com sucesso!" : 
-       "Erro: Não foi possível editar o catálogo!";
+        return await _context.SaveChangesAsync() > 0 ? "Sucesso: Catálogo editado com sucesso!" :
+        "Erro: Não foi possível editar o catálogo!";
     }
 
     public async Task<LeilaoModel?> BuscarLeilao(LeilaoModel leilao)

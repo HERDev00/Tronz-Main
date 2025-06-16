@@ -40,12 +40,12 @@
             Margin="20">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Horizontal"  
-                           ItemSpacing="3"/>
+                           ItemSpacing="-100"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                         <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFit"
-                             HeightRequest="200" WidthRequest="500" HorizontalOptions="Center">
+                             HeightRequest="200" WidthRequest="300" HorizontalOptions="Fill">
                              <Image.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
                              </Image.GestureRecognizers>
@@ -242,7 +242,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Lote.LotePrecobase}" 
+                    <Entry Text="{Binding Lote.LotePrecobase, StringFormat='Kz {0:N2}'}" 
                         Keyboard="Numeric"
                         FontSize="16"
                         FontFamily="Roboto"
