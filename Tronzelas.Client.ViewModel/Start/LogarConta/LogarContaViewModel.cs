@@ -69,13 +69,8 @@ public class LogarContaViewModel() : BindableObject
                 ClienteSenha = Senha
             };
 
-            var url = $"{UrlPath.BaseUrlPath}/logar/conta";
-
-            var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-
-            var response = await client.PostAsync(url, content);
-
+            var url = $"{UrlPath.BaseUrlPath}/logar/conta/{usuario.ClienteEmail}/{usuario.ClienteSenha}";
+            var response = await client.GetAsync(url);
             if (response.IsSuccessStatusCode)
             {
                 var jsonInfo = await response.Content.ReadAsStringAsync();
