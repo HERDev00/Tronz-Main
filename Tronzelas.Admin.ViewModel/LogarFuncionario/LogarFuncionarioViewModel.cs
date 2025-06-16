@@ -47,17 +47,14 @@ public class LogarContaViewModel() : BindableObject
                 await Shell.Current!.DisplayAlert("Erro", "A senha é um campo obrigatório", "Ok");
                 return;
             }
-            var usuario = new FuncionarioDTO()
+            var funcionario = new FuncionarioDTO()
             {
                 FuncionarioEmail = Email,
                 FuncionarioSenha = Senha
             };
 
-            var url = $"{UrlPath.BaseUrlPath}/logar/conta/funcionario";
-            var json = JsonSerializer.Serialize(usuario, options);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-
-            var response = await func.PostAsync(url, content);
+            var url = $"{UrlPath.BaseUrlPath}/logar/conta/funcionario/{funcionario.FuncionarioEmail}/{funcionario.FuncionarioSenha}";
+            var response = await func.GetAsync(url);
             if(response.IsSuccessStatusCode)
             {
                 var jsonInfo = await response.Content.ReadAsStringAsync();

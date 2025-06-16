@@ -139,14 +139,15 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
     {
         if (cliente is null) return "Erro: Digite o dados do usuario.";
 
-        var c = await _repository.BuscarCliente(new ClienteModel { Id = cliente.ClienteId });
+        var c = await _repository.BuscarCliente(new ClienteModel { Id = cliente.ClienteId, Email = cliente.ClienteEmail });
         // if (c is null) return "Erro: Cliente não encontrado.";
+        string senhaCriptografada = Sha3PasswordHasher.HashPassword(cliente.ClienteSenha, 600_000);
 
         if (!string.IsNullOrEmpty(cliente.ClienteNome)) c.Nome = cliente.ClienteNome;
         if (!string.IsNullOrEmpty(cliente.ClienteEmail)) c.Email = cliente.ClienteEmail;
         if (!string.IsNullOrEmpty(cliente.ClienteTelefone)) c.Telefone = cliente.ClienteTelefone;
         if (cliente.ClienteAvatar is not null) c.Avatar = cliente.ClienteAvatar;
-        if (!string.IsNullOrEmpty(cliente.ClienteSenha)) c.Senha = cliente.ClienteSenha;
+        if (!string.IsNullOrEmpty(cliente.ClienteSenha)) c.Senha = senhaCriptografada;
         if (!string.IsNullOrEmpty(cliente.ClienteBI)) c.BI = cliente.ClienteBI;
         if (!string.IsNullOrEmpty(cliente.ClientePais)) c.Pais = cliente.ClientePais;
         if (!string.IsNullOrEmpty(cliente.ClienteEstadoconta)) c.Estadoconta = cliente.ClienteEstadoconta;

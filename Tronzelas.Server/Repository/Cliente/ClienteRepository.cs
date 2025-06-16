@@ -21,9 +21,13 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
         {
             var query = from client in _context.Tabelacliente
             where  client.Email.ToLower() == cliente.Email.ToLower() &&
-                Sha3PasswordHasher.VerifyPassword(cliente.Senha, client.Senha, 600_000)
+                   client.Estadoconta == "ativada"
             select client;
-            return await query.FirstOrDefaultAsync();
+            var c = await query.FirstOrDefaultAsync();
+            if (c == null)
+                return null;
+            bool isValid = Sha3PasswordHasher.VerifyPassword(cliente.Senha, c.Senha, 600_000);
+            return isValid ? c : null;
         }
 
         public async Task<string> EditarPerfil(ClienteModel cliente)

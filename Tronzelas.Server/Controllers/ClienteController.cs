@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tronzelas.Client.DTO;
+using Tronzelas.Server.Model;
 using Tronzelas.Server.Model.Sms;
 using Tronzelas.Server.Service.Cliente;
 using Tronzelas.Server.Service.Sms;
@@ -57,9 +58,18 @@ namespace Tronzelas.Server.Controllers
             }
         }
 
-        [HttpPost, Route("/logar/conta")]
-        public async Task<IActionResult> LogarConta(ClienteDTO cliente)
+        [HttpGet, Route("/logar/conta/{email}/{senha}")]
+        public async Task<IActionResult> LogarConta(string email, string senha)
         {
+            if (string.IsNullOrEmpty(email)) return BadRequest("Erro: Informe o seu email");
+            if (string.IsNullOrEmpty(senha)) return BadRequest("Erro: Informe a sua senha");
+
+            var cliente = new ClienteDTO
+            {
+                ClienteEmail = email,
+                ClienteSenha = senha
+            };
+        
             var response = await _cliente.LogarConta(cliente);
             if (response is not null) return StatusCode(201, response);
             return StatusCode(500, "As credenciais estão incorretas ou não existem.");
@@ -101,13 +111,13 @@ namespace Tronzelas.Server.Controllers
             }; 
             return !smsresp.Sucesso ? StatusCode(200, cliente.ClienteId) : StatusCode(400);
         }
-        [HttpPut, Route("/redefinir/senha")]
-        public async Task<IActionResult> RedefinirSenha(int id, string senha)
+        [HttpPut, Route("/redefinir/senha/{email}/{senha}")]
+        public async Task<IActionResult> RedefinirSenha(string email, string senha)
         {
-            if (id < 1) return BadRequest("Erro: Não foi possível identificar o usuário");
+            if (string.IsNullOrEmpty(email)) return BadRequest("Erro: Informe o seu email");
             if (string.IsNullOrEmpty(senha)) return BadRequest("Erro: Informe a nova senha");
 
-            var response = await _cliente.EditarPerfil(new ClienteDTO { ClienteId = id, ClienteSenha = senha });
+            var response = await _cliente.EditarPerfil(new ClienteDTO { ClienteEmail = email, ClienteSenha = senha });
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
         }
         

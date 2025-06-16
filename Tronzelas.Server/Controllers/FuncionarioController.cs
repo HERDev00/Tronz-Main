@@ -34,9 +34,18 @@ namespace Tronzelas.Server.Controllers
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
-        [HttpPost, Route("/logar/conta/funcionario")]
-        public async Task<IActionResult> LogarContaFuncionario(FuncionarioDTO funcionario)
+        [HttpGet, Route("/logar/conta/funcionario/{email}/{senha}")]
+        public async Task<IActionResult> LogarContaFuncionario(string email, string senha)
         {
+            if(string.IsNullOrEmpty(email) || string.IsNullOrEmpty(senha)) 
+                return BadRequest("Erro: Informe o email e senha do funcionario!");
+
+            var funcionario = new FuncionarioDTO
+            {
+                FuncionarioEmail = email,
+                FuncionarioSenha = senha
+            };
+        
             var response = await _service.LogarContaFuncionario(funcionario);
             return response is not null ? StatusCode(200, response) 
             : StatusCode(400, "As credenciais estão incorretas ou não existem.");

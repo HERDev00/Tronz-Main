@@ -66,7 +66,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if (string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return null;
         
         var func = await _repository.LogarContaFuncionario(new FuncionarioModel() 
-        {Email = funcionario.FuncionarioEmail});
+        {Email = funcionario.FuncionarioEmail, Senha = funcionario.FuncionarioSenha });
         if (func is null) return null;
         var response = new FuncionarioDTO()
         {

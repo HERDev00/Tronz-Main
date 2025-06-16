@@ -47,10 +47,13 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
     public async Task<FuncionarioModel?> LogarContaFuncionario(FuncionarioModel funcionario)
     {
         var query = from funcionar in _context.Tabelafuncionario
-        where  funcionar.Email.ToLower() == funcionario.Email.ToLower() &&
-            Sha3PasswordHasher.VerifyPassword(funcionario.Senha, funcionar.Senha, 600_000)
+        where  funcionar.Email.ToLower() == funcionario.Email.ToLower()
         select funcionar;
-        return await query.FirstOrDefaultAsync();
+        var func = await query.FirstOrDefaultAsync();
+        if (func == null)
+            return null;
+        bool isValid = Sha3PasswordHasher.VerifyPassword(funcionario.Senha, func.Senha, 600_000);
+        return isValid ? func : null;
     }
     
      public async Task<string> CadastrarFuncionario(FuncionarioModel funcionario)
