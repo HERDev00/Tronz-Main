@@ -1,6 +1,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Net.Http.Headers;
+using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Admin.ViewModel.Base;
@@ -49,7 +50,17 @@ public class CriarLoteViewModel(): BindableObject
         }
     }
 
-   
+    private LeilaoDTO leilao = new();
+    public LeilaoDTO Leilao
+    {
+        get => leilao;
+        set
+        {
+            leilao = value;
+            OnPropertyChanged(nameof(Leilao));
+        }
+    }
+
     private LoteDTO lote = new LoteDTO();
     public LoteDTO Lote
     {
@@ -61,15 +72,20 @@ public class CriarLoteViewModel(): BindableObject
         }
     }
 
-     public ICommand SelecionarFotoCommand => new Command (async () =>
+    public ICommand CriarleilaoCommand => new Command(async () =>
     {
-        var img = await MediaPicker.PickPhotoAsync();
-        if (img is not null)
-        {
-            var foto = new FotoDTO { FotoPath = img.FullPath };
-            Fotos.Add(foto);
-        }
+        await Criarleilao();
     });
+
+    public ICommand SelecionarFotoCommand => new Command(async () =>
+   {
+       var img = await MediaPicker.PickPhotoAsync();
+       if (img is not null)
+       {
+           var foto = new FotoDTO { FotoPath = img.FullPath };
+           Fotos.Add(foto);
+       }
+   });
 
     public ICommand RemoverFotoCommand => new Command<FotoDTO>( foto =>
     {
@@ -117,6 +133,7 @@ public class CriarLoteViewModel(): BindableObject
             // Enviando os dados para a API
             var response = await client.PostAsync($"{UrlPath.BaseUrlPath}/cadastrar/lote", formData);
 
+
             if (response.IsSuccessStatusCode)
             {
 
@@ -163,6 +180,27 @@ public class CriarLoteViewModel(): BindableObject
             _ => "application/octet-stream", // Padrão para tipos desconhecidos
         };
     }
+
+    public async Task Criarleilao()
+    {
+             
+        var leilao = new LeilaoDTO
+        {
+            LeilaoLanceactual = Lote.LotePrecobase,
+            LeilaoEstado = false,
+            LeilaoLoteFk = Lote.LoteId,
+
+        };
+
+        var url = $"{UrlPath.BaseUrlPath}/criar/leilao";
+        var json = JsonSerializer.Serialize(leilao, options);
+        var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+        var resposta = await client.PostAsync(url, content);
+
+        if (resposta.IsSuccessStatusCode) await Shell.Current.DisplayAlert("Sucesso", "Leilão criado com sucesso", "Ok");
+
+    } 
 
     public ICommand GoBackCommand => new Command(async () =>
     {

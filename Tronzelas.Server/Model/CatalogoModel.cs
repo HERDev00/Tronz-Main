@@ -20,7 +20,7 @@ namespace Tronzelas.Server.Model
         [Column("descricao")]
         public string Descricao { get; set; } = string.Empty;
         [Column("status")]
-        public string Status { get; set; } = string.Empty;
+        public string Status { get; set; } = "desativado";
 
     }
 }

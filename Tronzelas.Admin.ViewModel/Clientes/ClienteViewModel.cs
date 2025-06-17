@@ -34,7 +34,7 @@ public class ClienteViewModel : BindableObject
         {
             OnPropertyChanged(nameof(Cliente.ClienteEstadoconta));
             if (Cliente.ClienteEstadoconta == "banida") operacao = "Desbanir";
-            else operacao = "Banir";
+            else if (Cliente.ClienteEstadoconta == "ativada") operacao = "banir";
         }
     }
 
