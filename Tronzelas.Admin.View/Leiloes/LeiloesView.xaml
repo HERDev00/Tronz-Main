@@ -4,27 +4,18 @@
 		xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Leiloes;assembly=Tronzelas.Admin.ViewModel"
 			 x:Class="Tronzelas.Admin.View.Leiloes.LeiloesView"
              Shell.NavBarIsVisible="False"
-             Shell.TabBarIsVisible="False"
-             BackgroundColor="#FAFAFA"
-             Title="LeiloesView">
-
-    <ContentPage.BindingContext>
-        <vm:LeiloesViewModel />
-    </ContentPage.BindingContext>
-
-    <Grid RowDefinitions="Auto, Auto, *, Auto">
-        
-            <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
-                <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
-                    HorizontalOptions="Start" VerticalOptions="Center" />
-                    <Label Text="Leilões" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
-                <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
-                    HorizontalOptions="End" VerticalOptions="Center">
-                    <Image.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GotoMyLotesView}"/>
-                    </Image.GestureRecognizers>
-                    </Image>
+             BackgroundColor="#f3f4f6">
+    
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20" BackgroundColor="#f8fafc">
+       <Grid BackgroundColor="#f3f4f6" Padding="5">
+                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label Text="Lote: " FontFamily="RobotoBold"
+                                   FontSize="20" TextColor="Black"/>
+                            <Label Text="{Binding Leilao.LeilaoLoteFk}" FontFamily="RobotoBold" 
+                                   FontSize="20" TextColor="Black"/>
+                    </HorizontalStackLayout>
             </Grid> 
         
         <StackLayout Grid.Row="1" Padding="30, 10" >

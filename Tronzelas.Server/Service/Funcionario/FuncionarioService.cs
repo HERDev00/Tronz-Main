@@ -1,6 +1,7 @@
 using System;
 using Tronzelas.Client.DTO;
 using Tronzelas.Server.Model;
+using Tronzelas.Server.Model.Cryptography;
 using Tronzelas.Server.Model.Sms;
 using Tronzelas.Server.Repository.Funcionario;
 using Tronzelas.Server.Service.Sms;
@@ -65,7 +66,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if (string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return null;
         
         var func = await _repository.LogarContaFuncionario(new FuncionarioModel() 
-        {Email = funcionario.FuncionarioEmail, Senha = funcionario.FuncionarioSenha,});
+        {Email = funcionario.FuncionarioEmail, Senha = funcionario.FuncionarioSenha });
         if (func is null) return null;
         var response = new FuncionarioDTO()
         {
@@ -105,7 +106,8 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if(string.IsNullOrEmpty(funcionario.FuncionarioEmail)) return "Erro: Informe Emai do funcionario";
         if(string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return "Erro: Informe senha do funcionario";
         if(funcionario.FuncionarioAvatar is null) return "Erro: indica a imagem do funcionario";
-
+        
+        string senhaCriptografada = Sha3PasswordHasher.HashPassword(funcionario.FuncionarioSenha, 600_000);
         var f = new FuncionarioModel()
         {
         
@@ -113,12 +115,10 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
             Email = funcionario.FuncionarioEmail,
             Telefone = funcionario.FuncionarioTelefone,
             Avatar = funcionario.FuncionarioAvatar,
-            Senha = funcionario.FuncionarioSenha,
+            Senha = senhaCriptografada,
             Admin = funcionario.FuncionarioAdmin,
 
         };
-
-
 
         var mensagem = new Mensagem
         {
@@ -162,12 +162,13 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
         var func = await _repository.BuscarFuncionario(new FuncionarioModel { Id = funcionario.FuncionarioId});
         if (func == null) return "Erro: Funcionario não encontrado";
+        string senhaCriptografada = Sha3PasswordHasher.HashPassword(funcionario.FuncionarioSenha, 600_000);
 
-        if(!string.IsNullOrEmpty(funcionario.FuncionarioNome)) func.Nome = funcionario.FuncionarioNome;
+        if (!string.IsNullOrEmpty(funcionario.FuncionarioNome)) func.Nome = funcionario.FuncionarioNome;
         if(!string.IsNullOrEmpty(funcionario.FuncionarioEmail)) func.Email = funcionario.FuncionarioEmail;
         if(!string.IsNullOrEmpty(funcionario.FuncionarioTelefone)) func.Telefone = funcionario.FuncionarioTelefone;
         if(!string.IsNullOrEmpty(funcionario.FuncionarioAvatar)) func.Avatar = funcionario.FuncionarioAvatar;
-        if(!string.IsNullOrEmpty(funcionario.FuncionarioSenha)) func.Senha = funcionario.FuncionarioSenha;
+        if(!string.IsNullOrEmpty(funcionario.FuncionarioSenha)) func.Senha = senhaCriptografada;
         if(!string.IsNullOrEmpty(funcionario.FuncionarioAdmin.ToString())) func.Admin = funcionario.FuncionarioAdmin;
 
         return await _repository.EditarFuncionario(func);
@@ -217,6 +218,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
                 Estadodoveiculo = lote.Loteres.LoteEstadodoveiculo,
                 CatalogoFk = lote.Loteres.LoteCatalogoFk,
                 VendedorFk = lote.Loteres.LoteVendedorFk,
+                Status = lote.Loteres.LoteStatus, // Lote inicialmente não está disponível para leilão
             },
 
             Fotos = lote.Files.Select(x => new FotoModel
@@ -349,22 +351,19 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         return await _repository.RemoverCatalogo(catalogo);
     }
 
-    public async Task<string> CriarLeilao(LeilaoDTO leilao)
+    public async Task<string> CriarLeilao(int idlote)
     {
-        if (leilao is null) return "Erro: Informe os dados do leilão";
-       // if (leilao.LeilaoLanceinicial < 1) return "Erro: Informe o lance inicial do leilão";
-        if (leilao.LeilaoLoteFk < 1) return "Erro: Informe o lote do leilão";
-
-
+        if (idlote < 1) return "Erro: Informe o id do lote";
+        var lote = await _repository.BuscarLote(new LoteModel { Id = idlote });
+        if (lote is null) return "Erro: Este lote não existe no banco";
+        if (lote.Lote.Status == false) return "Erro: Este lote não está disponível para leilão";
         var lei = new LeilaoModel()
         {
-            Id = leilao.LeilaoId,
-            Lanceactual = leilao.LeilaoLanceactual,
-            Estado = true,
-            LoteFk = leilao.LeilaoLoteFk,
+            Lanceactual = lote.Lote.PrecoBase,
+            LoteFk = idlote,
+            Estado = false,
         };
-
-            return await _repository.CriarLeilao(lei);
+        return await _repository.CriarLeilao(lei);
     }
 
    
@@ -419,26 +418,23 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
    
 
    
-    public async Task<string> FecharLeilao(int id)
+    public async Task<string> FecharLeilao(int idcatalogo)
     {
-        if (id < 1) return "Informe o id do leilão";
-        var leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = id }); 
-        if (leilao is null) return "Erro: Não existe nenhum leilão com este id.";
-        if (!leilao.Estado) return "Erro: Este leilão já está fechado.";
-
-        leilao.Estado = false;
-        return await _repository.EditarLeilao(leilao);
+         if (idcatalogo < 1) return "Informe o id do catalogo";
+        var cat = await _repository.BuscarCatalogo(new CatalogoModel { Id = idcatalogo });
+        if (cat is null) return "Erro: Este catalogo não existe no banco";
+        if (cat.Status == "desativado") return "Erro: Este catalogo ainda não foi ativado";
+        return await _repository.FecharLeilao(idcatalogo);
     }
 
-    public async Task<string> IniciarLeilao(int id)
+    public async Task<string> IniciarLeilao(int idcatalogo)
     {
-        if (id < 1) return "Informe o id do leilão";
-        var leilao = await _repository.BuscarLeilao(new LeilaoModel { Id = id });
-        if (leilao is null) return "Erro: Não existe nenhum leilão com este id.";
-        if (leilao.Estado) return "Erro: Este leilão já está iniciado.";
-
-        leilao.Estado = true;
-        return await _repository.EditarLeilao(leilao);
+        if (idcatalogo < 1) return "Informe o id do catalogo";
+        var cat = await _repository.BuscarCatalogo(new CatalogoModel { Id = idcatalogo });
+        if (cat is null) return "Erro: Este catalogo não existe no banco";
+        if (cat.Status == "desativado") return "Erro: Este catalogo ainda não foi ativado";
+        if (cat.Status == "ativado") return "Erro: Este catalogo já está em leilão";
+        return await _repository.IniciarLeilao(idcatalogo);
     }
 
      

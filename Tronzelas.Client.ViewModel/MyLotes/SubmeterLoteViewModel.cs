@@ -45,16 +45,26 @@ public class SubmeterLoteViewModel(): BindableObject
             OnPropertyChanged(nameof(Lote));
         }
     }
-
-     public ICommand SelecionarFotoCommand => new Command (async () =>
+    private bool isLoading { get; set; } = false;
+    public bool IsLoading
     {
-        var img = await MediaPicker.PickPhotoAsync();
-        if (img is not null)
+        get => isLoading;
+        set
         {
-            var foto = new FotoDTO { FotoPath = img.FullPath };
-            Fotos.Add(foto);
+            isLoading = value;
+            OnPropertyChanged(nameof(IsLoading));
         }
-    });
+    }
+
+     public ICommand SelecionarFotoCommand => new Command(async () =>
+   {
+       var img = await MediaPicker.PickPhotoAsync();
+       if (img is not null)
+       {
+           var foto = new FotoDTO { FotoPath = img.FullPath };
+           Fotos.Add(foto);
+       }
+   });
 
     public ICommand RemoverFotoCommand => new Command<FotoDTO>( foto =>
     {
@@ -63,6 +73,7 @@ public class SubmeterLoteViewModel(): BindableObject
 
     public ICommand SubmeterLoteCommand => new Command(async () =>
     {
+        IsLoading = true;
         try
         {
             string? id = await SecureStorage.Default.GetAsync("idUsuario");
@@ -88,12 +99,13 @@ public class SubmeterLoteViewModel(): BindableObject
                 { new StringContent(Lote.LoteNotas), "Notas" },
                 { new StringContent(1.ToString()), "CatalogoFk" },
                 { new StringContent(id), "VendedorFk" },
+                { new StringContent("false"), "Status" },
             };
             /* --------------------------------------------------------------------------------------------------- */
             // Adicionando as imagens ao formulário de maneira otimizada
-            foreach(var foto in Fotos)
+            foreach (var foto in Fotos)
             {
-            
+
                 if (string.IsNullOrEmpty(foto.FotoPath) || !File.Exists(foto.FotoPath))
                     break; // Ignora se o caminho da foto for inválido ou não existir
 
@@ -101,7 +113,7 @@ public class SubmeterLoteViewModel(): BindableObject
                 AdicionarArquivoAoFormData(formData, foto.FotoPath, $"Fotos[{Fotos.IndexOf(foto)}]");
 
             }
-        
+
             /* --------------------------------------------------------------------------------------------------- */
             // Enviando os dados para a API
             var response = await client.PostAsync($"{UrlPath.BaseUrlPath}/cadastrar/lote", formData);
@@ -123,6 +135,10 @@ public class SubmeterLoteViewModel(): BindableObject
         catch (Exception ex)
         {
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
+        }
+        finally
+        {
+            IsLoading = false;
         }
     });
 

@@ -13,8 +13,8 @@
     </ContentPage.BindingContext>
 
     <Grid>
-        <Grid RowDefinitions="Auto, *, Auto" Padding="20">
-       <Grid BackgroundColor="Transparent" Padding="5">
+        <Grid RowDefinitions="Auto, *, Auto" Padding="20" RowSpacing="10" >
+       <Grid BackgroundColor="#f3f4f6" Padding="5">
                 <ImageButton Source="back.png" Aspect="AspectFit" 
                     WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
@@ -106,7 +106,7 @@
             <ImageButton Source="send.png" Grid.Column="1"
                 HeightRequest="40"
                 WidthRequest="40"
-                Aspect="AspectFit"
+                Aspect="Center"
                 Command="{Binding DarLanceCommand}"
                 CornerRadius="40"
                 BackgroundColor="#0000A4"
@@ -116,6 +116,7 @@
 
 
     
+        </Grid>
         <ActivityIndicator IsRunning="{Binding IsLoading}" 
             IsVisible="{Binding IsLoading}" 
             VerticalOptions="Center" 

@@ -112,8 +112,9 @@ public class CriarLoteViewModel(): BindableObject
                 { new StringContent(Lote.LoteCor), "Cor" },
                 { new StringContent(Lote.LotePrecobase.ToString()), "Precobase" },
                 { new StringContent(Lote.LoteNotas), "Notas" },
-                { new StringContent(Lote.LoteCatalogoFk.ToString()), "CatalogoFk" },
+                { new StringContent(1.ToString()), "CatalogoFk" },
                 { new StringContent(1.ToString()), "VendedorFk" },
+                { new StringContent("true"), "Status" },
 
             };
             /* --------------------------------------------------------------------------------------------------- */
@@ -136,7 +137,6 @@ public class CriarLoteViewModel(): BindableObject
 
             if (response.IsSuccessStatusCode)
             {
-
                 await Shell.Current.DisplayAlert("Sucesso", "Lote cadastrado com sucesso!", "OK");
                 await Shell.Current.GoToAsync("..");
             }

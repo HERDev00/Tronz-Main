@@ -12,7 +12,8 @@
         <vm:SubmeterLoteViewModel />
     </ContentPage.BindingContext>
 
-    <ScrollView>
+    <Grid>
+        <ScrollView>
 
     <Grid RowDefinitions="Auto, *, Auto, *, Auto" Padding="20" RowSpacing="20">
 
@@ -48,15 +49,6 @@
                         </Image>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-            <CollectionView.EmptyView>
-                <StackLayout>
-                    <Label Text="Nenhuma foto selecionada" 
-                        FontSize="14"
-                        FontFamily="Roboto"
-                        TextColor="#6B7280"
-                        HorizontalOptions="Center"/>
-                </StackLayout>
-            </CollectionView.EmptyView>
         </CollectionView>
 
         <Image Source="fotoadd.png" 
@@ -293,4 +285,10 @@
         
     </Grid>
     </ScrollView>
+    <ActivityIndicator IsRunning="{Binding IsLoading}" 
+            IsVisible="{Binding IsLoading}" 
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Color="#0000A4" />
+    </Grid>
 </ContentPage>

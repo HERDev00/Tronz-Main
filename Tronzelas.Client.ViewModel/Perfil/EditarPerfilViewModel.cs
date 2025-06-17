@@ -13,14 +13,14 @@ public class EditarPerfilViewModel : BindableObject
 {
 
 
-    readonly HttpClient client = new ();
-    readonly JsonSerializerOptions options = new () {PropertyNameCaseInsensitive = true};
-    
-    private string clienteIdJson = string.Empty; 
+    readonly HttpClient client = new();
+    readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
+
+    private string clienteIdJson = string.Empty;
 
     private ClienteDTO cliente = new();
 
-    public ClienteDTO Cliente 
+    public ClienteDTO Cliente
     {
         get => cliente;
         set
@@ -30,7 +30,7 @@ public class EditarPerfilViewModel : BindableObject
         }
     }
 
-    private Country codigoSelecionado = new Country(){PhoneCode = "+244"};
+    private Country codigoSelecionado = new Country() { PhoneCode = "+244" };
     public Country CodigoSelecionado
     {
         get => codigoSelecionado;
@@ -44,22 +44,33 @@ public class EditarPerfilViewModel : BindableObject
     public string ClienteIdJson
     {
         get => ClienteIdJson;
-        set 
+        set
         {
             clienteIdJson = value;
-            if(!string.IsNullOrEmpty(ClienteIdJson))
+            if (!string.IsNullOrEmpty(ClienteIdJson))
             {
                 Cliente.ClienteId = JsonSerializer.Deserialize<int>(clienteIdJson);
             }
         }
     }
+   
 
-    public ICommand GobackCommand => new Command (async () =>
+    public ICommand SelecionarFotoCommand => new Command(async () =>
+   {
+       var img = await MediaPicker.PickPhotoAsync();
+       if (img is not null)
+       {
+           Cliente.ClienteAvatar = img.FullPath;
+           OnPropertyChanged(nameof(Cliente));
+       }
+   });
+
+    public ICommand GobackCommand => new Command(async () =>
     {
         await Shell.Current.GoToAsync("..");
     });
 
-    public ICommand GetUsuarioCommand => new Command(async() => 
+    public ICommand GetUsuarioCommand => new Command(async () =>
     {
         await Get();
     });
@@ -72,7 +83,7 @@ public class EditarPerfilViewModel : BindableObject
             return;
         }
         int IdUsuario = int.Parse(idUsuario);
-        ClienteDTO usuario = new ClienteDTO()  {ClienteId = IdUsuario};
+        ClienteDTO usuario = new ClienteDTO() { ClienteId = IdUsuario };
 
         var url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{IdUsuario}";
 
@@ -85,8 +96,6 @@ public class EditarPerfilViewModel : BindableObject
                 if (deserializedUsuario != null)
                 {
                     Usuario = deserializedUsuario;
-                    string caminho = UrlPath.BaseUrlPath+ "/images/Usuario/"+ Usuario.ClienteId+"/";
-                    Usuario.ClienteAvatar = Usuario.ClienteAvatar.Replace(caminho, string.Empty);
                 }
                 else
                 {
@@ -96,7 +105,7 @@ public class EditarPerfilViewModel : BindableObject
         }
     }
 
-   
+
 
     private ClienteDTO usuario = new ClienteDTO();
     public ClienteDTO Usuario
@@ -110,43 +119,44 @@ public class EditarPerfilViewModel : BindableObject
     }
     private string usuarioJson = string.Empty;
     public string UsuarioJson
-    {   
+    {
         get => UsuarioJson;
         set
         {
             usuarioJson = value;
-            if(!string.IsNullOrEmpty(usuarioJson))
+            if (!string.IsNullOrEmpty(usuarioJson))
             {
-            Usuario = JsonSerializer.Deserialize<ClienteDTO>(usuarioJson) ?? new ClienteDTO();
+                Usuario = JsonSerializer.Deserialize<ClienteDTO>(usuarioJson) ?? new ClienteDTO();
 
             }
         }
     }
 
-   public ICommand EditarCommand => new Command(async () =>
-   {
+    public ICommand EditarCommand => new Command(async () =>
+    {
 
-          try{
+        try
+        {
             if (string.IsNullOrEmpty(Usuario.ClienteEmail))
             {
                 await Shell.Current!.DisplayAlert("Erro", "Digite o novo e-mail", "Ok");
                 return;
             }
-            else if(string.IsNullOrEmpty(Usuario.ClienteSenha))
+            else if (string.IsNullOrEmpty(Usuario.ClienteSenha))
             {
                 await Shell.Current!.DisplayAlert("Erro", "Digite sua nova senha", "Ok");
                 return;
             }
-            else if(string.IsNullOrEmpty(Usuario.ClientePais))
+            else if (string.IsNullOrEmpty(Usuario.ClientePais))
             {
                 await Shell.Current!.DisplayAlert("Erro", "Digite o novo país", "Ok");
                 return;
             }
-            else if(string.IsNullOrEmpty(Usuario.ClienteNome))
+            else if (string.IsNullOrEmpty(Usuario.ClienteNome))
             {
                 await Shell.Current!.DisplayAlert("Erro", "Digite o novo nome", "Ok");
             }
-            else if(string.IsNullOrEmpty(Usuario.ClienteTelefone))
+            else if (string.IsNullOrEmpty(Usuario.ClienteTelefone))
             {
                 await Shell.Current!.DisplayAlert("Erro", "Digite o seu novo telefone", "Ok");
             }
@@ -160,7 +170,7 @@ public class EditarPerfilViewModel : BindableObject
                 ClienteAvatar = Usuario.ClienteAvatar,
                 ClienteBI = Usuario.ClienteBI,
                 ClienteId = Usuario.ClienteId
-                
+
             };
 
             var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
@@ -168,16 +178,16 @@ public class EditarPerfilViewModel : BindableObject
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             var response = await client.PutAsync(url, content);
-            if(response.IsSuccessStatusCode)
+            if (response.IsSuccessStatusCode)
             {
 
                 await Shell.Current!.DisplayAlert("Sucesso", "Conta editada com sucesso", "Ok");
                 await Shell.Current.GoToAsync("..");
-                
+
             }
             else
             {
-            string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
                 await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
 
             }
@@ -188,6 +198,10 @@ public class EditarPerfilViewModel : BindableObject
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
         }
 
-   });
+    });
+    public ICommand GoBackCommand => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("..");
+    });
 
 }

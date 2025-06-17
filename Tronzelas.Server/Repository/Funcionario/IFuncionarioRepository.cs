@@ -24,7 +24,9 @@ public interface IFuncionarioRepository
     Task<string> ExcluirLote (LoteModelResponse lote);
     Task<CatalogoModel?> BuscarCatalogo(CatalogoModel catalogo);
     Task <string> CriarCatalogo (CatalogoModel catalogo);
-    Task <string> EditarCatalogo (CatalogoModel catalogo);
+    Task <string> IniciarLeilao (int idcatalogo);
+    Task <string> FecharLeilao (int idcatalogo);
+    Task<string> EditarCatalogo (CatalogoModel catalogo);
     Task<string> RemoverCatalogo(CatalogoModel catalogo);
     Task <FuncionarioModel?> LogarContaFuncionario(FuncionarioModel funcionario);
     Task<FuncionarioModel?> BuscarFuncionario(FuncionarioModel funcionario);

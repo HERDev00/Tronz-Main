@@ -5,20 +5,20 @@
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="True"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              Title="CriarCatalogoView">
 
     <ContentPage.BindingContext>
         <vm:CriarCatalogoViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" 
-       Padding="40, 20" RowSpacing="20">
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" BackgroundColor="#f8fafc" 
+        RowSpacing="20">
 
        <!-- Linha de Indice 0 -->
 
-        <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
-              <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+        <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
+              <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" TextColor="Black"
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                      <Label Text="Criar Catálogo" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                             HorizontalOptions="Center" VerticalOptions="Center" />

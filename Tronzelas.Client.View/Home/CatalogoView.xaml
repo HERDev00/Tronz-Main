@@ -12,10 +12,11 @@
         <vm:CatalogoViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10">
+    <Grid>
+        <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10" Padding="20">
 
-       <Grid BackgroundColor="Transparent" Grid.Row="0">
-               <ImageButton Source="back.png" Aspect="AspectFit" 
+       <Grid BackgroundColor="Transparent" Padding="5">
+                <ImageButton Source="back.png" Aspect="AspectFit" 
                     WidthRequest="20" BackgroundColor="Transparent" HeightRequest="20" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                 <Label Text="{Binding Catalogo.CatalogoTitulo}" FontFamily="RobotoBold" FontSize="14" TextColor="Black"
@@ -43,9 +44,9 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                        <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10" HorizontalOptions="Center">
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="310"> 
-                            <Grid ColumnDefinitions="140, Auto" ColumnSpacing="0" WidthRequest="310" >
+                        <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10" HorizontalOptions="Fill">
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="300"> 
+                            <Grid ColumnDefinitions="135, Auto" ColumnSpacing="0" WidthRequest="310" >
                                 
                                 <!-- Imagem do Lote -->
                                 <Image Source="{Binding Fotos[0].FotoPath}" Grid.Column="0" Aspect="AspectFill"/>
@@ -117,6 +118,11 @@
             </CollectionView.EmptyView>
         </CollectionView>
     </Grid>
-
-        </Grid>
+</Grid>
+    <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                IsVisible="{Binding IsLoading}" 
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" 
+                Color="#0000A4" />
+    </Grid>
 </ContentPage>

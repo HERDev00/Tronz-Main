@@ -15,10 +15,10 @@
 
         
             <!-- Lista de Contatos -->
-            <Grid  RowDefinitions="Auto,Auto,Auto,*" RowSpacing="20" >
+            <Grid  RowDefinitions="Auto,Auto,Auto,*" RowSpacing="20" BackgroundColor="#f8fafc">
                 <!-- Barra de Pesquisa -->
                 
-                    <Grid BackgroundColor="Transparent" Padding="10" Margin="0,0,0,0">
+                    <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
                        <Border  Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
                         Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
                             <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"

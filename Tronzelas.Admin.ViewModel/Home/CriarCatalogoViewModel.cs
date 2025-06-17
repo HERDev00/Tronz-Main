@@ -21,7 +21,7 @@ public class CriarCatalogoViewModel(): BindableObject
             OnPropertyChanged(nameof(Catalogo));
         }
     }
-        private FotoDTO foto = new(){FotoPath = "fotoadd.jpg"};
+    private FotoDTO foto = new(){FotoPath = "fotoadd.png"};
     public FotoDTO Foto
     {
         get => foto;
@@ -40,6 +40,7 @@ public class CriarCatalogoViewModel(): BindableObject
         {
             Foto.FotoPath = img.FullPath;
             Catalogo.CatalogoImagem = img.FullPath;
+            OnPropertyChanged(nameof(Foto));
         }
     });
 

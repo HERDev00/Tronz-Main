@@ -13,11 +13,11 @@ public interface IFuncionarioService
     Task<string> EliminarFuncionario (int id);
     Task<string> BanirUsuario (int id);
     Task<string> DesbanirUsuario (int id);
-    Task<string> CriarLeilao(LeilaoDTO leilao);
+    Task<string> CriarLeilao(int idleilao);
     Task <string> EditarLeilao (LeilaoDTO leilao);
     Task<string> ExcluirLeilao (int id);
-    Task<string> IniciarLeilao(int id);
-    Task<string> FecharLeilao(int id);
+    Task <string> IniciarLeilao (int idcatalogo);
+    Task <string> FecharLeilao (int idcatalogo);
     Task<LanceDTO?> BuscarUltimoLance(int idLeilao);
     Task<string> CadastrarLote(StoqueResponseDTO lote);
     Task <string> EditarLote (LoteDTOResponse lote);

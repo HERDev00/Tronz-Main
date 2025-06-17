@@ -26,8 +26,6 @@ namespace Tronzelas.Server.Controllers
         {
             if(funcionario is null) return BadRequest("Erro: Informe os dados do funcionario!");
             var resp = await _service.CadastrarFuncionario(funcionario);
-                
-
             
            if(resp is null) return BadRequest();
           // if(resp.Sucesso) return Ok(resp.Mensagem);
@@ -36,9 +34,18 @@ namespace Tronzelas.Server.Controllers
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
-        [HttpPost, Route("/logar/conta/funcionario")]
-        public async Task<IActionResult> LogarContaFuncionario(FuncionarioDTO funcionario)
+        [HttpGet, Route("/logar/conta/funcionario/{email}/{senha}")]
+        public async Task<IActionResult> LogarContaFuncionario(string email, string senha)
         {
+            if(string.IsNullOrEmpty(email) || string.IsNullOrEmpty(senha)) 
+                return BadRequest("Erro: Informe o email e senha do funcionario!");
+
+            var funcionario = new FuncionarioDTO
+            {
+                FuncionarioEmail = email,
+                FuncionarioSenha = senha
+            };
+        
             var response = await _service.LogarContaFuncionario(funcionario);
             return response is not null ? StatusCode(200, response) 
             : StatusCode(400, "As credenciais estão incorretas ou não existem.");
@@ -96,7 +103,7 @@ namespace Tronzelas.Server.Controllers
                 // Mapear os dados do formulário para o DTO
                 var produto = new StoqueResponseDTO()
                 {
-                    Loteres = 
+                    Loteres =
                     {
                         LoteMarca = form["Marca"]!,
                         LoteModelo = form["Modelo"]!,
@@ -109,8 +116,10 @@ namespace Tronzelas.Server.Controllers
                         LoteTipodecarro = form["Tipodecarro"]!,
                         LoteTipodemotor = form["Tipodemotor"]!,
                         LoteEstadodoveiculo = form["Estadodoveiculo"]!,
-                        LoteCatalogoFk = int.Parse(form["CatalogoFk"]!),
-                        LoteVendedorFk = int.Parse(form["VendedorFk"]!),
+                        LoteCatalogoFk = 1, // Substitua por um valor válido ou remova se não for necessário
+                        LoteVendedorFk = 1, // Substitua por um valor válido ou remova se não for necessário
+                        LoteStatus = form["Status"]! == "true",
+
                     },
                     Files =  form.Files.ToList()
                 };
@@ -209,15 +218,33 @@ namespace Tronzelas.Server.Controllers
 
 
         
-        [HttpPost, Route("/criar/leilao")]
-        public async Task<IActionResult> CriarLeilao(LeilaoDTO leilao)
+        [HttpPost, Route("/criar/leilao/{idlote}")]
+        public async Task<IActionResult> CriarLeilao(int idlote)
         {
-            if(leilao is null) return BadRequest("Erro: Informe os dados do leilão");
+            if(idlote < 1) return BadRequest("Erro: Informe o id do lote");
 
-            var resp = await _service.CriarLeilao(leilao);
+            var resp = await _service.CriarLeilao(idlote);
 
             return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp); 
 
+        }
+        [HttpPost, Route("/iniciar/leilao/{idcatalogo}")]
+        public async Task<IActionResult> IniciarLeilao(int idcatalogo)
+        {
+            if(idcatalogo < 1) return BadRequest("Erro: Informe o id do catalogo");
+
+            var resp = await _service.IniciarLeilao(idcatalogo);
+
+            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
+        }
+        [HttpPost, Route("/fechar/leilao/{idcatalogo}")]
+        public async Task<IActionResult> FecharLeilao(int idcatalogo)
+        {
+            if(idcatalogo < 1) return BadRequest("Erro: Informe o id do catalogo");
+
+            var resp = await _service.FecharLeilao(idcatalogo);
+
+            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
         

@@ -40,6 +40,37 @@ public class HomeViewModel : BindableObject
             OnPropertyChanged(nameof(Catalogos));
         }
     }
+    private ObservableCollection<CatalogoDTO>? _catalogosAtivos = [];
+    public ObservableCollection<CatalogoDTO>? CatalogosAtivos
+    {
+        get => _catalogosAtivos;
+        set
+        {
+            _catalogosAtivos = value;
+            OnPropertyChanged(nameof(CatalogosAtivos));
+        }
+    }
+    private ObservableCollection<CatalogoDTO>? _catalogosAgendados = [];
+    public ObservableCollection<CatalogoDTO>? CatalogosAgendados
+    {
+        get => _catalogosAgendados;
+        set
+        {
+            _catalogosAgendados = value;
+            OnPropertyChanged(nameof(CatalogosAgendados));
+        }
+    }
+    private ObservableCollection<CatalogoDTO>? _catalogosInativos = [];
+    public ObservableCollection<CatalogoDTO>? CatalogosInativos
+    {
+        get => _catalogosInativos;
+        set
+        {
+            _catalogosInativos = value;
+            OnPropertyChanged(nameof(CatalogosInativos));
+        }
+    }
+    
       private ObservableCollection<LoteDTO> lotes { get; set; } = [];
     public ObservableCollection<LoteDTO> Lotes
     {
@@ -75,8 +106,11 @@ public class HomeViewModel : BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
                 Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoId > 1).OrderBy(c => c.CatalogoId));
+                CatalogosAtivos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoStatus == "ativado" && c.CatalogoId > 1
+                || c.CatalogoStatus == "agendado" && c.CatalogoId > 1).OrderBy(c => c.CatalogoId));
+                CatalogosInativos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoStatus == "desativado" && c.CatalogoId > 1).OrderBy(c => c.CatalogoId));
                 }
         }
     }

@@ -5,7 +5,7 @@
              xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False"
-             BackgroundColor="#FAFAFA"
+             BackgroundColor="#f3f4f6"
              Title="CriarLoteView">
              
    <ContentPage.BindingContext>
@@ -13,12 +13,12 @@
     </ContentPage.BindingContext>
 
     <ScrollView>
-    <Grid RowDefinitions="Auto, *, Auto, *, Auto" Padding="40, 20" RowSpacing="20">
+    <Grid RowDefinitions="Auto, *, Auto, *, Auto" Padding="0, 20" RowSpacing="20" BackgroundColor="#f8fafc">
 
        <!-- Linha de Indice 0 -->
 
-       <Grid BackgroundColor="#ffffff" Padding="10" Margin="0,0,0,0">
-              <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
+       <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
+              <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" TextColor="Black" HeightRequest="50" 
                     HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
                      <Label Text="Criar Lote" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                             HorizontalOptions="Center" VerticalOptions="Center" />
@@ -40,30 +40,21 @@
             Margin="20">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Horizontal"  
-                           ItemSpacing="3"/>
+                           ItemSpacing="-100"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                         <Image Source="{Binding FotoPath}" Grid.Row="0" Aspect="AspectFit"
-                             HeightRequest="200" WidthRequest="500" HorizontalOptions="Center">
+                             HeightRequest="200" WidthRequest="300" HorizontalOptions="Fill">
                              <Image.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding RemoverFotoCommand}"/>
                              </Image.GestureRecognizers>
                         </Image>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-            <CollectionView.EmptyView>
-                    <StackLayout>
-                        <Label Text="Nenhuma foto selecionada" 
-                            FontSize="16"
-                            FontFamily="Roboto"
-                            TextColor="#6B7280"
-                            HorizontalOptions="Center"/>
-                    </StackLayout>
-            </CollectionView.EmptyView>
         </CollectionView>
 
-        <Image Source="fotoadd.jpg" 
+        <Image Source="fotoadd.png" 
                     Grid.Row="1"
                     Aspect="AspectFit" 
                     HorizontalOptions="Center"
@@ -251,7 +242,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Lote.LotePrecobase}" 
+                    <Entry Text="{Binding Lote.LotePrecobase, StringFormat='Kz {0:N2}'}" 
                         Keyboard="Numeric"
                         FontSize="16"
                         FontFamily="Roboto"

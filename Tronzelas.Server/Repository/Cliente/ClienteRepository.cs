@@ -2,6 +2,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Tronzelas.Server.Data;
 using Tronzelas.Server.Model;
+using Tronzelas.Server.Model.Cryptography;
 
 namespace Tronzelas.Server.Repository.Cliente;
 
@@ -19,9 +20,14 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
         public async Task<ClienteModel?> LogarConta(ClienteModel cliente)
         {
             var query = from client in _context.Tabelacliente
-            where  client.Email.ToLower() == cliente.Email.ToLower() && client.Senha == cliente.Senha
+            where  client.Email.ToLower() == cliente.Email.ToLower() &&
+                   client.Estadoconta == "ativada"
             select client;
-            return await query.FirstOrDefaultAsync();
+            var c = await query.FirstOrDefaultAsync();
+            if (c == null)
+                return null;
+            bool isValid = Sha3PasswordHasher.VerifyPassword(cliente.Senha, c.Senha, 600_000);
+            return isValid ? c : null;
         }
 
         public async Task<string> EditarPerfil(ClienteModel cliente)
@@ -47,7 +53,7 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
         public async Task<ClienteModel?> BuscarCliente(ClienteModel cliente)
         {
             var query = from client in _context.Tabelacliente
-            where client.Id == cliente.Id || client.Email == cliente.Email || client.Nome == cliente.Nome || client.BI == cliente.BI
+            where client.Id == cliente.Id || client.Email.ToLower() == cliente.Email.ToLower() || client.Nome == cliente.Nome || client.BI == cliente.BI
             select client;
             return await query.FirstOrDefaultAsync();
         }

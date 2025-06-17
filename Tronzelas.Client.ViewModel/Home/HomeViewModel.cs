@@ -51,6 +51,16 @@ public class HomeViewModel: BindableObject
             OnPropertyChanged(nameof(Search));
         }
     }
+    private bool isLoading { get; set; } = false;
+    public bool IsLoading
+    {
+        get => isLoading;
+        set
+        {
+            isLoading = value;
+            OnPropertyChanged(nameof(IsLoading));
+        }
+    }
 
     public ICommand ListarCatalogosCommand => new Command(async () =>
     {
@@ -65,8 +75,7 @@ public class HomeViewModel: BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
-                Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoId > 1));
+                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
             }
         }
     }
@@ -74,11 +83,13 @@ public class HomeViewModel: BindableObject
     
      public ICommand PesquisarCatalogosCommand => new Command(async () =>
     {
+        IsLoading = true;
         await Pesquisar();
-        if(string.IsNullOrEmpty(Search))
+        if (string.IsNullOrEmpty(Search))
         {
             await Listar();
         }
+        IsLoading = false;
     });
 
      private async Task Pesquisar()
