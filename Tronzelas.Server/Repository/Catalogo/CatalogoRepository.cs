@@ -11,7 +11,7 @@ public class CatalogoRepository (AppDbContext context) : ICatalogoRepository
     
     public async Task<IEnumerable<CatalogoModel>> ListarCatalogos()
     {
-        return await _context.Tabelacatalogo.ToListAsync();
+        return await _context.Tabelacatalogo.Where(c => c.Id > 1).ToListAsync();
     }
 
 

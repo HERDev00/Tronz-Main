@@ -172,6 +172,11 @@ public static class Sha3PasswordHasher
         }
     }
 
+    internal static bool VerifyPassword(string senha1, object senha2, int v)
+    {
+        throw new NotImplementedException();
+    }
+
     #endregion
 
     #region Helpers

@@ -19,17 +19,21 @@
             <MenuFlyoutItem Text="Sair" Command="{Binding Path=SairCommand}" />
         </MenuBarItem>
     </ContentPage.MenuBarItems>
-
-    <Grid RowDefinitions="Auto, auto, *, 30, Auto" RowSpacing="10" BackgroundColor="#f8fafc">
+     <ScrollView>
+    <Grid RowDefinitions="Auto, auto, 320, auto, 30, auto" RowSpacing="10" BackgroundColor="#f8fafc">
         <Grid BackgroundColor="#f3f4f6" Padding="10">
-            <Border Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" 
+            <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" Margin="15, 0">
+            <Button Text="Criar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" 
+                    HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14"/>
+            <Border BackgroundColor="#ffffff" StrokeThickness="0.5" 
                     StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
-                    HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
+                    HeightRequest="40" WidthRequest="330" HorizontalOptions="Start">
                 <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
-                           PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
+                           PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="340"
                            Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
                            SearchCommandParameter="{Binding Search}" VerticalOptions="Center"/>
             </Border>    
+            </HorizontalStackLayout>
             <Label Text="Home" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                    HorizontalOptions="Center" VerticalOptions="Center"/>
             <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
@@ -37,29 +41,25 @@
         </Grid>
         
         <Grid BackgroundColor="Transparent" RowDefinitions="auto, auto" Padding="10" Margin="0,0,0,0" Grid.Row="2">
-            <Label Text="Catalogos Ativos" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
-                   HorizontalOptions="Start" VerticalOptions="Center" Padding="50,0"/>
+            <HorizontalStackLayout Spacing="-40" Padding="25, 0">
+                <Image Source="circle.png" WidthRequest="15" HeightRequest="15"
+                       HorizontalOptions="Start" VerticalOptions="Center"/>
+                <Label Text="Catalogos Ativos" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
+                    HorizontalOptions="Start" VerticalOptions="Center" Padding="50,0"/>
+            </HorizontalStackLayout>
             
-            <CollectionView Grid.Row="1" ItemsSource="{Binding Catalogos}" SelectionMode="Single"
+            <CollectionView Grid.Row="1" ItemsSource="{Binding CatalogosAtivos}" SelectionMode="Single"
                           SelectedItem="{Binding Catalogo}" ItemsUpdatingScrollMode="KeepItemsInView"
-                          VerticalOptions="Fill" WidthRequest="1200" HorizontalOptions="Start">
+                          VerticalOptions="Start" WidthRequest="1200" HorizontalOptions="Fill">
                 
                 <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="0" HorizontalItemSpacing="0" Span="4"/>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="0"/>
                 </CollectionView.ItemsLayout>
                 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid RowDefinitions="Auto,Auto,Auto,Auto" Padding="20" BackgroundColor="#fafafa"
                             HorizontalOptions="Start" VerticalOptions="Start" WidthRequest="250">
-                            
-                            <!-- Status Label -->
-                            <Label Text="{Binding CatalogoStatus}" 
-                                   FontFamily="RobotoSemiBold"
-                                   TextColor="#3B82F6"
-                                   Margin="0,0,0,5"
-                                   HorizontalOptions="Start"
-                                   Grid.Row="0"/>
                             
                             <Border StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
                                   BackgroundColor="#ffffff" Margin="0,-10,0,0" WidthRequest="200"
@@ -69,7 +69,7 @@
                             </Border>
 
                             <Label Text="{Binding CatalogoTitulo}" 
-                                 Grid.Row="2"
+                                 Grid.Row="2" FontSize="14"
                                  FontFamily="RobotoSemiBold" Margin="5"
                                  TextColor="Black" WidthRequest="200"
                                  HorizontalOptions="Center"/>
@@ -79,12 +79,7 @@
                                      TextColor="Gray" WidthRequest="200"
                                      HorizontalOptions="Start"/>
                                 
-                                <Button Text="Ver Detalhes" 
-                                      BackgroundColor="Transparent"
-                                      TextColor="#3B82F6"
-                                      FontSize="14"
-                                      HorizontalOptions="Start"
-                                      Command="{Binding GotoCatalogoView}"/>
+    
                             </Grid>
                         </Grid>
                     </DataTemplate>
@@ -99,11 +94,62 @@
                 </CollectionView.EmptyView>
             </CollectionView>
         </Grid>
-        
-        <Image Source="add.png" Grid.Row="3" Aspect="AspectFit" HorizontalOptions="Center">
-            <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GotoCriarCatalogo}" />
-            </Image.GestureRecognizers>
-        </Image>
+        <Grid BackgroundColor="Transparent" RowDefinitions="auto, auto" Padding="10" Margin="0,0,0,0" Grid.Row="3">
+            <HorizontalStackLayout Spacing="-40" Padding="25, 0">
+                <Image Source="circle2.png" WidthRequest="15" HeightRequest="15"
+                       HorizontalOptions="Start" VerticalOptions="Center"/>
+                <Label Text="Catalogos Inativos" FontFamily="RobotoBold" FontSize="16" TextColor="Black"
+                    HorizontalOptions="Start" VerticalOptions="Center" Padding="50,0"/>
+            </HorizontalStackLayout>
+            
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Catalogos}" SelectionMode="Single"
+                          SelectedItem="{Binding CatalogosInativos}" ItemsUpdatingScrollMode="KeepItemsInView"
+                          VerticalOptions="Fill" WidthRequest="1200" HorizontalOptions="Start">
+                
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="0"/>
+                </CollectionView.ItemsLayout>
+                
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" Padding="20" BackgroundColor="#fafafa"
+                            HorizontalOptions="Start" VerticalOptions="Start" WidthRequest="250">
+                            
+
+                            
+                            <Border StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
+                                  BackgroundColor="#ffffff" Margin="0,-10,0,0" WidthRequest="200"
+                                  Grid.Row="1" Stroke="#e4e4e7">
+                                <Image Source="{Binding CatalogoImagem}" Grid.Row="1" WidthRequest="200" 
+                                     Aspect="AspectFit" HorizontalOptions="Fill"/>
+                            </Border>
+
+                            <Label Text="{Binding CatalogoTitulo}" 
+                                 Grid.Row="2" FontSize="14"
+                                 FontFamily="RobotoSemiBold" Margin="5"
+                                 TextColor="Black" WidthRequest="200"
+                                 HorizontalOptions="Center"/>
+                            
+                            <Grid Grid.Row="3" Margin="5,0">
+                                <Label Text="{Binding CatalogoData, StringFormat='{0:dd MMM} às {0:HH}h'}"
+                                     TextColor="Gray" WidthRequest="200"
+                                     HorizontalOptions="Start"/>
+                                
+    
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+                <CollectionView.EmptyView>
+                    <Grid Padding="15">
+                        <Label Text="Nenhum leilão disponível" 
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"/>
+                    </Grid>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </Grid>
     </Grid>
+    </ScrollView>
 </ContentPage>

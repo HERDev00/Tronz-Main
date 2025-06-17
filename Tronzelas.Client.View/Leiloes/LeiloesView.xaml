@@ -12,7 +12,8 @@
         <vm:LeiloesViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="10">
+    <Grid>
+        <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="10">
         
             <Grid BackgroundColor="Transparent" Padding="0" Margin="0,0,0,0">
                 <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
@@ -122,5 +123,11 @@
                 </Grid>
             </CollectionView.EmptyView>
         </CollectionView>
+    </Grid>
+    <ActivityIndicator IsRunning="{Binding IsLoading}" 
+        IsVisible="{Binding IsLoading}" 
+        VerticalOptions="Center" 
+        HorizontalOptions="Center" 
+        Color="#0000A4" />
     </Grid>
 </ContentPage>

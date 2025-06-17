@@ -12,7 +12,8 @@
         <vm:MyLotesViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10" Padding="20">
+   <Grid>
+     <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10" Padding="20">
 
         <Grid BackgroundColor="#f3f4f6" Padding="5">
                 <Button Text="←" TextColor="Black" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
@@ -117,4 +118,10 @@
 
             </Image>
     </Grid>
+    <ActivityIndicator IsRunning="{Binding IsLoading}" 
+            IsVisible="{Binding IsLoading}" 
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Color="#0000A4" />
+   </Grid>
 </ContentPage>

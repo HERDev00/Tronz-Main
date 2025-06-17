@@ -12,7 +12,8 @@
         <vm:CatalogoViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10" Padding="20">
+    <Grid>
+        <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="10" Padding="20">
 
        <Grid BackgroundColor="Transparent" Padding="5">
                 <ImageButton Source="back.png" Aspect="AspectFit" 
@@ -117,6 +118,11 @@
             </CollectionView.EmptyView>
         </CollectionView>
     </Grid>
-
-        </Grid>
+</Grid>
+    <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                IsVisible="{Binding IsLoading}" 
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" 
+                Color="#0000A4" />
+    </Grid>
 </ContentPage>
