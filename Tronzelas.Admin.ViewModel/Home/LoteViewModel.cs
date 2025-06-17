@@ -101,7 +101,7 @@ readonly HttpClient client = new();
         if(Lote.LoteId > 0)
         {
             var LoteIdJson = JsonSerializer.Serialize(Lote.LoteId);
-            await Shell.Current.GoToAsync($"LoteView/LeilaoView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+            await Shell.Current.GoToAsync($"LoteView/LancesView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
     });
     public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>

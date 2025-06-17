@@ -13,157 +13,116 @@ namespace Tronzelas.Admin.ViewModel.Leiloes;
 public class LeiloesViewModel : BindableObject
 {
 
-    private HubConnection connection;
-    readonly HttpClient client = new();
-    readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
+     HttpClient Admin;
+    JsonSerializerOptions options;
+
+    public LeiloesViewModel()
+    {
+        Admin = new HttpClient();
+        options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
+        _= Listar();
+    }
+
     private string loteIdJson = string.Empty;
+
     public string LoteIdJson
     {
-        get => LoteIdJson;
+        get => loteIdJson;
         set
         {
             loteIdJson = value;
-            if (!string.IsNullOrEmpty(loteIdJson))
+            if (string.IsNullOrEmpty(loteIdJson))
             {
                 Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);
             }
         }
     }
 
-    private ObservableCollection<LanceDTO> lances { get; set; } = [];
-    public ObservableCollection<LanceDTO> Lances
+    private FotoDTO foto = new();
+    public FotoDTO Foto
     {
-        get => lances;
+        get => foto;
         set
         {
-            lances = value;
-            OnPropertyChanged(nameof(Lances));
+            foto = value;
+            OnPropertyChanged(nameof(Foto));
         }
     }
 
-    private LeilaoDTO leilao = new LeilaoDTO();
+    private LeilaoDTO leilao = new();
     public LeilaoDTO Leilao
     {
         get => leilao;
         set
         {
             leilao = value;
-            OnPropertyChanged(nameof(Leilao));
+            GotoLeilaoView.Execute(Leilao.Lote.LoteId);
+            
         }
     }
 
-    private LanceDTO lance = new LanceDTO();
-    public LanceDTO? Lance
+   
+
+    private ObservableCollection<LeilaoDTO>? _leiloes = [];
+    public ObservableCollection<LeilaoDTO>? Leiloes
     {
-        get => lance;
+        get => _leiloes;
         set
         {
-            lance = value;
-            OnPropertyChanged(nameof(Lance));
+            _leiloes = value;
+            OnPropertyChanged(nameof(Leiloes));
         }
     }
-
-    private double novoLance = 0;
-    public double NovoLance
+    private ObservableCollection<LoteDTO>? _lotes = [];
+    public ObservableCollection<LoteDTO>? Lotes
     {
-        get => novoLance;
+        get => _lotes;
         set
         {
-            novoLance = value;
-            OnPropertyChanged(nameof(NovoLance));
+            _lotes = value;
+            OnPropertyChanged(nameof(Lotes));
         }
     }
 
-    public ICommand ConectarCommand => new Command(async () =>
+    private string leiloesSearch = String.Empty;
+    public string LeiloesSearch
     {
-        await GetLeilao();
-        await GetLances();
-        await Conectar();
-        if (connection.State == HubConnectionState.Connected)
+        get => leiloesSearch;
+        set
         {
-            await Shell.Current.DisplayAlert("Sucesso", "Conexão iniciada", "Ok");
-
-            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
-            {
-                ClienteNome = "Cliente",
-                ClienteAvatar = "Avatar",
-                ClienteId = 1
-            });
+            leiloesSearch = value;
+            OnPropertyChanged(nameof(LeiloesSearch));
         }
-        else
-        {
-            await Shell.Current.DisplayAlert("Erro", "Erro ao iniciar conexão", "Ok");
-        }
+    }
 
+    public ICommand ListarLeiloesCommand => new Command(async () =>
+    {
+        await Listar();
     });
+
+    private async Task Listar()
+    {
+        var url1 = $"{UrlPath.BaseUrlPath}/listar/leiloes";
+        var Response1 = await Admin.GetAsync(url1);
+        if (Response1.IsSuccessStatusCode)
+        {
+            using var responseStream = await Response1.Content.ReadAsStreamAsync();
+            var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LeilaoDTO>>(responseStream, options);
+            Leiloes = new ObservableCollection<LeilaoDTO>(result!.Where(l => l.LeilaoEstado == true));
+        }
+
+    }
     
-   private async Task Conectar()
+    
+
+     public ICommand GotoLeilaoView => new Command<int>(async (int id) =>
     {
-        string? id = await SecureStorage.Default.GetAsync("idUsuario");
-        string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
-        string? nome = await SecureStorage.Default.GetAsync("nomeUsuario");
-        connection = new HubConnectionBuilder()
-            .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
-            .Build();
-        connection.On<LanceDTO>("LanceRecebido", (lance) =>
-           {
-               Lances.Add(lance);
-               Leilao.LeilaoLanceactual = lance.LanceValor;
-
-           });
-
-        connection.Closed += async (error) =>
-           {
-               await Task.Delay(new Random().Next(0, 5) * 1000);
-               await connection.StartAsync();
-           };
-        try
-        {
-            await connection.StartAsync();
-            await Shell.Current.DisplayAlert("Sucesso", "conexão iniciada", "Ok");
-            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
-            { ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id) });
-
-        }
-        catch (Exception ex)
-        {
-            await Shell.Current.DisplayAlert("Erro", $"Erro iniciando conexão: {ex.Message}", "Ok");
-
-        }
-    }
-
-    private async Task GetLeilao()
-    {
-        var url = $"{UrlPath.BaseUrlPath}/visualizar/leilao/lote/{Leilao.LeilaoLoteFk}";
-        var Response = await client.GetAsync(url);
-        if (Response.IsSuccessStatusCode)
-        {
-            using (var responseStream = await Response.Content.ReadAsStreamAsync())
-            {
-                Leilao = await JsonSerializer.DeserializeAsync<LeilaoDTO>(responseStream, options);
-            }
-        }
-
-    }
-    private async Task GetLances()
-    {
-        var url = $"{UrlPath.BaseUrlPath}/listar/lances";
-        var Response = await client.GetAsync(url);
-        if (Response.IsSuccessStatusCode)
-        {
-            using (var responseStream = await Response.Content.ReadAsStreamAsync())
-            {
-                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LanceDTO>>(responseStream, options);
-                Lances = new ObservableCollection<LanceDTO>
-                (result!.Where(l => l.Leilao.LeilaoLoteFk == Leilao.LeilaoLoteFk));
-            }
-        }
-
-    }
-
-    public ICommand GoBackCommand => new Command(async () =>
-   {
-       await Shell.Current.GoToAsync("..");
-   });
+      if (id > 0)
+      {
+        var LoteIdJson = JsonSerializer.Serialize(id);
+        Leilao = new();
+        await Shell.Current.GoToAsync($"LancesView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+      }
+  });
 
 }
