@@ -123,5 +123,4 @@
             HorizontalOptions="Center" 
             Color="#0000A4"/>
     </Grid>
-    </Grid>
 </ContentPage>

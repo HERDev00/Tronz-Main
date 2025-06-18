@@ -157,6 +157,8 @@ public class CatalogoViewModel : BindableObject
     public ICommand ListarLotesCommand => new Command(async () =>
     {
         await Listar();
+        await ListarLotesValidos();
+
     });
     
     private async Task Listar()
@@ -186,15 +188,28 @@ public class CatalogoViewModel : BindableObject
         }
 
     }
+    private async Task ListarLotesValidos()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/lotes/catalogo/{1}";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
+                LotesValidos = new ObservableCollection<LoteDTO>(result!);
+            }
+        }
+    }
     
      public ICommand PesquisarCatalogosCommand => new Command(async () =>
-    {
-        await PesquisarLotes();
-        if(string.IsNullOrEmpty(Search))
-        {
-            await Listar();
-        }
-    });
+   {
+       await PesquisarLotes();
+       if (string.IsNullOrEmpty(Search))
+       {
+           await Listar();
+       }
+   });
     
      private async Task PesquisarLotes()
     {
@@ -246,7 +261,7 @@ public class CatalogoViewModel : BindableObject
 
     private async Task AgendarCatalogo()
     {
-        Catalogo.CatalogoStatus = "Agendado";
+        Catalogo.CatalogoStatus = "agendado";
         var url = $"{UrlPath.BaseUrlPath}/editar/catalogo";
         var json = JsonSerializer.Serialize(Catalogo, options);
         var content = new StringContent(json, Encoding.UTF8, "application/json");
