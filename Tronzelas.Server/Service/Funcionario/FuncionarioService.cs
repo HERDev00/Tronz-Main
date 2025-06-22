@@ -332,12 +332,13 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
         var Catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = catalogo.CatalogoId });
         if(Catalogo is null) return "Erro: Este Catalogo não existe no banco";
+        Catalogo.Data = Catalogo.Data.ToUniversalTime();
 
         if (!string.IsNullOrEmpty(catalogo.CatalogoTitulo)) Catalogo.Titulo = catalogo.CatalogoTitulo;
         if (!string.IsNullOrEmpty(catalogo.CatalogoDescricao)) Catalogo.Descricao = catalogo.CatalogoDescricao;
         if (!string.IsNullOrEmpty(catalogo.CatalogoImagem)) Catalogo.Imagem = catalogo.CatalogoImagem;
         if (!string.IsNullOrEmpty(catalogo.CatalogoStatus)) Catalogo.Status = catalogo.CatalogoStatus;
-        if (catalogo.CatalogoData != default) Catalogo.Data = catalogo.CatalogoData;
+        if (catalogo.CatalogoData != default) Catalogo.Data = catalogo.CatalogoData.ToUniversalTime();
         if (catalogo.Imagem is not null) Catalogo.Imagem = catalogo.Imagem.FileName;
         
         return await _repository.EditarCatalogo(Catalogo);

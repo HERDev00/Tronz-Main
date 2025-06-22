@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.Home.AgendarView"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
+             Title="AgendarView"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False">
+
+             <ContentPage.BindingContext>
+                <vm:AgendarViewModel/>
+             </ContentPage.BindingContext>
+
+     <ScrollView>
+        
+               
+    
+     <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" BackgroundColor="#f8fafc" 
+RowSpacing="20">
+
+       <!-- Linha de Indice 0 -->
+
+        <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
+              <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" TextColor="Black"
+                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding VoltarCommand}"/>
+                     <Label Text="Editar Catálogo" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                            HorizontalOptions="Center" VerticalOptions="Center" />
+              <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+                     HorizontalOptions="End" VerticalOptions="Center" />
+            </Grid>
+        
+        <!-- Linha de Indice 1 -->
+
+        <Image Source="{Binding Foto.FotoPath}"
+            Grid.Row="1" 
+            Aspect="AspectFit" 
+            HorizontalOptions="Center"
+            HeightRequest="50">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <!-- Linha de Indice 2 -->
+         <Grid RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2" HorizontalOptions="Center">
+            
+            <VerticalStackLayout Grid.Row="0" HorizontalOptions="Fill">
+                <Label Text="Título do catalogo" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"
+                    Padding="5"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318" HorizontalOptions="Fill"> 
+                    <Entry Text="{Binding Catalogo.CatalogoTitulo}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Fill"
+                        Placeholder="{Binding Catalogo.CatalogoTitulo}"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" >
+                <Label Text="Data do Catalogo" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"
+                    Padding="5"/>
+                <Border Padding="10, 0" StrokeShape="RoundRectangle 40" HorizontalOptions="Fill"> 
+                    <DatePicker Date="{Binding Catalogo.CatalogoData}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Fill"
+                        HeightRequest="50"
+                        />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="2" Spacing="5" HorizontalOptions="Fill">
+            <Label Text="Descrição" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"/>
+                <Border  StrokeShape="RoundRectangle 5"  VerticalOptions="Fill" HorizontalOptions="Fill"> 
+                    <Editor Text="{Binding Catalogo.CatalogoDescricao}" 
+                        FontSize="16"
+                        AutoSize="TextChanges"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Start"
+                        Placeholder="{Binding Catalogo.CatalogoDescricao}"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="150"
+                        WidthRequest="300"
+                        />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="3" HorizontalOptions="Fill">
+                <Label Text="Status" 
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="Start"
+                    Padding="5"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318" HorizontalOptions="Fill"> 
+                    <Entry Text="{Binding Catalogo.CatalogoStatus}" 
+                        FontSize="16"
+                        FontFamily="Roboto"
+                        TextColor="Black"
+                        HorizontalOptions="Fill"
+                        Placeholder="{Binding Catalogo.CatalogoStatus}"
+                        PlaceholderColor="#6B7280"
+                        HeightRequest="70"/>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+        <!-- Linha de Indice 3 -->
+
+         <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 15 1 10 10" HeightRequest="59" WidthRequest="318" Grid.Row="4">   
+            <Button Grid.Row="3" Text="Agendar" Command="{Binding AgendarCatalogoCommand}"
+                BackgroundColor="#0000AF" FontFamily="RobotoBold" TextColor="White" FontAttributes="Bold" FontSize="20"
+                HeightRequest="60" HorizontalOptions="Fill"/>
+        </Border> 
+
+        </Grid>
+        </ScrollView> 
+
+</ContentPage>
