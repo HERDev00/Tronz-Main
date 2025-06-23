@@ -3,25 +3,18 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
-using CountryData.Standard;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
-using MvvmHelpers;
-using System.Linq;
-
-
-
-
+using System.Collections.ObjectModel;
 
 namespace Tronzelas.Client.ViewModel.Start.CriarConta;
 [QueryProperty(nameof(UsuarioJson), "usuarioJson")]
 public class CriarContaViewModel (): BindableObject
 {
-    public ObservableRangeCollection<Country> Paises { get; set; } 
-    = new ObservableRangeCollection<Country>(new CountryHelper().GetCountryData());
-    HttpClient client = new HttpClient();
-    JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
-    private ClienteDTO usuario = new ClienteDTO();
+    public ObservableCollection<Pais> Paises { get; } 
+    = new ObservableCollection<Pais>(PaisService.Paises);
+    readonly HttpClient client = new();
+    private ClienteDTO usuario = new();
     public ClienteDTO Usuario
     {
         get => usuario;
@@ -46,19 +39,20 @@ public class CriarContaViewModel (): BindableObject
         }
     }
 
-    private Country paisSelecionado = new Country();
-    public Country PaisSelecionado
+    private Pais paisSelecionado = new(string.Empty, string.Empty);
+    public Pais PaisSelecionado
     {
         get => paisSelecionado;
         set
         {
             paisSelecionado = value;
+            Usuario.ClientePais = paisSelecionado.Nome;
             OnPropertyChanged(nameof(PaisSelecionado));
         }
     }
 
-    private Country codigoSelecionado = new Country(){PhoneCode = "+244"};
-    public Country CodigoSelecionado
+    private Pais codigoSelecionado = new ("Angola", "+244");
+    public Pais CodigoSelecionado
     {
         get => codigoSelecionado;
         set
@@ -139,6 +133,40 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(Senha));
         }
     }
+    private string biAlert = string.Empty;
+    public string BiAlert
+    {
+        get => biAlert;
+        set
+        {
+            biAlert = value;
+            OnPropertyChanged(nameof(BiAlert));
+        }
+    }
+    private string bi = string.Empty;
+    public string Bi
+    {
+        get => bi;
+        set
+        {
+            bi = value;
+            if (string.IsNullOrEmpty(bi))
+            {
+                BiAlert = String.Empty;
+                OnPropertyChanged(nameof(Bi));
+                return;
+            }
+            if (!ValidadorBI.ValidarBI(bi))
+            {
+                BiAlert = "O BI é inválido";
+                OnPropertyChanged(nameof(Bi));
+                return;
+            }
+            BiAlert = string.Empty;
+            Usuario.ClienteBI = bi;
+            OnPropertyChanged(nameof(Bi));
+        }
+    }
     private string confirmarSenhaAlert = string.Empty;
     public string ConfirmarSenhaAlert
     {
@@ -202,15 +230,21 @@ public class CriarContaViewModel (): BindableObject
                 await Shell.Current.DisplayAlert("Erro", ConfirmarSenhaAlert, "OK");
                 return;
             }
+            if (BiAlert != string.Empty)
+            {
+                IsLoading = false;
+                await Shell.Current.DisplayAlert("Erro", BiAlert, "OK");
+                return;
+            }
             using var formData = new MultipartFormDataContent
             {
                 /* --------------------------------------------------------------------------------------------------- */
                 // Adicionando dados pessoais do usuario
                 { new StringContent(Usuario.ClienteNome), "Nome" },
                 { new StringContent(Usuario.ClienteEmail), "Email" },
-                { new StringContent(CodigoSelecionado.PhoneCode + Usuario.ClienteTelefone), "Telefone" },
+                { new StringContent(CodigoSelecionado.CodigoTelefonico + Usuario.ClienteTelefone), "Telefone" },
                 { new StringContent(Usuario.ClienteSenha), "Senha" },
-                { new StringContent(PaisSelecionado.CountryName), "Pais" },
+                { new StringContent(PaisSelecionado.Nome), "Pais" },
                 { new StringContent(Usuario.ClienteBI), "BI" },
             };
             /* --------------------------------------------------------------------------------------------------- */

@@ -11,7 +11,7 @@ namespace Tronzelas.Client.ViewModel.Home;
 [QueryProperty(nameof(LoteIdJson), "LoteIdJson")]
 public class LeilaoViewModel() : BindableObject
 {
-    private HubConnection connection;
+    private HubConnection? connection ;
     readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
     private string loteIdJson = string.Empty;
@@ -59,7 +59,7 @@ public class LeilaoViewModel() : BindableObject
         }
     }
 
-    private LanceDTO lance = new LanceDTO();
+    private LanceDTO? lance = new();
     public LanceDTO? Lance
     {
         get => lance;
@@ -95,13 +95,13 @@ public class LeilaoViewModel() : BindableObject
     
     public ICommand ConectarCommand => new Command(async () =>
     {
-        string? id = await SecureStorage.Default.GetAsync("idUsuario");
-        string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
-        string? nome = await SecureStorage.Default.GetAsync("nomeUsuario");
+        string? id = await SecureStorage.Default.GetAsync("idUsuario") ?? string.Empty;
+        string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario") ?? string.Empty;
+        string? nome = await SecureStorage.Default.GetAsync("nomeUsuario") ?? string.Empty;
         IsLoading = true;
         OnPropertyChanged(nameof(IsLoading));
         await Conectar();
-        if (connection.State == HubConnectionState.Connected)
+        if (connection?.State == HubConnectionState.Connected)
         {
             await GetLeilao();
             await GetLances();
@@ -118,9 +118,9 @@ public class LeilaoViewModel() : BindableObject
     });
     private async Task Conectar()
     {
-        string? id = await SecureStorage.Default.GetAsync("idUsuario");
-        string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
-        string? nome = await SecureStorage.Default.GetAsync("nomeUsuario");
+        string? id = await SecureStorage.Default.GetAsync("idUsuario") ?? string.Empty;
+        string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario") ?? string.Empty;
+        string? nome = await SecureStorage.Default.GetAsync("nomeUsuario") ?? string.Empty;
         connection = new HubConnectionBuilder()
             .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
             .Build();
@@ -201,7 +201,7 @@ public class LeilaoViewModel() : BindableObject
                 await Shell.Current.DisplayAlert("Erro", "O valor do lance deve ser maior que o valor inicial do leilão", "OK");
                 return;
             }
-            Lance.Cliente = new ClienteDTO
+            Lance!.Cliente = new ClienteDTO 
             {
                 ClienteId = int.Parse(id),
                 ClienteAvatar = avatar,
@@ -219,7 +219,7 @@ public class LeilaoViewModel() : BindableObject
             var response = await client.PostAsync(url, content);
             if (response.IsSuccessStatusCode)
             {
-                await connection.InvokeAsync("DarLance", Leilao.LeilaoId.ToString(), Lance);
+                await connection!.InvokeAsync("DarLance", Leilao.LeilaoId.ToString(), Lance);
             }
             else
             {
@@ -241,7 +241,7 @@ public class LeilaoViewModel() : BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Leilao = await JsonSerializer.DeserializeAsync<LeilaoDTO>(responseStream, options);
+                Leilao = await JsonSerializer.DeserializeAsync<LeilaoDTO>(responseStream, options) ?? new();
             }
         }
 

@@ -53,7 +53,8 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
         public async Task<ClienteModel?> BuscarCliente(ClienteModel cliente)
         {
             var query = from client in _context.Tabelacliente
-            where client.Id == cliente.Id || client.Email.ToLower() == cliente.Email.ToLower() || client.Nome == cliente.Nome || client.BI == cliente.BI
+            where client.Id == cliente.Id || client.Email.ToLower() == cliente.Email.ToLower()
+            || client.Nome == cliente.Nome || client.BI == cliente.BI || (client.Telefone.Substring(4) == cliente.Telefone)
             select client;
             return await query.FirstOrDefaultAsync();
         }
