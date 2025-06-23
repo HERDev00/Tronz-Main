@@ -75,7 +75,7 @@
             <!-- Botões de Ação (Rodapé) -->
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15" Margin="0,20,0,0">
                 <!-- Botão "Banir" -->
-                <Button Text="{Binding Operacao}" 
+                <Button Text="Banir" 
                         BackgroundColor="#FF3B30" 
                         TextColor="White"
                         CornerRadius="10"
@@ -91,8 +91,8 @@
                         HeightRequest="50"
                         WidthRequest="300"
                         TranslationX="20"
-                        Grid.Column="1"
-                        Command="{Binding }"/>
+                        Grid.Column="1" IsVisible="{Binding Visibilido}"
+                        Command="{Binding BanirCommand}"/>
 
                 <!-- Botão "Validar" -->
                 <Button Text="Validar" 

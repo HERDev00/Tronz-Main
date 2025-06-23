@@ -12,24 +12,27 @@
         <vm:CatalogoViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto, 50 " Padding="0,0,0,10" BackgroundColor="#f8fafc" RowSpacing="10">
-
-        <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
-                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
-                    <Border  Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
-             Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
-                <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
-                        Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                        SearchCommandParameter="{Binding Search}" VerticalOptions="Center">
-                </SearchBar>
-            </Border> 
-                    <Label Text="{Binding Catalogo.CatalogoTitulo}" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
-                <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
-                    HorizontalOptions="End" VerticalOptions="Center" />
-            </Grid>
+     <Grid RowDefinitions="Auto, auto, 320, auto, 30, auto" RowSpacing="10" BackgroundColor="#f8fafc">
+        <Grid BackgroundColor="#f3f4f6" Padding="10">
+            <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" Margin="15, 0">
+            <Button Text="Iniciar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding IniciarLeilaoCommand}"
+                    HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14"/>
+            <Button Text="Editar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding GotoEditarCatalogo}"
+                    HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14" />
+            <Border BackgroundColor="#ffffff" StrokeThickness="0.5" 
+                    StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
+                    HeightRequest="40" WidthRequest="330" HorizontalOptions="Start">
+                <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
+                           PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="340"
+                           Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                           SearchCommandParameter="{Binding Search}" VerticalOptions="Center"/>
+            </Border>    
+            </HorizontalStackLayout>
+            <Label Text="Home" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                   HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+                   HorizontalOptions="End" VerticalOptions="Center"/>
+        </Grid>
         <Grid Grid.Row="1" ColumnDefinitions="*, auto" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
             <VerticalStackLayout Spacing="10">
 

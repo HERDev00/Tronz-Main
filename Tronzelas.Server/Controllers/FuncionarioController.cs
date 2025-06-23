@@ -193,13 +193,46 @@ namespace Tronzelas.Server.Controllers
 
         
         [HttpPut, Route("/editar/catalogo")]
-        public async Task<IActionResult> EditarCatalogo(CatalogoDTO catalogo)
+        public async Task<IActionResult> EditarCatalogo()
         {
-            if(catalogo is null) return BadRequest("Erro: Informe os dados do catalogo");
+            
+             try
+            {
+                // Verificar se a requisição possui conteúdo multimídia
+                if (!Request.HasFormContentType)
+                {
+                    return BadRequest("O conteúdo deve ser enviado como multipart/form-data");
+                }
 
-            var resp = await _service.EditarCatalogo(catalogo);
+                var form = await Request.ReadFormAsync();
 
-            return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
+                // Mapear os dados do formulário para o DTO
+                var catalogo = new CatalogoDTO()
+                {
+                    CatalogoId = int.Parse(form["Id"]!),
+                    CatalogoTitulo = form["Titulo"]!,
+                    CatalogoData = DateTime.Parse(form["Data"]!).ToUniversalTime(),
+                    CatalogoDescricao = form["Descricao"]!,
+                    CatalogoStatus = form["Status"]!,
+                    Imagem = form.Files.GetFile("Imagem"),
+                };
+               
+                // Chamar o serviço para processar o cadastro
+                var resp = await _service.EditarCatalogo(catalogo);
+                if (resp.Contains("Sucesso")) return StatusCode(201, resp);
+            return StatusCode(500, resp);
+
+            }
+            catch(System.Exception ex)
+            {
+                return StatusCode(500, $"Ocorreu um erro interno ao processar a solicitação:\n{ex}");
+            }
+
+            //if (catalogo is null) return BadRequest("Erro: Informe os dados do catalogo");
+
+            
+
+            //return resp.Contains("Sucesso")? StatusCode(200, resp): StatusCode(404, resp);
         }
 
 
