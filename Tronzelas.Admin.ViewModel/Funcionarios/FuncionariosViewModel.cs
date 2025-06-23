@@ -14,7 +14,7 @@ public class FuncionariosViewModel : BindableObject
     {
         client = new HttpClient();
         options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
-        _= Listar();
+        _ = Listar();
     }
 
     HttpClient client = new HttpClient();
@@ -31,7 +31,7 @@ public class FuncionariosViewModel : BindableObject
         }
     }
 
-    private FuncionarioDTO funcionario = new ();
+    private FuncionarioDTO funcionario = new();
 
     public FuncionarioDTO Funcionario
     {
@@ -43,16 +43,44 @@ public class FuncionariosViewModel : BindableObject
         }
     }
 
-    
+    private async Task ContarAdministradores()
+{
+    var url = $"{UrlPath.BaseUrlPath}/listar/funcionario";
+    var response = await client.GetAsync(url);
 
-   public ICommand GotoCriarFuncionario => new Command (async() =>
+    if (response.IsSuccessStatusCode)
     {
-        await Shell.Current.GoToAsync("CriarFuncionarioView");
-    });
+        using var responseStream = await response.Content.ReadAsStreamAsync();
+        
+        // Desserializa a lista de funcionários
+        var funcionarios = await JsonSerializer.DeserializeAsync<ObservableCollection<FuncionarioDTO>>(responseStream, options) ?? [];
 
-    public ICommand GotoDetalhesCommand => new Command<int> (async(int id) =>
+        // Conta quantos têm FuncionarioAdmin == true
+        QuantidadeAdmins = funcionarios.Count(f => f.FuncionarioAdmin);
+    }
+}
+
+         private int _quantidadeAdmins;
+         public int QuantidadeAdmins
+{
+    get => _quantidadeAdmins;
+    set
     {
-        if(id > 0)
+        _quantidadeAdmins = value;
+        OnPropertyChanged(nameof(QuantidadeAdmins)); 
+    }
+}
+
+
+
+    public ICommand GotoCriarFuncionario => new Command(async () =>
+     {
+         await Shell.Current.GoToAsync("CriarFuncionarioView");
+     });
+
+    public ICommand GotoDetalhesCommand => new Command<int>(async (int id) =>
+    {
+        if (id > 0)
         {
             var FuncionarioIdJson = JsonSerializer.Serialize(id);
             await Shell.Current.GoToAsync($"FuncionarioView?FuncionarioIdJson={Uri.EscapeDataString(FuncionarioIdJson)}");
@@ -69,11 +97,15 @@ public class FuncionariosViewModel : BindableObject
             OnPropertyChanged(nameof(FuncionariosSearch));
         }
     }
+ 
 
-    public ICommand PesquisarCommand => new Command (async () =>
+
+
+
+    public ICommand PesquisarCommand => new Command(async () =>
     {
         await Pesquisar();
-        if(string.IsNullOrEmpty(FuncionariosSearch))
+        if (string.IsNullOrEmpty(FuncionariosSearch))
         {
             await Listar();
         }
@@ -84,18 +116,18 @@ public class FuncionariosViewModel : BindableObject
         await Listar();
     });
 
-    
+
 
     private async Task Listar()
     {
-        
+
         var url = $"{UrlPath.BaseUrlPath}/listar/funcionario";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Funcionarios = await JsonSerializer.DeserializeAsync<ObservableCollection<FuncionarioDTO>>(responseStream, options); 
+                Funcionarios = await JsonSerializer.DeserializeAsync<ObservableCollection<FuncionarioDTO>>(responseStream, options);
             }
         }
     }
@@ -104,16 +136,31 @@ public class FuncionariosViewModel : BindableObject
     {
         var url = $"{UrlPath.BaseUrlPath}/listar/funcionario";
         var Response = await client.GetAsync(url);
-        if(Response.IsSuccessStatusCode)
+        if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<FuncionarioDTO>>(responseStream, options);
                 Funcionarios = new ObservableCollection<FuncionarioDTO>(result!.Where(f => f.FuncionarioNome.ToLower().Contains(FuncionariosSearch.ToLower())));
             }
-        }  
+        }
     }
 
+    private async Task ContarAdminis()
+    {
+        var url = $"{UrlPath.BaseUrlPath}/listar/funcionario";
+        var response = await client.GetAsync(url);
+
+        if (response.IsSuccessStatusCode)
+        {
+            using var responseStream = await response.Content.ReadAsStreamAsync();
+            var funcionarios = await JsonSerializer.DeserializeAsync<ObservableCollection<FuncionarioDTO>>(responseStream, options) ?? [];
+            QuantidadeAdmins = funcionarios.Count(f => f.FuncionarioAdmin);
+        }
+    }
+    
+}
+ 
     
 
-}
+    
