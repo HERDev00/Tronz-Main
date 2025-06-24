@@ -21,9 +21,9 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
         if (string.IsNullOrEmpty(busca)) return null;
         // Verifica se 'busca' é um número (Id) ou string (Email)
         ClienteModel c;
-        if (int.TryParse(busca, out int id))
+        if (int.TryParse(busca, out int num))
         {
-            c = new ClienteModel() { Id = id };
+            c = new ClienteModel() { Id = num, Telefone = busca};
         }
         else
         {
@@ -170,39 +170,40 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
             }   
         }*/
 
-            string estado = cliente.ClienteEstadoconta;
+        string estado = cliente.ClienteEstadoconta;
 
-            switch (estado)
-            {
-                case "ativada": estado = "A sua conta foi ativada com sucesso"; break;
-                case "banida": estado = "A sua conta foi banida, para mais informações contacte o apoio ao cliente"; break;
-                case "desativa": estado = "A sua conta ainda não foi aprovada!"; break;
-                default: estado = "Não conseguimos identificar o estado da conta!"; break;
-            }
+        switch (estado)
+        {
+            case "ativada": estado = "A sua conta foi ativada com sucesso"; break;
+            case "banida": estado = "A sua conta foi banida, para mais informações contacte o apoio ao cliente"; break;
+            case "desativa": estado = "A sua conta ainda não foi aprovada!"; break;
+            default: estado = "Não conseguimos identificar o estado da conta!"; break;
+        }
 
-            var mensagem = new Mensagem()
-            {
-                PhoneNumber = cliente.ClienteTelefone,
-                MessageBody = estado,
-            };
+        /*  var mensagem = new Mensagem()
+          {
+              PhoneNumber = cliente.ClienteTelefone,
+              MessageBody = estado,
+          };
 
-            var sms = new EnviarMensagem()
-            {
-                Mensagem = mensagem
-            };
+          var sms = new EnviarMensagem()
+          {
+              Mensagem = mensagem
+          };
 
-            var i = await _isms.EnviarSMS(sms);
+         var i = await _isms.EnviarSMS(sms);
 
-            var smsresp = new SMSResponse()
-            {
-                Sucesso = i.Sucesso,
-                Mensagem = i.Mensagem,
-            };
+          var smsresp = new SMSResponse()
+          {
+              Sucesso = i.Sucesso,
+              Mensagem = i.Mensagem,
+          };
 
 
+
+      return smsresp.Mensagem; */
         if (response.Contains("Sucesso")) return response;
-
-        return smsresp.Mensagem;
+        return response;
 
 
     }

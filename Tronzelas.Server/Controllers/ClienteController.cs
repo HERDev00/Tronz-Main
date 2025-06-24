@@ -85,11 +85,11 @@ namespace Tronzelas.Server.Controllers
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
         }
 
-        [HttpGet, Route("/redefinir/senha/codigo/{email}/{codigo}")]
-        public async Task<IActionResult> RedefinirSenhaCodigo(string email, string codigo)
+        [HttpGet, Route("/redefinir/senha/codigo/{busca}/{codigo}")]
+        public async Task<IActionResult> RedefinirSenhaCodigo(string busca, string codigo)
         {
-            if (email is null) return BadRequest("Erro: Informe o seu email");
-            var cliente = await _cliente.BuscarCliente(email);
+            if (busca is null) return BadRequest("Erro: Informe o seu email");
+            var cliente = await _cliente.BuscarCliente(busca);
             if (cliente is null) return BadRequest("Erro: Não existe nenhum usuário com esse email");
 
             var mensagem = new Mensagem
@@ -111,13 +111,14 @@ namespace Tronzelas.Server.Controllers
             }; 
             return !smsresp.Sucesso ? StatusCode(200, cliente.ClienteId) : StatusCode(400);
         }
-        [HttpPut, Route("/redefinir/senha/{email}/{senha}")]
-        public async Task<IActionResult> RedefinirSenha(string email, string senha)
+        [HttpPut, Route("/redefinir/senha/{busca}/{senha}")]
+        public async Task<IActionResult> RedefinirSenha(string busca, string senha)
         {
-            if (string.IsNullOrEmpty(email)) return BadRequest("Erro: Informe o seu email");
+            if (busca is null) return BadRequest("Erro: Informe o seu email");
             if (string.IsNullOrEmpty(senha)) return BadRequest("Erro: Informe a nova senha");
-
-            var response = await _cliente.EditarPerfil(new ClienteDTO { ClienteEmail = email, ClienteSenha = senha });
+            var cliente = await _cliente.BuscarCliente(busca);
+            if (cliente is null) return BadRequest("Erro: Não existe nenhum usuário com esses dados");
+            var response = await _cliente.EditarPerfil(new ClienteDTO { ClienteEmail = cliente.ClienteEmail, ClienteSenha = senha });
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
         }
         

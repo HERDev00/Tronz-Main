@@ -124,6 +124,10 @@ public class LogarContaViewModel() : BindableObject
     {
         await Shell.Current.GoToAsync("LeiloesView");
     });
+    public ICommand GotoEsqueciSenhaView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("EsqueciSenhaView");
+    });
 
 }
     

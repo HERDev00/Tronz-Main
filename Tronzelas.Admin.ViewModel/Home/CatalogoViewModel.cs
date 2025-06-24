@@ -15,6 +15,18 @@ public class CatalogoViewModel : BindableObject
     readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
     
+    bool visiblidade = false;
+    public bool Visiblidade
+    {
+        get => visiblidade;
+        set
+        {
+            if (catalogo.CatalogoStatus == "desativada") Visiblidade = true;
+            else Visiblidade = false;
+            visiblidade = value;
+            OnPropertyChanged(nameof(Visiblidade));
+        }
+    }
 
     private CatalogoDTO catalogo = new();
     public CatalogoDTO Catalogo
@@ -203,13 +215,19 @@ public class CatalogoViewModel : BindableObject
     }
     
      public ICommand PesquisarCatalogosCommand => new Command(async () =>
-   {
-       await PesquisarLotes();
-       if (string.IsNullOrEmpty(Search))
-       {
-           await Listar();
-       }
-   });
+    {
+        await PesquisarLotes();
+        if(string.IsNullOrEmpty(Search))
+        {
+            await Listar();
+        }
+    });
+
+    public ICommand GotoEditarCatalogo => new Command(async () =>
+    {
+        var CatalogoIdJson = JsonSerializer.Serialize<int>(Catalogo.CatalogoId);
+        await Shell.Current.GoToAsync($"AgendarView?CatalogoIdJson={Uri.EscapeDataString(CatalogoIdJson)}");
+    });
     
      private async Task PesquisarLotes()
     {
@@ -221,7 +239,7 @@ public class CatalogoViewModel : BindableObject
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options);
                 Lotes = new ObservableCollection<LoteDTO>
-                (result!.Where(l => l.LoteMarca.ToLower().Contains(Search.ToLower())||
+                (result!.Where(l => l.LoteMarca.ToLower().Contains(Search.ToLower()) ||
                 l.LoteModelo.ToLower().Contains(Search.ToLower()) ||
                 l.LoteMatricula.ToLower().Contains(Search.ToLower()) ||
                 l.LoteMarca.ToLower().Contains(Search.ToLower())));
@@ -251,26 +269,7 @@ public class CatalogoViewModel : BindableObject
             await Listar();
         }
     });
-    public ICommand AgendarCatalogoCommand => new Command(async () =>
-    {
-        if (Catalogo.CatalogoId > 0)
-        {
-            await AgendarCatalogo();
-        }
-    });
-
-    private async Task AgendarCatalogo()
-    {
-        Catalogo.CatalogoStatus = "agendado";
-        var url = $"{UrlPath.BaseUrlPath}/editar/catalogo";
-        var json = JsonSerializer.Serialize(Catalogo, options);
-        var content = new StringContent(json, Encoding.UTF8, "application/json");
-        var Response = await client.PostAsync(url, content);
-        if (Response.IsSuccessStatusCode)
-        {
-            await Shell.Current.GoToAsync("..");
-        }
-    }
+    
     public ICommand IniciarLeilaoCommand => new Command(async () =>
     {
         if (Catalogo.CatalogoId > 0)
@@ -286,28 +285,39 @@ public class CatalogoViewModel : BindableObject
             else
             {
                 await Shell.Current.DisplayAlert("Erro", "O catálogo não está agendado para leilão.", "OK");
+                return;
             }
             await IniciarLeilao();
         }
     });
     private async Task IniciarLeilao()
     {
-        Catalogo.CatalogoStatus = "Em Leilão";
+        
         var url = $"{UrlPath.BaseUrlPath}/iniciar/leilao/{Catalogo.CatalogoId}";
         var Response = await client.PostAsync(url, null);
         if (Response.IsSuccessStatusCode)
         {
+            await Shell.Current.DisplayAlert("Sucesso", "Leilão iniciado com sucesso", "Ok");
+            Catalogo.CatalogoStatus = "Em Leilão";
             await Shell.Current.GoToAsync("..");
+            return;
+        }
+        else
+        {
+            await Shell.Current.DisplayAlert("Erro", "Não foi possível iniciar o leilão", "Ok");
+            return;
         }
     }
     private async Task FecharLeilao()
     {
-        Catalogo.CatalogoStatus = "Encerrado";
         var url = $"{UrlPath.BaseUrlPath}/fechar/leilao/{Catalogo.CatalogoId}";
         var Response = await client.PostAsync(url, null);
         if (Response.IsSuccessStatusCode)
         {
+            await Shell.Current.DisplayAlert("Sucesso", "Leilão encerrado com sucesso", "Ok");
+            Catalogo.CatalogoStatus = "Encerrado";
             await Shell.Current.GoToAsync("..");
+            return;
         }
     }
 

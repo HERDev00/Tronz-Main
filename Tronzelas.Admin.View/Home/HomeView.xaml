@@ -7,7 +7,8 @@
              Shell.TabBarIsVisible="False"
              Shell.UnselectedColor="Black"
              BackgroundColor="#f3f4f6"
-             Title="Home">
+             Title="Home"
+             >
 
     <ContentPage.BindingContext>
         <vm:HomeViewModel />
@@ -23,7 +24,7 @@
     <Grid RowDefinitions="Auto, auto, 320, auto, 30, auto" RowSpacing="10" BackgroundColor="#f8fafc">
         <Grid BackgroundColor="#f3f4f6" Padding="10">
             <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" Margin="15, 0">
-            <Button Text="Criar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" 
+            <Button Text="Criar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding GotoCriarCatalogo}"
                     HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14"/>
             <Border BackgroundColor="#ffffff" StrokeThickness="0.5" 
                     StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
@@ -103,7 +104,7 @@
             </HorizontalStackLayout>
             
             <CollectionView Grid.Row="1" ItemsSource="{Binding Catalogos}" SelectionMode="Single"
-                          SelectedItem="{Binding CatalogosInativos}" ItemsUpdatingScrollMode="KeepItemsInView"
+                          SelectedItem="{Binding Catalogo}" ItemsUpdatingScrollMode="KeepItemsInView"
                           VerticalOptions="Fill" WidthRequest="1200" HorizontalOptions="Start">
                 
                 <CollectionView.ItemsLayout>

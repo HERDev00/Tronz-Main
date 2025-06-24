@@ -84,7 +84,7 @@ public class CatalogoViewModel() : BindableObject
         if (Response.IsSuccessStatusCode)
         {
             using var responseStream = await Response.Content.ReadAsStreamAsync();
-            Catalogo = await JsonSerializer.DeserializeAsync<CatalogoDTO>(responseStream, options);
+            Catalogo = await JsonSerializer.DeserializeAsync<CatalogoDTO>(responseStream, options) ?? new();
         }
         var url1 = $"{UrlPath.BaseUrlPath}/listar/lotes";
         var Response1 = await client.GetAsync(url1);
