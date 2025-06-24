@@ -107,16 +107,17 @@
                 </Grid>
             </CollectionView.EmptyView>
         </CollectionView>
+        
             </Grid>
-
         <Image Source="add.png" Grid.Row="3" 
-            Aspect="AspectFit" 
-            HorizontalOptions="Center">
+            Aspect="AspectFit" BackgroundColor="Transparent"
+            HorizontalOptions="Center" VerticalOptions="End"
+            HeightRequest="30" WidthRequest="30">
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding GotoSubmeterLoteViewCommand}" />
             </Image.GestureRecognizers>
-
             </Image>
+
     </Grid>
     <ActivityIndicator IsRunning="{Binding IsLoading}" 
             IsVisible="{Binding IsLoading}" 

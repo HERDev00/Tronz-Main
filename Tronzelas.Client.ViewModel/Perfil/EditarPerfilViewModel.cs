@@ -2,8 +2,6 @@ using System;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
-using CountryData.Standard;
-using MvvmHelpers;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 
@@ -29,18 +27,6 @@ public class EditarPerfilViewModel : BindableObject
             OnPropertyChanged(nameof(Cliente));
         }
     }
-
-    private Country codigoSelecionado = new Country() { PhoneCode = "+244" };
-    public Country CodigoSelecionado
-    {
-        get => codigoSelecionado;
-        set
-        {
-            codigoSelecionado = value;
-            OnPropertyChanged(nameof(CodigoSelecionado));
-        }
-    }
-
     public string ClienteIdJson
     {
         get => ClienteIdJson;

@@ -77,7 +77,11 @@
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalOptions="End"
-                Grid.Row="2"/>
+                Grid.Row="2">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GotoEsqueciSenhaView}" /> 
+                </Label.GestureRecognizers>
+            </Label>
         </Grid>
 
         <!-- Linha de Indice 3 -->
@@ -114,6 +118,8 @@
             IsVisible="{Binding IsLoading}" 
             VerticalOptions="Center" 
             HorizontalOptions="Center" 
-            Color="#0000A4"/>
+            Color="#0000A4"
+            BackgroundColor="White"/>
+
     </Grid>
 </ContentPage>

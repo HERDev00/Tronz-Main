@@ -105,23 +105,24 @@
                             HorizontalOptions="Fill">
                         <HorizontalStackLayout Spacing="3" HeightRequest="65">
 
-                        <Picker Title="{Binding CodigoSelecionado.PhoneCode}"
+                        <Picker Title="{Binding CodigoSelecionado.CodigoTelefonico}"
                             BackgroundColor="White"
                             FontSize="16"
                             FontFamily="Roboto"
                             TextColor="Black"
                             ItemsSource="{Binding Paises}"
                             SelectedItem="{Binding CodigoSelecionado}"
+                            WidthRequest="40"
                             HeightRequest="65">
                             <Picker.ItemDisplayBinding>
-                                <MultiBinding StringFormat="{} {0} {1} ({2})">  
-                                    <Binding Path="CountryFlag"/>
-                                    <Binding Path="CountryShortCode"/>
-                                    <Binding Path="PhoneCode" />
+                                <MultiBinding StringFormat="{} {0}   ({1})">  
+                                    <Binding Path="CodigoTelefonico" />
+                                    <Binding Path="Nome"/>
                                 </MultiBinding>
                             </Picker.ItemDisplayBinding>
+                            
                         </Picker>
-                        <Entry Text="{Binding Usuario.ClienteTelefone}" 
+                        <Entry Text="{Binding Usuario.ClienteTelefone, StringFormat='{0:000 000 000}'}" 
                             FontSize="16"
                             FontFamily="Roboto"
                             TextColor="Black"
@@ -131,9 +132,8 @@
                             Placeholder="Nº de Telefone"
                             PlaceholderColor="#6B7280"
                             HeightRequest="65"/>
-
-                            </HorizontalStackLayout>
-                    </Border>
+                        </HorizontalStackLayout>
+                        </Border>
                     
             </VerticalStackLayout>
 
@@ -199,7 +199,7 @@
                     TextColor="Black"
                     ItemsSource="{Binding Paises}"
                     HeightRequest="65"
-                    ItemDisplayBinding="{Binding CountryName}"
+                    ItemDisplayBinding="{Binding Nome}"
                     SelectedItem="{Binding PaisSelecionado}"/>
                 </Border>
             </VerticalStackLayout>
@@ -211,7 +211,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
-                    <Entry Text="{Binding Usuario.ClienteBI}"
+                    <Entry Text="{Binding Bi}"
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
@@ -220,6 +220,11 @@
                         PlaceholderColor="#6B7280"
                         HeightRequest="65"/>
                 </Border>
+                <Label Text="{Binding BiAlert}" 
+                    FontSize="12"
+                    FontFamily="Roboto"
+                    TextColor="Red"
+                    HorizontalOptions="Start"/>
             </VerticalStackLayout>
             <VerticalStackLayout Grid.Row="7">
                 <Label Text="Identidade" 
@@ -270,6 +275,8 @@
 
             <Image Source="{Binding Check1}" 
                 Grid.Row="1"
+                HeightRequest="25"
+                WidthRequest="25"
                 HorizontalOptions="Start"
                 VerticalOptions="Center">
                 <Image.GestureRecognizers>
@@ -288,6 +295,8 @@
 
             <Image Source="{Binding Check2}"
                 Grid.Row="2"
+                HeightRequest="25"
+                WidthRequest="25"
                 HorizontalOptions="Start"
                 VerticalOptions="Center">
                 <Image.GestureRecognizers>

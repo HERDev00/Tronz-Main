@@ -75,8 +75,8 @@ public static class SecureResetCodeManager
         try
         {
             // Retrieve stored values
-            string storedCode = await SecureStorage.GetAsync($"{ResetCodeKeyPrefix}{userId}");
-            string expirationTicks = await SecureStorage.GetAsync($"{ExpirationKeyPrefix}{userId}");
+            string storedCode = await SecureStorage.GetAsync($"{ResetCodeKeyPrefix}{userId}") ?? string.Empty;
+            string expirationTicks = await SecureStorage.GetAsync($"{ExpirationKeyPrefix}{userId}") ?? string.Empty;
 
             // Validate existence
             if (string.IsNullOrEmpty(storedCode)) return false;
@@ -102,10 +102,11 @@ public static class SecureResetCodeManager
             await ClearUserCodes(userId);
         }
     }
-     
-    private static async Task ClearUserCodes(string userId)
+
+    private static Task ClearUserCodes(string userId)
     {
         SecureStorage.Remove($"{ResetCodeKeyPrefix}{userId}");
         SecureStorage.Remove($"{ExpirationKeyPrefix}{userId}");
+        return Task.CompletedTask;
     }
 }

@@ -29,8 +29,9 @@
                     </Image>
             </Grid> 
         
-       
-        <Border Grid.Row="1" Padding="-10" BackgroundColor="#ffffff" StrokeThickness="0.5" 
+       <ScrollView Grid.Row="1" BackgroundColor="#f3f4f6" Padding="0,0,0,0">
+        <Grid RowDefinitions="Auto, Auto, *" Padding="10" BackgroundColor="#f3f4f6">
+             <Border Grid.Row="1" Padding="-10" BackgroundColor="#ffffff" StrokeThickness="0.5" 
                     StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
                     HeightRequest="40" HorizontalOptions="Fill">
                 <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
@@ -100,6 +101,9 @@
                 </CollectionView.EmptyView>
             </CollectionView>
         </Grid>
+        </Grid>
+       
+       </ScrollView>
     </Grid>
     </Grid>
 </ContentPage>

@@ -52,7 +52,7 @@ public class LoteViewModel() : BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Lote = await JsonSerializer.DeserializeAsync<LoteDTO>(responseStream, options);
+                Lote = await JsonSerializer.DeserializeAsync<LoteDTO>(responseStream, options) ?? new LoteDTO();
             }
         }
 

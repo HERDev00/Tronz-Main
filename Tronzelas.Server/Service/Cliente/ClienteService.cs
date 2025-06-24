@@ -21,9 +21,9 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
         if (string.IsNullOrEmpty(busca)) return null;
         // Verifica se 'busca' é um número (Id) ou string (Email)
         ClienteModel c;
-        if (int.TryParse(busca, out int id))
+        if (int.TryParse(busca, out int num))
         {
-            c = new ClienteModel() { Id = id };
+            c = new ClienteModel() { Id = num, Telefone = busca};
         }
         else
         {

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Client.View.Start.LogarConta.RedefinirSenha.EsqueciSenhaView"
+             xmlns:vm="clr-namespace:Tronzelas.Client.ViewModel.Start.LogarConta.RedefinirSenha;assembly=Tronzelas.Client.ViewModel"
+             BackgroundColor="#FFFFFF"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             Title="EsqueciSenhaView">
+
+    <ContentPage.BindingContext>
+        <vm:EsqueciSenhaViewModel/>
+    </ContentPage.BindingContext>
+
+   <Grid>
+    <Grid RowDefinitions="Auto, Auto, Auto, auto" Padding="20" RowSpacing="40">
+         <!-- Linha de Indice 0 -->
+        <Image Source="tronz_logo.png" Grid.Row="0" 
+             WidthRequest="150"
+            HeightRequest="120"/>           
+
+        <!-- Linha de Indice 1 -->
+        <VerticalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Fill">
+            <Label Text="Recuperar a sua conta"
+                FontSize="24"
+                FontFamily="RobotoBold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center"/>
+            <Label Text="Digite seu email ou número de telefone para encontrarmos a sua conta"
+                FontSize="18"
+                FontFamily="Roboto"
+                TextColor="#6B7280"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center"/>
+
+        </VerticalStackLayout> 
+        <Grid RowDefinitions="Auto, Auto" Padding="0, 20, 0, 0" Grid.Row="2">
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Fill">
+                <Label Text="Email"
+                    FontSize="16"
+                    FontFamily="RobotoBold"
+                    TextColor="Black"
+                    VerticalOptions="Center"/>
+                <Label Text="ou"
+                    FontSize="16"
+                    FontFamily="RobotoBold"
+                    TextColor="Black"
+                    VerticalOptions="Center"/>
+                <Label Text="Telefone"
+                    FontSize="16"
+                    FontFamily="RobotoBold"
+                    TextColor="Black"
+                    VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <!-- Campo de Email -->
+            <Border Padding="24, -15" Grid.Row="1" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill">
+                <Entry Text="{Binding Busca}"
+                    FontSize="16"
+                    FontFamily="Roboto"
+                    TextColor="Black"
+                    HorizontalOptions="Fill"
+                    Placeholder="Digite seu email"
+                    PlaceholderColor="#6B7280"
+                    HeightRequest="65"/>
+            </Border>
+            
+        </Grid>
+        <!-- Linha de Indice 2-->
+             <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20"  
+               HeightRequest="49" WidthRequest="274" Grid.Row="3">   
+                <Button Text="Encontrar Conta" Command="{Binding SendResetCodeCommand}" 
+                    BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
+                    HeightRequest="50" WidthRequest="276"/>
+            </Border> 
+    </Grid>
+    <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                       IsVisible="{Binding IsLoading}" 
+                       VerticalOptions="Center" 
+                       HorizontalOptions="Center" 
+                       Color="#0000AF"/>
+   </Grid>
+</ContentPage>
