@@ -86,7 +86,7 @@
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
                     <Grid>
                     <Entry Text="{Binding Senha}"
-                        IsPassword="True"  
+                        IsPassword="{Binding Show}"  
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"

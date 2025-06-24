@@ -101,6 +101,7 @@ public class LogarContaViewModel : BindableObject
     public ICommand MostrarPassCommand => new Command(() =>
    {
        ShowPassword = ShowPassword == "cego" ? "visivel" : "cego";
+       Show = ShowPassword == "cego" ? true : false;
    });
 
     private bool show = true;
