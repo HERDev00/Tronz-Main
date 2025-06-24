@@ -23,7 +23,7 @@
             <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
                        PlaceholderColor="#6B7280" CancelButtonColor="Black"
                        Text="{Binding ClientesSearch}" SearchCommand="{Binding PesquisarCommand}"
-                       SearchCommandParameter="{Binding ClientesSearch}" VerticalOptions="Center"/>
+                       SearchCommandParameter="{Binding ClientesSearch}" VerticalOptions="Center"/>  
         </Border>
 
         <Label Text="Clientes" FontFamily="RobotoBold" FontSize="20" TextColor="Black"

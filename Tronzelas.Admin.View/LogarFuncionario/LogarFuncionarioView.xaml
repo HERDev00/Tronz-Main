@@ -94,7 +94,7 @@
                         Placeholder="Digite sua senha"
                         PlaceholderColor="#6B7280"
                         HeightRequest="70"/>
-                        <Image Source="cego.png" WidthRequest="23" HeightRequest="30" HorizontalOptions="End">
+                        <Image Source="{Binding ShowPassword}"  HeightRequest="30" HorizontalOptions="End">
                             <Image.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding MostrarPassCommand}" />
                             </Image.GestureRecognizers>

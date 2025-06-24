@@ -39,7 +39,7 @@
  <Grid ColumnDefinitions="Auto,Auto" Margin="50,0,0,10">
     <Label Text="{Binding QuantidadeAdmins}"
            FontFamily="Roboto"
-           FontAttributes="Bold"
+           FontAttributes="Bold" 
            TextColor="Black"
            VerticalOptions="Center"
            FontSize="15"

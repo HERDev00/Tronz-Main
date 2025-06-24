@@ -15,6 +15,17 @@ public class LogarContaViewModel : BindableObject
     private string email = string.Empty;
     private string senha = string.Empty;
 
+    private string showPassword = "cego";
+    public string ShowPassword
+    {
+        get => showPassword;
+        set
+        {
+            showPassword = value;
+            OnPropertyChanged(nameof(ShowPassword));
+        }
+    }
+
     public string Email
     {
         get => email;
@@ -87,20 +98,21 @@ public class LogarContaViewModel : BindableObject
 
     });
 
-    private string showPassword = "cego";
-    public string ShowPassword
+    public ICommand MostrarPassCommand => new Command(() =>
+   {
+       ShowPassword = ShowPassword == "cego" ? "visivel" : "cego";
+   });
+
+    private bool show = true;
+    public bool Show
     {
-        get => showPassword;
+        get => show;
         set
         {
-            showPassword = value;
-            OnPropertyChanged(nameof(ShowPassword));
+            show = value;
+            OnPropertyChanged(nameof(Show));
         }
     }
-    public ICommand MostrarPassCommand => new Command(() =>
-    {
-        ShowPassword = ShowPassword == "cego" ? "visivel" : "cego";
-    });
 
 
   
