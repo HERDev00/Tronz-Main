@@ -61,7 +61,16 @@ public class LeiloesViewModel : BindableObject
         }
     }
 
-   
+   private LoteDTO lote = new();
+    public LoteDTO Lote
+    {
+        get => lote;
+        set
+        {
+            lote = value;
+            GotoLoteViewCommand.Execute(Lote.LoteId);
+        }
+    }
 
     private ObservableCollection<LeilaoDTO>? _leiloes = [];
     public ObservableCollection<LeilaoDTO>? Leiloes
@@ -113,7 +122,14 @@ public class LeiloesViewModel : BindableObject
 
     }
     
-    
+    public ICommand GotoLoteViewCommand => new Command<int>(async (int id) =>
+    {
+        if(id > 0)
+        {
+            var LoteIdJson = JsonSerializer.Serialize(id);
+            await Shell.Current.GoToAsync($"LanceView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
+        }
+    });
 
      public ICommand GotoLeilaoView => new Command<int>(async (int id) =>
     {
