@@ -36,9 +36,9 @@ public static class SecureResetCodeManager
     /// <summary>
     /// Verifies a reset code with constant-time comparison and expiration check
     /// </summary>
-    /// <param name="providedCode">User-submitted code</param>
-    /// <param name="storedCode">Reference code stored in database</param>
-    /// <param name="expirationTime">UTC time when code expires</param>
+    ///  param name="providedCode"User-submitted code
+    /// param name="storedCode">Reference code stored in database
+    /// param name="expirationTime">UTC time when code expires
     /// <returns>True if valid and not expired</returns>
     #endregion
 
@@ -48,8 +48,8 @@ public static class SecureResetCodeManager
     /// <summary>
     /// Generates and stores a secure 6-digit reset code for a user
     /// </summary>
-    /// <param name="userId">User identifier</param>
-    /// <param name="validForMinutes">Expiration time (default 15 min)</param>
+    /// param name="userId"> User identifier
+    /// param name="validForMinutes">Expiration time (default 15 min)
     /// <returns>6-digit reset code</returns>
     public static async Task<string> GenerateAndStoreResetCodeAsync(int validForMinutes = 15)
     {

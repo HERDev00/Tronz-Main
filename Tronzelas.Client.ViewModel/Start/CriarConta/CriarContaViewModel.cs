@@ -195,6 +195,46 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(ConfirmarSenha));
         }
     }
+    private string senhaVisibilidade = "show.png";
+    public string SenhaVisibilidade
+    {
+        get => senhaVisibilidade;
+        set
+        {
+            senhaVisibilidade = value;
+            OnPropertyChanged(nameof(SenhaVisibilidade));
+        }
+    }
+    private string confirmarSenhaVisibilidade = "show.png";
+    public string ConfirmarSenhaVisibilidade
+    {
+        get => confirmarSenhaVisibilidade;
+        set
+        {
+            confirmarSenhaVisibilidade = value;
+            OnPropertyChanged(nameof(ConfirmarSenhaVisibilidade));
+        }
+    }
+    private string isSenhaVisivel = "True";
+    public string IsSenhaVisivel
+    {
+        get => isSenhaVisivel;
+        set
+        {
+            isSenhaVisivel = value;
+            OnPropertyChanged(nameof(IsSenhaVisivel));
+        }
+    }
+    private string isConfirmarSenhaVisivel = "True";
+    public string IsConfirmarSenhaVisivel
+    {
+        get => isConfirmarSenhaVisivel;
+        set
+        {
+            isConfirmarSenhaVisivel = value;
+            OnPropertyChanged(nameof(IsConfirmarSenhaVisivel));
+        }
+    }
 
     private bool isLoading { get; set; } = false;
     public bool IsLoading
@@ -320,6 +360,22 @@ public class CriarContaViewModel (): BindableObject
             Check2 = Check2 == "unchecked.png" ? "checked.png" : "unchecked.png";
         }
         
+    });
+    public ICommand MostrarSenhaCommand => new Command<string>((string senha) =>
+    {
+        if (senha == "Senha")
+        {
+            SenhaVisibilidade = SenhaVisibilidade == "show.png" ? "hide.png" : "show.png";
+            IsSenhaVisivel = IsSenhaVisivel == "True" ? "False" : "True";
+        }
+        else
+        {
+            ConfirmarSenhaVisibilidade = ConfirmarSenhaVisibilidade == "show.png" ? "hide.png" : "show.png";
+            IsConfirmarSenhaVisivel = IsConfirmarSenhaVisivel == "True" ? "False" : "True";
+        }
+
+        OnPropertyChanged(senha == "Senha" ? nameof(SenhaVisibilidade) : nameof(ConfirmarSenhaVisibilidade));
+        OnPropertyChanged(senha == "Senha" ? nameof(IsSenhaVisivel) : nameof(IsConfirmarSenhaVisivel));
     });
     
 

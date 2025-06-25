@@ -60,8 +60,9 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
-                    <Entry Text="{Binding Senha}"
-                        IsPassword="True"  
+                    <Grid>
+                        <Entry Text="{Binding Senha}"
+                        IsPassword="{Binding IsSenhaVisivel}"  
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
@@ -69,6 +70,16 @@
                         Placeholder="Digite sua senha"
                         PlaceholderColor="#6B7280"
                         HeightRequest="65"/>
+
+                        <Image Source="{Binding SenhaVisibilidade}"
+                        HeightRequest="20"
+                        HorizontalOptions="End">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MostrarSenhaCommand}" 
+                                CommandParameter="Senha"/>
+                        </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
                 </Border>
             </VerticalStackLayout>
 

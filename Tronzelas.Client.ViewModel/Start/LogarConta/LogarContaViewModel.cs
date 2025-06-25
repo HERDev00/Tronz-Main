@@ -34,6 +34,27 @@ public class LogarContaViewModel() : BindableObject
             OnPropertyChanged(nameof(Senha));
         }
     }
+    private string senhaVisibilidade = "show.png";
+    public string SenhaVisibilidade
+    {
+        get => senhaVisibilidade;
+        set
+        {
+            senhaVisibilidade = value;
+            OnPropertyChanged(nameof(SenhaVisibilidade));
+        }
+    }
+    private string isSenhaVisivel = "True";
+    public string IsSenhaVisivel
+    {
+        get => isSenhaVisivel;
+        set
+        {
+            isSenhaVisivel = value;
+            OnPropertyChanged(nameof(IsSenhaVisivel));
+        }
+    }
+    
     private bool isLoading { get; set; } = false;
     public bool IsLoading
     {
@@ -112,6 +133,13 @@ public class LogarContaViewModel() : BindableObject
             IsLoading = false;
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
         }
+    });
+    public ICommand MostrarSenhaCommand => new Command(() =>
+    {
+        SenhaVisibilidade = SenhaVisibilidade == "show.png" ? "hide.png" : "show.png";
+        IsSenhaVisivel = SenhaVisibilidade == "show.png" ? "False" : "True";
+        OnPropertyChanged(nameof(IsSenhaVisivel));
+        OnPropertyChanged(nameof(SenhaVisibilidade));
     });
 
 
