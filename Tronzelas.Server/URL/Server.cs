@@ -5,6 +5,6 @@ namespace Tronzelas.Server.URL;
 
 public class Server
 {
-    public static string URL { get; set; } = "http://192.168.1.133:5153/images";
-    public static string Storage { get; set; } = "C:/Users/Ruben/Images/StorageTronzelas";   
+    public static string URL { get; set; } = "http://192.168.1.111:5153/images";
+    public static string Storage { get; set; } = "C:/Users/herhg.DESKTOP-PJCMOM9/Pictures/StorageTronzelas";   
 }
