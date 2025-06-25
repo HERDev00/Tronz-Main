@@ -195,7 +195,7 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(ConfirmarSenha));
         }
     }
-    private string senhaVisibilidade = "show.png";
+    private string senhaVisibilidade = "hide.png";
     public string SenhaVisibilidade
     {
         get => senhaVisibilidade;
@@ -205,7 +205,7 @@ public class CriarContaViewModel (): BindableObject
             OnPropertyChanged(nameof(SenhaVisibilidade));
         }
     }
-    private string confirmarSenhaVisibilidade = "show.png";
+    private string confirmarSenhaVisibilidade = "hide.png";
     public string ConfirmarSenhaVisibilidade
     {
         get => confirmarSenhaVisibilidade;

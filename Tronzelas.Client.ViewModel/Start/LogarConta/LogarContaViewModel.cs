@@ -34,7 +34,7 @@ public class LogarContaViewModel() : BindableObject
             OnPropertyChanged(nameof(Senha));
         }
     }
-    private string senhaVisibilidade = "show.png";
+    private string senhaVisibilidade = "hide.png";
     public string SenhaVisibilidade
     {
         get => senhaVisibilidade;
