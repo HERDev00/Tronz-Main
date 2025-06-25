@@ -64,15 +64,15 @@
                     HorizontalOptions="Start"/>
                
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Email}" 
+                    <Entry Text="{Binding Email}"
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
                         HorizontalOptions="Start"
                         Placeholder="Digite seu email"
                         PlaceholderColor="#6B7280"
-                        HeightRequest="70"
-                        IsSpellCheckEnabled="False"/>
+                        HeightRequest="70"/>
+           
                 </Border>
                
             </VerticalStackLayout>
@@ -84,8 +84,9 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    <Grid>
                     <Entry Text="{Binding Senha}"
-                        IsPassword="True"  
+                        IsPassword="{Binding Show}"  
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
@@ -93,6 +94,12 @@
                         Placeholder="Digite sua senha"
                         PlaceholderColor="#6B7280"
                         HeightRequest="70"/>
+                        <Image Source="{Binding ShowPassword}"  HeightRequest="30" HorizontalOptions="End">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding MostrarPassCommand}" />
+                            </Image.GestureRecognizers>
+                         </Image>
+                        </Grid>
                 </Border>
             </VerticalStackLayout>
 

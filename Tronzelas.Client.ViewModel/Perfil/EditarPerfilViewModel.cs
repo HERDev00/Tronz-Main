@@ -162,7 +162,6 @@ public class EditarPerfilViewModel : BindableObject
             var url = $"{UrlPath.BaseUrlPath}/editar/perfil";
             var json = JsonSerializer.Serialize<ClienteDTO>(usuario, options);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
-
             var response = await client.PutAsync(url, content);
             if (response.IsSuccessStatusCode)
             {

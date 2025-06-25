@@ -2,47 +2,60 @@ using System;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Input;
+using Microsoft.Maui.Controls;
 using Tronzelas.Admin.ViewModel.Base;
 using Tronzelas.Client.DTO;
 
 namespace Tronzelas.Admin.ViewModel.LgarFuncionario;
 
-public class LogarContaViewModel() : BindableObject
+public class LogarContaViewModel : BindableObject
 {
     HttpClient func = new HttpClient();
     JsonSerializerOptions options = new JsonSerializerOptions() { PropertyNameCaseInsensitive = true };
     private string email = string.Empty;
     private string senha = string.Empty;
 
+    private string showPassword = "cego";
+    public string ShowPassword
+    {
+        get => showPassword;
+        set
+        {
+            showPassword = value;
+            OnPropertyChanged(nameof(ShowPassword));
+        }
+    }
+
     public string Email
     {
-    get => email;
-    set
-    {
-        email = value;
-        OnPropertyChanged(nameof(Email));
-    }
+        get => email;
+        set
+        {
+            email = value;
+            OnPropertyChanged(nameof(Email));
+        }
 
     }
     public string Senha
     {
-    get => senha;
-    set
-    {
-        senha = value;
-        OnPropertyChanged(nameof(Senha));
-    }
+        get => senha;
+        set
+        {
+            senha = value;
+            OnPropertyChanged(nameof(Senha));
+        }
     }
 
     public ICommand LogarCommand => new Command(async () =>
     {
-        try{
+        try
+        {
             if (string.IsNullOrEmpty(Email))
             {
                 await Shell.Current!.DisplayAlert("Erro", "O e-mail é um campo obrigatório", "Ok");
                 return;
             }
-            else if(string.IsNullOrEmpty(Senha))
+            else if (string.IsNullOrEmpty(Senha))
             {
                 await Shell.Current!.DisplayAlert("Erro", "A senha é um campo obrigatório", "Ok");
                 return;
@@ -55,7 +68,7 @@ public class LogarContaViewModel() : BindableObject
 
             var url = $"{UrlPath.BaseUrlPath}/logar/conta/funcionario/{funcionario.FuncionarioEmail}/{funcionario.FuncionarioSenha}";
             var response = await func.GetAsync(url);
-            if(response.IsSuccessStatusCode)
+            if (response.IsSuccessStatusCode)
             {
                 var jsonInfo = await response.Content.ReadAsStringAsync();
                 var trabalhador = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
@@ -68,11 +81,11 @@ public class LogarContaViewModel() : BindableObject
                 await SecureStorage.Default.SetAsync("adminFuncionario", trabalhador.FuncionarioAdmin.ToString());
 
                 await Shell.Current.GoToAsync("///HomeView");
-                
+
             }
             else
             {
-            string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
                 await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
 
             }
@@ -82,9 +95,26 @@ public class LogarContaViewModel() : BindableObject
         {
             await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
         }
-        
+
     });
 
-}
-    
+    public ICommand MostrarPassCommand => new Command(() =>
+   {
+       ShowPassword = ShowPassword == "cego" ? "visivel" : "cego";
+       Show = ShowPassword == "cego" ? true : false;
+   });
 
+    private bool show = true;
+    public bool Show
+    {
+        get => show;
+        set
+        {
+            show = value;
+            OnPropertyChanged(nameof(Show));
+        }
+    }
+
+
+  
+}

@@ -5,25 +5,33 @@
 			 x:Class="Tronzelas.Admin.View.Leiloes.LeiloesView"
              Shell.NavBarIsVisible="False"
              BackgroundColor="#f3f4f6">
+
+             <ContentPage.BindingContext>
+                <vm:LeiloesViewModel/>
+             </ContentPage.BindingContext>
     
-    <Grid RowDefinitions="Auto, *, Auto" Padding="20" BackgroundColor="#f8fafc">
-       <Grid BackgroundColor="#f3f4f6" Padding="5">
-                <Button Text="←" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" 
-                    HorizontalOptions="Start" VerticalOptions="Center" Command="{Binding GoBackCommand}"/>
-                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-                            <Label Text="Lote: " FontFamily="RobotoBold"
-                                   FontSize="20" TextColor="Black"/>
-                            <Label Text="{Binding Leilao.LeilaoLoteFk}" FontFamily="RobotoBold" 
-                                   FontSize="20" TextColor="Black"/>
-                    </HorizontalStackLayout>
-            </Grid> 
+   <Grid RowDefinitions="Auto, auto, 320, auto, 30, auto" RowSpacing="10" BackgroundColor="#f8fafc">
+        <Grid BackgroundColor="#f3f4f6" Padding="10">
+            <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" Margin="15, 0">
+            
+            <Border BackgroundColor="#ffffff" StrokeThickness="0.5" 
+                    StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
+                    HeightRequest="40" WidthRequest="330" HorizontalOptions="Start">
+                <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
+                           PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="300"
+                           Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
+                           SearchCommandParameter="{Binding Search}" VerticalOptions="Center"/>
+            </Border>    
+            </HorizontalStackLayout>
+            <Label Text="Leilões" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+                   HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+                   HorizontalOptions="End" VerticalOptions="Center"/>
+        </Grid>
         
         <StackLayout Grid.Row="1" Padding="30, 10" >
            
-        <Border BackgroundColor="#C4C7CC" StrokeShape="RoundRectangle 20" HeightRequest="45">
-            <SearchBar BackgroundColor="#C4C7CC" TextColor="Black"  Placeholder="Pesquisar"
-                        PlaceholderColor="#6B7280" CancelButtonColor="Black"  HeightRequest="40"/>
-        </Border>
+        
         </StackLayout>
         <CollectionView Grid.Row="2"
             ItemsSource="{Binding Leiloes}"

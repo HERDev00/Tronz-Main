@@ -12,82 +12,129 @@
             <vm:ClientesViewModel/>
         </ContentPage.BindingContext>
     
+    <!-- Lista de Contatos -->
+<Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10" BackgroundColor="#f8fafc">
 
-        
-            <!-- Lista de Contatos -->
-            <Grid  RowDefinitions="Auto,Auto,Auto,*" RowSpacing="20" BackgroundColor="#f8fafc">
-                <!-- Barra de Pesquisa -->
-                
-                    <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
-                       <Border  Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
-                        Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
-                            <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
-                                    PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
-                                    Text="{Binding ClientesSearch}" SearchCommand="{Binding PesquisarCommand}"
-                                    SearchCommandParameter="{Binding ClientesSearch}" VerticalOptions="Center">
-                            </SearchBar>
-                        </Border>    
-                        <Label Text="Clientes" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
-                        <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
-                        HorizontalOptions="End" VerticalOptions="Center" />
-                    </Grid>
+    <!-- Barra de Pesquisa -->
+    <Grid Grid.Row="0" BackgroundColor="#f3f4f6" Padding="10">
+        <Border Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" 
+                StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
+                HeightRequest="35" WidthRequest="350" HorizontalOptions="Start">
+            <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
+                       PlaceholderColor="#6B7280" CancelButtonColor="Black"
+                       Text="{Binding ClientesSearch}" SearchCommand="{Binding PesquisarCommand}"
+                       SearchCommandParameter="{Binding ClientesSearch}" VerticalOptions="Center"/>  
+        </Border>
 
-                <!-- Lista de Contatos -->
-                <RefreshView Grid.Row="1"
-                              Command="{Binding ListarClienteCommand}"
-                              IsRefreshing="{Binding IsRefreshing}">
-                    <CollectionView ItemsSource="{Binding Clientes}"
-                                    SelectionMode="Single" SelectedItem="{Binding Cliente}">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
-                                <Border Stroke="#E0E0E0" Padding="0,0,0,15" Margin="0,0,0,15" >
-                                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
-                                        <!-- Foto de Perfil -->
-                                        <Image Source="avatar.png"
-                                               HeightRequest="50"
-                                               WidthRequest="50"
-                                               Grid.RowSpan="3"
-                                               Margin="0,0,15,0">
-                                            <Image.Clip>
-                                                <RoundRectangleGeometry CornerRadius="25" Rect="0,0,50,50"/>
-                                            </Image.Clip>
-                                          
-                                        </Image>
-                                        
-                                        <!-- Nome -->
-                                        <Label Text="{Binding ClienteNome}" 
-                                            FontFamily="Roboto" 
-                                               FontAttributes="Bold"
-                                               TextColor="#333333"
-                                               Grid.Column="1">
-                                               
-                                               </Label>
-                                        
-                                        <!-- Email -->
-                                        <Label Text="{Binding ClienteEmail}"
-                                               TextColor="#666666"
-                                               FontFamily="Roboto"
-                                               Grid.Row="1"
-                                               Grid.Column="1"/>
-                                        
-                                        <!-- Telefone -->
-                                        <Label Text="{Binding ClienteTelefone}"
-                                               TextColor="#666666"
-                                               FontFamily="Roboto"
-                                               Grid.Row="2"
-                                               Grid.Column="1"/>
+        <Label Text="Clientes" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
+               HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                                              
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </RefreshView>
+        <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
+               HorizontalOptions="End" VerticalOptions="Center"/>
+    </Grid>
 
-                
-                
-            </Grid>
-       
+    <!-- Cabeçalho com a quantidade -->
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto" Margin="50,0,0,0">
+        <Label Text="{Binding QuantidadeClientes}"
+               FontFamily="Roboto"
+               FontAttributes="Bold"
+               TextColor="Black"
+               VerticalOptions="Center"
+               FontSize="15"
+               Grid.Column="0"/>
+
+        <Label Text="Clientes"
+               FontFamily="Roboto"
+               FontAttributes="Bold"
+               TextColor="Black"
+               VerticalOptions="Center"
+               FontSize="15"
+               Margin="10,0,0,0"
+               Grid.Column="1"/>
+    </Grid>
+
+    <!-- Cabeçalho com os títulos -->
+    <Border Grid.Row="2" Stroke="Gainsboro" BackgroundColor="#F3F4F6"
+            StrokeShape="RoundRectangle 10" HeightRequest="36" WidthRequest="1100"
+            Padding="10,0" Margin="10,0,10,0">
+        <Grid ColumnDefinitions="50,*,*,*,*" VerticalOptions="Center">
+            <Label Text="Nome" FontFamily="Roboto" FontAttributes="Bold"
+                   TextColor="#333333" VerticalOptions="Center"
+                   Grid.Column="1"  Margin="15,0,0,0"/>
+            <Label Text="Email" FontFamily="Roboto" FontAttributes="Bold"
+                   TextColor="#333333" VerticalOptions="Center"
+                   Grid.Column="2" Margin="50,0,0,0"/>
+            <Label Text="Telefone" FontFamily="Roboto" FontAttributes="Bold"
+                   TextColor="#333333" VerticalOptions="Center"
+                   Grid.Column="3"  Margin="100,0,0,0"/>
+            <Label Text="Status" FontFamily="Roboto" FontAttributes="Bold"
+                   TextColor="#333333" VerticalOptions="Center"
+                   Grid.Column="4" Margin="140,0,0,0" />
+        </Grid>
+    </Border>
+
+    <!-- Lista de Clientes -->
+    <RefreshView Grid.Row="3"
+                 Command="{Binding ListarClienteCommand}"
+                 IsRefreshing="{Binding IsRefreshing}">
+        <CollectionView ItemsSource="{Binding Clientes}"
+                        SelectionMode="Single" 
+                        SelectedItem="{Binding Cliente}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="Gainsboro" Padding="10" Margin="0,0,0,10"
+                            HeightRequest="60" WidthRequest="1100"
+                            StrokeShape="RoundRectangle 8" BackgroundColor="#ffffff"
+                            HorizontalOptions="Center">
+                        <Grid ColumnDefinitions="Auto,*,*,*,*" RowDefinitions="Auto">
+                            <Image Source="avatar.png"
+                                   HeightRequest="40"
+                                   WidthRequest="40"
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,1,0">
+                                <Image.Clip>
+                                    <RoundRectangleGeometry CornerRadius="25" Rect="0,0,50,50"/>
+                                </Image.Clip>
+                            </Image>
+
+                            <Label Text="{Binding ClienteNome}"
+                                   FontFamily="Roboto"
+                                   FontAttributes="Bold"
+                                   TextColor="#333333"
+                                   VerticalOptions="Center"
+                                   Grid.Column="1"
+                                   Margin="15,0,0,0"/>
+
+                            <Label Text="{Binding ClienteEmail}"
+                                   FontFamily="Roboto"
+                                   TextColor="#333333"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   Grid.Column="2"
+                                   Margin="50,0,0,0"/>
+
+                            <Label Text="{Binding ClienteTelefone}"
+                                   FontFamily="Roboto"
+                                   TextColor="Black"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   Grid.Column="3"
+                                   Margin="100,0,0,0"/>
+
+                            <Label Text="{Binding ClienteEstadoconta}"
+                                   FontFamily="Roboto"
+                                   TextColor="Black"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   Grid.Column="4"
+                                   Margin="140,0,0,0"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+
+</Grid>
 </ContentPage>

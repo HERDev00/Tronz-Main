@@ -7,7 +7,7 @@ using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
 
 namespace Tronzelas.Client.ViewModel.Leiloes;
-[QueryProperty(nameof(LeilaoIdJson), "leilaoIdJson")]
+[QueryProperty(nameof(LeilaoIdJson), "LeilaoIdJson")]
 public class LeiloesViewModel: BindableObject
 {
     HttpClient client;
@@ -128,13 +128,13 @@ public class LeiloesViewModel: BindableObject
     });
 
      public ICommand GotoLeilaoView => new Command<int>(async (int id) =>
-  {
-      if (id > 0)
-      {
-          var leilaoIdJson = JsonSerializer.Serialize(id);
-          await Shell.Current.GoToAsync($"LeilaoView?leilaoIdJson={Uri.EscapeDataString(leilaoIdJson)}");
-      }
-  });
+    {
+      if(id > 0)
+        {
+          var LeilaoIdJson = JsonSerializer.Serialize(id);
+          await Shell.Current.GoToAsync($"LeilaoView?LeilaoIdJson={Uri.EscapeDataString(LeilaoIdJson)}");
+        }
+    });
 
     
 }
