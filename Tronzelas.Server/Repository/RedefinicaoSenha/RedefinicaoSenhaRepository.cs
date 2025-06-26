@@ -29,7 +29,7 @@ public class RedefinicaoSenhaRepository(AppDbContext context) : IRedefinicaoSenh
         var redefinicao = await query.FirstOrDefaultAsync();
         if (redefinicao == null)
         {
-            return "Erro: Código de redefinição de senha inválido ou expirado.";
+            return "Erro: Excedeu o número de tentativas ou o código expirou.";
         }
         bool isValid = CodigoRedefinicao.VerificarCodigo(redefinicaoSenha.CodigoHash, redefinicao.CodigoHash);
         if (isValid)
@@ -50,7 +50,9 @@ public class RedefinicaoSenhaRepository(AppDbContext context) : IRedefinicaoSenh
             redefinicao.ExpiraEm = redefinicao.ExpiraEm.ToUniversalTime();
             redefinicao.Tentativas++;
             _context.Tabelaredefinicaosenha.Update(redefinicao);
-            return "Erro: Código de redefinição de senha inválido.";
+            return await _context.SaveChangesAsync() > 0
+            ? "Erro: Código de redefinição de senha inválido. Tentativas restantes: " +
+            (5 - redefinicao.Tentativas) + ".": "Erro: Não foi possível verificar o código de redefinição de senha.";
         }
     }
     public async Task<string> LimparCodigos()

@@ -31,7 +31,7 @@ IClienteRepository clienteRepository) : IRedefinicaoSenhaService
             ClienteFk = clienteFk,
             CodigoHash = codigoHash,
             CriadoEm = DateTime.UtcNow,
-            ExpiraEm = DateTime.UtcNow.AddMinutes(30), // Código expira em 30 minutos
+            ExpiraEm = DateTime.UtcNow.AddMinutes(15), // Código expira em 15 minutos
             Tentativas = 0,
             FoiUsado = false
         };
@@ -62,9 +62,6 @@ IClienteRepository clienteRepository) : IRedefinicaoSenhaService
     {
         if (redefinicaoSenha == null) return Task.FromResult("Erro: Dados de redefinição de senha inválidos.");
         if (redefinicaoSenha.RedefinicaoClienteFk <= 0) return Task.FromResult("Erro: Cliente inválido.");
-        if (string.IsNullOrEmpty(redefinicaoSenha.RedefinicaoCodigoHash)
-        || redefinicaoSenha.RedefinicaoCodigoHash.Length != 6)
-            return Task.FromResult("Erro: Código de redefinição de senha inválido.");
         var redefinicao = new RedefinicaoSenhaModel
         {
             ClienteFk = redefinicaoSenha.RedefinicaoClienteFk,

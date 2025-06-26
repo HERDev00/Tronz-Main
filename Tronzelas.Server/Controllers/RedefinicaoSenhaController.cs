@@ -12,7 +12,7 @@ namespace Tronzelas.Server.Controllers
         private readonly IRedefinicaoSenhaService _redefinicaoSenhaService = redefinicaoSenhaService;
 
         [HttpPost("/guardar/codigo")]
-        public async Task<IActionResult> GuardarCodigo([FromBody] int clienteFk)
+        public async Task<IActionResult> GuardarCodigo(int clienteFk)
         {
             if (clienteFk <= 0) return BadRequest("Erro: Cliente inválido.");
             var result = await _redefinicaoSenhaService.GuardarCodigo(clienteFk);
