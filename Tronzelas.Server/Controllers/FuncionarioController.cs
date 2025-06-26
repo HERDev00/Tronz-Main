@@ -14,13 +14,9 @@ namespace Tronzelas.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class FuncionarioController (IFuncionarioService service, ISMS isms, IHubContext<LeilaoHub> lance): ControllerBase
+    public class FuncionarioController (IFuncionarioService service): ControllerBase
     {
         private readonly IFuncionarioService _service = service;
-        private readonly IHubContext<LeilaoHub> _lance = lance;
-        private readonly EnviarMensagem sms;
-        private readonly string Storage = URL.Server.Storage;
-
         [HttpPost, Route("/cadastrar/funcionario")]
         public async Task<IActionResult> CadastrarFuncionario(FuncionarioDTO funcionario)
         {
@@ -175,7 +171,7 @@ namespace Tronzelas.Server.Controllers
                     CatalogoTitulo = form["Titulo"]!,
                     CatalogoData = DateTime.Parse(form["Data"]!).ToUniversalTime(),
                     CatalogoDescricao = form["Descricao"]!,
-                    Imagem = form.Files.GetFile("Imagem"),
+                    Imagem = form.Files.GetFile("Imagem")!,
                 };
                
                 // Chamar o serviço para processar o cadastro
@@ -214,7 +210,7 @@ namespace Tronzelas.Server.Controllers
                     CatalogoData = DateTime.Parse(form["Data"]!).ToUniversalTime(),
                     CatalogoDescricao = form["Descricao"]!,
                     CatalogoStatus = form["Status"]!,
-                    Imagem = form.Files.GetFile("Imagem"),
+                    Imagem = form.Files.GetFile("Imagem")!,
                 };
                
                 // Chamar o serviço para processar o cadastro

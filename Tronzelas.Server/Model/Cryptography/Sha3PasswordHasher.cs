@@ -61,7 +61,7 @@ public static class Sha3PasswordHasher
     {
         ValidateInputs(password, iterations);
 
-        byte[] passwordBytes = null;
+        byte[]? passwordBytes = null;
         byte[] salt = new byte[SaltSize];
         byte[] derivedKey = new byte[DerivedKeySize];
         byte[] combinedHash = new byte[TotalHashSize];
@@ -115,8 +115,8 @@ public static class Sha3PasswordHasher
         if (base64Hash == null)
             throw new ArgumentNullException(nameof(base64Hash));
 
-        byte[] passwordBytes = null;
-        byte[] storedHash = null;
+        byte[]? passwordBytes = null;
+        byte[]? storedHash = null;
         byte[] salt = new byte[SaltSize];
         byte[] storedKey = new byte[DerivedKeySize];
         byte[] derivedKey = new byte[DerivedKeySize];

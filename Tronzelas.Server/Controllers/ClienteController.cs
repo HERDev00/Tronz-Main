@@ -4,6 +4,7 @@ using Tronzelas.Client.DTO;
 using Tronzelas.Server.Model;
 using Tronzelas.Server.Model.Sms;
 using Tronzelas.Server.Service.Cliente;
+using Tronzelas.Server.Service.RedefinicaoSenha;
 using Tronzelas.Server.Service.Sms;
 using Tronzelas.Server.URL;
 
@@ -11,12 +12,11 @@ namespace Tronzelas.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ClienteController (IClienteService cliente, ISMS isms): ControllerBase
+    public class ClienteController (IClienteService cliente, IRedefinicaoSenhaService redefinicaoSenha, ISMS isms): ControllerBase
     {
         private readonly IClienteService _cliente = cliente;
+        private readonly IRedefinicaoSenhaService _redefinicaoSenha = redefinicaoSenha;
         private readonly ISMS _isms = isms;
-        private EnviarMensagem sms;
-
         [HttpPost, Route("/criar/conta")]
         public async Task<IActionResult> CadastrarConta()
         {
@@ -85,31 +85,14 @@ namespace Tronzelas.Server.Controllers
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
         }
 
-        [HttpGet, Route("/redefinir/senha/codigo/{busca}/{codigo}")]
-        public async Task<IActionResult> RedefinirSenhaCodigo(string busca, string codigo)
+        [HttpGet, Route("/redefinir/senha/codigo/{busca}")]
+        public async Task<IActionResult> RedefinirSenhaCodigo(string busca)
         {
-            if (busca is null) return BadRequest("Erro: Informe o seu email");
+            if (busca is null) return BadRequest("Erro: Informe o seu email ou seu telefone");
             var cliente = await _cliente.BuscarCliente(busca);
             if (cliente is null) return BadRequest("Erro: Não existe nenhum usuário com esse email");
-
-            var mensagem = new Mensagem
-            {
-                PhoneNumber = cliente.ClienteTelefone,
-                MessageBody = "Seu código de redefinição de senha é: " + codigo + ".\n" +
-                            "Por favor, não compartilhe este código com ninguém."
-            };
-            var sms = new EnviarMensagem
-            {
-                Mensagem = mensagem
-            };
-            var i = await _isms.EnviarSMS(sms);
-
-            var smsresp = new SMSResponse
-            {
-                Sucesso = i.Sucesso,
-                Mensagem = i.Mensagem
-            }; 
-            return !smsresp.Sucesso ? StatusCode(200, cliente.ClienteId) : StatusCode(400);
+            var response = await _redefinicaoSenha.GuardarCodigo(cliente.ClienteId);
+            return response.Contains("Sucesso") ? StatusCode(200, cliente.ClienteId) : StatusCode(400);
         }
         [HttpPut, Route("/redefinir/senha/{busca}/{senha}")]
         public async Task<IActionResult> RedefinirSenha(string busca, string senha)
@@ -126,6 +109,7 @@ namespace Tronzelas.Server.Controllers
         public async Task<IActionResult> EliminarConta(int id)
         {
             var response = await _cliente.EliminarConta(id);
+            if (response is null) return StatusCode(400, "Erro: Cliente não encontrado.");
             return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
 
         }

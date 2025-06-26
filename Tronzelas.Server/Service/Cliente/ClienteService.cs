@@ -8,10 +8,9 @@ using Tronzelas.Server.Service.Sms;
 
 namespace Tronzelas.Server.Service.Cliente;
 
-public class ClienteService(IClienteRepository repository, ISMS isms): IClienteService
+public class ClienteService(IClienteRepository repository): IClienteService
 {
 
-    private readonly ISMS _isms = isms;
     private readonly string Storage = URL.Server.Storage;
     private readonly IClienteRepository _repository = repository;
     
@@ -140,7 +139,7 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
         if (cliente is null) return "Erro: Digite o dados do usuario.";
 
         var c = await _repository.BuscarCliente(new ClienteModel { Id = cliente.ClienteId, Email = cliente.ClienteEmail });
-        // if (c is null) return "Erro: Cliente não encontrado.";
+        if (c is null) return "Erro: Cliente não encontrado.";
         string senhaCriptografada = Sha3PasswordHasher.HashPassword(cliente.ClienteSenha, 600_000);
 
         if (!string.IsNullOrEmpty(cliente.ClienteNome)) c.Nome = cliente.ClienteNome;

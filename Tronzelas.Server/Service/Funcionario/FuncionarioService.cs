@@ -134,6 +134,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         
         var i = await _isms.EnviarSMS(sms);
 
+        if (i is null) return "Erro: Não foi possível enviar a mensagem de boas-vindas";
         var smsresp = new SMSResponse
         {
             Sucesso = i.Sucesso,
