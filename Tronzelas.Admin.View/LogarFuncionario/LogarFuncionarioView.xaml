@@ -57,13 +57,14 @@
             <VerticalStackLayout Grid.Row="0" >
                 
                 
-                <Label Text="" 
+                <Label Text="Email" 
                     FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
+                    HorizontalOptions="Center"
+                     Margin="0,0,250,0"/>
                
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" WidthRequest="318" HeightRequest="45"> 
                     <Entry Text="{Binding Email}"
                         FontSize="16"
                         FontFamily="Roboto"
@@ -78,15 +79,16 @@
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="1">
-                <Label Text="" 
+                <Label Text="Senha" 
                     FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
+                    HorizontalOptions="Center"
+                    Margin="0,0,250,0"/>
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" WidthRequest="318" HeightRequest="45">
                     <Grid>
-                    <Entry Text="{Binding Senha}"
-                        IsPassword="{Binding Show}"  
+                        <Entry Text="{Binding Senha}"
+                        IsPassword="{Binding IsSenhaVisivel}"  
                         FontSize="16"
                         FontFamily="Roboto"
                         TextColor="Black"
@@ -94,12 +96,16 @@
                         Placeholder="Digite sua senha"
                         PlaceholderColor="#6B7280"
                         HeightRequest="70"/>
-                        <Image Source="{Binding ShowPassword}"  HeightRequest="30" HorizontalOptions="End">
-                            <Image.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding MostrarPassCommand}" />
-                            </Image.GestureRecognizers>
-                         </Image>
-                        </Grid>
+
+                        <Image Source="{Binding SenhaVisibilidade}"
+                        HeightRequest="20"
+                        HorizontalOptions="End">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MostrarSenhaCommand}" 
+                                CommandParameter="Senha"/>
+                        </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
                 </Border>
             </VerticalStackLayout>
 

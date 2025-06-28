@@ -98,23 +98,34 @@ public class LogarContaViewModel : BindableObject
 
     });
 
-    public ICommand MostrarPassCommand => new Command(() =>
-   {
-       ShowPassword = ShowPassword == "cego" ? "visivel" : "cego";
-       Show = ShowPassword == "cego" ? true : false;
-   });
-
-    private bool show = true;
-    public bool Show
+    private string senhaVisibilidade = "hide.png";
+    public string SenhaVisibilidade
     {
-        get => show;
+        get => senhaVisibilidade;
         set
         {
-            show = value;
-            OnPropertyChanged(nameof(Show));
+            senhaVisibilidade = value;
+            OnPropertyChanged(nameof(SenhaVisibilidade));
         }
     }
-
+    private string isSenhaVisivel = "True";
+    public string IsSenhaVisivel
+    {
+        get => isSenhaVisivel;
+        set
+        {
+            isSenhaVisivel = value;
+            OnPropertyChanged(nameof(IsSenhaVisivel));
+        }
+    }
+    
+        public ICommand MostrarSenhaCommand => new Command(() =>
+    {
+        SenhaVisibilidade = SenhaVisibilidade == "show.png" ? "hide.png" : "show.png";
+        IsSenhaVisivel = SenhaVisibilidade == "show.png" ? "False" : "True";
+        OnPropertyChanged(nameof(IsSenhaVisivel));
+        OnPropertyChanged(nameof(SenhaVisibilidade));
+    });
 
   
 }
