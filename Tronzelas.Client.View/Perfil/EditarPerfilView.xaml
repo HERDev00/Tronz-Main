@@ -25,8 +25,9 @@
             </Grid> 
             <ScrollView Grid.Row="1">
                 <VerticalStackLayout>
-
-                        <Image Source="{Binding Cliente.ClienteAvatar}"
+                    
+                    <Border StrokeThickness="1" StrokeShape="RoundRectangle 50" HorizontalOptions="Center">
+                        <Image Source="{Binding Imagem}"
                             Grid.Row="1" 
                             Aspect="AspectFit" 
                             HorizontalOptions="Center"
@@ -35,6 +36,7 @@
                                 <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
                             </Image.GestureRecognizers>
                         </Image>
+                    </Border>
                     <VerticalStackLayout  Spacing="10">
 
                         <VerticalStackLayout >

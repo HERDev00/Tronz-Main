@@ -131,6 +131,7 @@ public class RedefinirSenhaViewModel() : BindableObject
         if (response.IsSuccessStatusCode)
         {
             await Shell.Current!.DisplayAlert("Sucesso", "Senha redefinida com sucesso.", "OK");
+            await Shell.Current!.GoToAsync("///StartingPageView/LogarContaView");
         }
         else
         {

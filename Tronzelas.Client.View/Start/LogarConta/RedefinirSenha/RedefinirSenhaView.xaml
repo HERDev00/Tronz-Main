@@ -12,7 +12,7 @@
         <vm:RedefinirSenhaViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, Auto, Auto" Padding="20" RowSpacing="40">
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="20" RowSpacing="40">
          <!-- Linha de Indice 0 -->
         <Image Source="tronz_logo.png" Grid.Row="0" 
              WidthRequest="150"
@@ -27,7 +27,7 @@
                 HorizontalTextAlignment="Center"
                 HorizontalOptions="Center"/>
             <Label Text="Digite a sua nova senha"
-                FontSize="18"
+                FontSize="16"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalTextAlignment="Center"
@@ -42,7 +42,8 @@
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HeightRequest="40"
+                    HorizontalOptions="Fill"> 
                     <Entry Text="{Binding Senha}"
                         IsPassword="True"  
                         FontSize="16"
@@ -62,11 +63,12 @@
 
             <VerticalStackLayout Grid.Row="1">
                 <Label Text="Confirmar Senha" 
-                    FontSize="16"
+                    FontSize="18"
                     FontFamily="Roboto"
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HeightRequest="40"
+                     HorizontalOptions="Fill"> 
                     <Entry Text="{Binding ConfirmarSenha}"
                         IsPassword="True" 
                         FontSize="16"

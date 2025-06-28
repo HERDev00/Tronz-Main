@@ -8,10 +8,9 @@ using Tronzelas.Server.Service.Sms;
 
 namespace Tronzelas.Server.Service.Cliente;
 
-public class ClienteService(IClienteRepository repository, ISMS isms): IClienteService
+public class ClienteService(IClienteRepository repository): IClienteService
 {
 
-    private readonly ISMS _isms = isms;
     private readonly string Storage = URL.Server.Storage;
     private readonly IClienteRepository _repository = repository;
     
@@ -23,11 +22,11 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
         ClienteModel c;
         if (int.TryParse(busca, out int num))
         {
-            c = new ClienteModel() { Id = num, Telefone = busca};
+            c = new ClienteModel() { Id = num};
         }
         else
         {
-            c = new ClienteModel() { Email = busca };
+            c = new ClienteModel() { Email = busca, Telefone = busca };
         }
         var client = await _repository.BuscarCliente(c);
         if (client is null) return null;
@@ -66,7 +65,7 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
         var client = await _repository.BuscarCliente(new ClienteModel() { Email = cliente.ClienteEmail });
         if (client != null) return "Erro: Email já cadastrado.";
 
-       string senhaCriptografada = Sha3PasswordHasher.HashPassword(cliente.ClienteSenha, 600_000);
+       string senhaCriptografada = Sha3PasswordHasher.HashearSenha(cliente.ClienteSenha);
 
         var c = new ClienteModel
         {
@@ -140,14 +139,19 @@ public class ClienteService(IClienteRepository repository, ISMS isms): IClienteS
         if (cliente is null) return "Erro: Digite o dados do usuario.";
 
         var c = await _repository.BuscarCliente(new ClienteModel { Id = cliente.ClienteId, Email = cliente.ClienteEmail });
-        // if (c is null) return "Erro: Cliente não encontrado.";
-        string senhaCriptografada = Sha3PasswordHasher.HashPassword(cliente.ClienteSenha, 600_000);
-
+        if (c is null) return "Erro: Cliente não encontrado.";
+        
         if (!string.IsNullOrEmpty(cliente.ClienteNome)) c.Nome = cliente.ClienteNome;
         if (!string.IsNullOrEmpty(cliente.ClienteEmail)) c.Email = cliente.ClienteEmail;
         if (!string.IsNullOrEmpty(cliente.ClienteTelefone)) c.Telefone = cliente.ClienteTelefone;
         if (cliente.ClienteAvatar is not null) c.Avatar = cliente.ClienteAvatar;
-        if (!string.IsNullOrEmpty(cliente.ClienteSenha)) c.Senha = senhaCriptografada;
+        if (!string.IsNullOrEmpty(cliente.ClienteSenha))
+        {
+            // bool isTrue = Sha3PasswordHasher.VerificarSenha(cliente.ClienteSenha, c.Senha);
+            // if (isTrue) return "Erro: Esta senha é igual a sua senha anterior";
+            string senhaCriptografada = Sha3PasswordHasher.HashearSenha(cliente.ClienteSenha);
+            c.Senha = senhaCriptografada;
+        }    
         if (!string.IsNullOrEmpty(cliente.ClienteBI)) c.BI = cliente.ClienteBI;
         if (!string.IsNullOrEmpty(cliente.ClientePais)) c.Pais = cliente.ClientePais;
         if (!string.IsNullOrEmpty(cliente.ClienteEstadoconta)) c.Estadoconta = cliente.ClienteEstadoconta;

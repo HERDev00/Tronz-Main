@@ -40,7 +40,22 @@ public class HomeViewModel: BindableObject
             OnPropertyChanged(nameof(Catalogos));
         }
     }
-
+    private List<string> _catalogosFiltroCor = new List<string>
+    {
+        "#0000A4",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF"
+    };
+    public List<string> CatalogosFiltroCor
+    {
+        get => _catalogosFiltroCor;
+        set
+        {
+            _catalogosFiltroCor = value;
+            OnPropertyChanged(nameof(CatalogosFiltroCor));
+        }
+    }
     private string search = String.Empty;
     public string Search
     {
@@ -69,28 +84,61 @@ public class HomeViewModel: BindableObject
 
      private async Task Listar()
     {
-        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos";
+        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos/mobile";
         var Response = await client.GetAsync(url);
         if (Response.IsSuccessStatusCode)
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options) ?? [];
+                Catalogos = new ObservableCollection<CatalogoDTO>(
+                    result.OrderBy(c =>
+                        c.CatalogoStatus == "a decorrer" ? 0 :
+                        c.CatalogoStatus == "agendado" ? 1 :
+                        c.CatalogoStatus == "encerrado" ? 2 : 3
+                    ).ThenBy(c => c.CatalogoId)
+                );
             }
         }
     }
+    public ICommand FiltrarCatalogosCommand => new Command<string>(async (string status) =>
+    {
+        if (status == "todos")
+        {
+            await Listar();
+            CatalogosFiltroCor = new List<string> { "#0000A4", "#FFFFFF", "#FFFFFF", "#FFFFFF" };
+            return;
+        }
+        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos/mobile";
+        var Response = await client.GetAsync(url);
+        if (Response.IsSuccessStatusCode)
+        {
+            using (var responseStream = await Response.Content.ReadAsStreamAsync())
+            {
+                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options) ?? [];
+                Catalogos = new ObservableCollection<CatalogoDTO>(result.Where(c => c.CatalogoStatus == status));
+                CatalogosFiltroCor = new List<string>
+                {
+                    status == "todos" ? "#0000A4" : "#FFFFFF",
+                    status == "a decorrer" ? "#0000A4" : "#FFFFFF",
+                    status == "agendado" ? "#0000A4" : "#FFFFFF",
+                    status == "encerrado" ? "#0000A4" : "#FFFFFF"
+                };
+            }
+        }
+    });
 
     
      public ICommand PesquisarCatalogosCommand => new Command(async () =>
-    {
-        IsLoading = true;
-        await Pesquisar();
-        if (string.IsNullOrEmpty(Search))
-        {
-            await Listar();
-        }
-        IsLoading = false;
-    });
+   {
+       IsLoading = true;
+       await Pesquisar();
+       if (string.IsNullOrEmpty(Search))
+       {
+           await Listar();
+       }
+       IsLoading = false;
+   });
 
      private async Task Pesquisar()
     {

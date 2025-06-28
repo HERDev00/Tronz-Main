@@ -1,32 +1,16 @@
 using System;
+using System.Text.Json;
 using System.Windows.Input;
 using Tronzelas.Client.ViewModel.Base;
 
 namespace Tronzelas.Client.ViewModel.Start.LogarConta.RedefinirSenha;
+
 [QueryProperty(nameof(Busca), "Busca")]
-public class CodigoVerificacaoViewModel () : BindableObject
+public class CodigoVerificacaoViewModel() : BindableObject
 {
-    private int _attempts;
-    public int Attempts
-    {
-        get => _attempts;
-        set
-        {
-            _attempts = value;
-            OnPropertyChanged(nameof(Attempts));
-        }
-    }
-    private string codigo = string.Empty;
-    public string Codigo
-    {
-        get => codigo;
-        set
-        {
-            codigo = value;
-            OnPropertyChanged(nameof(Codigo));
-        }
-    }
-     private bool isLoading { get; set; } = false;
+    HttpClient client = new();
+    JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
+    private bool isLoading { get; set; } = false;
     public bool IsLoading
     {
         get => isLoading;
@@ -37,7 +21,6 @@ public class CodigoVerificacaoViewModel () : BindableObject
         }
     }
     private string busca = string.Empty;
-
     public string Busca
     {
         get => busca;
@@ -49,33 +32,78 @@ public class CodigoVerificacaoViewModel () : BindableObject
 
     }
 
-     public ICommand VerifyResetCodeCommand => new Command(async () =>
-{
-    if (string.IsNullOrEmpty(Codigo))
+    private string codigo = string.Empty;
+    public string Codigo
     {
-        await Shell.Current.DisplayAlert("Erro", "Por favor, insira o código de redefinição.", "Ok");
-        return;
+        get => codigo;
+        set
+        {
+            codigo = value;
+            OnPropertyChanged(nameof(Codigo));
+        }
     }
-    IsLoading = true;
-    bool isValid = await VerifyWithLimitAsync(await SecureStorage.GetAsync("userId") ?? string.Empty, Codigo);
-    IsLoading = false;
+    public ICommand VerificarCodigoCommand => new Command(async () =>
+    {
+        IsLoading = true;
+        await VerificarCodigo();
+        IsLoading = false;
+    });
+    public async Task VerificarCodigo()
+    {
+        string? userId = await SecureStorage.GetAsync("UserId");
+        if (string.IsNullOrEmpty(Codigo))
+        {
+            await Shell.Current.DisplayAlert("Erro", "Por favor, insira o código de verificação.", "Ok");
+            return;
+        }
+        // Implementar a lógica de verificação do código aqui
+        var url = $"{UrlPath.BaseUrlPath}/verificar/codigo/{userId}/{Codigo}";
+        var response = await client.GetAsync(url);
+        if (response.IsSuccessStatusCode)
+        {
+            await SecureStorage.SetAsync("userId", userId!.ToString());
+            await Shell.Current.DisplayAlert("Sucesso", "Código de verificação válido!", "Ok");
+            await Shell.Current.GoToAsync($"RedefinirSenhaView?Busca={Busca}");
+        }
+        else
+        {
+            string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+            await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
+        }
+    }
+    public ICommand EnviarCodigoRedefinicaoCommand => new Command(async () =>
+    {
+        IsLoading = true;
+        await EnviarCodigoRedefinicao();
+        await Shell.Current.GoToAsync($"CodigoVerificacaoView?Busca={Busca}");
+        IsLoading = false;
+    });
+    public async Task EnviarCodigoRedefinicao()
+    {
+        // Send via SMS (implement your SMS service)
+        var url = $"{UrlPath.BaseUrlPath}/redefinir/senha/codigo/{Busca}";
+        var response = await client.GetAsync(url);
+        if (response.IsSuccessStatusCode)
+        {
+            using var responseStream = await response.Content.ReadAsStreamAsync();
+            int id = await JsonSerializer.DeserializeAsync<int>(responseStream, options);
+            if (id < 1)
+            {
+                await Shell.Current.DisplayAlert("Erro", "Usuário não encontrado.", "Ok");
+                return;
+            }
+            await Shell.Current.DisplayAlert("Sucesso", "Código de redefinição foi reenviado com sucesso!", "Ok");
+            await Shell.Current.GoToAsync($"CodigoVerificacaoView?Busca={Busca}");
+        }
+        else
+        {
+            await Shell.Current.DisplayAlert("Erro", "Falha ao enviar o código de redefinição.", "Ok");
+        }
+    }
 
-    if (isValid)
+    public ICommand BackCommand => new Command(async () =>
     {
-        await Shell.Current.GoToAsync($"RedefinirSenhaView?Busca={Busca}");
-    }
-    else
-    {
-        await Shell.Current.DisplayAlert("Erro", "Código inválido ou expirado. Tente novamente.", "Ok");
-    }
-});
-    public async Task<bool> VerifyWithLimitAsync(string userId, string code)
-    {
-        if (Attempts >= 5) return false;
-
-        bool valid = await SecureResetCodeManager.VerifyResetCodeAsync(userId, code);
-        if (!valid) Attempts++;
-
-        return valid;
-    }
+        await Shell.Current.GoToAsync("..");
+    });
+   
 }

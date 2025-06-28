@@ -12,6 +12,7 @@ public class LanceRepository (AppDbContext context) : ILanceRepository
     public async Task<string> FazerLance(LanceModel lance)
     {
         var leilao = await _context.Tabelaleilao.FirstOrDefaultAsync(l => l.Id == lance.LeilaoFk);
+        
         var ultimoLance = await _context.Tabelalance.Where(l => l.LeilaoFk == lance.LeilaoFk)
         .OrderByDescending(l => l.Id).FirstOrDefaultAsync();
 
@@ -23,12 +24,15 @@ public class LanceRepository (AppDbContext context) : ILanceRepository
         {
             leilao.Lanceactual = lance.Valor;
         }
-        else if (leilao.Lanceactual >= lance.Valor)
+        else if (leilao != null && leilao.Lanceactual >= lance.Valor)
         {
             return "Erro: O lance deve ser maior que o lance anterior.";
         }
-        
-        _context.Tabelaleilao.Update(leilao);
+        if (leilao == null)
+        {
+            return "Erro: Leilão não encontrado.";
+        }
+        _ = _context.Tabelaleilao.Update(leilao);
         await _context.Tabelalance.AddAsync(lance);
         return await _context.SaveChangesAsync() > 0 ? "Sucesso: Lance cadastrado com sucesso" : 
         "Erro: Não foi possível cadastrar este lance";

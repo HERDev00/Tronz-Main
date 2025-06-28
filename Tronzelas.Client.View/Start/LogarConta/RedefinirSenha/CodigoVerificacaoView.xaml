@@ -10,7 +10,7 @@
     <ContentPage.BindingContext>
         <vm:CodigoVerificacaoViewModel/>
     </ContentPage.BindingContext>
-    <Grid RowDefinitions="Auto, Auto, Auto" Padding="20" RowSpacing="40">
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="20" RowSpacing="40">
          <!-- Linha de Indice 0 -->
         <Image Source="tronz_logo.png" Grid.Row="0" 
              WidthRequest="150"
@@ -25,21 +25,23 @@
                 HorizontalTextAlignment="Center"
                 HorizontalOptions="Center"/>
             <Label Text="Digite o código de verificação enviado para o seu número de telefone!"
-                FontSize="18"
+                FontSize="16"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalTextAlignment="Center"
                 HorizontalOptions="Center"/>
 
         </VerticalStackLayout>
-        <Grid RowDefinitions="Auto, Auto" Padding="0, 20, 0, 0">
+        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10" Padding="0, 20, 0, 0" Grid.Row="2">
                 <Label Text="Codigo de Verificação"
-                    FontSize="16"
-                    FontFamily="RobotoBold"
-                    TextColor="Black"
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
                     VerticalOptions="Center"/>
             <!-- Campo de Email -->
-            <Border Padding="24, -15" Grid.Row="1" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill">
+            <VerticalStackLayout  Grid.Row="1">
+                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" 
+                    HeightRequest="40">
                 <Entry Text="{Binding Codigo}"
                     FontSize="16"
                     FontFamily="Roboto"
@@ -51,12 +53,23 @@
                     PlaceholderColor="#6B7280"
                     HeightRequest="65"/>
             </Border>
+            <Button Text="Reenviar o Código"
+                    FontSize="14"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    HorizontalOptions="End"
+                    HeightRequest="35"
+                    Padding="5"
+                    Grid.Row="2"
+                    BackgroundColor="Transparent"
+                    Command="{Binding EnviarCodigoRedefinicaoCommand}"/>
+            </VerticalStackLayout>
             
         </Grid>
         <!-- Linha de Indice 2-->
              <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20"  
-               HeightRequest="49" WidthRequest="274" Grid.Row="2">   
-                <Button Text="Verificar" Command="{Binding VerifyResetCodeCommand}" 
+               HeightRequest="49" WidthRequest="274" Grid.Row="3" >   
+                <Button Text="Verificar" Command="{Binding VerificarCodigoCommand}" 
                     BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
                     HeightRequest="50" WidthRequest="276"/>
             </Border> 

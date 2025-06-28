@@ -20,6 +20,8 @@ using Tronzelas.Server.Service.Notificacao;
 using Tronzelas.Server.Service.Sms;
 using Microsoft.AspNetCore.SignalR;
 using Tronzelas.Server.Model.Hubs;
+using Tronzelas.Server.Repository.RedefinicaoSenha;
+using Tronzelas.Server.Service.RedefinicaoSenha;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -47,6 +49,7 @@ builder.Services.AddTransient<IFotoRepository, FotoRepository>();
 builder.Services.AddTransient<ILeilaoRepository, LeilaoRepository>();
 builder.Services.AddTransient<ILanceRepository, LanceRepository>();
 builder.Services.AddTransient<IClienteRepository, ClienteRepository>();
+builder.Services.AddTransient<IRedefinicaoSenhaRepository, RedefinicaoSenhaRepository>();
 
 builder.Services.AddTransient<IFuncionarioService, FuncionarioService>(); 
 builder.Services.AddTransient<IClienteService, ClienteService>();
@@ -58,6 +61,7 @@ builder.Services.AddTransient<ILeilaoService, LeilaoService>();
 builder.Services.AddTransient<ILanceService, LanceService>();
 builder.Services.AddTransient<IClienteService, ClienteService>();
 builder.Services.AddTransient<ISMS, SMSService>();
+builder.Services.AddTransient<IRedefinicaoSenhaService, RedefinicaoSenhaService>();
 
 var app = builder.Build();
 

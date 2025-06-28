@@ -8,7 +8,7 @@ public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
-        
+
     }
     public required DbSet<FuncionarioModel> Tabelafuncionario { get; set; }
     public required DbSet<ClienteModel> Tabelacliente { get; set; }
@@ -18,4 +18,5 @@ public class AppDbContext : DbContext
     public required DbSet<FotoModel> Tabelafoto { get; set; }
     public required DbSet<LeilaoModel> Tabelaleilao { get; set; }
     public required DbSet<LanceModel> Tabelalance { get; set; }
+    public required DbSet<RedefinicaoSenhaModel> Tabelaredefinicaosenha { get; set; }
 }

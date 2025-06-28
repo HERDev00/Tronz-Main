@@ -107,7 +107,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         if(string.IsNullOrEmpty(funcionario.FuncionarioSenha)) return "Erro: Informe senha do funcionario";
         if(funcionario.FuncionarioAvatar is null) return "Erro: indica a imagem do funcionario";
         
-        string senhaCriptografada = Sha3PasswordHasher.HashPassword(funcionario.FuncionarioSenha, 600_000);
+        string senhaCriptografada = Sha3PasswordHasher.HashearSenha(funcionario.FuncionarioSenha);
         var f = new FuncionarioModel()
         {
         
@@ -134,6 +134,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         
         var i = await _isms.EnviarSMS(sms);
 
+        if (i is null) return "Erro: Não foi possível enviar a mensagem de boas-vindas";
         var smsresp = new SMSResponse
         {
             Sucesso = i.Sucesso,
@@ -162,7 +163,7 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
 
         var func = await _repository.BuscarFuncionario(new FuncionarioModel { Id = funcionario.FuncionarioId});
         if (func == null) return "Erro: Funcionario não encontrado";
-        string senhaCriptografada = Sha3PasswordHasher.HashPassword(funcionario.FuncionarioSenha, 600_000);
+        string senhaCriptografada = Sha3PasswordHasher.HashearSenha(funcionario.FuncionarioSenha);
 
         if (!string.IsNullOrEmpty(funcionario.FuncionarioNome)) func.Nome = funcionario.FuncionarioNome;
         if(!string.IsNullOrEmpty(funcionario.FuncionarioEmail)) func.Email = funcionario.FuncionarioEmail;
