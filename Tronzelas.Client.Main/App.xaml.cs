@@ -10,13 +10,13 @@ public partial class App : Application
 	{
 		InitializeComponent();
 		OnStart();
-		MainPage = new AppShell();
+		
 		
 	}
 	protected async override  void OnStart()
 	{
 		string? emailUsuario = await SecureStorage.Default.GetAsync("emailUsuario");
-		
+		MainPage = new AppShell();
 		if (emailUsuario != null)
 		{
 		 	Load();
@@ -24,6 +24,6 @@ public partial class App : Application
 	}
 	private void Load()
 	{
-	 Shell.Current.GoToAsync($"//{nameof(HomeView)}");
+	 Shell.Current.GoToAsync($"//{nameof(HomeView)}", animate: false);
 	}
 }

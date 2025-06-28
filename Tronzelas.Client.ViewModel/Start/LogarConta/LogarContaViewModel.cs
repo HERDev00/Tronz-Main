@@ -5,7 +5,6 @@ using System.Windows.Input;
 using Microsoft.Maui.Controls;
 using Tronzelas.Client.DTO;
 using Tronzelas.Client.ViewModel.Base;
-
 namespace Tronzelas.Client.ViewModel.Start.LogarConta;
 
 public class LogarContaViewModel() : BindableObject
@@ -118,7 +117,7 @@ public class LogarContaViewModel() : BindableObject
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
                 await SecureStorage.Default.SetAsync("nomeUsuario", cliente.ClienteNome);
                 await SecureStorage.Default.SetAsync("avatarUsuario", cliente.ClienteAvatar);
-                await Shell.Current.GoToAsync("//HomeView");
+                IsLoading = false;
             }
             else
             {

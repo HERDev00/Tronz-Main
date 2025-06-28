@@ -13,48 +13,39 @@ public class EditarPerfilViewModel : BindableObject
 
     readonly HttpClient client = new();
     readonly JsonSerializerOptions options = new() { PropertyNameCaseInsensitive = true };
+    private ClienteDTO usuario = new();
 
-    private string clienteIdJson = string.Empty;
-
-    private ClienteDTO cliente = new();
-
-    public ClienteDTO Cliente
+    public ClienteDTO Usuario
     {
-        get => cliente;
+        get => usuario;
         set
         {
-            cliente = value;
-            OnPropertyChanged(nameof(Cliente));
-        }
-    }
-    public string ClienteIdJson
-    {
-        get => ClienteIdJson;
-        set
-        {
-            clienteIdJson = value;
-            if (!string.IsNullOrEmpty(ClienteIdJson))
-            {
-                Cliente.ClienteId = JsonSerializer.Deserialize<int>(clienteIdJson);
-            }
+            usuario = value;
+            OnPropertyChanged(nameof(Usuario));
         }
     }
    
-
+    private string imagem = "fotoadd.png";
+    public string Imagem
+    {
+        get => imagem;
+        set
+        {
+            imagem = value;
+            OnPropertyChanged(nameof(Imagem));
+        }
+    }
     public ICommand SelecionarFotoCommand => new Command(async () =>
    {
        var img = await MediaPicker.PickPhotoAsync();
        if (img is not null)
        {
-           Cliente.ClienteAvatar = img.FullPath;
-           OnPropertyChanged(nameof(Cliente));
+           Usuario.ClienteAvatar = img.FullPath;
+           Imagem = img.FullPath;
+           OnPropertyChanged(nameof(Imagem));
+           OnPropertyChanged(nameof(Usuario));
        }
    });
-
-    public ICommand GobackCommand => new Command(async () =>
-    {
-        await Shell.Current.GoToAsync("..");
-    });
 
     public ICommand GetUsuarioCommand => new Command(async () =>
     {
@@ -71,7 +62,7 @@ public class EditarPerfilViewModel : BindableObject
         int IdUsuario = int.Parse(idUsuario);
         ClienteDTO usuario = new ClienteDTO() { ClienteId = IdUsuario };
 
-        var url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{IdUsuario}";
+        var url = $"{UrlPath.BaseUrlPath}/buscar/usuario/{IdUsuario}";
 
         var response = await client.GetAsync(url);
         if (response.IsSuccessStatusCode)
@@ -90,34 +81,6 @@ public class EditarPerfilViewModel : BindableObject
             }
         }
     }
-
-
-
-    private ClienteDTO usuario = new ClienteDTO();
-    public ClienteDTO Usuario
-    {
-        get => usuario;
-        set
-        {
-            usuario = value;
-            OnPropertyChanged(nameof(Usuario));
-        }
-    }
-    private string usuarioJson = string.Empty;
-    public string UsuarioJson
-    {
-        get => UsuarioJson;
-        set
-        {
-            usuarioJson = value;
-            if (!string.IsNullOrEmpty(usuarioJson))
-            {
-                Usuario = JsonSerializer.Deserialize<ClienteDTO>(usuarioJson) ?? new ClienteDTO();
-
-            }
-        }
-    }
-
     public ICommand EditarCommand => new Command(async () =>
     {
 

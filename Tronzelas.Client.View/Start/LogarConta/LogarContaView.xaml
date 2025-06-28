@@ -81,18 +81,18 @@
                         </Image>
                     </Grid>
                 </Border>
-            </VerticalStackLayout>
-
-            <Label Text="Esqueceu a senha?"
+            <Button Text="Esqueceu a senha?"
                 FontSize="14"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalOptions="End"
-                Grid.Row="2">
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding GotoEsqueciSenhaView}" /> 
-                </Label.GestureRecognizers>
-            </Label>
+                HeightRequest="35"
+                Padding="5"
+                BackgroundColor="Transparent"
+                Command="{Binding GotoEsqueciSenhaView}"
+                Grid.Row="2"/>
+            </VerticalStackLayout>
+
         </Grid>
 
         <!-- Linha de Indice 3 -->

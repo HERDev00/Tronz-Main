@@ -28,33 +28,44 @@
                 HorizontalTextAlignment="Center"
                 HorizontalOptions="Center"/>
             <Label Text="Digite seu email ou número de telefone para encontrarmos a sua conta"
-                FontSize="18"
+                FontSize="16"
                 FontFamily="Roboto"
                 TextColor="#6B7280"
                 HorizontalTextAlignment="Center"
                 HorizontalOptions="Center"/>
-
         </VerticalStackLayout> 
+
         <Grid RowDefinitions="Auto, Auto" Padding="0, 20, 0, 0" Grid.Row="2">
-            <HorizontalStackLayout Spacing="10" HorizontalOptions="Fill">
-                <Label Text="Email"
-                    FontSize="16"
-                    FontFamily="RobotoBold"
-                    TextColor="Black"
-                    VerticalOptions="Center"/>
+            <HorizontalStackLayout Spacing="5" HorizontalOptions="Fill">
+                <Button Text="Email"
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    VerticalOptions="Center"
+                    HeightRequest="35"
+                    Padding="5"
+                    BackgroundColor="Transparent"
+                    Command="{Binding MudarBuscaCommand}"
+                    CommandParameter="Email"/>
                 <Label Text="ou"
-                    FontSize="16"
-                    FontFamily="RobotoBold"
-                    TextColor="Black"
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
                     VerticalOptions="Center"/>
-                <Label Text="Telefone"
-                    FontSize="16"
-                    FontFamily="RobotoBold"
-                    TextColor="Black"
-                    VerticalOptions="Center"/>
+                <Button Text="telefone"
+                    FontSize="18"
+                    FontFamily="Roboto"
+                    TextColor="#6B7280"
+                    VerticalOptions="Center"
+                    BackgroundColor="Transparent"                    
+                    HeightRequest="35"
+                    Padding="5"
+                    Command="{Binding MudarBuscaCommand}"
+                    CommandParameter="telefone"/>
             </HorizontalStackLayout>
             <!-- Campo de Email -->
-            <Border Padding="24, -15" Grid.Row="1" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill">
+            <Border Padding="24, -15" Grid.Row="1" StrokeShape="RoundRectangle 5" HeightRequest="40"
+                HorizontalOptions="Fill" IsVisible="{Binding IsEmailVisivel}">
                 <Entry Text="{Binding Busca}"
                     FontSize="16"
                     FontFamily="Roboto"
@@ -64,12 +75,45 @@
                     PlaceholderColor="#6B7280"
                     HeightRequest="65"/>
             </Border>
+            <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HeightRequest="40"
+                HorizontalOptions="Fill" IsVisible="{Binding IsTelefoneVisivel}" Grid.Row="1">
+                <HorizontalStackLayout Spacing="3" HeightRequest="65">
+
+                <Picker Title="{Binding CodigoSelecionado.CodigoTelefonico}"
+                    BackgroundColor="White"
+                    FontSize="16"
+                    FontFamily="Roboto"
+                    TextColor="Black"
+                    ItemsSource="{Binding Paises}"
+                    SelectedItem="{Binding CodigoSelecionado}"
+                    WidthRequest="40"
+                    HeightRequest="65">
+                    <Picker.ItemDisplayBinding>
+                        <MultiBinding StringFormat="{} {0}   ({1})">  
+                            <Binding Path="CodigoTelefonico" />
+                            <Binding Path="Nome"/>
+                        </MultiBinding>
+                    </Picker.ItemDisplayBinding>
+                    
+                </Picker>
+                <Entry Text="{Binding Busca, StringFormat='{0:000 000 000}'}" 
+                    FontSize="16"
+                    FontFamily="Roboto"
+                    TextColor="Black"
+                    Keyboard="Telephone"
+                    MaxLength="9"
+                    HorizontalOptions="Fill"
+                    Placeholder="Nº de Telefone"
+                    PlaceholderColor="#6B7280"
+                    HeightRequest="65"/>
+                </HorizontalStackLayout>
+            </Border>
             
         </Grid>
         <!-- Linha de Indice 2-->
              <Border Padding="3, -15" StrokeThickness="0" StrokeShape="RoundRectangle 30 1 10 20"  
                HeightRequest="49" WidthRequest="274" Grid.Row="3">   
-                <Button Text="Encontrar Conta" Command="{Binding SendResetCodeCommand}" 
+                <Button Text="Encontrar Conta" Command="{Binding EnviarCodigoRedefinicaoCommand}" 
                     BackgroundColor="#0000AF" FontFamily="Roboto" TextColor="White" FontAttributes="Bold" FontSize="20"
                     HeightRequest="50" WidthRequest="276"/>
             </Border> 

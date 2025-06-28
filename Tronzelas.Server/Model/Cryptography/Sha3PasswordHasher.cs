@@ -57,8 +57,9 @@ public static class Sha3PasswordHasher
     /// <exception cref="ArgumentNullException">Password is null</exception>
     /// <exception cref="ArgumentException">Password exceeds maximum length</exception>
     /// <exception cref="ArgumentOutOfRangeException">Iterations below minimum</exception>
-    public static string HashPassword(string password, int iterations = DefaultIterations)
+    public static string HashearSenha(string password)
     {
+        int iterations = 600_000;
         ValidateInputs(password, iterations);
 
         byte[]? passwordBytes = null;
@@ -109,8 +110,9 @@ public static class Sha3PasswordHasher
     /// <exception cref="ArgumentNullException">Inputs are null</exception>
     /// <exception cref="ArgumentOutOfRangeException">Invalid iteration count</exception>
     /// <exception cref="ArgumentException">Invalid hash format</exception>
-    public static bool VerifyPassword(string password, string base64Hash, int iterations)
+    public static bool VerificarSenha(string password, string base64Hash)
     {
+        int iterations = 600_000;
         ValidateInputs(password, iterations);
         if (base64Hash == null)
             throw new ArgumentNullException(nameof(base64Hash));
