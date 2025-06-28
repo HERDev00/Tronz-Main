@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 
-
 namespace Tronzelas.Client.Main;
 
 public static class MauiProgram
@@ -18,8 +17,7 @@ public static class MauiProgram
 				fonts.AddFont("Roboto-Italic.ttf", "RobotoItalic");
 				fonts.AddFont("Roboto-SemiBold.ttf", "RobotoSemiBold");
 
-			});
-			
+			});			
 
 #if DEBUG
 		builder.Logging.AddDebug();
