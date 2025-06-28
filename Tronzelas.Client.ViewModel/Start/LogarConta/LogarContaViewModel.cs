@@ -117,7 +117,9 @@ public class LogarContaViewModel() : BindableObject
                 await SecureStorage.Default.SetAsync("emailUsuario", Email);
                 await SecureStorage.Default.SetAsync("nomeUsuario", cliente.ClienteNome);
                 await SecureStorage.Default.SetAsync("avatarUsuario", cliente.ClienteAvatar);
+                await Shell.Current.GoToAsync("//HomeView");
                 IsLoading = false;
+
             }
             else
             {
