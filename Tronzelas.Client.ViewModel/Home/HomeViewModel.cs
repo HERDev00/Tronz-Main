@@ -93,7 +93,7 @@ public class HomeViewModel: BindableObject
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options) ?? [];
                 Catalogos = new ObservableCollection<CatalogoDTO>(
                     result.OrderBy(c =>
-                        c.CatalogoStatus == "em leilao" ? 0 :
+                        c.CatalogoStatus == "a decorrer" ? 0 :
                         c.CatalogoStatus == "agendado" ? 1 :
                         c.CatalogoStatus == "encerrado" ? 2 : 3
                     ).ThenBy(c => c.CatalogoId)
@@ -120,7 +120,7 @@ public class HomeViewModel: BindableObject
                 CatalogosFiltroCor = new List<string>
                 {
                     status == "todos" ? "#0000A4" : "#FFFFFF",
-                    status == "em leilao" ? "#0000A4" : "#FFFFFF",
+                    status == "a decorrer" ? "#0000A4" : "#FFFFFF",
                     status == "agendado" ? "#0000A4" : "#FFFFFF",
                     status == "encerrado" ? "#0000A4" : "#FFFFFF"
                 };

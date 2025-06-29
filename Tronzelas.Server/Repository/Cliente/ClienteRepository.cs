@@ -54,7 +54,7 @@ public class ClienteRepository(AppDbContext context) : IClienteRepository
         {
             var query = from client in _context.Tabelacliente
             where client.Id == cliente.Id || client.Email.ToLower() == cliente.Email.ToLower()
-            || client.Nome == cliente.Nome || client.BI == cliente.BI || (client.Telefone == cliente.Telefone)
+            || client.Nome == cliente.Nome || client.BI == cliente.BI || client.Telefone == cliente.Telefone
             select client;
             return await query.FirstOrDefaultAsync();
         }

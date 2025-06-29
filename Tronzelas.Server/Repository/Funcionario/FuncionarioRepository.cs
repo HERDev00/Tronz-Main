@@ -52,7 +52,7 @@ public class FuncionarioRepository (AppDbContext context) : IFuncionarioReposito
         var func = await query.FirstOrDefaultAsync();
         if (func == null)
             return null;
-        bool isValid = Sha3PasswordHasher.VerifyPassword(funcionario.Senha, func.Senha, 600_000);
+        bool isValid = Sha3PasswordHasher.VerificarSenha(funcionario.Senha, func.Senha);
         return isValid ? func : null;
     }
     

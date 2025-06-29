@@ -120,7 +120,7 @@
     </Grid>
     <ActivityIndicator IsRunning="{Binding IsLoading}" 
                        IsVisible="{Binding IsLoading}" 
-                       VerticalOptions="Center" 
+                       VerticalOptions="Center"
                        HorizontalOptions="Center" 
                        Color="#0000AF"/>
    </Grid>

@@ -147,8 +147,8 @@ public class ClienteService(IClienteRepository repository): IClienteService
         if (cliente.Avatar is not null) c.Avatar = cliente.Avatar.FileName;
         if (!string.IsNullOrEmpty(cliente.ClienteSenha))
         {
-            bool isTrue = Sha3PasswordHasher.VerificarSenha(cliente.ClienteSenha, c.Senha);
-            if (isTrue) return "Erro: Esta senha é igual a sua senha anterior";
+            // bool isTrue = Sha3PasswordHasher.VerificarSenha(cliente.ClienteSenha, c.Senha);
+            // if (isTrue) return "Erro: Esta senha é igual a sua senha anterior";
             string senhaCriptografada = Sha3PasswordHasher.HashearSenha(cliente.ClienteSenha);
             c.Senha = senhaCriptografada;
         }    

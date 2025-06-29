@@ -31,7 +31,7 @@
             </HorizontalStackLayout>
     
             <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
-                   HorizontalOptions="End" VerticalOptions="Center"/>
+                   HorizontalOptions="End" VerticalOptions="Center"/>  
         </Grid>
             
    <StackLayout Grid.Row="1" Spacing="0"> 
