@@ -144,7 +144,7 @@ public class ClienteService(IClienteRepository repository): IClienteService
         if (!string.IsNullOrEmpty(cliente.ClienteNome)) c.Nome = cliente.ClienteNome;
         if (!string.IsNullOrEmpty(cliente.ClienteEmail)) c.Email = cliente.ClienteEmail;
         if (!string.IsNullOrEmpty(cliente.ClienteTelefone)) c.Telefone = cliente.ClienteTelefone;
-        if (cliente.ClienteAvatar is not null) c.Avatar = cliente.ClienteAvatar;
+        if (cliente.Avatar is not null) c.Avatar = cliente.Avatar.FileName;
         if (!string.IsNullOrEmpty(cliente.ClienteSenha))
         {
             bool isTrue = Sha3PasswordHasher.VerificarSenha(cliente.ClienteSenha, c.Senha);
@@ -152,12 +152,12 @@ public class ClienteService(IClienteRepository repository): IClienteService
             string senhaCriptografada = Sha3PasswordHasher.HashearSenha(cliente.ClienteSenha);
             c.Senha = senhaCriptografada;
         }    
-        if (!string.IsNullOrEmpty(cliente.ClienteBI)) c.BI = cliente.ClienteBI;
         if (!string.IsNullOrEmpty(cliente.ClientePais)) c.Pais = cliente.ClientePais;
         if (!string.IsNullOrEmpty(cliente.ClienteEstadoconta)) c.Estadoconta = cliente.ClienteEstadoconta;
 
         var response = await _repository.EditarPerfil(c);
-        /*if (response.Contains("Sucesso"))
+        
+        if (response.Contains("Sucesso") && cliente.Avatar is not null)
         {
             string fullpath = Path.Combine(Storage, "Usuario", c.Nome);
 
@@ -165,51 +165,12 @@ public class ClienteService(IClienteRepository repository): IClienteService
             {
                 Directory.CreateDirectory(fullpath);
             }
-            if(cliente.ClienteAvatar is not null)
-            {
-                string caminhoArquivo = Path.Combine(fullpath, cliente.ClienteAvatar.FileName);
+                string caminhoArquivo = Path.Combine(fullpath, cliente.Avatar.FileName);
                 await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
-                await cliente.ClienteAvatar.CopyToAsync(stream);
-
-            }   
-        }*/
-
-        string estado = cliente.ClienteEstadoconta;
-
-        switch (estado)
-        {
-            case "ativada": estado = "A sua conta foi ativada com sucesso"; break;
-            case "banida": estado = "A sua conta foi banida, para mais informações contacte o apoio ao cliente"; break;
-            case "desativa": estado = "A sua conta ainda não foi aprovada!"; break;
-            default: estado = "Não conseguimos identificar o estado da conta!"; break;
+                await cliente.Avatar.CopyToAsync(stream);
         }
-
-        /*  var mensagem = new Mensagem()
-          {
-              PhoneNumber = cliente.ClienteTelefone,
-              MessageBody = estado,
-          };
-
-          var sms = new EnviarMensagem()
-          {
-              Mensagem = mensagem
-          };
-
-         var i = await _isms.EnviarSMS(sms);
-
-          var smsresp = new SMSResponse()
-          {
-              Sucesso = i.Sucesso,
-              Mensagem = i.Mensagem,
-          };
-
-
-
-      return smsresp.Mensagem; */
         if (response.Contains("Sucesso")) return response;
         return response;
-
-
     }
 
     public async Task<string?> EliminarConta(int id)

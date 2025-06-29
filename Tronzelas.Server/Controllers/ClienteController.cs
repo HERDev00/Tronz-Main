@@ -76,13 +76,40 @@ namespace Tronzelas.Server.Controllers
         }
 
         [HttpPut, Route("/editar/perfil")]
-        public async Task<IActionResult> EditarPerfil(ClienteDTO cliente)
+        public async Task<IActionResult> EditarPerfil()
         {
-            if (cliente is null) return BadRequest("Erro: Informe os dados do cliente");
-            if (cliente.ClienteId < 1) return BadRequest("Erro: Informe o id do cliente");
+            try
+            {
+                // Verificar se a requisição possui conteúdo multimídia
+                if (!Request.HasFormContentType)
+                {
+                    return BadRequest("O conteúdo deve ser enviado como multipart/form-data");
+                }
+
+                var form = await Request.ReadFormAsync();
+
+                // Mapear os dados do formulário para o DTO
+                var cliente = new ClienteDTO
+                {
+                    // Dados pessoais
+                    ClienteId = int.Parse(form["Id"]!),
+                    ClienteNome = form["Nome"]!,
+                    ClienteEmail = form["Email"]!,
+                    ClienteTelefone = form["Telefone"]!,
+                    ClienteSenha = form["Senha"]!,
+                    ClientePais = form["Pais"]!,
+                    // Documentos anexados
+                    Avatar = form.Files.GetFile("Avatar"),
+                };
             
             var response = await _cliente.EditarPerfil(cliente);
-            return response.Contains("Sucesso") ? StatusCode(200, response) : StatusCode(400, response);
+           if (response.Contains("Sucesso")) return StatusCode(201, response);
+                return StatusCode(500, response);
+            }
+            catch(System.Exception ex)
+            {
+                return StatusCode(500, $"Ocorreu um erro interno ao processar a solicitação:\n{ex}");
+            }
         }
 
         [HttpGet, Route("/redefinir/senha/codigo/{busca}")]

@@ -1,4 +1,5 @@
 using System;
+using Microsoft.AspNetCore.Http;
 
 namespace Tronzelas.Client.DTO;
 
@@ -16,6 +17,6 @@ public class ClienteDTO
     public string ClienteImgbiback {get; set;} = string.Empty; 
     public string ClienteImgrosto { get; set; } = string.Empty;
     public string ClienteEstadoconta {get; set;} = string.Empty;
-   
+    public IFormFile? Avatar {get; set;}
    
 }
