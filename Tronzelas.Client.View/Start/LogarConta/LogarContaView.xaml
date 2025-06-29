@@ -60,7 +60,7 @@
                     TextColor="#6B7280"
                     HorizontalOptions="Start"/>
                 <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
-                    <Grid>
+                    <Grid ColumnDefinitions="*, Auto">
                         <Entry Text="{Binding Senha}"
                         IsPassword="{Binding IsSenhaVisivel}"  
                         FontSize="16"
@@ -72,7 +72,7 @@
                         HeightRequest="65"/>
 
                         <Image Source="{Binding SenhaVisibilidade}"
-                        HeightRequest="20"
+                        HeightRequest="20" Grid.Column="1"
                         HorizontalOptions="End">
                         <Image.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding MostrarSenhaCommand}" 

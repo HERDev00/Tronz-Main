@@ -12,22 +12,14 @@
         <vm:LogarContaViewModel/>
     </ContentPage.BindingContext>
     
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*">
 
         <!-- LADO ESQUERDO -->
        <Grid Grid.Column="0">
     <Image Source="reuniao.png"
            Aspect="AspectFill"
-           HorizontalOptions="FillAndExpand"
-           VerticalOptions="FillAndExpand" />
+           HorizontalOptions="Fill"
+           VerticalOptions="Fill" />
 
        <Label Text="Bem-vindo de volta, funcionário"
        FontSize="30"
@@ -73,13 +65,12 @@
                 <Grid Grid.Row="2" RowDefinitions="Auto, Auto, Auto" RowSpacing="20">
 
                     <!-- Email -->
-                    <VerticalStackLayout Grid.Row="0">
+                    <VerticalStackLayout Grid.Row="0" HorizontalOptions="Center">
                         <Label Text="Email"
                                FontSize="18"
                                FontFamily="Roboto"
                                TextColor="#6B7280"
-                               HorizontalOptions="Start" 
-                               Margin="122,0,0,0"/>
+                               HorizontalOptions="Start" />
                         <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" WidthRequest="318" HeightRequest="45">
                             <Entry Text="{Binding Email}"
                                    FontSize="16"
@@ -88,20 +79,20 @@
                                    HorizontalOptions="Start"
                                    Placeholder="Digite seu email"
                                    PlaceholderColor="#6B7280"
+                                   IsSpellCheckEnabled="False"
                                    HeightRequest="70" />
                         </Border>
                     </VerticalStackLayout>
 
                     <!-- Senha -->
-                    <VerticalStackLayout Grid.Row="1">
+                    <VerticalStackLayout Grid.Row="1" HorizontalOptions="Center">
                         <Label Text="Senha"
                                FontSize="18"
                                FontFamily="Roboto"
                                TextColor="#6B7280"
-                               HorizontalOptions="Start" 
-                               Margin="122,0,0,0"/>
+                               HorizontalOptions="Start" />
                         <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" WidthRequest="318" HeightRequest="45">
-                            <Grid>
+                            <Grid ColumnDefinitions="*, Auto">
                                 <Entry Text="{Binding Senha}"
                                        IsPassword="{Binding IsSenhaVisivel}"
                                        FontSize="16"
@@ -113,7 +104,7 @@
                                        HeightRequest="70" />
 
                                 <Image Source="{Binding SenhaVisibilidade}"
-                                       HeightRequest="20"
+                                       HeightRequest="20" Grid.Column="1"
                                        HorizontalOptions="End">
                                     <Image.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding MostrarSenhaCommand}"

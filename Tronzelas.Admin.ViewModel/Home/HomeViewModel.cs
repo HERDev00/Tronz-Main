@@ -92,6 +92,31 @@ public class HomeViewModel : BindableObject
             OnPropertyChanged(nameof(Search));
         }
     }
+    private string isSearchVisible = "True";
+    public string IsSearchVisible
+    {
+        get => isSearchVisible;
+        set
+        {
+            isSearchVisible = value;
+            OnPropertyChanged(nameof(IsSearchVisible));
+        }
+    }
+
+     public ICommand GotoCriarCatalogoCommand => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("CriarCatalogoView");
+    });
+
+     public ICommand GotoCriarLoteCommand => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("CriarLoteView");
+    });
+
+     public ICommand GotoFuncionariosView => new Command(async () =>
+    {
+        await Shell.Current.GoToAsync("FuncionariosView");
+    });
 
     public ICommand ListarCatalogosCommand => new Command(async () =>
     {
@@ -133,7 +158,8 @@ public class HomeViewModel : BindableObject
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
-                Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoTitulo.ToLower().Contains(Search.ToLower())&& c.CatalogoId != 1 ));
+                Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoTitulo.ToLower().Contains(Search.ToLower()) && c.CatalogoId != 1));
+                IsSearchVisible = "False";
             }
         }
     }

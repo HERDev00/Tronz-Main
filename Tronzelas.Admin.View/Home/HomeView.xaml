@@ -23,12 +23,12 @@
      <ScrollView>
     <Grid RowDefinitions="Auto, auto, 320, auto, 30, auto" RowSpacing="10" BackgroundColor="#f8fafc">
         <Grid BackgroundColor="#f3f4f6" Padding="10">
-            <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" Margin="15, 0">
+            <HorizontalStackLayout Grid.Row="1" Spacing="20" VerticalOptions="Center" Margin="15, 0">
             <Button Text="Criar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding GotoCriarCatalogo}"
                     HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14"/>
-            <Border BackgroundColor="#ffffff" StrokeThickness="0.5" 
-                    StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
-                    HeightRequest="40" WidthRequest="330" HorizontalOptions="Start">
+            <Border BackgroundColor="#ffffff" StrokeThickness="0.5" Padding="-5"
+                    StrokeShape="RoundRectangle 10" VerticalOptions="Center" 
+                    HeightRequest="40" HorizontalOptions="Start">
                 <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
                            PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="340"
                            Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
@@ -41,7 +41,7 @@
                    HorizontalOptions="End" VerticalOptions="Center"/>
         </Grid>
         
-        <Grid BackgroundColor="Transparent" RowDefinitions="auto, auto" Padding="10" Margin="0,0,0,0" Grid.Row="2">
+        <Grid BackgroundColor="Transparent" RowDefinitions="auto, auto" Padding="10" Margin="0,0,0,0" Grid.Row="2" IsVisible="{Binding IsSearchVisible}">
             <HorizontalStackLayout Spacing="-40" Padding="25, 0">
                 <Image Source="circle.png" WidthRequest="15" HeightRequest="15"
                        HorizontalOptions="Start" VerticalOptions="Center"/>
