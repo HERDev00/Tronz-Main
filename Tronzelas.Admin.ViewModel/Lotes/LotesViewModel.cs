@@ -39,8 +39,7 @@ public class LotesViewModel: BindableObject
             }
             OnPropertyChanged(nameof(Lote));
             ListarLotesCommand.Execute(null);
-            Lotes = new ObservableCollection<LoteDTO>
-            (LotesResult!.Where(l => l.LoteCatalogoFk == 1 && l.LoteId != Lote.LoteId && l.LoteStatus == true));
+
         }
     }
     private string search = String.Empty;
@@ -96,7 +95,7 @@ public class LotesViewModel: BindableObject
         {
             using var responseStream = await response.Content.ReadAsStreamAsync();
             LotesResult = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options) ?? [];
-            Lotes = new ObservableCollection<LoteDTO>( LotesResult!.Where(l => l.LoteStatus == true && l.LoteId != Lote.LoteId));
+            Lotes = new ObservableCollection<LoteDTO>(LotesResult!.Where(l => l.LoteStatus == true  && l.LoteCatalogoFk == 1));
         }
         url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{Lote.LoteVendedorFk}";
         response = await client.GetAsync(url);

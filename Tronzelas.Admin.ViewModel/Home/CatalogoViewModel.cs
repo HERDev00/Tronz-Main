@@ -256,6 +256,7 @@ public class CatalogoViewModel : BindableObject
         if (Response.IsSuccessStatusCode)
         {
             await Listar();
+            await ListarLotesValidos();
         }
     });
      public ICommand RemoverDoCatalogoCommand => new Command<int>(async id =>
@@ -267,6 +268,7 @@ public class CatalogoViewModel : BindableObject
         if (Response.IsSuccessStatusCode)
         {
             await Listar();
+            await ListarLotesValidos();
         }
     });
     

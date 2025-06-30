@@ -37,7 +37,6 @@ public class LoteViewModel() : BindableObject
             OnPropertyChanged(nameof(Lote));
         }
     }
-
    
     public ICommand GetLoteCommand => new Command(async () =>
     {
@@ -53,6 +52,7 @@ public class LoteViewModel() : BindableObject
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
                 Lote = await JsonSerializer.DeserializeAsync<LoteDTO>(responseStream, options) ?? new LoteDTO();
+                
             }
         }
 
@@ -66,6 +66,12 @@ public class LoteViewModel() : BindableObject
     {
         if(Lote.LoteId > 0)
         {
+            string? id = await SecureStorage.Default.GetAsync("idUsuario") ?? string.Empty;
+            if (int.Parse(id) == Lote.LoteVendedorFk)
+            {
+                await Shell.Current.DisplayAlert("Erro", "Não podes participar deste leilão, este veículo foi submetido por si.", "Ok");
+                return;
+            }
             var LoteIdJson = JsonSerializer.Serialize(Lote.LoteId);
             await Shell.Current.GoToAsync($"LoteView/LeilaoView?LoteIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
