@@ -96,7 +96,7 @@ public class CriarLoteViewModel(): BindableObject
     {
         try
         {
-            
+
             using var formData = new MultipartFormDataContent
             {
                 /* --------------------------------------------------------------------------------------------------- */
@@ -119,9 +119,9 @@ public class CriarLoteViewModel(): BindableObject
             };
             /* --------------------------------------------------------------------------------------------------- */
             // Adicionando as imagens ao formulário de maneira otimizada
-            foreach(var foto in Fotos)
+            foreach (var foto in Fotos)
             {
-            
+
                 if (string.IsNullOrEmpty(foto.FotoPath) || !File.Exists(foto.FotoPath))
                     break; // Ignora se o caminho da foto for inválido ou não existir
 
@@ -129,7 +129,7 @@ public class CriarLoteViewModel(): BindableObject
                 AdicionarArquivoAoFormData(formData, foto.FotoPath, $"Fotos[{Fotos.IndexOf(foto)}]");
 
             }
-        
+
             /* --------------------------------------------------------------------------------------------------- */
             // Enviando os dados para a API
             var response = await client.PostAsync($"{UrlPath.BaseUrlPath}/cadastrar/lote", formData);

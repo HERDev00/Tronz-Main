@@ -1,30 +1,62 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Tronzelas.Client.View.Notificacoes.NotificacoesView"
+		xmlns:ViewModels="clr-namespace:Tronzelas.Client.ViewModel.Home;assembly=Tronzelas.Client.ViewModel"
+			 x:Class="Tronzelas.Client.View.Notificacoes.NotificacoesView"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="True"
              BackgroundColor="#f3f4f6"
              Title="NotificacoesView">
-    <Grid>
-        <Grid RowDefinitions="Auto, Auto, *, Auto">
-       <Grid BackgroundColor="Transparent" Padding="10" Margin="0,0,0,0">
-                <Image Source="tronz_logo.png" WidthRequest="50" HeightRequest="50" 
-                    HorizontalOptions="Start" VerticalOptions="Center" />
-                    <Label Text="Notificações" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
-                        HorizontalOptions="Center" VerticalOptions="Center" />
-                <Image Source="lot.png" WidthRequest="30" HeightRequest="30" 
-                    HorizontalOptions="End" VerticalOptions="Center" >
-                    <Image.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GotoMyLotesView}" />
-                    </Image.GestureRecognizers>
-                    </Image>
-            </Grid> 
-    </Grid>
-    <ActivityIndicator IsRunning="{Binding IsLoading}" 
-            IsVisible="{Binding IsLoading}" 
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" 
-            Color="#0000A4" />
-    </Grid>
+
+             <ContentPage.BindingContext>
+                <ViewModels:NotificacaoViewModel/>
+             </ContentPage.BindingContext>
+    <ContentPage.Content>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="Minhas Notificações"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   HorizontalOptions="Center"/>
+
+            <CollectionView x:Name="NotificacoesCollection"
+                            ItemsSource="{Binding Notificacoes}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="12"
+                               BorderColor="#ccc"
+                               BackgroundColor="#fafafa"
+                               HasShadow="True"
+                               Padding="10"
+                               Margin="5">
+
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Tronzelas"
+                                        FontFamily="Roboto"
+                                       FontAttributes="Bold"
+                                       FontSize="18"
+                                       TextColor="#222"/>
+
+                                <Label Text="{Binding NotificacaoMensagem}"
+                                    FontFamily="Roboto"
+                                       FontSize="14"
+                                       TextColor="#555"/>
+
+                                <Label Text="{Binding NotificacaoData, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                       FontFamily="Roboto"
+                                       FontSize="12"
+                                       TextColor="#999"
+                                       HorizontalOptions="End"/>
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ContentPage.Content>
+    
 </ContentPage>
