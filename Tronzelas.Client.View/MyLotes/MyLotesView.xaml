@@ -102,6 +102,7 @@
             <CollectionView.EmptyView>
                 <Grid Padding="15">
                     <Label Text="Nenhum leilão disponível" 
+                        TextColor="Black"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"/>
                 </Grid>
