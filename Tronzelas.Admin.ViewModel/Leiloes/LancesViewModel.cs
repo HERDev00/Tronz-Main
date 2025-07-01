@@ -106,8 +106,7 @@ public class LancesViewModel : BindableObject
         {
             await GetLeilao();
             await GetLances();
-            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
-        { ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id) });
+            await connection.InvokeAsync("AdicionarAoLeilaoFuncionario", Leilao.LeilaoId.ToString());
         }
         else
         {
@@ -128,12 +127,12 @@ public class LancesViewModel : BindableObject
         await connection.StartAsync();
         connection.On<LanceDTO>("LanceRecebido", (lance) =>
            {
-               Lances.Add(lance);
+               Lances.Insert(0, lance);
                OnPropertyChanged(nameof(Lances));      
            });
         connection.On<ClienteDTO, string>("ClienteEntrou", (cliente, leilaoId) =>
         {
-            if (leilaoId == Leilao.LeilaoLoteFk.ToString())
+            if (leilaoId == Leilao.LeilaoId.ToString())
             {
                 Participantes.Add(cliente);
                 OnPropertyChanged(nameof(Participantes));
@@ -143,7 +142,7 @@ public class LancesViewModel : BindableObject
 
         connection.On<ClienteDTO, string>("ClienteSaiu", (cliente, leilaoId) =>
         {
-            if (leilaoId == Leilao.LeilaoLoteFk.ToString())
+            if (leilaoId == Leilao.LeilaoId.ToString())
             {
                 Participantes.Remove(cliente);
                 OnPropertyChanged(nameof(Participantes));
@@ -151,7 +150,7 @@ public class LancesViewModel : BindableObject
         });
            connection.Closed += async (error) =>
            {
-                await connection.InvokeAsync("RemoverDoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+                await connection.InvokeAsync("RemoverDoLeilao", Leilao.LeilaoId.ToString(), new ClienteDTO
                 {
                     ClienteNome = nome,
                     ClienteAvatar = avatar,

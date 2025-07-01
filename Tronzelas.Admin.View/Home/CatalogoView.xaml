@@ -33,7 +33,7 @@
             <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
                    HorizontalOptions="End" VerticalOptions="Center"/>
         </Grid>
-        <Grid Grid.Row="1" ColumnDefinitions="*, auto" ColumnSpacing="5" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+        <Grid Grid.Row="1" ColumnDefinitions="*, 370" ColumnSpacing="5" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
             <VerticalStackLayout Spacing="10">
 
             <Label Text="Lotes Disponíveis:" 
@@ -43,7 +43,7 @@
                 HorizontalOptions="Start"
                 VerticalOptions="Start"
                 Padding="20, 0"/>
-            <CollectionView Grid.Column="0" 
+            <CollectionView Grid.Column="0" Grid.ColumnSpan="2"
                 ItemsSource="{Binding Lotes}"  
                 SelectionMode="Single" 
                 SelectedItem="{Binding Lote}"

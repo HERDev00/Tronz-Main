@@ -87,19 +87,19 @@ public ICommand LogarCommand => new Command(async () =>
         if (response.IsSuccessStatusCode)
         {
             var jsonInfo = await response.Content.ReadAsStringAsync();
-            var cliente = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
+            var funcionario = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
 
-            if (cliente is null)
+            if (funcionario is null)
             {
                 IsLoading = false;
                 await Shell.Current!.DisplayAlert("Erro", "Não encontramos nenhum usuário com estas credenciais", "Ok");
                 return;
             }
 
-            await SecureStorage.Default.SetAsync("idUsuario", cliente.FuncionarioId.ToString());
+            await SecureStorage.Default.SetAsync("idUsuario", funcionario.FuncionarioId.ToString());
             await SecureStorage.Default.SetAsync("emailUsuario", Email);
-            await SecureStorage.Default.SetAsync("nomeUsuario", cliente.FuncionarioNome);
-            await SecureStorage.Default.SetAsync("avatarUsuario", cliente.FuncionarioAvatar);
+            await SecureStorage.Default.SetAsync("nomeUsuario", funcionario.FuncionarioNome);
+            await SecureStorage.Default.SetAsync("avatarUsuario", funcionario.FuncionarioAvatar);
             await Shell.Current.GoToAsync("//HomeView");
         }
         else

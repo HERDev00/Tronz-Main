@@ -35,8 +35,13 @@ public class LeilaoHub : Hub
         await Clients.Group($"Leilao {leilaoId}").SendAsync("ClienteEntrou", cliente);
         await Groups.AddToGroupAsync(Context.ConnectionId, leilaoId);
     }
+    public async Task AdicionarAoLeilaoFuncionario(string leilaoId)
+    {
+        Console.WriteLine("Um funcionario está a acompanhar o leilão " + leilaoId);
+        await Groups.AddToGroupAsync(Context.ConnectionId, leilaoId);
+    }
 
-    public async Task RemoverDoLeilao(string leilaoId,  ClienteDTO cliente)
+    public async Task RemoverDoLeilao(string leilaoId, ClienteDTO cliente)
     {
         Console.WriteLine(cliente.ClienteNome + " saiu do leilão " + leilaoId);
         await Clients.Group($"Leilao {leilaoId}").SendAsync("ClienteSaiu", cliente);
