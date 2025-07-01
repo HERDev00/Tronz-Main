@@ -26,8 +26,19 @@ public class AgendarViewModel : BindableObject
             OnPropertyChanged(nameof(Catalogo));
         }
     }
+    
+     private NotificacaoDTO notificao = new();
+    public NotificacaoDTO Notificacao
+    {
+        get => notificao;
+        set
+        {
+            notificao = value;
+            OnPropertyChanged(nameof(Notificacao));
+        }
+    }
 
-     private FotoDTO foto = new(){FotoPath = "fotoadd.png"};
+     private FotoDTO foto = new() { FotoPath = "fotoadd.png" };
     public FotoDTO Foto
     {
         get => foto;
@@ -84,17 +95,119 @@ public class AgendarViewModel : BindableObject
             }
         }
     }
+    
+    public ICommand NotificarUsuarioCommand => new Command(async () =>
+    {
+        await NotificarUsuarios();
+    });
+
+    public async Task NotificarUsuarios()
+    {
+        if (Catalogo.CatalogoStatus == "agendado")
+        {
+
+            Notificacao.NotificacaoMensagem = $"Novo Catálogo:{Catalogo.CatalogoTitulo} Agendado";
+            Notificacao.NotificacaoData = DateTime.Now;
+            Notificacao.NotificacaoEmissor = "Administração Tronzelas";
+            Notificacao.NotificacaoFuncionarioFk = 11;
+            Notificacao.NotificacaoClienteFk = 5;
+
+
+            var url = $"{UrlPath.BaseUrlPath}/notificar/usuario";
+            var json = JsonSerializer.Serialize<NotificacaoDTO>(Notificacao, options);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var response = await Admin.PostAsync(url, content);
+            if (response.IsSuccessStatusCode)
+            {
+                await Shell.Current.DisplayAlert("Sucesso", "Notificação enviada com sucesso", "Ok");
+            }
+            else
+            {
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
+            }
+        }
+        else if (Catalogo.CatalogoStatus == "Encerrado")
+        {
+            Notificacao.NotificacaoMensagem = $"O Catálogo:{Catalogo.CatalogoTitulo} foi encerrado ";
+            Notificacao.NotificacaoData = DateTime.Now;
+            Notificacao.NotificacaoEmissor = "Administração Tronzelas";
+            Notificacao.NotificacaoFuncionarioFk = 11;
+            Notificacao.NotificacaoClienteFk = 5;
+
+             var notificar = new NotificacaoDTO
+            {
+                NotificacaoMensagem = Notificacao.NotificacaoMensagem,
+                NotificacaoData = Notificacao.NotificacaoData,
+                NotificacaoEmissor = Notificacao.NotificacaoEmissor,
+                NotificacaoFuncionarioFk = Notificacao.NotificacaoFuncionarioFk,
+                NotificacaoClienteFk = Notificacao.NotificacaoClienteFk
+            };
+
+            var url = $"{UrlPath.BaseUrlPath}/notificar/usuario";
+            var json = JsonSerializer.Serialize<NotificacaoDTO>(notificar, options);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var response = await Admin.PostAsync(url, content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await Shell.Current.DisplayAlert("Sucesso", "Notificação enviada com sucesso", "Ok");
+            }
+            else
+            {
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
+            }
+        }
+        else if (Catalogo.CatalogoStatus == "a decorrer")
+        {
+            Notificacao.NotificacaoMensagem = $"O Catálogo:{Catalogo.CatalogoTitulo} foi iniciado";
+            Notificacao.NotificacaoData = DateTime.Now;
+            Notificacao.NotificacaoEmissor = "Administração Tronzelas";
+            Notificacao.NotificacaoFuncionarioFk = 11;
+            Notificacao.NotificacaoClienteFk = 5;
+
+            var notificar = new NotificacaoDTO
+            {
+                NotificacaoMensagem = Notificacao.NotificacaoMensagem,
+                NotificacaoData = Notificacao.NotificacaoData,
+                NotificacaoEmissor = Notificacao.NotificacaoEmissor,
+                NotificacaoFuncionarioFk = Notificacao.NotificacaoFuncionarioFk,
+                NotificacaoClienteFk = Notificacao.NotificacaoClienteFk
+            };
+
+            var url = $"{UrlPath.BaseUrlPath}/notificar/usuario";
+            var json = JsonSerializer.Serialize<NotificacaoDTO>(notificar, options);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var response = await Admin.PostAsync(url, content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await Shell.Current.DisplayAlert("Sucesso", "Notificação enviada com sucesso", "Ok");
+            }
+            else
+            {
+                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
+            }
+        }
+        else
+        {
+            await Shell.Current.DisplayAlert("Erro", "Status do catálogo inválido para notificação", "Ok");
+        }
+    
+    }
 
      public ICommand AgendarCatalogoCommand => new Command(async () =>
-    {
-        try
-        {
-            
-            if (Catalogo.CatalogoId < 1)
-            await Shell.Current.DisplayAlert("Erro", "catalogo not found", "Ok"); 
-                
-             using var formData = new MultipartFormDataContent
-            {
+  {
+      try
+      {
+
+          if (Catalogo.CatalogoId < 1)
+              await Shell.Current.DisplayAlert("Erro", "catalogo not found", "Ok");
+
+          using var formData = new MultipartFormDataContent
+          {
                  /* --------------------------------------------------------------------------------------------------- */
                  // Adicionando dados pessoais do usuario
                 {new StringContent(Catalogo.CatalogoId.ToString()), "Id"},
@@ -103,39 +216,40 @@ public class AgendarViewModel : BindableObject
                 { new StringContent(Catalogo.CatalogoDescricao), "Descricao" },
                 {new StringContent(Catalogo.CatalogoStatus), "Status"},
 
-            };
+          };
 
-             AdicionarArquivoAoFormData(formData, Catalogo.CatalogoImagem, "Imagem");
+          AdicionarArquivoAoFormData(formData, Catalogo.CatalogoImagem, "Imagem");
 
-                
-                
-            
 
-            var Response = await Admin.PutAsync($"{UrlPath.BaseUrlPath}/editar/catalogo", formData);
-                
-            if (Response.IsSuccessStatusCode)
-            {
-                await Shell.Current.DisplayAlert("Sucesso", "Catalogo agendado com sucesso", "Ok");
-                Catalogo.CatalogoStatus = "Agendado";
-                await Shell.Current.GoToAsync("..");
-                return;
-            }
-            else
-            {
-                string errorMessage = $"Erro: {Response.StatusCode} - {await Response.Content.ReadAsStringAsync()}";
-                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
-            }
-                
-        }
-        catch (Exception ex) when (ex is NullReferenceException || ex is ArgumentException)
-        {
-            await Shell.Current.DisplayAlert("Erro", $"Erro de dados: {ex.Message}", "Ok");
-        }
-        catch (Exception ex)
-        {
-            await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "Ok");
-        }
-    });
+
+
+
+          var Response = await Admin.PutAsync($"{UrlPath.BaseUrlPath}/editar/catalogo", formData);
+
+          if (Response.IsSuccessStatusCode)
+          {
+              await Shell.Current.DisplayAlert("Sucesso", "Catalogo agendado com sucesso", "Ok");
+              Catalogo.CatalogoStatus = "agendado";
+              await  NotificarUsuarios();
+              await Shell.Current.GoToAsync("..");
+              return;
+          }
+          else
+          {
+              string errorMessage = $"Erro: {Response.StatusCode} - {await Response.Content.ReadAsStringAsync()}";
+              await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
+          }
+
+      }
+      catch (Exception ex) when (ex is NullReferenceException || ex is ArgumentException)
+      {
+          await Shell.Current.DisplayAlert("Erro", $"Erro de dados: {ex.Message}", "Ok");
+      }
+      catch (Exception ex)
+      {
+          await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "Ok");
+      }
+  });
     
     private void AdicionarArquivoAoFormData(MultipartFormDataContent formData, string caminho, string nomeCampo)
     {
