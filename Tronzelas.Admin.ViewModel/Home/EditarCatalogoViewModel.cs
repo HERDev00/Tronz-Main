@@ -141,7 +141,7 @@ public class EditarCatalogoViewModel : BindableObject
 
             var url = $"{UrlPath.BaseUrlPath}/notificar/usuario";
             var json = JsonSerializer.Serialize<NotificacaoDTO>(Notificacao, options);
-            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
             var response = await Admin.PostAsync(url, content);
             if (response.IsSuccessStatusCode)
             {
@@ -172,7 +172,7 @@ public class EditarCatalogoViewModel : BindableObject
 
             var url = $"{UrlPath.BaseUrlPath}/notificar/usuario";
             var json = JsonSerializer.Serialize<NotificacaoDTO>(notificar, options);
-            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
             var response = await Admin.PostAsync(url, content);
 
             if (response.IsSuccessStatusCode)
@@ -204,7 +204,7 @@ public class EditarCatalogoViewModel : BindableObject
 
             var url = $"{UrlPath.BaseUrlPath}/notificar/usuario";
             var json = JsonSerializer.Serialize<NotificacaoDTO>(notificar, options);
-            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
             var response = await Admin.PostAsync(url, content);
 
             if (response.IsSuccessStatusCode)

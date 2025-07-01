@@ -53,7 +53,7 @@ public class LeiloesViewModel: BindableObject
         set
         {
             leilao = value;
-            GotoLeilaoView.Execute(Leilao.LeilaoId);
+            GotoLeilaoView.Execute(Leilao.LeilaoLoteFk);
         }
     }
 
@@ -131,8 +131,8 @@ public class LeiloesViewModel: BindableObject
     {
       if(id > 0)
         {
-          var LeilaoIdJson = JsonSerializer.Serialize(id);
-          await Shell.Current.GoToAsync($"LeilaoView?LeilaoIdJson={Uri.EscapeDataString(LeilaoIdJson)}");
+          var LoteIdJson = JsonSerializer.Serialize(id);
+          await Shell.Current.GoToAsync($"LeilaoView?LeilaoIdJson={Uri.EscapeDataString(LoteIdJson)}");
         }
     });
 

@@ -226,7 +226,7 @@ public class CatalogoViewModel : BindableObject
     public ICommand GotoEditarCatalogo => new Command(async () =>
     {
         var CatalogoIdJson = JsonSerializer.Serialize<int>(Catalogo.CatalogoId);
-        await Shell.Current.GoToAsync($"AgendarView?CatalogoIdJson={Uri.EscapeDataString(CatalogoIdJson)}");
+        await Shell.Current.GoToAsync($"EditarCatalogoView?CatalogoIdJson={Uri.EscapeDataString(CatalogoIdJson)}");
     });
     
      private async Task PesquisarLotes()
@@ -276,11 +276,11 @@ public class CatalogoViewModel : BindableObject
     {
         if (Catalogo.CatalogoId > 0)
         {
-            if (Catalogo.CatalogoStatus == "Agendado")
+            if (Catalogo.CatalogoStatus == "agendado")
             {
                 await IniciarLeilao();
             }
-            else if (Catalogo.CatalogoStatus == "Em Leilão")
+            else if (Catalogo.CatalogoStatus == "em andamento")
             {
                 await FecharLeilao();
             }
@@ -300,7 +300,7 @@ public class CatalogoViewModel : BindableObject
         if (Response.IsSuccessStatusCode)
         {
             await Shell.Current.DisplayAlert("Sucesso", "Leilão iniciado com sucesso", "Ok");
-            Catalogo.CatalogoStatus = "Em Leilão";
+            Catalogo.CatalogoStatus = "Em Andamento";
             await Shell.Current.GoToAsync("..");
             return;
         }
