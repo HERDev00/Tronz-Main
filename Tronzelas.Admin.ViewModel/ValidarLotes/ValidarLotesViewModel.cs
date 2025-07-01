@@ -37,7 +37,6 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
                     LoteView = false;
                 }
                 OnPropertyChanged(nameof(Lote));
-                ListarLotesCommand.Execute(null);
             }
         }
         private string search = string.Empty;
@@ -83,9 +82,22 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
 
         public ICommand ListarLotesCommand => new Command(async () => await Listar());
 
+        public ICommand SelectionChangedCommand => new Command<LoteDTO>(async (loteSelecionado) =>
+        {
+            if (loteSelecionado != null)
+            {
+                Lote = loteSelecionado;
+                var url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{Lote.LoteVendedorFk}";
+                var response = await client.GetAsync(url);
+                if (response.IsSuccessStatusCode)
+                {
+                    using var responseStream = await response.Content.ReadAsStreamAsync();
+                    Cliente = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options) ?? new ClienteDTO();
+                }
+            }
+        });
         private async Task Listar()
         {
-           
             var url = $"{UrlPath.BaseUrlPath}/listar/lotes";
             var response = await client.GetAsync(url);
 
@@ -93,7 +105,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
             {
                 using var responseStream = await response.Content.ReadAsStreamAsync();
                 LotesResult = await JsonSerializer.DeserializeAsync<ObservableCollection<LoteDTO>>(responseStream, options) ?? [];
-                Lotes = new ObservableCollection<LoteDTO>( LotesResult!.Where(l => l.LoteStatus == false && l.LoteId != Lote.LoteId));
+                Lotes = new ObservableCollection<LoteDTO>(LotesResult!.Where(l => l.LoteStatus == false));
             }
             url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{Lote.LoteVendedorFk}";
             response = await client.GetAsync(url);
@@ -102,7 +114,7 @@ namespace Tronzelas.Admin.ViewModel.ValidarLotes
                 using var responseStream = await response.Content.ReadAsStreamAsync();
                 Cliente = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options) ?? new ClienteDTO();
             }
-           
+
         }
           public ICommand PesquisarCommand => new Command(async () =>
         {

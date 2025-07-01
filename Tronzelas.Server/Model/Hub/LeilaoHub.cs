@@ -11,11 +11,11 @@ public class LeilaoHub : Hub
         await Clients.All.SendAsync("ReceberNotificacao", mensagem);
     }
 
-    public async Task DarLance(string leilao, LanceDTO lance)
+    public async Task DarLance(string leilaoId, LanceDTO lance)
     {
         lance.Cliente.ClienteAvatar = URL.Server.URL + lance.Cliente.ClienteAvatar;
         Console.WriteLine(lance.Cliente.ClienteNome + ": " + lance.LanceValor + " no leilão " + lance.Leilao.LeilaoId);
-        await Clients.Group(leilao).SendAsync("LanceRecebido", lance);
+        await Clients.All.SendAsync("LanceRecebido" + leilaoId, lance);
     }
 
     public async Task EnviarNotificacaoParaCliente(string clienteId, string mensagem)

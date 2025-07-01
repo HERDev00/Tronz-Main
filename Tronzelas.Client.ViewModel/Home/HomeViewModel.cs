@@ -40,6 +40,16 @@ public class HomeViewModel: BindableObject
             OnPropertyChanged(nameof(Catalogos));
         }
     }
+    private ObservableCollection<CatalogoDTO>? _catalogosFiltro = [];
+    public ObservableCollection<CatalogoDTO>? CatalogosFiltro 
+    {
+        get => _catalogosFiltro ;
+        set
+        {
+            _catalogosFiltro  = value;
+            OnPropertyChanged(nameof(CatalogosFiltro));
+        }
+    }
     private List<string> _catalogosFiltroCor = new List<string>
     {
         "#0000A4",
@@ -108,24 +118,17 @@ public class HomeViewModel: BindableObject
             await Listar();
             CatalogosFiltroCor = new List<string> { "#0000A4", "#FFFFFF", "#FFFFFF", "#FFFFFF" };
             return;
-        }
-        var url = $"{UrlPath.BaseUrlPath}/listar/catalogos/mobile";
-        var Response = await client.GetAsync(url);
-        if (Response.IsSuccessStatusCode)
+        }  
+        CatalogosFiltro = new ObservableCollection<CatalogoDTO>(Catalogos!.Where(c => c.CatalogoStatus == status));
+        CatalogosFiltroCor = new List<string>
         {
-            using (var responseStream = await Response.Content.ReadAsStreamAsync())
-            {
-                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options) ?? [];
-                Catalogos = new ObservableCollection<CatalogoDTO>(result.Where(c => c.CatalogoStatus == status));
-                CatalogosFiltroCor = new List<string>
-                {
-                    status == "todos" ? "#0000A4" : "#FFFFFF",
-                    status == "a decorrer" ? "#0000A4" : "#FFFFFF",
-                    status == "agendado" ? "#0000A4" : "#FFFFFF",
-                    status == "encerrado" ? "#0000A4" : "#FFFFFF"
-                };
-            }
-        }
+            status == "todos" ? "#0000A4" : "#FFFFFF",
+            status == "a decorrer" ? "#0000A4" : "#FFFFFF",
+            status == "agendado" ? "#0000A4" : "#FFFFFF",
+            status == "encerrado" ? "#0000A4" : "#FFFFFF"
+        };
+            
+        
     });
 
     
@@ -149,7 +152,7 @@ public class HomeViewModel: BindableObject
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
-                Catalogos = new ObservableCollection<CatalogoDTO>
+                CatalogosFiltro = new ObservableCollection<CatalogoDTO>
                 (result!.Where(c => c.CatalogoTitulo.ToLower().Contains(Search.ToLower())));
             }
         }

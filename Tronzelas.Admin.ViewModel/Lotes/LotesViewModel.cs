@@ -38,8 +38,6 @@ public class LotesViewModel: BindableObject
                 LoteView = false;
             }
             OnPropertyChanged(nameof(Lote));
-            ListarLotesCommand.Execute(null);
-
         }
     }
     private string search = String.Empty;
@@ -82,7 +80,20 @@ public class LotesViewModel: BindableObject
             OnPropertyChanged(nameof(Lotes));
         }
     }
-
+    public ICommand SelectionChangedCommand => new Command<LoteDTO>(async (loteSelecionado) =>
+    {
+        if (loteSelecionado != null)
+        {
+            Lote = loteSelecionado;
+            var url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{Lote.LoteVendedorFk}";
+            var response = await client.GetAsync(url);
+            if (response.IsSuccessStatusCode)
+            {
+                using var responseStream = await response.Content.ReadAsStreamAsync();
+                Cliente = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options) ?? new ClienteDTO();
+            }
+        }
+    });
     public ICommand ListarLotesCommand => new Command(async () => await Listar());
 
     private async Task Listar()

@@ -80,6 +80,7 @@ public class ClienteService(IClienteRepository repository): IClienteService
             Imgbifront = cliente.Imgbifront.FileName,
             Imgrosto = cliente.Imgrosto.FileName,
             Pais = cliente.ClientePais, 
+            Estadoconta = "ativada"
         };
 
         
