@@ -23,7 +23,7 @@ public class LeilaoViewModel() : BindableObject
             loteIdJson = value;
             if(!string.IsNullOrEmpty(loteIdJson))
             {
-                Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);       
+                Leilao.LeilaoLoteFk = JsonSerializer.Deserialize<int>(loteIdJson);     
             }
         }
     }
