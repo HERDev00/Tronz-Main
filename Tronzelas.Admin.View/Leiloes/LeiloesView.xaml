@@ -57,22 +57,22 @@
                                     <!-- ID do Lote -->
                                     <HorizontalStackLayout>
                                         <Label Text="Lot: "
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/> 
                                         <Label Text="{Binding Lote.LoteId}"
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
                                     </HorizontalStackLayout>
 
                                     <HorizontalStackLayout>
                                         <Label Text="Marca:"
-                                            FontSize="18"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
                                         <Label Text="{Binding Lote.LoteMarca}"
-                                            FontSize="18"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"
                                             Margin="5,0,0,0"/>
@@ -80,11 +80,11 @@
                                     
                                     <HorizontalStackLayout>
                                         <Label Text="Modelo:"
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
                                         <Label Text="{Binding Lote.LoteModelo}"
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"
                                             Margin="5,0,0,0"/>
@@ -93,17 +93,12 @@
 
     
                                         <Label Text="Preço Base: "
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
-                                        <Label Text="{Binding Lote.LotePrecobase}"
-                                            FontSize="16"
-                                            FontFamily="Roboto"
-                                            TextColor="Black"/>
-
-                                        <Label Text="Kz"
-                                            FontSize="16"
+                                        <Label Text="{Binding Lote.LotePrecobase, StringFormat='Kz {0:N2}'}"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
 

@@ -15,7 +15,9 @@
      <Grid RowDefinitions="Auto, auto, 320, auto, 30, auto" RowSpacing="10" BackgroundColor="#f8fafc">
         <Grid BackgroundColor="#f3f4f6" Padding="10">
             <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" Margin="15, 0">
-            <Button Text="Iniciar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding IniciarLeilaoCommand}"
+            <Button Text="Criar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding GotoCriarLoteView}"
+                    HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14" />
+            <Button Text="Iniciar" BackgroundColor="Black" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding IniciarLeilaoCommand}"
                     HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14"/>
             <Button Text="Editar" BackgroundColor="#0000AE" Padding="-5" CornerRadius="10" VerticalOptions="Center" Command="{Binding GotoEditarCatalogo}"
                     HeightRequest="35" WidthRequest="55" HorizontalOptions="Start" TextColor="White" FontFamily="RobotoSemiBold" FontSize="14" />
@@ -33,7 +35,7 @@
             <Image Source="avatar.png" WidthRequest="50" HeightRequest="50" 
                    HorizontalOptions="End" VerticalOptions="Center"/>
         </Grid>
-        <Grid Grid.Row="1" ColumnDefinitions="*, 370" ColumnSpacing="5" Padding="20" RowSpacing="10" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+        <Grid Grid.Row="1" ColumnDefinitions="*, 370" ColumnSpacing="5" Padding="20" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
             <VerticalStackLayout Spacing="10">
 
             <Label Text="Lotes Disponíveis:" 
@@ -53,7 +55,7 @@
             <CollectionView.ItemsLayout>
                 <GridItemsLayout  Orientation="Vertical"
                         VerticalItemSpacing="10"
-                        HorizontalItemSpacing="-5"
+                        HorizontalItemSpacing="0"
                         Span="2"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
@@ -143,7 +145,8 @@
             </VerticalStackLayout>
 
 
-        <Grid Grid.Column="1" RowSpacing="0" RowDefinitions="auto, *" VerticalOptions="Fill" HorizontalOptions="End" WidthRequest="370">
+        <Grid Grid.Column="1" RowSpacing="0" RowDefinitions="auto, *" 
+            VerticalOptions="Fill" HorizontalOptions="End" WidthRequest="370">
             <Label Text="Adicionar ao Catálogo:" 
                 FontSize="20"
                 FontFamily="RobotoBold"
@@ -156,10 +159,11 @@
                 SelectionMode="Single" 
                 SelectedItem="{Binding LoteValido}"
                 ItemsUpdatingScrollMode="KeepItemsInView"
-                HorizontalOptions="Center">
+                HorizontalOptions="Center"
+                VerticalOptions="Fill">
                 <CollectionView.ItemsLayout>
                 <LinearItemsLayout  Orientation="Vertical"  
-                            ItemSpacing="20"/>
+                            ItemSpacing="10"/>
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
@@ -242,19 +246,5 @@
             </CollectionView>
             </Grid>
         </Grid>
-        <Grid Grid.Row="4" Grid.ColumnSpan="3" HorizontalOptions="Fill" VerticalOptions="End" Padding="20, 0">
-                    
-            <Image Source="add.png" 
-                Aspect="AspectFit" 
-                HorizontalOptions="End"
-                HeightRequest="35" WidthRequest="35">
-                <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding GotoCriarLoteView}" />
-                </Image.GestureRecognizers>
-                </Image>
-        </Grid>
-
-
-
     </Grid>
 </ContentPage>

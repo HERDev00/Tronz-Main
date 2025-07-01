@@ -75,13 +75,18 @@
                                  TextColor="Black" WidthRequest="200"
                                  HorizontalOptions="Center"/>
                             
-                            <Grid Grid.Row="3" Margin="5,0">
+                            <HorizontalStackLayout Grid.Row="3" HorizontalOptions="Start"
+                                            VerticalOptions="Start" Spacing="10">
+
                                 <Label Text="{Binding CatalogoData, StringFormat='{0:dd MMM} às {0:HH}h'}"
-                                     TextColor="Gray" WidthRequest="200"
-                                     HorizontalOptions="Start"/>
-                                
-    
-                            </Grid>
+                                    TextColor="Gray" FontFamily="Roboto"
+                                    HorizontalOptions="Start" />
+                                    <!-- Status Label -->
+                                <Label Text="{Binding CatalogoStatus, StringFormat='Estado: {0}'}" 
+                                    FontFamily="Roboto"
+                                    TextColor="Gray"
+                                    HorizontalOptions="Start"/>
+                            </HorizontalStackLayout>
                         </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
@@ -103,7 +108,7 @@
                     HorizontalOptions="Start" VerticalOptions="Center" Padding="50,0"/>
             </HorizontalStackLayout>
             
-            <CollectionView Grid.Row="1" ItemsSource="{Binding Catalogos}" SelectionMode="Single"
+            <CollectionView Grid.Row="1" ItemsSource="{Binding CatalogosInativos}" SelectionMode="Single"
                           SelectedItem="{Binding Catalogo}" ItemsUpdatingScrollMode="KeepItemsInView"
                           VerticalOptions="Fill" WidthRequest="1200" HorizontalOptions="Start">
                 
@@ -131,13 +136,18 @@
                                  TextColor="Black" WidthRequest="200"
                                  HorizontalOptions="Center"/>
                             
-                            <Grid Grid.Row="3" Margin="5,0">
+                            <HorizontalStackLayout Grid.Row="3" HorizontalOptions="Start"
+                                VerticalOptions="Start" Spacing="10">
+
                                 <Label Text="{Binding CatalogoData, StringFormat='{0:dd MMM} às {0:HH}h'}"
-                                     TextColor="Gray" WidthRequest="200"
-                                     HorizontalOptions="Start"/>
-                                
-    
-                            </Grid>
+                                    TextColor="Gray" FontFamily="Roboto"
+                                    HorizontalOptions="Start" />
+                                    <!-- Status Label -->
+                                <Label Text="{Binding CatalogoStatus, StringFormat='Estado: {0}'}" 
+                                    FontFamily="Roboto"
+                                    TextColor="Gray"
+                                    HorizontalOptions="Start"/>
+                            </HorizontalStackLayout>
                         </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>

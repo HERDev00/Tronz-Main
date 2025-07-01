@@ -133,9 +133,10 @@ public class HomeViewModel : BindableObject
             {
                 var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options);
                 Catalogos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoId > 1).OrderBy(c => c.CatalogoId));
-                CatalogosAtivos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoStatus == "ativado" && c.CatalogoId > 1
+                CatalogosAtivos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoStatus == "a decorrer" && c.CatalogoId > 1
                 || c.CatalogoStatus == "agendado" && c.CatalogoId > 1).OrderBy(c => c.CatalogoId));
-                CatalogosInativos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoStatus == "desativado" && c.CatalogoId > 1).OrderBy(c => c.CatalogoId));
+                CatalogosInativos = new ObservableCollection<CatalogoDTO>(result!.Where(c => c.CatalogoStatus == "desativado" && c.CatalogoId > 1 ||
+                c.CatalogoStatus == "encerrado" && c.CatalogoId > 1  ).OrderBy(c => c.CatalogoStatus == "desativado" ? 0 : 1));
                 }
         }
     }
