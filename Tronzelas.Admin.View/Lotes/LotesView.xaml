@@ -11,11 +11,12 @@
     <ContentPage.BindingContext>
         <vm:LotesViewModel/>
     </ContentPage.BindingContext>
-
-    <Grid RowDefinitions="Auto, *" RowSpacing="10" BackgroundColor="#f8fafc">
+    
+    <ScrollView>
+        <Grid RowDefinitions="Auto, *" RowSpacing="10" BackgroundColor="#f8fafc">
       <Grid BackgroundColor="#f3f4f6" Padding="10" Margin="0,0,0,0">
                 <Border  Grid.Row="1" Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" StrokeShape="RoundRectangle 10" 
-                Margin="10" VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
+               VerticalOptions="Center" HeightRequest="40" WidthRequest="395" HorizontalOptions="Start">
                     <SearchBar BackgroundColor="#ffffff" TextColor="Black"  Placeholder="Pesquisar"
                             PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="400"
                             Text="{Binding Search}" SearchCommand="{Binding PesquisarCommand}"
@@ -29,7 +30,7 @@
             </Grid>
 
         <!-- Lista de Lotes -->
-        <Grid ColumnDefinitions="500, *" ColumnSpacing="10" 
+        <Grid ColumnDefinitions="400, *" ColumnSpacing="10" 
               RowSpacing="10" Grid.Row="1" Padding="20">
 
 
@@ -37,17 +38,18 @@
                         ItemsSource="{Binding Lotes}"
                         SelectionMode="Single"
                         SelectedItem="{Binding Lote}"
+                        HorizontalOptions="Start"
                         SelectionChangedCommand="{Binding SelectionChangedCommand}"
                         ItemsUpdatingScrollMode="KeepItemsInView">
 
             <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="20"/>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
             </CollectionView.ItemsLayout>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                        <Grid ColumnDefinitions ="auto, *" ColumnSpacing="10" >
-                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="110" WidthRequest="400" HorizontalOptions="Start"> 
+                        <Grid ColumnSpacing="10" WidthRequest="370">
+                        <Border BackgroundColor="#FFFFFF" StrokeShape="RoundRectangle 10" HeightRequest="100" WidthRequest="370" HorizontalOptions="Start"> 
                             <Grid ColumnDefinitions="150, Auto" ColumnSpacing="0" HorizontalOptions="Fill"> 
                                 
                                 <!-- Imagem do Lote -->
@@ -59,22 +61,22 @@
                                     <!-- ID do Lote -->
                                     <HorizontalStackLayout>
                                         <Label Text="Lot: "
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/> 
                                         <Label Text="{Binding LoteId}"
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
                                     </HorizontalStackLayout>
 
                                     <HorizontalStackLayout>
                                         <Label Text="Marca:" 
-                                            FontSize="18"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
                                         <Label Text="{Binding LoteMarca}" 
-                                            FontSize="18"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"
                                             Margin="5,0,0,0"/>
@@ -82,11 +84,11 @@
                                     
                                     <HorizontalStackLayout>
                                         <Label Text="Modelo:" 
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
                                         <Label Text="{Binding LoteModelo}" 
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"
                                             Margin="5,0,0,0"/>
@@ -95,12 +97,12 @@
 
     
                                         <Label Text="Preço Base: "
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="RobotoBold"
                                             TextColor="Gray"/>
 
                                         <Label Text="{Binding LotePrecobase, StringFormat='Kz {0:N2}'}" 
-                                            FontSize="16"
+                                            FontSize="14"
                                             FontFamily="Roboto"
                                             TextColor="Black"/>
                                     </HorizontalStackLayout>
@@ -111,7 +113,6 @@
                     
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-
             <CollectionView.EmptyView>
                 <Grid Padding="15">
                     <Label Text="Nenhum lote para validar"
@@ -121,7 +122,7 @@
             </CollectionView.EmptyView>
 
         </CollectionView>
-        <ScrollView Grid.Column="1" VerticalScrollBarVisibility="Never">
+        <ScrollView Grid.Column="1" Grid.RowSpan="2" VerticalScrollBarVisibility="Never">
 
          <VerticalStackLayout Padding="20, 0" Spacing="15" Grid.Row="0" IsVisible="{Binding LoteView}"
              HorizontalOptions="Center" VerticalOptions="Fill">
@@ -147,7 +148,7 @@
                        TextColor="Black"/>
                 
                 <Label Text="{Binding Lote.LoteModelo}" 
-                       FontSize="18"
+                       FontSize="14"
                        TextColor="Black"/>
                 
                 <!-- Year and Color -->
@@ -241,9 +242,8 @@
             </VerticalStackLayout>
 
         </ScrollView>
-
-
         </Grid>
 
     </Grid>
+    </ScrollView>
 </ContentPage>

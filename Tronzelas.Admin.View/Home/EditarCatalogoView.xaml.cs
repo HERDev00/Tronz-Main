@@ -2,9 +2,9 @@ using Tronzelas.Admin.ViewModel.Home;
 
 namespace Tronzelas.Admin.View.Home;
 
-public partial class AgendarView : ContentPage
+public partial class EditarCatalogoView : ContentPage
 {
-	public AgendarView()
+	public EditarCatalogoView()
 	{
 		InitializeComponent();
 	}
@@ -12,7 +12,7 @@ public partial class AgendarView : ContentPage
 	protected override void OnAppearing()
 	{
 		base.OnAppearing();
-		var vm = (AgendarViewModel)BindingContext;
+		var vm = (EditarCatalogoViewModel)BindingContext;
 		vm.GetCatalogoCommand.Execute(null);
 	}
 }

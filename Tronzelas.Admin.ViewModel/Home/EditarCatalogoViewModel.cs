@@ -10,7 +10,7 @@ namespace Tronzelas.Admin.ViewModel.Home;
 
 [QueryProperty(nameof(CatalogoIdJson), "CatalogoIdJson")]
 
-public class AgendarViewModel : BindableObject
+public class EditarCatalogoViewModel : BindableObject
 {
 
     HttpClient Admin = new HttpClient();
@@ -49,8 +49,34 @@ public class AgendarViewModel : BindableObject
             OnPropertyChanged(nameof(Foto));
         }
     }
+    private List<string> statusList = new List<string>
+    {
+        "Agendado",
+        "Em Andamento",
+        "Concluído",
+        "Cancelado"
+    };
+    public List<string> StatusList
+    {
+        get => statusList;
+        set
+        {
+            statusList = value;
+            OnPropertyChanged(nameof(StatusList));
+        }
+    }
+    private string status = string.Empty;
+    public string Status
+    {
+        get => status;
+        set
+        {
+            status = value;
+            OnPropertyChanged(nameof(Status));
+        }
+    }
 
-    public ICommand SelecionarFotoCommand => new Command (async () =>
+    public ICommand SelecionarFotoCommand => new Command(async () =>
     {
         var img = await MediaPicker.PickPhotoAsync();
         if (img is not null)
@@ -199,15 +225,30 @@ public class AgendarViewModel : BindableObject
     }
 
      public ICommand AgendarCatalogoCommand => new Command(async () =>
-  {
-      try
-      {
-
-          if (Catalogo.CatalogoId < 1)
-              await Shell.Current.DisplayAlert("Erro", "catalogo not found", "Ok");
-
-          using var formData = new MultipartFormDataContent
-          {
+    {
+        try
+        {
+            switch (Status)
+            {
+                case "Agendado":
+                    Catalogo.CatalogoStatus = "agendado";
+                    break;
+                case "Em Andamento":
+                    Catalogo.CatalogoStatus = "em andamento";
+                    break;
+                case "Encerrado":
+                    Catalogo.CatalogoStatus = "encerrado";
+                    break;
+                default:
+                    Catalogo.CatalogoStatus = "Agendado"; // Default status
+                    break;
+            }
+            
+            if (Catalogo.CatalogoId < 1)
+                await Shell.Current.DisplayAlert("Erro", "catalogo not found", "Ok"); 
+                
+             using var formData = new MultipartFormDataContent
+            {
                  /* --------------------------------------------------------------------------------------------------- */
                  // Adicionando dados pessoais do usuario
                 {new StringContent(Catalogo.CatalogoId.ToString()), "Id"},

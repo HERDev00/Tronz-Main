@@ -326,23 +326,36 @@ public class FuncionarioService(IFuncionarioRepository repository, ISMS isms) : 
         return response;
     }
 
-     public async Task<string> EditarCatalogo(CatalogoDTO catalogo)
+    public async Task<string> EditarCatalogo(CatalogoDTO catalogo)
     {
         if (catalogo.CatalogoId < 1) return "Erro: Informe o id do catalogo";
         if (catalogo is null) return "Informe os dados do catalogo";
 
         var Catalogo = await _repository.BuscarCatalogo(new CatalogoModel { Id = catalogo.CatalogoId });
-        if(Catalogo is null) return "Erro: Este Catalogo não existe no banco";
+        if (Catalogo is null) return "Erro: Este Catalogo não existe no banco";
         Catalogo.Data = Catalogo.Data.ToUniversalTime();
 
         if (!string.IsNullOrEmpty(catalogo.CatalogoTitulo)) Catalogo.Titulo = catalogo.CatalogoTitulo;
         if (!string.IsNullOrEmpty(catalogo.CatalogoDescricao)) Catalogo.Descricao = catalogo.CatalogoDescricao;
-        if (!string.IsNullOrEmpty(catalogo.CatalogoImagem)) Catalogo.Imagem = catalogo.CatalogoImagem;
+        if (catalogo.Imagem is not null) Catalogo.Imagem = catalogo.Imagem.FileName;
         if (!string.IsNullOrEmpty(catalogo.CatalogoStatus)) Catalogo.Status = catalogo.CatalogoStatus;
         if (catalogo.CatalogoData != default) Catalogo.Data = catalogo.CatalogoData.ToUniversalTime();
         if (catalogo.Imagem is not null) Catalogo.Imagem = catalogo.Imagem.FileName;
-        
-        return await _repository.EditarCatalogo(Catalogo);
+
+        var response = await _repository.EditarCatalogo(Catalogo);
+        if (response.Contains("Sucesso") && catalogo.Imagem is not null)
+        {
+            string fullpath = Path.Combine(Storage, "Catalogos", Catalogo.Id.ToString());
+
+            if (!Directory.Exists(fullpath))
+            {
+                Directory.CreateDirectory(fullpath);
+            }
+            string caminhoArquivo = Path.Combine(fullpath, catalogo.Imagem.FileName);
+            await using var stream = new FileStream(caminhoArquivo, FileMode.Create);
+            await catalogo.Imagem.CopyToAsync(stream);       
+        }
+        return response;
     }
 
     public async Task<string> RemoverCatalogo(int id)

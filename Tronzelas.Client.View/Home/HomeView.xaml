@@ -69,7 +69,7 @@
                 <Grid Grid.Row="3" VerticalOptions="Fill">
 
                     <CollectionView  
-                        ItemsSource="{Binding Catalogos}"  
+                        ItemsSource="{Binding CatalogosFiltro}"  
                         SelectionMode="Single"
                         VerticalOptions="Start"
                         SelectedItem="{Binding Catalogo}"

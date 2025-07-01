@@ -37,6 +37,9 @@
 	  <Compile Update="Clientes\ClientesView.xaml.cs">
 	    <DependentUpon>ClientesView.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Home\EditarCatalogoView.xaml.cs">
+	    <DependentUpon>EditarCatalogoView.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 </Project>

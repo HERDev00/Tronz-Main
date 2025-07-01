@@ -61,38 +61,35 @@ public static class Sha3PasswordHasher
     {
         int iterations = 600_000;
         ValidateInputs(password, iterations);
-
         byte[]? passwordBytes = null;
         byte[] salt = new byte[SaltSize];
         byte[] derivedKey = new byte[DerivedKeySize];
         byte[] combinedHash = new byte[TotalHashSize];
-
         try
         {
-            // Convert password to bytes
+            // Converte a senha em bytes
             passwordBytes = Encoding.UTF8.GetBytes(password);
 
-            // Generate cryptographically secure salt
+            // Gera um valor de sal criptograficamente seguro
             RandomNumberGenerator.Fill(salt);
 
-            // Perform key stretching
+            // Realiza o "key stretching" (gera uma chave atravez dos bytes da senha digitada, sal, 
+            // iterações e do tamanho definido)
            derivedKey = Rfc2898DeriveBytes.Pbkdf2(
                 passwordBytes,
                 salt,
                 iterations,
-                HashAlgorithmName.SHA512,  // ✅ Works everywhere
+                HashAlgorithmName.SHA512,  
                 DerivedKeySize
             );
-
-            // Combine salt and derived key
+            // Combina a chave final com o sal, de modo a saber o sal gerado
             Buffer.BlockCopy(salt, 0, combinedHash, 0, SaltSize);
             Buffer.BlockCopy(derivedKey, 0, combinedHash, SaltSize, DerivedKeySize);
-
             return Convert.ToBase64String(combinedHash);
         }
         finally
         {
-            // Securely clear sensitive data
+            // Limpa de forma segura, os dados utilizados
             CryptographicOperations.ZeroMemory(passwordBytes.AsSpan());
             CryptographicOperations.ZeroMemory(salt.AsSpan());
             CryptographicOperations.ZeroMemory(derivedKey.AsSpan());
@@ -100,17 +97,7 @@ public static class Sha3PasswordHasher
         }
     }
 
-    /// <summary>
-    /// Verifies a password against a stored hash with constant-time comparison.
-    /// </summary>
-    /// <param name="password">Password to verify</param>
-    /// <param name="base64Hash">Stored base64 hash (from HashPassword)</param>
-    /// <param name="iterations">Iteration count used during hashing</param>
-    /// <returns>True if password matches, false otherwise</returns>
-    /// <exception cref="ArgumentNullException">Inputs are null</exception>
-    /// <exception cref="ArgumentOutOfRangeException">Invalid iteration count</exception>
-    /// <exception cref="ArgumentException">Invalid hash format</exception>
-    public static bool VerificarSenha(string password, string base64Hash)
+       public static bool VerificarSenha(string password, string base64Hash)
     {
         int iterations = 600_000;
         ValidateInputs(password, iterations);

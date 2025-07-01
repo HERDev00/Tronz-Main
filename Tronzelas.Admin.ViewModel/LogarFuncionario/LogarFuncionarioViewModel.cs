@@ -45,76 +45,107 @@ public class LogarContaViewModel : BindableObject
             OnPropertyChanged(nameof(Senha));
         }
     }
+    private bool isLoading = false;
 
-    public ICommand LogarCommand => new Command(async () =>
+public bool IsLoading
+{
+    get => isLoading;
+    set
     {
-        try
+        isLoading = value;
+        OnPropertyChanged(nameof(IsLoading));
+    }
+}
+
+public ICommand LogarCommand => new Command(async () =>
+{
+    IsLoading = true;
+    try
+    {
+        if (string.IsNullOrEmpty(Email))
         {
-            if (string.IsNullOrEmpty(Email))
-            {
-                await Shell.Current!.DisplayAlert("Erro", "O e-mail é um campo obrigatório", "Ok");
-                return;
-            }
-            else if (string.IsNullOrEmpty(Senha))
-            {
-                await Shell.Current!.DisplayAlert("Erro", "A senha é um campo obrigatório", "Ok");
-                return;
-            }
-            var funcionario = new FuncionarioDTO()
-            {
-                FuncionarioEmail = Email,
-                FuncionarioSenha = Senha
-            };
-
-            var url = $"{UrlPath.BaseUrlPath}/logar/conta/funcionario/{funcionario.FuncionarioEmail}/{funcionario.FuncionarioSenha}";
-            var response = await func.GetAsync(url);
-            if (response.IsSuccessStatusCode)
-            {
-                var jsonInfo = await response.Content.ReadAsStringAsync();
-                var trabalhador = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
-                await Shell.Current!.DisplayAlert("Sucesso", "Logado com sucesso", "Ok");
-
-                await SecureStorage.Default.SetAsync("idFuncionario", trabalhador.FuncionarioId.ToString());
-                await SecureStorage.Default.SetAsync("emailFuncionario", Email);
-                await SecureStorage.Default.SetAsync("nomeFuncionario", trabalhador.FuncionarioNome);
-                await SecureStorage.Default.SetAsync("avatarFuncionario", trabalhador.FuncionarioAvatar);
-                await SecureStorage.Default.SetAsync("adminFuncionario", trabalhador.FuncionarioAdmin.ToString());
-
-                await Shell.Current.GoToAsync("///HomeView");
-
-            }
-            else
-            {
-                string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
-                await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
-
-            }
-
+            IsLoading = false;
+            await Shell.Current!.DisplayAlert("Erro", "O e-mail é um campo obrigatório", "Ok");
+            return;
         }
-        catch (Exception ex)
+        else if (string.IsNullOrEmpty(Senha))
         {
-            await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
+            IsLoading = false;
+            await Shell.Current!.DisplayAlert("Erro", "A senha é um campo obrigatório", "Ok");
+            return;
         }
 
-    });
-
-    public ICommand MostrarPassCommand => new Command(() =>
-   {
-       ShowPassword = ShowPassword == "cego" ? "visivel" : "cego";
-       Show = ShowPassword == "cego" ? true : false;
-   });
-
-    private bool show = true;
-    public bool Show
-    {
-        get => show;
-        set
+        var usuario = new FuncionarioDTO
         {
-            show = value;
-            OnPropertyChanged(nameof(Show));
+            FuncionarioEmail = Email,
+            FuncionarioSenha = Senha
+        };
+
+        var url = $"{UrlPath.BaseUrlPath}/logar/conta/funcionario/{usuario.FuncionarioEmail}/{usuario.FuncionarioSenha}";
+        var response = await func.GetAsync(url);
+
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonInfo = await response.Content.ReadAsStringAsync();
+            var cliente = JsonSerializer.Deserialize<FuncionarioDTO>(jsonInfo, options);
+
+            if (cliente is null)
+            {
+                IsLoading = false;
+                await Shell.Current!.DisplayAlert("Erro", "Não encontramos nenhum usuário com estas credenciais", "Ok");
+                return;
+            }
+
+            await SecureStorage.Default.SetAsync("idUsuario", cliente.FuncionarioId.ToString());
+            await SecureStorage.Default.SetAsync("emailUsuario", Email);
+            await SecureStorage.Default.SetAsync("nomeUsuario", cliente.FuncionarioNome);
+            await SecureStorage.Default.SetAsync("avatarUsuario", cliente.FuncionarioAvatar);
+            await Shell.Current.GoToAsync("//HomeView");
+        }
+        else
+        {
+            IsLoading = false;
+            string errorMessage = $"Erro: {response.StatusCode} - {await response.Content.ReadAsStringAsync()}";
+            await Shell.Current.DisplayAlert("ErroMessage", $": {errorMessage}", "OK");
         }
     }
+    catch (Exception ex)
+    {
+        IsLoading = false;
+        await Shell.Current.DisplayAlert("Erro", $"Erro ao conectar com o servidor: {ex.Message}", "OK");
+    }
+});
 
+   
+
+    private string senhaVisibilidade = "hide.png";
+    public string SenhaVisibilidade
+    {
+        get => senhaVisibilidade;
+        set
+        {
+            senhaVisibilidade = value;
+            OnPropertyChanged(nameof(SenhaVisibilidade));
+        }
+    }
+    private string isSenhaVisivel = "True";
+    public string IsSenhaVisivel
+    {
+        get => isSenhaVisivel;
+        set
+        {
+            isSenhaVisivel = value;
+            OnPropertyChanged(nameof(IsSenhaVisivel));
+        }
+    }
+    
+        public ICommand MostrarSenhaCommand => new Command(() =>
+    {
+        SenhaVisibilidade = SenhaVisibilidade == "show.png" ? "hide.png" : "show.png";
+        IsSenhaVisivel = SenhaVisibilidade == "show.png" ? "False" : "True";
+        OnPropertyChanged(nameof(IsSenhaVisivel));
+        OnPropertyChanged(nameof(SenhaVisibilidade));
+    });
 
   
 }

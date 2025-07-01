@@ -60,24 +60,13 @@ public class EditarPerfilViewModel : BindableObject
             return;
         }
         int IdUsuario = int.Parse(idUsuario);
-        ClienteDTO usuario = new ClienteDTO() { ClienteId = IdUsuario };
-
-        var url = $"{UrlPath.BaseUrlPath}/buscar/usuario/{IdUsuario}";
-
+        var url = $"{UrlPath.BaseUrlPath}/buscar/cliente/{IdUsuario}";
         var response = await client.GetAsync(url);
         if (response.IsSuccessStatusCode)
         {
             using (var responseStream = await response.Content.ReadAsStreamAsync())
             {
-                var deserializedUsuario = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options);
-                if (deserializedUsuario != null)
-                {
-                    Usuario = deserializedUsuario;
-                }
-                else
-                {
-                    await Shell.Current.DisplayAlert("Erro", "Erro ao processar os dados do usuário", "Ok");
-                }
+                Usuario = await JsonSerializer.DeserializeAsync<ClienteDTO>(responseStream, options) ?? new ();
             }
         }
     }
@@ -85,30 +74,7 @@ public class EditarPerfilViewModel : BindableObject
     {
 
         try
-        {
-            if (string.IsNullOrEmpty(Usuario.ClienteEmail))
-            {
-                await Shell.Current!.DisplayAlert("Erro", "Digite o novo e-mail", "Ok");
-                return;
-            }
-            else if (string.IsNullOrEmpty(Usuario.ClienteSenha))
-            {
-                await Shell.Current!.DisplayAlert("Erro", "Digite sua nova senha", "Ok");
-                return;
-            }
-            else if (string.IsNullOrEmpty(Usuario.ClientePais))
-            {
-                await Shell.Current!.DisplayAlert("Erro", "Digite o novo país", "Ok");
-                return;
-            }
-            else if (string.IsNullOrEmpty(Usuario.ClienteNome))
-            {
-                await Shell.Current!.DisplayAlert("Erro", "Digite o novo nome", "Ok");
-            }
-            else if (string.IsNullOrEmpty(Usuario.ClienteTelefone))
-            {
-                await Shell.Current!.DisplayAlert("Erro", "Digite o seu novo telefone", "Ok");
-            }
+        {  
             var usuario = new ClienteDTO
             {
                 ClienteEmail = Usuario.ClienteEmail,

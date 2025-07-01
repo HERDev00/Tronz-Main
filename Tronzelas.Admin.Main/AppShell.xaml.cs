@@ -32,7 +32,7 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(nameof(EditarLoteView), typeof(EditarLoteView));
 		Routing.RegisterRoute(nameof(LancesView), typeof(LancesView));
 		Routing.RegisterRoute(nameof(LeilaoView), typeof(LeilaoView));
-		Routing.RegisterRoute(nameof(AgendarView), typeof(AgendarView));
+		Routing.RegisterRoute(nameof(EditarCatalogoView), typeof(EditarCatalogoView));
 	}
 
 }

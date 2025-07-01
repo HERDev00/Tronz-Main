@@ -12,16 +12,16 @@
     
    <Grid RowDefinitions="Auto, auto, 320, auto, 30, auto" RowSpacing="10" BackgroundColor="#f8fafc">
         <Grid BackgroundColor="#f3f4f6" Padding="10">
-            <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" Margin="15, 0">
+            <HorizontalStackLayout Grid.Row="1" Spacing="5" VerticalOptions="Center" >
             
-            <Border BackgroundColor="#ffffff" StrokeThickness="0.5" 
-                    StrokeShape="RoundRectangle 10" Margin="10" VerticalOptions="Center" 
-                    HeightRequest="40" WidthRequest="330" HorizontalOptions="Start">
-                <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
-                           PlaceholderColor="#6B7280" CancelButtonColor="Black" WidthRequest="300"
-                           Text="{Binding Search}" SearchCommand="{Binding PesquisarCatalogosCommand}"
-                           SearchCommandParameter="{Binding Search}" VerticalOptions="Center"/>
-            </Border>    
+        <Border Padding="-5" BackgroundColor="#ffffff" StrokeThickness="0.5" 
+                StrokeShape="RoundRectangle 10" VerticalOptions="Center" 
+                HeightRequest="40" WidthRequest="350" HorizontalOptions="Start">
+            <SearchBar BackgroundColor="#ffffff" TextColor="Black" Placeholder="Pesquisar"
+                       PlaceholderColor="#6B7280" CancelButtonColor="Black"
+                       Text="{Binding ClientesSearch}" SearchCommand="{Binding PesquisarCommand}"
+                       SearchCommandParameter="{Binding ClientesSearch}" VerticalOptions="Center"/>  
+        </Border>   
             </HorizontalStackLayout>
             <Label Text="Leilões" FontFamily="RobotoBold" FontSize="20" TextColor="Black"
                    HorizontalOptions="Center" VerticalOptions="Center"/>

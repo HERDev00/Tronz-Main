@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tronzelas.Admin.View.Home.EditarCatalogoView"
+             xmlns:vm="clr-namespace:Tronzelas.Admin.ViewModel.Home;assembly=Tronzelas.Admin.ViewModel"
+             Title="EditarCatalogoView"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="#f3f4f6">
+
+    <ContentPage.BindingContext>
+        <vm:EditarCatalogoViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView VerticalScrollBarVisibility="Always" VerticalOptions="FillAndExpand">
+
+        <VerticalStackLayout Spacing="15" Padding="20,10">
+
+            <!-- Cabeçalho -->
+            <VerticalStackLayout>
+                <Grid ColumnDefinitions="40,*,40"
+                      HeightRequest="60"
+                      Padding="15,0"
+                      VerticalOptions="Center"
+                      ColumnSpacing="10">
+
+                    <!-- Botão Voltar (Coluna 0) -->
+                    <Button Grid.Column="0"
+                            Text="←"
+                            BackgroundColor="Transparent"
+                            TextColor="#2d3748"
+                            Command="{Binding VoltarCommand}"
+                            FontSize="16"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Start"/>
+
+                    <!-- Título (Coluna 1) -->
+                    <Label Grid.Column="1"
+                           Text="Editar Catálogo"
+                           FontFamily="RobotoBold"
+                           FontSize="22"
+                           TextColor="#2d3748"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           LineBreakMode="TailTruncation"/>
+
+                    <!-- Avatar (Coluna 2) -->
+                    <Border Grid.Column="2"
+                            Stroke="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            VerticalOptions="Center"
+                            HorizontalOptions="End"
+                            Padding="0">
+                        <Image Source="avatar.png"
+                               Aspect="AspectFill"/>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Foto -->
+            <Border Stroke="#e2e8f0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 1000"
+                    WidthRequest="80"
+                    HeightRequest="80"
+                    HorizontalOptions="Center"
+                    BackgroundColor="#ffffff">
+                <Image Source="{Binding Foto.FotoPath}"
+                       Aspect="AspectFill"
+                       BackgroundColor="#f8fafc">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Formulário -->
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                  RowSpacing="20"
+                  Padding="0,20">
+
+                <!-- Campo Título -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Título do catálogo"
+                           FontSize="14"
+                           FontFamily="RobotoMedium"
+                           TextColor="#4a5568"/>
+
+                    <Border Stroke="#e2e8f0"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15"
+                            BackgroundColor="#ffffff">
+                        <Entry Text="{Binding Catalogo.CatalogoTitulo}"
+                               FontSize="16"
+                               FontFamily="Roboto"
+                               TextColor="#1a202c"
+                               Placeholder="Digite o título"
+                               PlaceholderColor="#a0aec0"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Campo Data -->
+                <VerticalStackLayout Grid.Row="1" Spacing="5">
+                    <Label Text="Data do Catálogo"
+                           FontSize="14"
+                           FontFamily="RobotoMedium"
+                           TextColor="#4a5568"/>
+
+                    <Border Stroke="#e2e8f0"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15"
+                            BackgroundColor="#ffffff">
+                        <DatePicker Date="{Binding Catalogo.CatalogoData}"
+                                    FontSize="16"
+                                    TextColor="#1a202c"
+                                    HorizontalOptions="Fill"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Campo Descrição -->
+                <VerticalStackLayout Grid.Row="2" Spacing="5">
+                    <Label Text="Descrição"
+                           FontSize="14"
+                           FontFamily="RobotoMedium"
+                           TextColor="#4a5568"/>
+
+                    <Border Stroke="#e2e8f0"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15"
+                            BackgroundColor="#ffffff"
+                            HeightRequest="120">
+                        <Editor Text="{Binding Catalogo.CatalogoDescricao}"
+                                FontSize="16"
+                                AutoSize="TextChanges"
+                                TextColor="#1a202c"
+                                Placeholder="Descreva o catálogo..."
+                                PlaceholderColor="#a0aec0"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Campo Status -->
+                <VerticalStackLayout Grid.Row="3" Spacing="5">
+                    <Label Text="Status"
+                           FontSize="14"
+                           FontFamily="RobotoMedium"
+                           TextColor="#4a5568"/>
+
+                    <Border Stroke="#e2e8f0"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15"
+                            BackgroundColor="#ffffff">
+                        <Picker Title="Selecione o status"
+                               FontSize="16"
+                               FontFamily="Roboto"
+                               TextColor="#1a202c"
+                               SelectedItem="{Binding Status}"
+                               ItemsSource="{Binding StatusList}"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Espaçamento extra -->
+            <BoxView HeightRequest="20" Color="Transparent"/>
+
+            <!-- Botão Agendar -->
+            <Button Text="Guardar Catálogo"
+                    Command="{Binding AgendarCatalogoCommand}"
+                    BackgroundColor="#434190"
+                    TextColor="White"
+                    FontFamily="RobotoBold"
+                    FontSize="18"
+                    CornerRadius="10"
+                    HeightRequest="55"
+                    Margin="0,0,0,30"
+                    HorizontalOptions="Fill"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

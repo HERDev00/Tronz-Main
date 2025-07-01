@@ -125,7 +125,7 @@ public class LeilaoViewModel() : BindableObject
             .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
             .Build();
         await connection.StartAsync();
-        connection.On<LanceDTO>("LanceRecebido", (lance) =>
+        connection.On<LanceDTO>("LanceRecebido" + Leilao.LeilaoId.ToString(), (lance) =>
            {
                Lances.Add(lance);
                OnPropertyChanged(nameof(Lances));      

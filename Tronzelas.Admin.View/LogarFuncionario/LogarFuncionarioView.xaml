@@ -12,131 +12,155 @@
         <vm:LogarContaViewModel/>
     </ContentPage.BindingContext>
     
-     <Grid ColumnDefinitions="*,*" RowDefinitions="*" >
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*">
 
-        <!-- LADO ESQUERDO: IMAGEM -->
-        <Image 
-            Source="reuniao.png" 
-            Aspect="AspectFill" 
-            Grid.Column="0" />
-            <Label Text="Bem - Vindo de Volta  funcionário"
-                FontSize="30"
-                FontFamily="RobotoBold"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="White" 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="Center"
-                Margin="0, 300, 0, 0" /> 
+        <!-- LADO ESQUERDO -->
+       <Grid Grid.Column="0">
+    <Image Source="reuniao.png"
+           Aspect="AspectFill"
+           HorizontalOptions="Fill"
+           VerticalOptions="Fill" />
 
+       <Label Text="Bem-vindo de volta, funcionário"
+       FontSize="30"
+       FontFamily="RobotoBold"
+       TextColor="White"
+       HorizontalTextAlignment="Center"
+       VerticalTextAlignment="Center"
+       HorizontalOptions="Center"
+       VerticalOptions="Center"
+       Margin="20"
+       Padding="10">
+    <Label.Shadow>
+        <Shadow Brush="Black"
+                Offset="2,2"
+                Radius="5"
+                Opacity="0.7" />
+    </Label.Shadow>
+</Label>
 
-        <!-- LADO DIREITO: O RESTO DO TEU CONTEÚDO -->
+</Grid>
+
+        <!-- LADO DIREITO -->
         <StackLayout Grid.Column="1">
-            <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40" >
-       
-        <!-- Linha de Indice 0 -->
-        <Image Source="tronz.png" Grid.Row="0" 
-             WidthRequest="150"
-            HeightRequest="120"
-            />
+            <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="40, 20" RowSpacing="40">
 
-        <!-- Linha de Indice 1 -->
-            <Label Text="Login"
-                Grid.Row="1"
-                FontSize="28"
-                FontFamily="RobotoBold"
-                FontAttributes="Bold"
-                TextColor="Black"
-                HorizontalTextAlignment="Center"
-                HorizontalOptions="Center"/>
+                <!-- Linha 0 -->
+                <Image Source="tronz.png"
+                       Grid.Row="0"
+                       WidthRequest="150"
+                       HeightRequest="120" />
 
-        <!-- Linha de Indice 2 -->
+                <!-- Linha 1 -->
+                <Label Text="Login"
+                       Grid.Row="1"
+                       FontSize="28"
+                       FontFamily="RobotoBold"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Center" />
 
-        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10"  Grid.Row="2">
+                <!-- Linha 2 -->
+                <Grid Grid.Row="2" RowDefinitions="Auto, Auto, Auto" RowSpacing="20">
 
-            <VerticalStackLayout Grid.Row="0" >
-                
-                
-                <Label Text="" 
-                    FontSize="18"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-               
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Entry Text="{Binding Email}"
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="Digite seu email"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-           
-                </Border>
-               
-            </VerticalStackLayout>
+                    <!-- Email -->
+                    <VerticalStackLayout Grid.Row="0" HorizontalOptions="Center">
+                        <Label Text="Email"
+                               FontSize="18"
+                               FontFamily="Roboto"
+                               TextColor="#6B7280"
+                               HorizontalOptions="Start" />
+                        <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" WidthRequest="318" HeightRequest="45">
+                            <Entry Text="{Binding Email}"
+                                   FontSize="16"
+                                   FontFamily="Roboto"
+                                   TextColor="Black"
+                                   HorizontalOptions="Start"
+                                   Placeholder="Digite seu email"
+                                   PlaceholderColor="#6B7280"
+                                   IsSpellCheckEnabled="False"
+                                   HeightRequest="70" />
+                        </Border>
+                    </VerticalStackLayout>
 
-            <VerticalStackLayout Grid.Row="1">
-                <Label Text="" 
-                    FontSize="18"
-                    FontFamily="Roboto"
-                    TextColor="#6B7280"
-                    HorizontalOptions="Start"/>
-                <Border Padding="24, -15" StrokeShape="RoundRectangle 40" WidthRequest="318"> 
-                    <Grid>
-                    <Entry Text="{Binding Senha}"
-                        IsPassword="{Binding Show}"  
-                        FontSize="16"
-                        FontFamily="Roboto"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        Placeholder="Digite sua senha"
-                        PlaceholderColor="#6B7280"
-                        HeightRequest="70"/>
-                        <Image Source="{Binding ShowPassword}"  HeightRequest="30" HorizontalOptions="End">
-                            <Image.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding MostrarPassCommand}" />
-                            </Image.GestureRecognizers>
-                         </Image>
-                        </Grid>
-                </Border>
-            </VerticalStackLayout>
+                    <!-- Senha -->
+                    <VerticalStackLayout Grid.Row="1" HorizontalOptions="Center">
+                        <Label Text="Senha"
+                               FontSize="18"
+                               FontFamily="Roboto"
+                               TextColor="#6B7280"
+                               HorizontalOptions="Start" />
+                        <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill" WidthRequest="318" HeightRequest="45">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Entry Text="{Binding Senha}"
+                                       IsPassword="{Binding IsSenhaVisivel}"
+                                       FontSize="16"
+                                       FontFamily="Roboto"
+                                       TextColor="Black"
+                                       HorizontalOptions="Start"
+                                       Placeholder="Digite sua senha"
+                                       PlaceholderColor="#6B7280"
+                                       HeightRequest="70" />
 
-        </Grid>
+                                <Image Source="{Binding SenhaVisibilidade}"
+                                       HeightRequest="20" Grid.Column="1"
+                                       HorizontalOptions="End">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding MostrarSenhaCommand}"
+                                                              CommandParameter="Senha" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
 
-        <!-- Linha de Indice 3 -->
-        <VerticalStackLayout Grid.Row="3" Spacing="20">
+                <!-- Linha 3 -->
+                <VerticalStackLayout Grid.Row="3" Spacing="20">
+                   <Border
+    BackgroundColor="#0000AF"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 50"  
+    HeightRequest="60"
+    WidthRequest="320"
+    HorizontalOptions="Center"
+    VerticalOptions="Center"
+    Margin="0, 20, 0, 50">
 
-           <Border 
-                Padding="0" 
-                StrokeThickness="0"
-                Margin="0, 20, 0, 50" 
-                StrokeShape="RoundRectangle 30 30 30 30" 
-                HeightRequest="60" 
-                WidthRequest="320"
-                BackgroundColor="#0000AF"    
-                HorizontalOptions="Center"
-                VerticalOptions="Center">
-    
-                <Button 
-                    Text="Logar" 
-                    Command="{Binding LogarCommand}" 
-                    BackgroundColor="Transparent" 
-                    FontFamily="RobotoBold" 
-                    TextColor="White" 
-                    FontSize="20"
-                    HeightRequest="60" 
-                    WidthRequest="320"
-                    CornerRadius="30" 
-                    />
-        </Border>
+    <Border.Shadow>
+        <Shadow Brush="#80000000"
+                Offset="0,6"
+                Radius="12"
+                Opacity="0.5" />
+    </Border.Shadow>
 
-        </VerticalStackLayout>
-            
-       
-    </Grid>
+    <Button Text="Logar"
+            Command="{Binding LogarCommand}"
+            BackgroundColor="Transparent"
+            FontFamily="RobotoBold"
+            FontSize="20"
+            TextColor="White"
+            CornerRadius="50"  
+            Padding="0"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+   </Border>
+
+                </VerticalStackLayout>
+            </Grid>
         </StackLayout>
+
+        <!-- ActivityIndicator Sobrepondo Tudo -->
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           Color="#0000A4"
+                           Grid.ColumnSpan="2"
+                           Grid.RowSpan="1"
+                           HeightRequest="90"
+                           WidthRequest="90"
+                           Opacity="0.7" />
     </Grid>
-   
 </ContentPage>
