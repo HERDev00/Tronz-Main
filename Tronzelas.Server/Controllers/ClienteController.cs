@@ -96,7 +96,6 @@ namespace Tronzelas.Server.Controllers
                     ClienteNome = form["Nome"]!,
                     ClienteEmail = form["Email"]!,
                     ClienteTelefone = form["Telefone"]!,
-                    ClienteSenha = form["Senha"]!,
                     ClientePais = form["Pais"]!,
                     // Documentos anexados
                     Avatar = form.Files.GetFile("Avatar"),

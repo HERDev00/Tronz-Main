@@ -127,7 +127,7 @@ public class ClienteService(IClienteRepository repository): IClienteService
                 ClienteId = result.Id, 
                 ClienteNome = result.Nome,
                 ClienteEmail = result.Email,
-                ClienteAvatar = $"{URL.Server.URL}/Usuario/{result.Nome}/{result.Avatar}",
+                ClienteAvatar = $"{URL.Server.URL}/Usuario/{result.Id}/{result.Avatar}",
                 ClienteEstadoconta = result.Estadoconta,
             };
             return response;
@@ -160,7 +160,7 @@ public class ClienteService(IClienteRepository repository): IClienteService
         
         if (response.Contains("Sucesso") && cliente.Avatar is not null)
         {
-            string fullpath = Path.Combine(Storage, "Usuario", c.Nome);
+            string fullpath = Path.Combine(Storage, "Usuario", c.Id.ToString());
 
             if (!Directory.Exists(fullpath))
             {

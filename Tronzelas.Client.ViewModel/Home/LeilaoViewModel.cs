@@ -105,7 +105,7 @@ public class LeilaoViewModel() : BindableObject
         {
             await GetLeilao();
             await GetLances();
-            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+            await connection.InvokeAsync("AdicionarAoLeilao", Leilao.LeilaoId.ToString(), new ClienteDTO
         { ClienteNome = nome, ClienteAvatar = avatar, ClienteId = int.Parse(id) });
         }
         else
@@ -125,7 +125,7 @@ public class LeilaoViewModel() : BindableObject
             .WithUrl($"{UrlPath.BaseUrlPath}/leilaoHub")
             .Build();
         await connection.StartAsync();
-        connection.On<LanceDTO>("LanceRecebido" + Leilao.LeilaoId.ToString(), (lance) =>
+        connection.On<LanceDTO>("LanceRecebido", (lance) =>
            {
                Lances.Add(lance);
                OnPropertyChanged(nameof(Lances));      
@@ -150,7 +150,7 @@ public class LeilaoViewModel() : BindableObject
         });
            connection.Closed += async (error) =>
            {
-                await connection.InvokeAsync("RemoverDoLeilao", Leilao.LeilaoLoteFk.ToString(), new ClienteDTO
+                await connection.InvokeAsync("RemoverDoLeilao", Leilao.LeilaoId.ToString(), new ClienteDTO
                 {
                     ClienteNome = nome,
                     ClienteAvatar = avatar,
@@ -182,7 +182,6 @@ public class LeilaoViewModel() : BindableObject
 
         try
         {
-
             string? id = await SecureStorage.Default.GetAsync("idUsuario");
             string? avatar = await SecureStorage.Default.GetAsync("avatarUsuario");
             string? nome = await SecureStorage.Default.GetAsync("nomeUsuario");
@@ -219,7 +218,7 @@ public class LeilaoViewModel() : BindableObject
             var response = await client.PostAsync(url, content);
             if (response.IsSuccessStatusCode)
             {
-                await connection!.InvokeAsync("DarLance", Leilao.LeilaoId.ToString(), Lance);
+                await connection!.InvokeAsync("DarLance", Lance);
             }
             else
             {
