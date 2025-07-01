@@ -100,9 +100,9 @@ public class HomeViewModel: BindableObject
         {
             using (var responseStream = await Response.Content.ReadAsStreamAsync())
             {
-                var result = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options) ?? [];
-                Catalogos = new ObservableCollection<CatalogoDTO>(
-                    result.OrderBy(c =>
+                Catalogos = await JsonSerializer.DeserializeAsync<ObservableCollection<CatalogoDTO>>(responseStream, options) ?? [];
+                CatalogosFiltro = new ObservableCollection<CatalogoDTO>(
+                    Catalogos.OrderBy(c =>
                         c.CatalogoStatus == "a decorrer" ? 0 :
                         c.CatalogoStatus == "agendado" ? 1 :
                         c.CatalogoStatus == "encerrado" ? 2 : 3

@@ -38,7 +38,44 @@
                         </Image>
                     </Border>
                     <VerticalStackLayout  Spacing="10">
-
+                        
+                        <VerticalStackLayout >
+                            <Label Text="Nome" 
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="#6B7280"
+                                HorizontalOptions="Fill"/>
+                            <Border Padding="24, -25" StrokeShape="RoundRectangle 5" 
+                                HeightRequest="40" BackgroundColor="#FFFFFF">
+                            <Entry Text="{Binding Usuario.ClienteNome}"  
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"
+                                    HorizontalOptions="Fill"
+                                    BackgroundColor="#FFFFFF"
+                                    Placeholder="{Binding Cliente.ClienteEmail}"
+                                    PlaceholderColor="#6B7280"
+                                    HeightRequest="70"/>
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="3">
+                            <Label Text="Email" 
+                                FontSize="16"
+                                FontFamily="Roboto"
+                                TextColor="#6B7280"
+                                HorizontalOptions="Fill"/>
+                            <Border Padding="24, -15" StrokeShape="RoundRectangle 5" BackgroundColor="#FFFFFF"> 
+                                <Entry Text="{Binding Usuario.ClienteEmail}"  
+                                    FontSize="16"
+                                    FontFamily="Roboto"
+                                    TextColor="Black"
+                                    HorizontalOptions="Fill"
+                                    Placeholder="{Binding Cliente.ClienteEmail}"
+                                    PlaceholderColor="#6B7280"
+                                    BackgroundColor="#FFFFFF"
+                                    HeightRequest="70"/>
+                            </Border>
+                        </VerticalStackLayout>
                         <VerticalStackLayout >
                             <Label Text="Telefone" 
                                 FontSize="16"
@@ -60,42 +97,25 @@
                                 </Border>
                                 
                             </VerticalStackLayout>
-
-                            <VerticalStackLayout Grid.Row="3">
-                                <Label Text="Email" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    TextColor="#6B7280"
-                                    HorizontalOptions="Fill"/>
-                                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" BackgroundColor="#FFFFFF"> 
-                                    <Entry Text="{Binding Usuario.ClienteEmail}"  
-                                        FontSize="16"
-                                        FontFamily="Roboto"
-                                        TextColor="Black"
-                                        HorizontalOptions="Fill"
-                                        Placeholder="{Binding Cliente.ClienteEmail}"
-                                        PlaceholderColor="#6B7280"
-                                        BackgroundColor="#FFFFFF"
-                                        HeightRequest="70"/>
-                                </Border>
-                            </VerticalStackLayout>
-
-                            <VerticalStackLayout Grid.Row="4">
+                            <VerticalStackLayout Grid.Row="1">
                                 <Label Text="Senha" 
-                                    FontSize="16"
+                                    FontSize="18"
                                     FontFamily="Roboto"
                                     TextColor="#6B7280"
-                                    HorizontalOptions="Fill"/>
-                                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" BackgroundColor="#FFFFFF"> 
-                                    <Entry Text="{Binding Usuario.ClienteSenha}"
-                                        IsPassword="True" 
+                                    HorizontalOptions="Start"/>
+                                <Border Padding="24, -15" StrokeShape="RoundRectangle 5" HorizontalOptions="Fill"> 
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <Entry Text="{Binding Senha}"
+                                        IsPassword="{Binding IsSenhaVisivel}"  
+                                        IsEnabled="False"
                                         FontSize="16"
                                         FontFamily="Roboto"
                                         TextColor="Black"
-                                        HorizontalOptions="Fill"
-                                        Placeholder="{Binding Cliente.ClienteSenha}"
+                                        HorizontalOptions="Start"
+                                        Placeholder="Digite sua senha"
                                         PlaceholderColor="#6B7280"
-                                        HeightRequest="70"/>
+                                        HeightRequest="65"/>
+                                    </Grid>
                                 </Border>
                             </VerticalStackLayout>
 
@@ -116,25 +136,7 @@
                                 </Border>
                             </VerticalStackLayout>
 
-                            <VerticalStackLayout Grid.Row="6">
-                                <Label Text="Nome" 
-                                    FontSize="16"
-                                    FontFamily="Roboto"
-                                    TextColor="#6B7280"
-                                    HorizontalOptions="Fill"/>
-                                <Border Padding="24, -25" StrokeShape="RoundRectangle 5" 
-                                    HeightRequest="40" BackgroundColor="#FFFFFF">
-                                <Entry Text="{Binding Usuario.ClienteNome}"  
-                                        FontSize="16"
-                                        FontFamily="Roboto"
-                                        TextColor="Black"
-                                        HorizontalOptions="Fill"
-                                        BackgroundColor="#FFFFFF"
-                                        Placeholder="{Binding Cliente.ClienteEmail}"
-                                        PlaceholderColor="#6B7280"
-                                        HeightRequest="70"/>
-                                </Border>
-                            </VerticalStackLayout>
+                            
 
                             <VerticalStackLayout Grid.Row="7">
                                 <Label Text="BI" 
